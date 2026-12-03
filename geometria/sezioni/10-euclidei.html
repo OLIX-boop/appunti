@@ -153,7 +153,13 @@
       <div class="box-title">Perché la terza è definita positiva (Lezione 11)</div>
       <p>$L(\vx,\vx)=x_1^2+x_2^2+x_1x_2$. Se $x_1=0$ e $x_2\ne0$ vale $x_2^2>0$. Se $x_1\ne0$, con $t:=x_2/x_1$,
       $$L(\vx,\vx)=x_1^2\Bigl(1+\frac{x_2^2}{x_1^2}+\frac{x_2}{x_1}\Bigr)=x_1^2\,(t^2+t+1)>0,$$</p>
-      <p class="mb0">perché $t^2+t+1$ ha discriminante $-3\lt0$ ed è positivo per ogni $t$.</p>
+      <p>perché $t^2+t+1$ ha discriminante $-3\lt0$ ed è positivo per ogni $t$.</p>
+      <p class="mb0">Lo stesso risultato si ottiene completando il quadrato: $x_1^2+x_1x_2+x_2^2=\bigl(x_1+\frac{x_2}2\bigr)^2+\frac34x_2^2$, che è $\ge0$ e vale $0$ solo se $x_2=0$ e $x_1=0$.</p>
+    </div>
+    <div class="box warnb">
+      <div class="box-title">Un vettore di prova può dire «no», non «sì»</div>
+      <p>Sostituire un vettore serve a trovare un controesempio. Con $\vx=(1,-1)$ la terza forma vale $1+1+\frac12(-1-1)=1>0$: nessun problema in quel vettore, ma questo da solo non dimostra niente, perché la definità positiva chiede $L(\vx,\vx)>0$ per <strong>tutti</strong> i vettori non nulli. Per il «sì» serve un argomento generale, come quello qui sopra.</p>
+      <p class="mb0">Le ultime tre righe della tabella sono la stessa forma con un coefficiente $a$ diverso davanti a $(x_1y_2+x_2y_1)$: $L(\vx,\vx)=x_1^2+x_2^2+2a\,x_1x_2$, e in $(1,-1)$ vale $2-2a$. Con $a=\frac12$ viene $1$, con $a=1$ viene $0$, con $a=3$ viene $-4$. Conta quanto pesa il termine misto rispetto ai quadrati: la forma è definita positiva esattamente per $|a|\lt1$ (nella <a href="11-forme.html#due-per-due">Sezione 11</a> si vede subito: $\det\begin{bmatrix}1&a\\a&1\end{bmatrix}=1-a^2$).</p>
     </div>
     <div class="box tip">
       <div class="box-title">✓ Come si controlla che una forma sia un prodotto scalare</div>
