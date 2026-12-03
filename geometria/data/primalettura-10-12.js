@@ -29,7 +29,7 @@
             r`Per dire di no basta un vettore $\vx\ne\vzero$ con $L(\vx,\vx)\le0$.`
           ],
           domanda: r`$x_1y_1+x_2y_2+3(x_1y_2+x_2y_1)$ è un prodotto scalare su $\R^2$?`,
-          risposta: r`No: è simmetrica, ma in $\vx=(1,-1)$ vale $1+1-6=-4\lt0$.` },
+          risposta: r`No: è simmetrica, ma non è definita positiva. La definità positiva riguarda $L(\vx,\vx)$, con lo <strong>stesso</strong> vettore nei due posti: con $\vx=\vy=(1,-1)$, cioè $x_1=y_1=1$ e $x_2=y_2=-1$, vale $1+1+3(-1-1)=-4\lt0$.` },
         { h2: 'norma', titolo: 'Norma e ortogonalità',
           frase: r`La norma è la lunghezza, la distanza è la norma della differenza, e due vettori sono ortogonali se il loro prodotto scalare è zero.`,
           punti: [
