@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="../../assets/css/style.css?v=20261104">
 <link rel="stylesheet" href="../../assets/css/capitolo.css?v=20261105c">
+<link rel="stylesheet" href="../../assets/css/metodo.css?v=20261111">
 </head>
 <body>
 
@@ -67,6 +68,11 @@
     <a href="#riassunto">9 · Il riassunto</a>
     <a href="#simmetria">10 · Piani di simmetria</a>
     <a href="#rotazione">11 · Quadriche di rotazione</a>
+    <a href="#schema">12 · Lo schema completo</a>
+    <a href="#schema-coniche" class="sub">L'albero delle coniche</a>
+    <a href="#schema-quadriche" class="sub">L'albero delle quadriche</a>
+    <a href="#schema-elementi" class="sub">Che cosa chiede l'esercizio</a>
+    <a href="#schema-quiz" class="sub">Scorciatoie e controlli</a>
     <a href="#test">Mettiti alla prova</a>
     <a href="#errori">Errori tipici</a>
   </aside>
@@ -80,7 +86,7 @@
 
     <div class="box tip">
       <div class="box-title">↳ Dove stiamo andando</div>
-      <p class="mb0">Tutto il capitolo è un'applicazione del <a href="10-euclidei.html#spettrale">teorema spettrale</a>. L'equazione ha tre pezzi: una <a href="11-forme.html">forma quadratica</a>, una parte lineare, un termine noto. La <strong>traslazione</strong> nel centro elimina la parte lineare, la <strong>rotazione</strong> nella base di autovettori elimina i termini misti. Restano i segni degli autovalori e del termine noto, e una tabella dice che figura è. All'esame le coniche e le quadriche escono sia nei quiz («che conica è?») sia come esercizio di Parte B: <a href="../esami.html#argomenti">Cosa esce all'esame</a>.</p>
+      <p class="mb0">Tutto il capitolo è un'applicazione del <a href="10-euclidei.html#spettrale">teorema spettrale</a>. L'equazione ha tre pezzi: una <a href="11-forme.html">forma quadratica</a>, una parte lineare, un termine noto. La <strong>traslazione</strong> nel centro elimina la parte lineare, la <strong>rotazione</strong> nella base di autovettori elimina i termini misti. Restano i segni degli autovalori e del termine noto, e una tabella dice che figura è. All'esame le coniche e le quadriche escono sia nei quiz («che conica è?») sia come esercizio di Parte B: <a href="../esami.html#argomenti">Cosa esce all'esame</a>. Per gli esercizi, in fondo al capitolo c'è <a href="#schema">lo schema completo</a>: la procedura, tutti i casi e come si trova ogni elemento.</p>
     </div>
     <p class="small muted">Dagli appunti: <em>Lezione 15</em> (versione 2024), in tre PDF: <em>Quadriche</em> (pp. 1-57 del prof: definizioni, centro, forma canonica, coniche), <em>parte 2</em> (pp. 58-77: quadriche di $\R^3$ con centro) e <em>parte 3</em> (pp. 78-125: paraboloidi, riassunto, simmetrie, rotazione). Il prodotto vettoriale e il completamento ortogonale sono nella <a href="10-euclidei.html">Sezione 10</a>.</p>
 
@@ -345,7 +351,8 @@
     <h3 id="cilindro-parabolico">Il cilindro parabolico</h3>
     <div class="box prop">
       <div class="box-title">III.3: non a centro, autovalore nullo doppio (Lezione 15)</div>
-      <p class="mb0">Per l'osservazione si può supporre $\vb\in W_0$. Si prende $\vu_1$ versore dell'unico autovalore non nullo $\lambda_1$, $\vu_2:=\vb/\|\vb\|$ in $W_0$, e $\vu_3:=\vu_1\times\vu_2$. Nelle coordinate rispetto a $\{\vu_1,\vu_2,\vu_3\}$ l'equazione è $\lambda_1\tilde x^2+\|\vb\|\,\tilde y+\tilde c=0$: nel piano $(\tilde x,\tilde y)$ è una parabola, e nello spazio la quadrica è il <strong>cilindro parabolico</strong> formato dalle rette parallele all'asse $\tilde z$ per i punti di quella parabola.</p>
+      <p class="mb0">Per l'osservazione si può supporre $\vb\in W_0$. Si prende $\vu_1$ versore dell'unico autovalore non nullo $\lambda_1$, $\vu_2:=\vb/\|\vb\|$ in $W_0$, e $\vu_3:=\vu_1\times\vu_2$. Nelle coordinate rispetto a $\{\vu_1,\vu_2,\vu_3\}$ l'equazione è $\lambda_1\tilde x^2+2\|\vb\|\,\tilde y+\tilde c=0$: nel piano $(\tilde x,\tilde y)$ è una parabola, e nello spazio la quadrica è il <strong>cilindro parabolico</strong> formato dalle rette parallele all'asse $\tilde z$ per i punti di quella parabola.</p>
+      <p class="small muted mb0">Negli appunti (p. 93) manca il $2$: «$\lambda_1\tilde x^2+\|\vb\|\tilde y+\tilde c=0$». La parte lineare è $2\langle\vx,\vb\rangle$ e $\vb=\|\vb\|\vu_2$, quindi diventa $2\|\vb\|\tilde y$, come nell'Esempio 8 qui sotto, dove $4\sqrt6=2\|\tilde\vb\|$.</p>
     </div>
     <div class="box ex">
       <div class="box-title">Esempio 8 (Lezione 15)</div>
@@ -432,6 +439,129 @@
     </div>
 
     <!-- ============================================================ -->
+    <h2 id="schema">12 · Lo schema completo per gli esercizi</h2>
+    <p>Tutto il capitolo in un posto solo, da tenere aperto mentre fai gli esercizi. Prima la <strong>procedura</strong>, che è sempre la stessa. Poi due <strong>alberi dei casi</strong>, uno per il piano e uno per lo spazio, con la forma canonica di ogni foglia e il link all'esempio del prof. Poi una tabella con il modo di trovare ogni <strong>elemento</strong> che chiede un esercizio d'esame, e in fondo le <strong>scorciatoie</strong> per i quiz e i controlli finali. Lo schema è nostro: mette in fila i casi della Lezione 15 con le notazioni del prof.</p>
+    <div class="box prop">
+      <div class="box-title">La procedura, sempre la stessa</div>
+      <ol class="mb0">
+        <li><strong>Leggi $A$, $\vb$, $c$.</strong> Sulla diagonale di $A$ vanno i coefficienti dei quadrati, fuori la <strong>metà</strong> dei coefficienti misti; $\vb$ è la <strong>metà</strong> dei coefficienti lineari, $c$ il termine noto. Per $x^2+4xy-2y^2+6x-2y+1$: $A=\begin{bmatrix}1&2\\2&-2\end{bmatrix}$, $\vb=(3,-1)$, $c=1$.</li>
+        <li><strong>Autovalori di $A$, con i segni.</strong> Per dire il tipo bastano i segni; per la forma metrica servono i valori; per assi, piani di simmetria e cambio di coordinate servono anche gli autovettori, normalizzati. Dentro un autospazio doppio si usa Gram-Schmidt; in $\R^3$ il terzo vettore si trova con il <a href="10-euclidei.html#vettoriale">prodotto vettoriale</a>.</li>
+        <li><strong>Il centro: $A\vx_0=-\vb$.</strong> Se $\det A\ne0$ c'è un solo centro. Se $0$ è autovalore, il centro esiste <strong>se e solo se</strong> $\vb\perp W_0$, e allora i centri sono infiniti. Se $\vb\not\perp W_0$ il sistema è impossibile: parabola, paraboloide o cilindro parabolico.</li>
+        <li><strong>Il nuovo termine noto</strong>, se c'è un centro: $\tilde c=c+\langle\vx_0,\vb\rangle$. È anche $p(\vx_0)$, il polinomio calcolato nel centro, e non dipende da quale centro scegli.</li>
+        <li><strong>La forma canonica metrica.</strong> Con il centro: $\lambda_1z_1^2+\lambda_2z_2^2\,(+\lambda_3z_3^2)+\tilde c=0$. Senza centro resta un termine di primo grado lungo $W_0$, $2\beta z$, come negli alberi qui sotto.</li>
+        <li><strong>Il nome dall'albero</strong>, poi gli elementi richiesti dalla <a href="#schema-elementi">tabella</a>.</li>
+      </ol>
+    </div>
+
+    <h3 id="schema-coniche">L'albero delle coniche ($\R^2$)</h3>
+    <div class="albero">
+      <span class="albero-radice">Il segno di $\det A=\lambda_1\lambda_2$</span>
+      <div class="rami">
+        <div class="ramo"><p class="ramo-se">$\det A>0$: autovalori concordi</p>
+          <p class="ramo-allora">Un solo centro, $\vx_0=-A^{-1}\vb$. Forma metrica $\lambda_1z_1^2+\lambda_2z_2^2+\tilde c=0$: decide il segno di $\tilde c$. Il segno degli autovalori è quello di $a_{11}$.</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">$\tilde c$ di segno opposto agli autovalori</p>
+              <p class="ramo-allora"><strong>Ellisse</strong>, circonferenza se $\lambda_1=\lambda_2$. Affine $w_1^2+w_2^2-1=0$. Semiassi $\sqrt{|\tilde c|/|\lambda_i|}$ lungo $\vu_i$: il più lungo va con l'autovalore più piccolo in valore assoluto. <a href="#non-vuote">Esempio 2, $S_3$</a></p></div>
+            <div class="ramo"><p class="ramo-se">$\tilde c=0$</p>
+              <p class="ramo-allora">Un <strong>punto</strong>: il centro. Affine $w_1^2+w_2^2=0$.</p></div>
+            <div class="ramo"><p class="ramo-se">$\tilde c$ dello stesso segno degli autovalori</p>
+              <p class="ramo-allora"><strong>Vuota</strong>. <a href="#non-vuote">Esempio 2, $S_1$</a></p></div>
+          </div></div>
+        <div class="ramo"><p class="ramo-se">$\det A\lt0$: autovalori discordi</p>
+          <p class="ramo-allora">Un solo centro, e la conica non è mai vuota. Forma metrica $\lambda_1z_1^2+\lambda_2z_2^2+\tilde c=0$.</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">$\tilde c\ne0$</p>
+              <p class="ramo-allora"><strong>Iperbole</strong>. Affine $w_1^2-w_2^2-1=0$. I vertici stanno sull'asse dell'autovalore <strong>discorde</strong> da $\tilde c$, a distanza $\sqrt{|\tilde c|/|\lambda|}$ dal centro. Gli asintoti sono le due rette del caso $\tilde c=0$: $\langle\vx-\vx_0,A(\vx-\vx_0)\rangle=0$. <a href="#esempio-xy">Esempio 1</a></p></div>
+            <div class="ramo"><p class="ramo-se">$\tilde c=0$</p>
+              <p class="ramo-allora"><strong>Due rette incidenti</strong> nel centro, $\sqrt{|\lambda_1|}\,z_1=\pm\sqrt{|\lambda_2|}\,z_2$. Affine $w_1^2-w_2^2=0$.</p></div>
+          </div></div>
+        <div class="ramo"><p class="ramo-se">$\det A=0$: un autovalore $\lambda\ne0$, l'altro $0$</p>
+          <p class="ramo-allora">$W_0=\operatorname{span}\{\vu_0\}$ è una retta. C'è un centro se e solo se $\vb\perp W_0$, cioè $\langle\vb,\vu_0\rangle=0$.</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">$\vb\perp W_0$: a centro, i centri sono una retta</p>
+              <p class="ramo-allora">Forma metrica $\lambda z_1^2+\tilde c=0$. Con $\tilde c\lambda\lt0$ sono <strong>due rette parallele</strong> $z_1=\pm\sqrt{|\tilde c/\lambda|}$, affine $w_1^2-1=0$; con $\tilde c=0$ <strong>una retta</strong> contata due volte, $w_1^2=0$; con $\tilde c\lambda>0$ è <strong>vuota</strong>. Le rette sono parallele a $W_0$. <a href="#centro">Terzo esempio del §3</a></p></div>
+            <div class="ramo"><p class="ramo-se">$\vb\not\perp W_0$: nessun centro</p>
+              <p class="ramo-allora"><strong>Parabola</strong>. Forma metrica $\lambda z_1^2+2\beta z_2=0$, con $\beta=\langle\vb,\vu_0\rangle\ne0$; affine $w_2=w_1^2$. Asse: le soluzioni di $A\vx=-\vb'$, con $\vb'=\vb-\beta\vu_0$ la proiezione di $\vb$ su $W_0^\perp$. Vertice: l'asse intersecato con la parabola. <a href="#parabola">Esempio 4</a></p></div>
+          </div></div>
+      </div>
+    </div>
+
+    <h3 id="schema-quadriche">L'albero delle quadriche ($\R^3$)</h3>
+    <div class="albero">
+      <span class="albero-radice">Quanti autovalori nulli ha $A$?</span>
+      <div class="rami">
+        <div class="ramo"><p class="ramo-se">Nessuno ($\det A\ne0$): un solo centro</p>
+          <p class="ramo-allora">Forma metrica $\lambda_1z_1^2+\lambda_2z_2^2+\lambda_3z_3^2+\tilde c=0$. Contano i segni dei tre autovalori e di $\tilde c$.</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">Tre autovalori concordi</p>
+              <p class="ramo-allora">Con $\tilde c$ di segno opposto: <strong>ellissoide</strong>, affine $w_1^2+w_2^2+w_3^2-1=0$, semiassi $\sqrt{|\tilde c|/|\lambda_i|}$ lungo $\vu_i$ (<a href="#ellissoide">Esempio 3</a>); di rotazione se due autovalori sono uguali, una sfera se lo sono tutti e tre. Con $\tilde c=0$: un <strong>punto</strong>. Con $\tilde c$ dello stesso segno: <strong>vuota</strong>.</p></div>
+            <div class="ramo"><p class="ramo-se">Due di un segno, uno dell'altro (l'«isolato»)</p>
+              <p class="ramo-allora">Mai vuota. Con $\tilde c=0$: <strong>cono</strong>, affine $w_1^2+w_2^2-w_3^2=0$, con l'asse lungo l'autovettore isolato. Con $\tilde c$ concorde con l'isolato: <strong>iperboloide a una falda</strong>, $w_1^2+w_2^2-w_3^2-1=0$. Con $\tilde c$ concorde con i due: <strong>iperboloide a due falde</strong>, $w_1^2-w_2^2-w_3^2-1=0$. <a href="#quadriche-r3">Esempio 5</a></p></div>
+          </div></div>
+        <div class="ramo"><p class="ramo-se">Uno ($\lambda_3=0$, $W_0$ è una retta)</p>
+          <p class="ramo-allora">C'è un centro se e solo se $\vb\perp W_0$.</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">$\vb\perp W_0$: a centro, i centri sono una retta parallela a $W_0$</p>
+              <p class="ramo-allora">Forma metrica $\lambda_1z_1^2+\lambda_2z_2^2+\tilde c=0$: manca $z_3$, quindi è un <strong>cilindro</strong> sulla conica del piano $(z_1,z_2)$, fatto di rette parallele a $W_0$. Con $\lambda_1,\lambda_2$ concordi: <strong>cilindro ellittico</strong> ($w_1^2+w_2^2-1=0$), oppure una retta o vuota. Discordi: <strong>cilindro iperbolico</strong> ($w_1^2-w_2^2-1=0$) oppure, con $\tilde c=0$, <strong>due piani incidenti</strong>. L'asse del cilindro è la retta dei centri. <a href="#cilindri">Esempi 6</a></p></div>
+            <div class="ramo"><p class="ramo-se">$\vb\not\perp W_0$: nessun centro</p>
+              <p class="ramo-allora">Forma metrica $\lambda_1z_1^2+\lambda_2z_2^2+2\beta z_3=0$, con $\vu_3$ versore di $W_0$ e $\beta=\langle\vb,\vu_3\rangle\ne0$. Con $\lambda_1,\lambda_2$ concordi: <strong>paraboloide ellittico</strong>, affine $w_3=w_1^2+w_2^2$. Discordi: <strong>paraboloide iperbolico</strong>, la sella, $w_3=w_1^2-w_2^2$. Asse: le soluzioni di $A\vx=-\vb'$, con $\vb'=\vb-\beta\vu_3$; vertice: l'asse intersecato con la quadrica. <a href="#paraboloidi">Esempio 7</a></p></div>
+          </div></div>
+        <div class="ramo"><p class="ramo-se">Due ($\lambda_2=\lambda_3=0$, $W_0$ è un piano)</p>
+          <p class="ramo-allora">$A$ ha rango $1$ e la parte quadratica è $\lambda_1\langle\vx,\vu_1\rangle^2$, un quadrato perfetto come $(x+y+z)^2$. C'è un centro se e solo se $\vb\perp W_0$, cioè se $\vb$ è un multiplo di $\vu_1$. Tre autovalori nulli non ci sono mai, perché $A\ne0$.</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">$\vb\perp W_0$: a centro, i centri sono un piano</p>
+              <p class="ramo-allora">Forma metrica $\lambda_1z_1^2+\tilde c=0$. Con $\tilde c\lambda_1\lt0$: <strong>due piani paralleli</strong> $z_1=\pm\sqrt{|\tilde c/\lambda_1|}$; con $\tilde c=0$: <strong>un piano</strong>, contato due volte; con $\tilde c\lambda_1>0$: <strong>vuota</strong>.</p></div>
+            <div class="ramo"><p class="ramo-se">$\vb\not\perp W_0$: nessun centro</p>
+              <p class="ramo-allora"><strong>Cilindro parabolico</strong>. Sia $\vb_0$ la proiezione di $\vb$ su $W_0$; con $\vu_2=\vb_0/\|\vb_0\|$ e $\vu_3=\vu_1\times\vu_2$ la forma metrica è $\lambda_1z_1^2+2\|\vb_0\|z_2=0$, affine $w_2=w_1^2$. Le rette del cilindro sono parallele a $\vu_3$. <a href="#cilindro-parabolico">Esempio 8</a></p></div>
+          </div></div>
+      </div>
+    </div>
+
+    <h3 id="schema-elementi">Che cosa chiede l'esercizio, e come si trova</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Richiesta</th><th>Come si trova</th></tr></thead>
+      <tbody>
+        <tr><td>Centro (o centri)</td><td>Le soluzioni di $A\vx=-\vb$: un punto se $\det A\ne0$; una retta o un piano se $0$ è autovalore e $\vb\perp W_0$; nessuna per parabole, paraboloidi e cilindri parabolici.</td></tr>
+        <tr><td>Forma canonica metrica</td><td>Gli autovalori come coefficienti, più $\tilde c$, oppure più $2\beta z$ se non c'è centro. Non si riscala niente, così si conservano le misure.</td></tr>
+        <tr><td>Forma canonica affine</td><td>Si riscalano le variabili fino ad avere coefficienti $\pm1$ e termine noto $-1$ o $0$. Dice solo il tipo.</td></tr>
+        <tr><td>La base del nuovo riferimento</td><td>Gli autovettori normalizzati, nelle colonne di $Q=[\vu_1|\vu_2|\vu_3]$, che è ortogonale.</td></tr>
+        <tr><td>Cambio di coordinate</td><td>Dalle nuove alle vecchie $\vx=\vx_0+Q\vz$; dalle vecchie alle nuove $\vz=Q^T(\vx-\vx_0)$. Se non c'è centro, al posto di $\vx_0$ si prende un vertice.</td></tr>
+        <tr><td>Assi di ellisse, iperbole, ellissoide</td><td>Le rette $\vx_0+t\,\vu_i$: per il centro, lungo gli autovettori.</td></tr>
+        <tr><td>Semiassi ed estremi</td><td>Il semiasse lungo $\vu_i$ è $\sqrt{|\tilde c|/|\lambda_i|}$; gli estremi sono $\vx_0\pm\sqrt{|\tilde c|/|\lambda_i|}\,\vu_i$.</td></tr>
+        <tr><td>Vertici e asintoti dell'iperbole</td><td>I vertici sull'asse dell'autovalore discorde da $\tilde c$; gli asintoti sono $\langle\vx-\vx_0,A(\vx-\vx_0)\rangle=0$.</td></tr>
+        <tr><td>Asse di una parabola o di un paraboloide</td><td>Le soluzioni di $A\vx=-\vb'$, dove $\vb'$ è $\vb$ meno la sua componente lungo $W_0$: una retta parallela a $W_0$.</td></tr>
+        <tr><td>Vertice</td><td>L'asse intersecato con la curva o con la superficie.</td></tr>
+        <tr><td>Le rette di un cilindro, e il suo asse</td><td>Le rette sono parallele a $W_0$, e nel cilindro parabolico a $\vu_3=\vu_1\times\vu_2$. L'asse di un cilindro ellittico o iperbolico è la retta dei centri.</td></tr>
+        <tr><td>Piani di simmetria</td><td>Con centro: per il centro, ortogonali a un autovettore. Senza: ortogonali a un autovettore di un $\lambda\ne0$, o a uno di $\lambda=0$ ortogonale a $\vb$, e per una soluzione di $A\vx=-\vb'$. Con un autovalore doppio, o per un cilindro, sono infiniti. <a href="#simmetria">§10</a></td></tr>
+        <tr><td>È di rotazione? Attorno a quale asse?</td><td>Sì con un autovalore doppio non nullo, o triplo, oppure con $0$ doppio e un centro. L'asse passa per il centro, o è $A\vx=-\vb'$, e ha la direzione dell'autovettore dell'autovalore semplice. <a href="#rotazione">§11</a></td></tr>
+        <tr><td>Conica come luogo di punti</td><td>Si traduce la condizione in un'equazione in $x,y$, elevando le distanze al quadrato perché spariscano radici e valori assoluti; poi si riparte dal passo 1.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 id="schema-quiz">Scorciatoie e controlli</h3>
+    <div class="box tip">
+      <div class="box-title">✓ Scorciatoie per i quiz «che cos'è?»</div>
+      <ul class="mb0">
+        <li><strong>Nel piano</strong> basta il segno di $\det A$ (positivo ellisse, negativo iperbole, zero parabola), più un controllo per i casi degeneri: $\tilde c$ se $\det A\ne0$, il centro se $\det A=0$.</li>
+        <li><strong>Nello spazio $\det A$ non basta</strong>: gli autovalori $1,1,1$ e $1,-1,-1$ danno tutti e due $\det A=1$, ma i primi fanno ellissoidi e i secondi iperboloidi. Servono i segni di tutti e tre, oppure <a href="11-forme.html#quale-strumento">Sylvester</a> per sapere se $A$ è definita.</li>
+        <li><strong>Con $\det A\ne0$ in $\R^3$</strong>, se gli autovalori hanno segni misti, l'isolato ha il segno di $\det A$. Quindi, con $A$ indefinita: $\tilde c\det A>0$ una falda, $\tilde c=0$ il cono, $\tilde c\det A\lt0$ due falde. Con $A$ definita: $\tilde c\det A\lt0$ ellissoide. È un trucco nostro, non degli appunti.</li>
+        <li><strong>Manca una variabile</strong>, del tutto: è la conica delle altre due ripetuta lungo la variabile che manca. Un cilindro (ellittico, iperbolico o parabolico), oppure piani, una retta, l'insieme vuoto.</li>
+        <li><strong>Una variabile compare solo al primo grado</strong>, e in nessun termine misto, come in $z=x^2+3y^2$: paraboloide, o cilindro parabolico se c'è un solo quadrato.</li>
+        <li><strong>Un quadrato perfetto</strong> come $(x+y+z)^2$: due autovalori nulli, quindi piani o cilindro parabolico.</li>
+        <li><strong>Nessun termine misto</strong>: gli autovettori sono gli assi coordinati, e si completano i quadrati come nell'<a href="#quadriche-r3">Esempio 5</a>.</li>
+      </ul>
+    </div>
+    <div class="box tip">
+      <div class="box-title">✓ I controlli che salvano un esercizio</div>
+      <ul class="mb0">
+        <li>La somma degli autovalori è la traccia di $A$, il prodotto è $\det A$.</li>
+        <li>Autovettori di autovalori diversi sono ortogonali: se il prodotto scalare non è $0$, c'è un errore.</li>
+        <li>Ogni punto trovato (un estremo di un semiasse, un vertice) va sostituito nell'equazione di partenza: deve dare $0$.</li>
+        <li>Il centro va sostituito in $A\vx=-\vb$, e $\tilde c$ si ricontrolla come $p(\vx_0)$.</li>
+      </ul>
+    </div>
+
+    <!-- ============================================================ -->
     <h2 id="test">Mettiti alla prova</h2>
     <div id="quizBox"></div>
 
@@ -465,14 +595,14 @@
 <script src="../../assets/js/materie.js?v=20261104"></script>
 <script src="../data/topics.js?v=20261126"></script>
 <script src="../data/quiz.js?v=20261126"></script>
-<script src="../data/mappe.js?v=20261126"></script>
+<script src="../data/mappe.js?v=20261204"></script>
 <script src="../data/primalettura.js?v=20261105c"></script>
 <script src="../data/primalettura-altre.js?v=20261111"></script>
-<script src="../data/primalettura-10-12.js?v=20261204"></script>
+<script src="../data/primalettura-10-12.js?v=20261204a"></script>
 <script src="../data/schemi.js?v=20261105c"></script>
 <script src="../data/schemi-altre.js?v=20261111"></script>
-<script src="../data/schemi-10-12.js?v=20261126"></script>
-<script src="../../assets/js/app.js?v=20261106"></script>
+<script src="../data/schemi-10-12.js?v=20261204"></script>
+<script src="../../assets/js/app.js?v=20261204"></script>
 <script src="../../assets/js/capitolo.js?v=20261117b"></script>
 <script>
 document.addEventListener('am:ready', function () {

@@ -290,7 +290,17 @@
             r`Zero doppio e un centro: un piano o due piani paralleli.`
           ],
           domanda: r`$x^2+y^2+4z^2=4$ è di rotazione? Attorno a quale asse?`,
-          risposta: r`Sì: autovalori $1,1,4$. L'asse è l'asse $z$, autovettore dell'autovalore semplice $4$.` }
+          risposta: r`Sì: autovalori $1,1,4$. L'asse è l'asse $z$, autovettore dell'autovalore semplice $4$.` },
+        { h2: 'schema', titolo: 'Lo schema completo',
+          frase: r`Ogni esercizio segue la stessa procedura; alla fine un albero dà il nome e una tabella dice come trovare gli elementi.`,
+          punti: [
+            r`I passi: $A$, $\vb$, $c$; autovalori; centro $A\vx_0=-\vb$; $\tilde c=p(\vx_0)$; forma metrica; nome.`,
+            r`Nel piano decide il segno di $\det A$; nello spazio servono i segni di tutti gli autovalori.`,
+            r`Un autovalore nullo: con un centro è un cilindro (o piani), senza è una parabola, un paraboloide o un cilindro parabolico.`,
+            r`Semiassi $\sqrt{|\tilde c|/|\lambda_i|}$, lungo gli autovettori.`
+          ],
+          domanda: r`Autovalori $2$, $2$, $-1$ e $\tilde c=-3$: che quadrica è?`,
+          risposta: r`$2z_1^2+2z_2^2=3+z_3^2$: per ogni $z_3$ una circonferenza, quindi un pezzo solo. $\tilde c$ è concorde con l'autovalore isolato $-1$: <strong>iperboloide a una falda</strong>, e di rotazione, perché $2$ è doppio.` }
       ]
     }
   });

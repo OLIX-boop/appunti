@@ -463,6 +463,19 @@
       T(244, 184, 'tre uguali: una sfera', 's-p s-mut', 'start'));
   }
 
+  function s12schema() {
+    const box = (x, y, w, h, righe, c) => B(x, y, w, h, c || 's-mut') + righe.map((r, j) => T(x + w / 2, y + h / 2 - (righe.length - 1) * 8 + 4 + j * 16, r, 's-p' + (j === 0 ? ' s-g' : ''))).join('');
+    return svg(440, 200, 'La procedura per ogni conica e quadrica: tre passi uguali per tutte, poi si divide secondo il centro',
+      catena(6, [{ t: ['1 · A, b, c', 'metà dei misti'] }, { t: ['2 · autovalori', 'e autovettori'] }, { t: ['3 · centro?', 'A x₀ = −b'], c: 's-ara' }], 46) +
+      F(346, 54, 124, 80, 's-mut', 1.6) + F(386, 54, 344, 80, 's-mut', 1.6) +
+      T(236, 72, 'sì', 's-p s-g s-blu') + T(378, 72, 'no', 's-p s-g s-ros', 'start') +
+      box(4, 84, 208, 46, ['4 · c̃ = p(x₀)', 'Σ λᵢzᵢ² + c̃ = 0'], 's-blu') +
+      box(228, 84, 208, 46, ['4 · resta 2βz lungo W₀', 'Σ λᵢzᵢ² + 2βz = 0'], 's-ros') +
+      T(108, 150, 'ellissi, iperboli, ellissoidi,', 's-p s-blu') + T(108, 166, 'iperboloidi, coni, cilindri', 's-p s-blu') +
+      T(332, 150, 'parabole, paraboloidi,', 's-p s-ros') + T(332, 166, 'cilindri parabolici', 's-p s-ros') +
+      T(220, 194, 'poi il nome dall\'albero e gli elementi dalla tabella', 's-p s-g'));
+  }
+
   Object.assign(window.SCHEMI, {
     10: {
       'forme-bilineari': s10bilineari, 'prodotto-scalare': s10scalare, norma: s10norma, pitagora: s10pitagora, proiezione: s10proiezione,
@@ -472,7 +485,8 @@
     11: { definizione: s11definizione, segno: s11segno, autovalori: s11autovalori, sylvester: s11sylvester },
     12: {
       definizione: s12definizione, classificazione: s12classificazione, centro: s12centro, canonica: s12canonica, coniche: s12coniche,
-      'quadriche-r3': s12r3, cilindri: s12cilindri, paraboloidi: s12paraboloidi, riassunto: s12riassunto, simmetria: s12simmetria, rotazione: s12rotazione
+      'quadriche-r3': s12r3, cilindri: s12cilindri, paraboloidi: s12paraboloidi, riassunto: s12riassunto, simmetria: s12simmetria, rotazione: s12rotazione,
+      schema: s12schema
     }
   });
 })();

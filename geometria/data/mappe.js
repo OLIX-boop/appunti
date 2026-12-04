@@ -190,7 +190,8 @@
         { id: 'paraboloidi', r: 4, t: 'Paraboloidi', a: '#paraboloidi', da: ['r3'], idea: r`Un autovalore nullo e nessun centro.` },
         { id: 'riassunto', r: 5, t: 'Il riassunto', a: '#riassunto', da: ['cilindri', 'paraboloidi'], idea: r`La tabella: dai segni al nome della quadrica.` },
         { id: 'simmetria', r: 6, t: 'Piani di simmetria', a: '#simmetria', da: ['riassunto'], idea: r`Per il centro, ortogonali agli autovettori.` },
-        { id: 'rotazione', r: 6, t: 'Quadriche di rotazione', a: '#rotazione', da: ['riassunto'], idea: r`Servono due autovalori uguali.` }
+        { id: 'rotazione', r: 6, t: 'Quadriche di rotazione', a: '#rotazione', da: ['riassunto'], idea: r`Servono due autovalori uguali.` },
+        { id: 'schema', r: 7, t: 'Lo schema completo', a: '#schema', da: ['simmetria', 'rotazione'], idea: r`La procedura, tutti i casi e come si trova ogni elemento: da tenere aperto negli esercizi.` }
       ]
     }
   };
