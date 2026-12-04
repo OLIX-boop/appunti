@@ -196,6 +196,7 @@
           frase: r`Una quadrica è l'insieme degli zeri di un polinomio di secondo grado; nel piano si chiama conica.`,
           punti: [
             r`Si scrive $\langle\vx,A\vx\rangle+2\langle\vx,\vb\rangle+c=0$ con $A$ simmetrica non nulla.`,
+            r`$A$: sulla diagonale i coefficienti di $x^2$, $y^2$ (e $z^2$); fuori, la <strong>metà</strong> del coefficiente di $xy$ (e di $xz$, $yz$), nei due posti simmetrici. Per $ax^2+by^2+cxy$: $A=\begin{bmatrix}a&c/2\\c/2&b\end{bmatrix}$.`,
             r`Per il $2$ davanti, $\vb$ è la <strong>metà</strong> dei coefficienti lineari.`,
             r`Le coniche: ellisse, iperbole, parabola, più i casi degeneri.`
           ],
@@ -226,7 +227,7 @@
             r`Gli autovalori bastano per la forma metrica; gli autovettori servono per gli assi.`
           ],
           domanda: r`Forma canonica metrica di $2x^2+2y^2+2xy-3=0$?`,
-          risposta: r`$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$ ha autovalori $1$ e $3$: $z_1^2+3z_2^2-3=0$, un'ellisse.` },
+          risposta: r`$A=\begin{bmatrix}2&1\\1&2\end{bmatrix}$: i quadrati danno il $2$ e il $2$ sulla diagonale, e il $2xy$ si divide a metà, $1$ e $1$ nei due posti fuori diagonale. Autovalori $1$ e $3$: $z_1^2+3z_2^2-3=0$, un'ellisse.` },
         { h2: 'coniche', titolo: 'Classificazione delle coniche',
           frase: r`Il segno di $\det A$ dice la famiglia: positivo ellisse, negativo iperbole, zero parabola. Poi si controllano i casi degeneri.`,
           punti: [
