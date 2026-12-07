@@ -1701,6 +1701,472 @@ $M\in A$ se e solo se la diagonale è nulla e $m_{ji}=-m_{ij}$: $\dim A=3$, base
 <strong>Attenzione:</strong> il punto (iii) usa che una matrice simmetrica reale è <strong>diagonalizzabile</strong>, il <a href="sezioni/10-euclidei.html#spettrale">teorema spettrale</a> della Lezione 12. Il punto (iv) del tema, «$A^{2}$ è definita positiva», usa le forme quadratiche: è l'esercizio G11.4.<br>
 <strong>Controllo</strong> su un caso: $A=\diag(2,-1,3)$ è simmetrica, $A^{2}=\diag(4,1,9)$ ✓. $\blacksquare$` },
 
+/* ---------- Esercitazioni del tutor dal 21 ottobre al 2 dicembre ---------- */
+{ id: 'G2.23', sez: 2, tema: 'Rouché-Capelli', d: 1,
+  t: r`(Esercitazione dell'11 novembre.) Discutere e risolvere il sistema
+$$\begin{cases}x_1-x_3+2x_5=1\\x_2+x_4=2\\2x_1-x_2+x_6=3\end{cases}$$`,
+  hints: [ r`Tre equazioni in sei incognite: il rango è al più $3$. Se $r(A)=r([A|\vb])=3$ le soluzioni sono $\infty^{6-3}$.`,
+           r`MEG: $R_2\leftrightarrow R_3$, poi $R_2\to R_2-2R_1$ e $R_3\to R_3+R_2$. Oppure Kronecker, con il minore delle colonne $1,2,6$.`,
+           r`Per risolvere, ricava le incognite che compaiono in una sola equazione.` ],
+  sol: r`<strong>Rango.</strong> Con il MEG ($R_2\leftrightarrow R_3$, $R_2\to R_2-2R_1$, $R_3\to R_3+R_2$):
+$$\left[\begin{array}{cccccc|c}1&0&-1&0&2&0&1\\0&1&0&1&0&0&2\\2&-1&0&0&0&1&3\end{array}\right]\longrightarrow\left[\begin{array}{cccccc|c}1&0&-1&0&2&0&1\\0&-1&2&0&-4&1&1\\0&0&2&1&-4&1&3\end{array}\right]$$
+Tre pivot, tutti in $A$: $r(A)=r([A|\vb])=3$. Per Rouché-Capelli il sistema è compatibile, con $\infty^{6-3}=\infty^{3}$ soluzioni.<br>
+Con Kronecker basta un minore, quello delle colonne $1,2,6$ di $A$:
+$$\begin{vmatrix}1&0&0\\0&1&0\\2&-1&1\end{vmatrix}=1\ne0,$$
+che è anche un minore di $[A|\vb]$: entrambi i ranghi valgono $3$.<br><br>
+<strong>Soluzioni.</strong> Il tutor sceglie come libere $x_3=a$, $x_5=b$, $x_6=c$. Dalla prima $x_1=a-2b+1$, dalla terza $x_2=2x_1+x_6-3=2a-4b+c-1$, dalla seconda $x_4=2-x_2$:
+$$\vx=\begin{bmatrix}1\\-1\\0\\3\\0\\0\end{bmatrix}+a\begin{bmatrix}1\\2\\1\\-2\\0\\0\end{bmatrix}+b\begin{bmatrix}-2\\-4\\0\\4\\1\\0\end{bmatrix}+c\begin{bmatrix}0\\1\\0\\-1\\0\\1\end{bmatrix},\qquad a,b,c\in\R.$$
+<strong>Controllo</strong> con $a=b=c=0$, cioè $(1,-1,0,3,0,0)$: $1-0+0=1$, $-1+3=2$, $2+1+0=3$ ✓. I tre vettori di direzione risolvono l'omogeneo: per esempio $(-2,-4,0,4,1,0)$ dà $-2-0+2=0$, $-4+4=0$, $-4+4+0=0$ ✓.<br>
+<strong>Morale:</strong> si fa ancora prima con le incognite che stanno in una sola equazione: $x_5$ nella prima, $x_4$ nella seconda, $x_6$ nella terza. Con $x_1,x_2,x_3$ libere il sistema è già risolto. $\blacksquare$` },
+
+{ id: 'G3.14', sez: 3, tema: 'Combinazioni lineari e span', d: 1,
+  t: r`(Esercitazione dell'11 novembre.) Scrivere $\vv=(1,-2,5)$ come combinazione lineare di $\vv_1=(1,1,1)$, $\vv_2=(1,2,3)$, $\vv_3=(2,-1,1)$.`,
+  hints: [ r`Cerca $\lambda_1,\lambda_2,\lambda_3$ con $\lambda_1\vv_1+\lambda_2\vv_2+\lambda_3\vv_3=\vv$: è un sistema con i $\vv_i$ nelle colonne.`,
+           r`MEG: $R_2-R_1$, $R_3-R_1$, poi $R_3-2R_2$.`,
+           r`Si arriva a $5\lambda_3=10$: risali.` ],
+  sol: r`Il sistema ha matrice completa
+$$\left[\begin{array}{ccc|c}1&1&2&1\\1&2&-1&-2\\1&3&1&5\end{array}\right]\longrightarrow\left[\begin{array}{ccc|c}1&1&2&1\\0&1&-3&-3\\0&2&-1&4\end{array}\right]\longrightarrow\left[\begin{array}{ccc|c}1&1&2&1\\0&1&-3&-3\\0&0&5&10\end{array}\right]$$
+($R_2-R_1$, $R_3-R_1$, poi $R_3-2R_2$). Tre pivot: $r(A)=r([A|\vb])=3$, soluzione unica. Risalendo: $\lambda_3=2$, $\lambda_2=-3+3\cdot2=3$, $\lambda_1=1-3-4=-6$.
+$$\boxed{\vv=-6\vv_1+3\vv_2+2\vv_3}$$
+<strong>Controllo:</strong> $-6(1,1,1)+3(1,2,3)+2(2,-1,1)=(-6+3+4,\ -6+6-2,\ -6+9+2)=(1,-2,5)$ ✓.<br>
+Il tutor chiude con «provare con Cramer»: il MEG senza scambi non cambia il determinante, quindi $\det A=1\cdot1\cdot5=5$, e per esempio $\lambda_3=\frac15\begin{vmatrix}1&1&1\\1&2&-2\\1&3&5\end{vmatrix}=\frac{10}5=2$ ✓. $\blacksquare$` },
+
+{ id: 'G5.34', sez: 5, tema: 'Matrice rappresentativa', d: 1,
+  t: r`(Esercitazione del 21 ottobre.) Sia $f:\R^{2}\to\R^{3}$ lineare con $f(\mathbf e_1)=\mathbf e_1+\mathbf e_2+\mathbf e_3$ e $f(\mathbf e_2)=-\mathbf e_1+2\mathbf e_3$. Scrivere la matrice $A_f$ di $f$ rispetto alle basi canoniche e stabilire se $f$ è iniettiva.`,
+  hints: [ r`$A_f\mathbf e_1$ è la prima colonna di $A_f$: le colonne sono le immagini dei vettori della base.`,
+           r`$f$ è iniettiva se e solo se $\ker f=\{\vzero\}$. Usa rango più nullità.` ],
+  sol: r`Le colonne di $A_f$ sono le coordinate di $f(\mathbf e_1)$ e di $f(\mathbf e_2)$:
+$$A_f=\begin{bmatrix}1&-1\\1&0\\1&2\end{bmatrix}.$$
+Il minore delle prime due righe vale $\begin{vmatrix}1&-1\\1&0\end{vmatrix}=1\ne0$, quindi $r(A_f)=2=\dim\operatorname{Im}f$. Per rango più nullità
+$$2=\dim\operatorname{Im}f+\dim\ker f=2+\dim\ker f\quad\Longrightarrow\quad\ker f=\{\vzero\},$$
+e $f$ è <strong>iniettiva</strong>.<br><br>
+<strong>Controllo:</strong> $f(x,y)=(x-y,\ x,\ x+2y)=\vzero$ dà $x=0$ dalla seconda coordinata, e poi $y=0$ ✓.<br>
+Sulla lavagna la stessa domanda è svolta con $f(\mathbf e_1)=\mathbf e_1+3\mathbf e_2+\mathbf e_3$: il minore diventa $\begin{vmatrix}1&-1\\3&0\end{vmatrix}=3$ e la conclusione non cambia. $\blacksquare$` },
+
+{ id: 'G5.35', sez: 5, tema: 'Nucleo e immagine', d: 1,
+  t: r`(Esercitazione del 21 ottobre, tema del 2021.) Per quali $t\in\R$ l'applicazione lineare $f:\R^{2}\to\R^{2}$, $f(x,y)=\bigl(x+ty,\ (t-1)x+2y\bigr)$, è iniettiva?`,
+  hints: [ r`$f$ iniettiva $\iff\ker f=\{\vzero\}\iff$ il sistema omogeneo $f(x,y)=\vzero$ ha solo la soluzione nulla.`,
+           r`La matrice del sistema è quadrata: serve rango $2$, cioè determinante non nullo.` ],
+  sol: r`$\ker f$ è l'insieme delle soluzioni di
+$$\begin{cases}x+ty=0\\(t-1)x+2y=0\end{cases}$$
+e $f$ è iniettiva se e solo se il sistema non ha soluzioni non banali (il tutor le chiama <em>autosoluzioni</em>), cioè se la matrice dei coefficienti ha rango $2$:
+$$\begin{vmatrix}1&t\\t-1&2\end{vmatrix}=2-t(t-1)=-(t^{2}-t-2)=-(t-2)(t+1)\ne0.$$
+$$\boxed{f\ \text{iniettiva}\iff t\ne2\ \text{e}\ t\ne-1}$$
+Secondo modo, con rango più nullità: $2=\dim\operatorname{Im}f+\dim\ker f$, e $\dim\ker f=0\iff\dim\operatorname{Im}f=r(A_f)=2$. È lo stesso determinante.<br><br>
+<strong>Controllo</strong> sui due valori esclusi: per $t=2$, $f(x,y)=(x+2y,\ x+2y)$ e $f(2,-1)=(0,0)$; per $t=-1$, $f(x,y)=(x-y,\ -2x+2y)$ e $f(1,1)=(0,0)$ ✓. $\blacksquare$` },
+
+{ id: 'G5.36', sez: 5, tema: 'Applicazioni lineari', d: 1,
+  t: r`(Esercitazione del 21 ottobre.) Stabilire se sono lineari le applicazioni $f,g:\M_{\R}(n,n)\to\M_{\R}(n,n)$ definite da $f(A)=2A$ e $g(A)=A+2I_n$.`,
+  hints: [ r`Per $f$ verifica $f(aA+bB)=af(A)+bf(B)$ per ogni $a,b\in\R$ e ogni $A,B$.`,
+           r`Per $g$ confronta $g(A+B)$ con $g(A)+g(B)$: quante volte compare $2I_n$?`,
+           r`Scorciatoia: dove va la matrice nulla?` ],
+  sol: r`<strong>$f$ è lineare.</strong> Per ogni $a,b\in\R$ e $A,B\in\M_{\R}(n,n)$:
+$$f(aA+bB)=2(aA+bB)=a(2A)+b(2B)=af(A)+bf(B).$$
+<strong>$g$ non è lineare.</strong> Già la somma non si conserva:
+$$g(A+B)=A+B+2I_n,\qquad g(A)+g(B)=A+B+4I_n,$$
+e $2I_n\ne4I_n$. Non si conserva nemmeno il prodotto per scalari: $g(aA)=aA+2I_n$, mentre $ag(A)=aA+2aI_n$, diversi per $a\ne1$.<br><br>
+<strong>Controllo</strong> con la scorciatoia: un'applicazione lineare manda la matrice nulla nella matrice nulla, perché $f(O)=f(0\cdot O)=0\cdot f(O)=O$. Qui $f(O)=O$, mentre $g(O)=2I_n\ne O$ ✓.<br>
+Sulla lavagna lo stesso esempio è $A\mapsto A+I_n$, con la stessa conclusione. $\blacksquare$` },
+
+{ id: 'G5.37', sez: 5, tema: 'Nucleo e immagine', d: 2,
+  t: r`(Esercitazione del 27 ottobre.) Sia $f:\M_{\R}(2,2)\to\R[x]_{\le3}$ definita da
+$$f\left(\begin{bmatrix}a&b\\c&d\end{bmatrix}\right)=(a-c+2d)x^{3}+(-b+2d)x^{2}+(a+b-c)x+(a+b-2c+2d).$$
+(i) Trovare la dimensione di $\operatorname{Im}f$ e una sua base. (ii) Trovare la dimensione di $\ker f$ e una sua base.`,
+  hints: [ r`Passa a $\R^{4}$ con le coordinate: $\begin{bmatrix}a&b\\c&d\end{bmatrix}\mapsto(a,b,c,d)$ e $a_0+a_1x+a_2x^{2}+a_3x^{3}\mapsto(a_0,a_1,a_2,a_3)$.`,
+           r`La riga $i$ di $A_f$ contiene i coefficienti di $x^{i-1}$: la prima, quella del termine noto, è $(1,1,-2,2)$.`,
+           r`Il minore delle righe e colonne $1,2,3$ vale $1$, e $\det A_f=0$.`,
+           r`Le colonne trovate sono <strong>coordinate</strong>: alla fine vanno ritradotte in polinomi e in matrici.` ],
+  sol: r`Con le basi canoniche $\{E_{11},E_{12},E_{21},E_{22}\}$ e $\{1,x,x^{2},x^{3}\}$ i due spazi diventano $\R^{4}$, e $f$ diventa
+$$A_f=\begin{bmatrix}1&1&-2&2\\1&1&-1&0\\0&-1&0&2\\1&0&-1&2\end{bmatrix}$$
+(una riga per ogni coefficiente: termine noto, $x$, $x^{2}$, $x^{3}$).<br><br>
+<strong>(i)</strong> Il minore delle prime tre righe e colonne vale $\begin{vmatrix}1&1&-2\\1&1&-1\\0&-1&0\end{vmatrix}=1\ne0$, quindi $r(A_f)\ge3$. Con $R_2-R_1$ e $R_4-R_1$, e poi sviluppando lungo la prima colonna,
+$$\det A_f=\begin{vmatrix}0&1&-2\\-1&0&2\\-1&1&0\end{vmatrix}=0,$$
+quindi $r(A_f)=3=\dim\operatorname{Im}f$. Le colonne $1,2,3$ sono una base dello spazio delle colonne; tornando ai polinomi,
+$$\operatorname{Im}f=\operatorname{span}\{\,1+x+x^{3},\ 1+x-x^{2},\ -2-x-x^{3}\,\}.$$
+<strong>(ii)</strong> Rango più nullità: $\dim\ker f=4-3=1$. Bastano le prime tre righe di $A_f\vx=\vzero$, quelle del minore:
+$$\begin{cases}a+b-2c+2d=0\\a+b-c=0\\-b+2d=0\end{cases}$$
+La terza dà $b=2d$, la seconda $c=a+2d$, e la prima diventa $-a=0$. Quindi $(a,b,c,d)=d(0,2,2,1)$:
+$$\ker f=\operatorname{span}\left\{\begin{bmatrix}0&2\\2&1\end{bmatrix}\right\}.$$
+<strong>Controllo:</strong> con $a=0$, $b=2$, $c=2$, $d=1$ i quattro coefficienti valgono $0-2+2$, $-2+2$, $0+2-2$, $0+2-4+2$: tutti $0$ ✓. $\blacksquare$` },
+
+{ id: 'G5.38', sez: 5, tema: 'Nucleo e immagine', d: 2,
+  t: r`(Esercitazione del 27 ottobre.) Sia $f:\R[t]_{\le3}\to\M_{\R}(2,2)$ definita da
+$$f(at^{3}+bt^{2}+ct+d)=\begin{bmatrix}a+b-c&2a+b-3c-d\\a-2c-d&3a+2b-4c-d\end{bmatrix}.$$
+Trovare base e dimensione di $\operatorname{Im}f$ e di $\ker f$.`,
+  hints: [ r`Coordinate: $at^{3}+bt^{2}+ct+d\mapsto(a,b,c,d)$ e $\begin{bmatrix}p&q\\r&s\end{bmatrix}\mapsto(p,q,r,s)$. Attento all'ordine delle potenze.`,
+           r`Nella matrice $4\times4$ guarda le righe: la terza e la quarta si ottengono dalle prime due.`,
+           r`$r(A_f)=2$: per il nucleo bastano le prime due equazioni.` ],
+  sol: r`Con le coordinate dei suggerimenti $f$ diventa
+$$A_f=\begin{bmatrix}1&1&-1&0\\2&1&-3&-1\\1&0&-2&-1\\3&2&-4&-1\end{bmatrix}.$$
+<strong>Rango.</strong> $\begin{vmatrix}1&1\\2&1\end{vmatrix}=-1\ne0$, e il tutor controlla che i suoi quattro orlati (righe $1,2,3$ o $1,2,4$; colonne $1,2,3$ o $1,2,4$) siano tutti nulli: $r(A_f)=2$. Si vede anche a occhio: $R_3=R_2-R_1$ e $R_4=R_1+R_2$.<br><br>
+<strong>Immagine.</strong> Le colonne $1$ e $2$ sono una base dello spazio delle colonne; tornando alle matrici,
+$$\operatorname{Im}f=\operatorname{span}\left\{\begin{bmatrix}1&2\\1&3\end{bmatrix},\begin{bmatrix}1&1\\0&2\end{bmatrix}\right\},\qquad\dim\operatorname{Im}f=2.$$
+<strong>Nucleo.</strong> $\dim\ker f=4-2=2$. Dalle prime due equazioni, $a+b-c=0$ e $2a+b-3c-d=0$: $a=c-b$, poi $-b-c-d=0$, cioè $b=-c-d$ e $a=2c+d$:
+$$(a,b,c,d)=c(2,-1,1,0)+d(1,-1,0,1),\qquad\ker f=\operatorname{span}\{\,2t^{3}-t^{2}+t,\ t^{3}-t^{2}+1\,\}.$$
+<strong>Controllo:</strong> per $2t^{3}-t^{2}+t$ ($a=2$, $b=-1$, $c=1$, $d=0$) le quattro entrate valgono $2-1-1$, $4-1-3$, $2-2$, $6-2-4$: tutte $0$ ✓. Per $t^{3}-t^{2}+1$: $1-1$, $2-1-1$, $1-1$, $3-2-1$ ✓. $\blacksquare$` },
+
+{ id: 'G5.39', sez: 5, tema: 'Nucleo e immagine', d: 1,
+  t: r`(Esercitazione del 27 ottobre.) Sia $f:\R^{4}\to\R^{3}$ di matrice $A_f=\begin{bmatrix}1&2&1&0\\2&-1&1&1\\5&0&3&2\end{bmatrix}$. Trovare una base di $\operatorname{Im}f$ e una di $\ker f$.`,
+  hints: [ r`Kronecker: il minore $\begin{vmatrix}1&2\\2&-1\end{vmatrix}=-5$ si può orlare in due modi.`,
+           r`Il rango è $2$: per il nucleo bastano le prime due equazioni, con $x_2$ e $x_3$ libere.` ],
+  sol: r`$\begin{vmatrix}1&2\\2&-1\end{vmatrix}=-5\ne0$, e i due orlati (colonne $1,2,3$ e $1,2,4$) sono nulli. Sviluppando lungo la terza riga:
+$$\begin{vmatrix}1&2&1\\2&-1&1\\5&0&3\end{vmatrix}=15-15=0,\qquad\begin{vmatrix}1&2&0\\2&-1&1\\5&0&2\end{vmatrix}=10-10=0.$$
+Quindi $r(A_f)=2$ e
+$$\operatorname{Im}f=\operatorname{span}\{(1,2,5),(2,-1,0)\}.$$
+Per il nucleo $\dim\ker f=4-2=2$, e dalle prime due righe $x_1=-2x_2-x_3$, $x_4=-2x_1+x_2-x_3=5x_2+x_3$:
+$$\ker f=\operatorname{span}\{(-2,1,0,5),(-1,0,1,1)\}.$$
+<strong>Controllo:</strong> $A_f(-2,1,0,5)=(-2+2,\ -4-1+5,\ -10+10)=\vzero$ ✓ e $A_f(-1,0,1,1)=(-1+1,\ -2+1+1,\ -5+3+2)=\vzero$ ✓. La terza riga è $R_1+2R_2$: ecco perché il rango è $2$. $\blacksquare$` },
+
+{ id: 'G5.40', sez: 5, tema: 'Passaggio tra basi', d: 3,
+  t: r`(Esercitazione del 27 ottobre.) Sia $f:\R^{3}\to\R^{2}$, $f(x,y,z)=\bigl(x+y-3z,\ ax+(2-a)y+(a-4)z\bigr)$, con $a\in\R$.<br>(i) Al variare di $a$ determinare $\ker f$ e $\operatorname{Im}f$, con dimensioni e basi.<br>(ii) Per $a=1$ scrivere $M^{B_1}_{B_2}(f)$, con $B_1=\{(1,0,1),(0,1,0),(2,-1,4)\}$ e $B_2=\{(3,5),(2,6)\}$.`,
+  hints: [ r`La matrice rispetto alle basi canoniche è $2\times3$: il rango è al più $2$. Guarda il minore delle prime due colonne.`,
+           r`Per $a\ne1$ il nucleo ha dimensione $1$: porta $z$ a destra e risolvi con Cramer.`,
+           r`(ii) $M^{B_1}_{B_2}(f)=[B_2]^{-1}A[B_1]$, dove $[B_i]$ ha nelle colonne i vettori di $B_i$.`,
+           r`Per $a=1$ tutte le immagini sono multipli di $(1,1)$: il risultato deve avere rango $1$.` ],
+  sol: r`<strong>(i)</strong> $A=\begin{bmatrix}1&1&-3\\a&2-a&a-4\end{bmatrix}$ e $\begin{vmatrix}1&1\\a&2-a\end{vmatrix}=2-2a$.
+<ul><li>$a\ne1$: $r(A)=2$, quindi $\operatorname{Im}f=\R^{2}$ (base $\{(1,a),(1,2-a)\}$, o quella canonica) e $\dim\ker f=3-2=1$. Con $z$ a destra il sistema è $x+y=3z$, $ax+(2-a)y=(4-a)z$, e Cramer dà
+$$x=\frac{\begin{vmatrix}3z&1\\(4-a)z&2-a\end{vmatrix}}{2-2a}=\frac{2z(1-a)}{2(1-a)}=z,\qquad y=\frac{\begin{vmatrix}1&3z\\a&(4-a)z\end{vmatrix}}{2-2a}=\frac{4z(1-a)}{2(1-a)}=2z.$$
+Quindi $\ker f=\operatorname{span}\{(1,2,1)\}$, lo stesso per ogni $a\ne1$.</li>
+<li>$a=1$: le due righe coincidono, $(1,1,-3)$. $r(A)=1$, $\operatorname{Im}f=\operatorname{span}\{(1,1)\}$, e $\ker f$ è il piano $x+y-3z=0$, con base $\{(-1,1,0),(3,0,1)\}$.</li></ul>
+<strong>(ii)</strong> Per $a=1$, con $[B_1]=\begin{bmatrix}1&0&2\\0&1&-1\\1&0&4\end{bmatrix}$ e $[B_2]=\begin{bmatrix}3&2\\5&6\end{bmatrix}$, si ha $\det[B_2]=8$ e $[B_2]^{-1}=\frac18\begin{bmatrix}6&-2\\-5&3\end{bmatrix}$:
+$$M^{B_1}_{B_2}(f)=\frac18\begin{bmatrix}6&-2\\-5&3\end{bmatrix}\begin{bmatrix}1&1&-3\\1&1&-3\end{bmatrix}\begin{bmatrix}1&0&2\\0&1&-1\\1&0&4\end{bmatrix}=\frac18\begin{bmatrix}6&-2\\-5&3\end{bmatrix}\begin{bmatrix}-2&1&-11\\-2&1&-11\end{bmatrix}=\begin{bmatrix}-1&\frac12&-\frac{11}2\\[2pt]\frac12&-\frac14&\frac{11}4\end{bmatrix}.$$
+<strong>Controllo:</strong> la prima colonna sono le coordinate di $f(1,0,1)=(-2,-2)$ rispetto a $B_2$: $-1\cdot(3,5)+\frac12(2,6)=(-2,-2)$ ✓. E il risultato ha rango $1$, come $f$ per $a=1$ ✓.<br>
+<span class="small muted">Nell'esercitazione (p. 14) la prima riga è giusta, ma la seconda è scritta $\bigl(-\frac{13}8,\ 1,\ -\frac{19}2\bigr)$: non può essere, perché quella matrice ha rango $2$, mentre $f$ per $a=1$ ha rango $1$. Il tutor scrive anche $M^{B_2}_{B_1}(f)$, con gli indici scambiati rispetto alla notazione del prof.</span> $\blacksquare$` },
+
+{ id: 'G5.41', sez: 5, tema: 'Matrice rappresentativa', d: 3,
+  t: r`(Esercitazione dell'11 novembre.) Siano $\vv_1=(4,-2,6)$, $\vv_2=(0,4,4)$, $\vv_3=(-1,2,0)$ in $\R^{3}$, e sia $f:\R^{4}\to\R^{3}$ l'applicazione lineare con
+$$f(1,0,1,0)=\vv_1,\qquad f(0,1,0,0)=\vv_3,\qquad f(1,0,-1,0)=\vv_2,\qquad f(2,0,-1,-3)=\vv_3.$$
+(i) Scrivere la matrice di $f$ rispetto alle basi canoniche e trovare basi di $\ker f$ e di $\operatorname{Im}f$.<br>(ii) Sia $W\subseteq\R^{4}$ il sottospazio di equazione $x_1+3x_3+x_4=0$. Trovare una base di $W$, una di $f(W)$ e una di $\ker f\cap W$.`,
+  hints: [ r`Prima di tutto: i quattro vettori su cui è assegnata $f$ sono una base di $\R^{4}$? Solo allora una tale $f$ esiste ed è unica.`,
+           r`Sommando e sottraendo le prime due condizioni trovi $f(\mathbf e_1)$ e $f(\mathbf e_3)$; $f(\mathbf e_2)=\vv_3$; $f(\mathbf e_4)$ esce dall'ultima.`,
+           r`$f(W)$ è generato dalle immagini di una base di $W$.`,
+           r`Per $\ker f\cap W$ metti insieme le equazioni di $\ker f$ e quella di $W$. Rango più nullità, applicato a $f$ ristretta a $W$, ti dice già la dimensione.` ],
+  sol: r`<strong>Preliminare.</strong> Con $\vw_1=(1,0,1,0)$, $\vw_2=(1,0,-1,0)$, $\vw_3=(0,1,0,0)$, $\vw_4=(2,0,-1,-3)$ si ha $\det[\vw_1|\vw_2|\vw_3|\vw_4]=-6\ne0$: è una base di $\R^{4}$, e un'applicazione lineare è determinata, in modo unico, dai valori su una base.<br><br>
+<strong>(i) La matrice.</strong> Per linearità $f(\mathbf e_1)+f(\mathbf e_3)=\vv_1$ e $f(\mathbf e_1)-f(\mathbf e_3)=\vv_2$, quindi
+$$f(\mathbf e_1)=\tfrac12(\vv_1+\vv_2)=(2,1,5),\qquad f(\mathbf e_3)=\tfrac12(\vv_1-\vv_2)=(2,-3,1),\qquad f(\mathbf e_2)=\vv_3=(-1,2,0).$$
+Dall'ultima condizione $3f(\mathbf e_4)=2f(\mathbf e_1)-f(\mathbf e_3)-\vv_3=(4,2,10)-(2,-3,1)-(-1,2,0)=(3,3,9)$, cioè $f(\mathbf e_4)=(1,1,3)$:
+$$A_f=\begin{bmatrix}2&-1&2&1\\1&2&-3&1\\5&0&1&3\end{bmatrix}.$$
+<strong>Immagine.</strong> Il minore delle righe $2,3$ e colonne $1,2$ vale $\begin{vmatrix}1&2\\5&0\end{vmatrix}=-10\ne0$; i suoi orlati con la riga $1$ e la colonna $3$ o la $4$ sono
+$$\begin{vmatrix}2&-1&2\\1&2&-3\\5&0&1\end{vmatrix}=0,\qquad\begin{vmatrix}2&-1&1\\1&2&1\\5&0&3\end{vmatrix}=0.$$
+Quindi $r(A_f)=2$ e $\operatorname{Im}f=\operatorname{span}\{(2,1,5),(-1,2,0)\}$. Altro modo: $\operatorname{Im}f=\operatorname{span}\{\vv_1,\vv_2,\vv_3\}$, con $\det[\vv_1|\vv_2|\vv_3]=0$ e $\vv_1,\vv_2$ indipendenti.<br>
+<strong>Nucleo.</strong> $\dim\ker f=4-2=2$. Bastano le righe $2$ e $3$, quelle del minore:
+$$\begin{cases}x_1+2x_2-3x_3+x_4=0\\5x_1+x_3+3x_4=0\end{cases}\Longrightarrow x_4=-5x_2+8x_3,\quad x_1=3x_2-5x_3,$$
+quindi $\ker f=\operatorname{span}\{(3,1,0,-5),(-5,0,1,8)\}$.<br><br>
+<strong>(ii)</strong> Da $x_1=-3x_3-x_4$: $W=\operatorname{span}\{\vb_1,\vb_2,\vb_3\}$ con $\vb_1=(0,1,0,0)$, $\vb_2=(-3,0,1,0)$, $\vb_3=(-1,0,0,1)$, indipendenti (nelle ultime tre coordinate formano $I_3$): $\dim W=3$.<br>
+$f(\vb_1)=(-1,2,0)$, $f(\vb_2)=(-4,-6,-14)$, $f(\vb_3)=(-1,0,-2)$. Il determinante di queste tre colonne è $0$ e $\begin{vmatrix}-1&-1\\2&0\end{vmatrix}=2\ne0$, quindi
+$$f(W)=\operatorname{span}\{(-1,2,0),(-1,0,-2)\},\qquad\dim f(W)=2.$$
+Siccome $f(W)\subseteq\operatorname{Im}f$ e le dimensioni sono uguali, in realtà $f(W)=\operatorname{Im}f$.<br>
+Rango più nullità per $f$ ristretta a $W$: $\dim(\ker f\cap W)=3-2=1$. Mettendo insieme le tre equazioni, la differenza fra quella di $W$ e la prima di $\ker f$ dà $-2x_2+6x_3=0$, cioè $x_2=3x_3$; poi $x_4=-7x_3$ e $x_1=4x_3$:
+$$\ker f\cap W=\operatorname{span}\{(4,3,1,-7)\}.$$
+<strong>Controllo:</strong> $A_f(4,3,1,-7)=(8-3+2-7,\ 4+6-3-7,\ 20+1-21)=(0,0,0)$ ✓ e $4+3-7=0$ ✓. Anche la matrice torna sui dati: $A_f\vw_4=(4-2-3,\ 2+3-3,\ 10-1-9)=(-1,2,0)=\vv_3$ ✓. $\blacksquare$` },
+
+{ id: 'G5.42', sez: 5, tema: 'Nucleo e immagine', d: 2,
+  t: r`(Esercitazione dell'11 novembre.) Sia $f:\R^{4}\to\R^{3}$ di matrice $A_f=\begin{bmatrix}1&-2&1&0\\1&0&2&-1\\1&-6&-1&2\end{bmatrix}$.<br>(i) Trovare basi di $\ker f$ e di $\operatorname{Im}f$.<br>(ii) Per quali $t\in\R$ il vettore $\vu_t=(7,2,t,1)$ sta in $\ker f$?<br>(iii) Per quali $t\in\R$ il vettore $\vw_t=(2,t,0)$ sta in $\operatorname{Im}f$?<br>(iv) Dato $U=\operatorname{span}\{(3,-1,2,2),(1,1,1,3)\}$, trovare una base di $f(U)$.`,
+  hints: [ r`Il minore $\begin{vmatrix}1&-2\\1&0\end{vmatrix}=2$ ha due orlati: se sono nulli, $r(A_f)=2$.`,
+           r`(ii) Basta sostituire $\vu_t$ nelle due equazioni indipendenti di $\ker f$.`,
+           r`(iii) $\vw_t\in\operatorname{Im}f$ se e solo se, aggiunto alla base di $\operatorname{Im}f$, non fa salire il rango: un determinante $3\times3$ nullo.`,
+           r`(iv) Calcola $f$ sui due generatori di $U$: uno dei due finisce in $\ker f$.` ],
+  sol: r`<strong>(i)</strong> $\begin{vmatrix}1&-2\\1&0\end{vmatrix}=2\ne0$, e i due orlati sono nulli:
+$$\begin{vmatrix}1&-2&1\\1&0&2\\1&-6&-1\end{vmatrix}=0,\qquad\begin{vmatrix}1&-2&0\\1&0&-1\\1&-6&2\end{vmatrix}=0.$$
+Quindi $r(A_f)=2$ e $\operatorname{Im}f=\operatorname{span}\{(1,1,1),(-2,0,-6)\}$. Per $\ker f$ bastano le prime due righe:
+$$\begin{cases}x_1-2x_2+x_3=0\\x_1+2x_3-x_4=0\end{cases}\Longrightarrow x_1=2x_2-x_3,\quad x_4=x_1+2x_3=2x_2+x_3,$$
+e $\ker f=\operatorname{span}\{(2,1,0,2),(-1,0,1,1)\}$, di dimensione $4-2=2$ come vuole rango più nullità.<br><br>
+<strong>(ii)</strong> $7-4+t=0$ e $7+2t-1=0$: entrambe danno $\boxed{t=-3}$.<br>
+<strong>(iii)</strong> Sviluppando lungo la prima riga,
+$$\begin{vmatrix}1&-2&2\\1&0&t\\1&-6&0\end{vmatrix}=6t-2t-12=4t-12=0\iff\boxed{t=3}.$$
+<strong>(iv)</strong> $f(3,-1,2,2)=(7,5,11)$ e $f(1,1,1,3)=(0,0,0)$: il secondo generatore sta nel nucleo. Quindi $f(U)=\operatorname{span}\{(7,5,11)\}$, di dimensione $1$.<br><br>
+<strong>Controllo:</strong> $A_f(7,2,-3,1)=(7-4-3,\ 7-6-1,\ 7-12+3+2)=(0,0,0)$ ✓; per $t=3$, $(2,3,0)=3(1,1,1)+\frac12(-2,0,-6)$ ✓; e $(7,5,11)=5(1,1,1)-(-2,0,-6)$ sta in $\operatorname{Im}f$, come deve ✓. $\blacksquare$` },
+
+{ id: 'G5.43', sez: 5, tema: 'Passaggio tra basi', d: 2,
+  t: r`(Esercitazione dell'11 novembre.) Sia $f:\R^{2}\to\R^{3}$, $f(x,y)=(x-y,\ 2x-2y,\ 3x-3y)$.<br>(i) Scrivere la matrice $M^{B_1}_{B_2}(f)$ di $f$ rispetto alle basi $B_1=\{(3,1),(0,2)\}$ di $\R^{2}$ e $B_2=\{(1,0,1),(0,1,0),(2,-1,3)\}$ di $\R^{3}$.<br>(ii) Il vettore $\vv$ ha coordinate $(1,2)$ rispetto a $B_1$: trovare le coordinate di $f(\vv)$ rispetto a $B_2$.`,
+  hints: [ r`Rispetto alle basi canoniche la matrice è $A=\begin{bmatrix}1&-1\\2&-2\\3&-3\end{bmatrix}$.`,
+           r`$M^{B_1}_{B_2}(f)=T^{-1}AP$, dove $P$ e $T$ hanno nelle colonne i vettori di $B_1$ e di $B_2$.`,
+           r`$\det T=1$: l'inversa ha entrate intere.`,
+           r`(ii) Basta moltiplicare $M^{B_1}_{B_2}(f)$ per $(1,2)$.` ],
+  sol: r`<strong>(i)</strong> Siano $P=\begin{bmatrix}3&0\\1&2\end{bmatrix}$ e $T=\begin{bmatrix}1&0&2\\0&1&-1\\1&0&3\end{bmatrix}$ le matrici di passaggio da $B_1$ e da $B_2$ alle basi canoniche. Il percorso
+$$(\R^{2},B_1)\xrightarrow{\ P\ }(\R^{2},\mathcal E)\xrightarrow{\ A\ }(\R^{3},\mathcal E)\xrightarrow{\ T^{-1}\ }(\R^{3},B_2)$$
+dà $M^{B_1}_{B_2}(f)=T^{-1}AP$. Sviluppando lungo la seconda colonna $\det T=\begin{vmatrix}1&2\\1&3\end{vmatrix}=1$, e con i complementi algebrici
+$$T^{-1}=\begin{bmatrix}3&0&-2\\-1&1&1\\-1&0&1\end{bmatrix}.$$
+Quindi
+$$M^{B_1}_{B_2}(f)=T^{-1}\begin{bmatrix}1&-1\\2&-2\\3&-3\end{bmatrix}\begin{bmatrix}3&0\\1&2\end{bmatrix}=\begin{bmatrix}-3&3\\4&-4\\2&-2\end{bmatrix}\begin{bmatrix}3&0\\1&2\end{bmatrix}=\begin{bmatrix}-6&6\\8&-8\\4&-4\end{bmatrix}.$$
+<strong>(ii)</strong> $$M^{B_1}_{B_2}(f)\begin{bmatrix}1\\2\end{bmatrix}=\begin{bmatrix}6\\-8\\-4\end{bmatrix}.$$
+<strong>Controllo</strong> per altra via: $\vv=1\cdot(3,1)+2\cdot(0,2)=(3,5)$, $f(\vv)=(-2,-4,-6)$, e $6(1,0,1)-8(0,1,0)-4(2,-1,3)=(-2,-4,-6)$ ✓. Inoltre $M^{B_1}_{B_2}(f)$ ha rango $1$, come $A$: il rango non dipende dalle basi ✓.<br>
+<span class="small muted">Il tutor scrive $A^{B_2}_{B_1}(f)$, con gli indici scambiati rispetto agli appunti del prof, dove $M^{B}_{C}(L)$ ha in alto la base del dominio.</span> $\blacksquare$` },
+
+{ id: 'G6.15', sez: 6, tema: 'Rette nello spazio', d: 2,
+  t: r`(Esercitazione del 21 ottobre.) In $\R^{3}$ siano $r_1:\ \vec r=(0,0,1)+t(1,1,1)$ e $r_2:\ \vec r=(1,1,1)+s(1,0,-1)$. (i) Stabilire la posizione reciproca di $r_1$ e $r_2$. (ii) Trovare l'equazione cartesiana del piano che contiene $r_1$ ed è parallelo a $r_2$.`,
+  hints: [ r`Le direzioni $(1,1,1)$ e $(1,0,-1)$ sono proporzionali? Se no, resta da decidere fra incidenti e sghembe.`,
+           r`Uguaglia i punti generici: $(t,t,1+t)=(1+s,1,1-s)$.`,
+           r`(ii) Il fascio di piani per $r_1$ è $x-z+1+\lambda(x-y)=0$: imponi che la normale sia ortogonale a $(1,0,-1)$.`,
+           r`Altro modo: la normale è ortogonale a entrambe le direzioni.` ],
+  sol: r`<strong>(i)</strong> $\vec u=(1,1,1)$ e $\vec v=(1,0,-1)$ non sono proporzionali ($\begin{vmatrix}1&1\\1&0\end{vmatrix}=-1\ne0$): le rette non sono parallele. Un punto comune richiede
+$$\begin{cases}t=1+s\\t=1\\1+t=1-s\end{cases}$$
+Le prime due danno $t=1$, $s=0$, e la terza diventa $2=1$: impossibile. Le rette sono <strong>sghembe</strong>.<br>
+<strong>Controllo</strong> col determinante: $\vec b=(1,1,1)-(0,0,1)=(1,1,0)$ e $\det[\vec u|\vec v|\vec b]=1\ne0$ ✓.<br><br>
+<strong>(ii)</strong> Eliminando $t$ da $x=t$, $y=t$, $z=1+t$: $r_1:\ x-y=0,\ x-z+1=0$. Il fascio di piani per $r_1$ è
+$$x-z+1+\lambda(x-y)=0,\quad\text{cioè}\quad(1+\lambda)x-\lambda y-z+1=0,$$
+con normale $(1+\lambda,-\lambda,-1)$. Il piano è parallelo a $r_2$ se la normale è ortogonale a $\vec v$: $(1+\lambda)+0+1=0$, $\lambda=-2$:
+$$\boxed{x-2y+z-1=0}$$
+(Il piano $x-y=0$, l'unico del fascio che questa scrittura lascia fuori, ha normale $(1,-1,0)$, non ortogonale a $\vec v$.)<br>
+<strong>Secondo modo.</strong> La normale $(a,b,c)$ deve essere ortogonale a $\vec u$ e a $\vec v$: $a+b+c=0$ e $a-c=0$, quindi $(1,-2,1)$. Il piano $x-2y+z+d=0$ passa per $(0,0,1)\in r_1$ se $d=-1$.<br><br>
+<strong>Controllo:</strong> $(0,0,1)$ dà $0-0+1-1=0$ ✓, $\vec u$ dà $1-2+1=0$ ✓, $\vec v$ dà $1-0-1=0$ ✓. Il punto $(1,1,1)\in r_2$ dà invece $1-2+1-1=-1\ne0$: $r_2$ è parallela al piano senza starci, come deve essere per due rette sghembe ✓. $\blacksquare$` },
+
+{ id: 'G6.16', sez: 6, tema: 'Fasci', d: 2,
+  t: r`(Esercitazione del 27 ottobre.) Siano $r:\ x=1-t,\ y=-1+2t,\ z=3$ e $\pi:\ x+y-2z=0$. (i) Dimostrare che $r\cap\pi\ne\emptyset$. (ii) Trovare $P=r\cap\pi$. (iii) Scrivere l'equazione del piano che contiene $P$ e la retta $s:\ x=y-1=\frac{z+2}2$.`,
+  hints: [ r`Sostituisci il punto generico di $r$ nell'equazione di $\pi$.`,
+           r`(iii) Scrivi $s$ in forma cartesiana: $x-y+1=0$ e $2x-z-2=0$.`,
+           r`Fascio di piani per $s$: $x-y+1+\lambda(2x-z-2)=0$. Imponi il passaggio per $P$.` ],
+  sol: r`<strong>(i)</strong> La direzione di $r$ è $(-1,2,0)$, la normale di $\pi$ è $(1,1,-2)$, e $\langle(-1,2,0),(1,1,-2)\rangle=1\ne0$: $r$ non è parallela a $\pi$, quindi lo incontra in un punto. Il conto lo conferma: sostituendo $(1-t,\ -1+2t,\ 3)$,
+$$(1-t)+(-1+2t)-6=t-6=0\iff t=6.$$
+<strong>(ii)</strong> $t=6$ dà $P=(-5,11,3)$. <strong>Controllo:</strong> $-5+11-6=0$ ✓.<br><br>
+<strong>(iii)</strong> Da $x=y-1$ e $x=\frac{z+2}2$: $s:\ x-y+1=0,\ 2x-z-2=0$. Il fascio di piani per $s$ è $x-y+1+\lambda(2x-z-2)=0$, e il passaggio per $P$ dà
+$$(-5-11+1)+\lambda(-10-3-2)=-15-15\lambda=0\iff\lambda=-1.$$
+Il piano è $x-y+1-(2x-z-2)=0$, cioè
+$$\boxed{x+y-z-3=0}$$
+(Il piano $2x-z-2=0$, escluso da questa scrittura del fascio, non passa per $P$: dà $-15\ne0$.)<br>
+<strong>Controllo:</strong> $P$ dà $-5+11-3-3=0$ ✓; il punto $(0,1,-2)\in s$ dà $0+1+2-3=0$ ✓; la direzione $(1,1,2)$ di $s$ dà $1+1-2=0$ ✓. Il piano è unico perché $P\notin s$: per $x=-5$ la retta $s$ ha $y=-4$. $\blacksquare$` },
+
+{ id: 'G6.17', sez: 6, tema: 'Retta e piano', d: 1,
+  t: r`(Esercitazione del 27 ottobre.) Scrivere le equazioni della retta $r$ passante per $P(-1,2,-4)$ e parallela ai piani $\pi_1:\ x-y-3z+1=0$ e $\pi_2:\ 2x+y-z-2=0$.`,
+  hints: [ r`Una retta è parallela a un piano se la sua direzione è ortogonale alla normale del piano.`,
+           r`Cerca $(a,b,c)$ con $a-b-3c=0$ e $2a+b-c=0$.`,
+           r`Si trova $(4,-5,3)$, a meno di multipli.` ],
+  sol: r`Le normali sono $\mathbf n_1=(1,-1,-3)$ e $\mathbf n_2=(2,1,-1)$. La direzione $(a,b,c)$ di $r$ deve essere ortogonale a entrambe:
+$$\begin{cases}a-b-3c=0\\2a+b-c=0\end{cases}\Longrightarrow a=b+3c,\quad 3b+5c=0,$$
+cioè $b=-\frac53c$ e $a=\frac43c$. Con $c=3$ la direzione è $(4,-5,3)$, e
+$$r:\ \begin{cases}x=-1+4t\\y=2-5t\\z=-4+3t\end{cases}$$
+<strong>Controllo:</strong> $\langle(4,-5,3),\mathbf n_1\rangle=4+5-9=0$ ✓ e $\langle(4,-5,3),\mathbf n_2\rangle=8-5-3=0$ ✓.<br>
+<strong>Altri due modi.</strong> La direzione è $\mathbf n_1\times\mathbf n_2=(4,-5,3)$, con il <a href="sezioni/10-euclidei.html#vettoriale">prodotto vettoriale</a>. Oppure, in forma cartesiana: $r$ è l'intersezione dei piani per $P$ paralleli a $\pi_1$ e a $\pi_2$,
+$$r:\ \begin{cases}x-y-3z-9=0\\2x+y-z-4=0\end{cases}$$
+($P$ dà $-1-2+12-9=0$ e $-2+2+4-4=0$ ✓). $\blacksquare$` },
+
+{ id: 'G6.18', sez: 6, tema: 'Rette nello spazio', d: 1,
+  t: r`(Esercitazione del 27 ottobre.) Determinare la posizione reciproca delle rette $r:\ (x,y,z)=(2+3t,\ t,\ -1+4t)$ e $s:\ (x,y,z)=(1-\tau,\ -1+2\tau,\ 3+\tau)$.`,
+  hints: [ r`Le direzioni $(3,1,4)$ e $(-1,2,1)$ sono proporzionali?`,
+           r`Cerca $t$ e $\tau$ che diano lo stesso punto: dalla seconda equazione $t=-1+2\tau$, sostituisci nelle altre.`,
+           r`Oppure: $r$ e $s$ sono complanari se e solo se $\det[\vec b|\vec u|\vec v]=0$, con $\vec b$ che congiunge un punto di $s$ a uno di $r$.` ],
+  sol: r`Le direzioni $(3,1,4)$ e $(-1,2,1)$ non sono proporzionali ($\begin{vmatrix}3&1\\-1&2\end{vmatrix}=7\ne0$): le rette non sono parallele. Un punto comune richiede
+$$\begin{cases}2+3t=1-\tau\\t=-1+2\tau\\-1+4t=3+\tau\end{cases}\Longrightarrow\begin{cases}-1+6\tau=1-\tau\\-5+8\tau=3+\tau\end{cases}\Longrightarrow\begin{cases}\tau=\frac27\\[2pt]\tau=\frac87\end{cases}$$
+impossibile: le rette non sono incidenti, quindi sono <strong>sghembe</strong>.<br><br>
+<strong>Secondo modo.</strong> Con $R=(2,0,-1)\in r$ e $S=(1,-1,3)\in s$, nelle righe $R-S$ e le due direzioni:
+$$\begin{vmatrix}1&1&-4\\3&1&4\\-1&2&1\end{vmatrix}=1\cdot(1-8)-1\cdot(3+4)-4\cdot(6+1)=-42\ne0:$$
+i tre vettori sono indipendenti, quindi le rette non sono complanari ✓.<br>
+<span class="small muted">Nell'esercitazione la prima equazione diventa $5\tau=2$: è $7\tau=2$, cioè $\tau=\frac27$. La conclusione non cambia, perché la terza dà comunque $\tau=\frac87$.</span> $\blacksquare$` },
+
+{ id: 'G6.19', sez: 6, tema: 'Rette nello spazio', d: 1,
+  t: r`(Lavagna del 27 ottobre.) Stabilire la posizione reciproca delle rette $r_1:\ x=t,\ y=0,\ z=1-t$ e $r_2:\ x=1-t,\ y=0,\ z=t$.`,
+  hints: [ r`Confronta le direzioni: $(1,0,-1)$ e $(-1,0,1)$.`,
+           r`Se sono parallele, basta controllare se un punto di $r_1$ sta su $r_2$.` ],
+  sol: r`Le direzioni $(1,0,-1)$ e $(-1,0,1)$ sono proporzionali: le rette sono parallele o coincidenti. Il punto $(0,0,1)$ di $r_1$ ($t=0$) sta su $r_2$ ($t=1$), quindi le rette <strong>coincidono</strong>.<br>
+Lo si vede anche dalle equazioni cartesiane: entrambe sono $y=0$, $x+z=1$.<br>
+<strong>Controllo</strong> con il punto della lavagna: $P(-1,0,2)$ sta su $r_1$ per $t=-1$ e su $r_2$ per $t=2$ ✓.<br>
+<strong>Morale:</strong> due parametrizzazioni diverse possono descrivere la stessa retta. Prima di cercare punti comuni conviene confrontare le direzioni. $\blacksquare$` },
+
+{ id: 'G7.15', sez: 7, tema: 'Grassmann', d: 2,
+  t: r`(Esercitazione del 21 ottobre.) In $\R^{4}$, con coordinate $(x,y,z,w)$, siano
+$$U:\ \begin{cases}x+y+3w=0\\x+2y+z+2w=0\\y+z-w=0\end{cases}\qquad V=\operatorname{span}\{(-3,0,1,1),(1,0,0,0),(0,1,0,0)\}.$$
+(i) Trovare una base e la dimensione di $U$. (ii) Trovare la dimensione di $V$ e completare una sua base a una base di $\R^{4}$. (iii) Trovare base e dimensione di $U+V$. La somma è diretta?`,
+  hints: [ r`(i) Il minore $\begin{vmatrix}1&1\\1&2\end{vmatrix}=1$ ha due orlati, entrambi nulli. Col MEG: $R_2-R_1$ coincide con $R_3$.`,
+           r`Restano due equazioni indipendenti: $\dim U=4-2=2$. Ricava $x$ dalla prima e $z$ dalla terza.`,
+           r`(ii) $V$ contiene già $\mathbf e_1$ ed $\mathbf e_2$: prova ad aggiungere $\mathbf e_3$.`,
+           r`(iii) Confronta i vettori di base di $U$ con i generatori di $V$: uno compare in tutti e due.` ],
+  sol: r`<strong>(i)</strong> $A=\begin{bmatrix}1&1&0&3\\1&2&1&2\\0&1&1&-1\end{bmatrix}$. Il minore $\begin{vmatrix}1&1\\1&2\end{vmatrix}=1$ ha due orlati, $\begin{vmatrix}1&1&0\\1&2&1\\0&1&1\end{vmatrix}=0$ e $\begin{vmatrix}1&1&3\\1&2&2\\0&1&-1\end{vmatrix}=0$: $r(A)=2$. Col MEG è lo stesso: $R_2-R_1=(0,1,1,-1)=R_3$.<br>
+Il sistema si riduce a $x+y+3w=0$, $y+z-w=0$. Con $y=a$ e $w=b$ si ha $x=-a-3b$, $z=-a+b$, cioè
+$$U=\operatorname{span}\{\vu_1,\vu_2\},\qquad\vu_1=(-1,1,-1,0),\quad\vu_2=(-3,0,1,1).$$
+Sono indipendenti (nelle coordinate $y,w$ danno $I_2$): $\dim U=2$.<br>
+<strong>Controllo:</strong> $\vu_1$ nelle tre equazioni dà $-1+1+0$, $-1+2-1+0$, $1-1-0$; $\vu_2$ dà $-3+0+3$, $-3+0+1+2$, $0+1-1$: tutti $0$ ✓.<br><br>
+<strong>(ii)</strong> $\vv_1=(-3,0,1,1)$, $\vv_2=\mathbf e_1$, $\vv_3=\mathbf e_2$. Le prime tre righe di $[\vv_1|\vv_2|\vv_3]$ danno $\begin{vmatrix}-3&1&0\\0&0&1\\1&0&0\end{vmatrix}=1\ne0$: $\dim V=3$, con base $\{\vv_1,\vv_2,\vv_3\}$. Basta un vettore in più: $\det[\vv_1|\vv_2|\vv_3|\mathbf e_3]=-1\ne0$, quindi $\{\vv_1,\mathbf e_1,\mathbf e_2,\mathbf e_3\}$ è una base di $\R^{4}$.<br><br>
+<strong>(iii)</strong> $U+V$ è generato da $\vu_1,\vu_2,\vv_1,\vv_2,\vv_3$, ma $\vu_2=\vv_1$: basta $\{\vu_1,\vu_2,\mathbf e_1,\mathbf e_2\}$. Accanto a $\mathbf e_1,\mathbf e_2$ conta solo che $\vu_1,\vu_2$ siano indipendenti nelle ultime due coordinate: $\begin{vmatrix}-1&1\\0&1\end{vmatrix}=-1\ne0$. Quindi
+$$\dim(U+V)=4,\qquad U+V=\R^{4},$$
+con base $\{\vu_1,\vu_2,\mathbf e_1,\mathbf e_2\}$, o quella canonica.<br>
+<strong>Non è una somma diretta:</strong> per Grassmann $\dim(U\cap V)=2+3-4=1$, e infatti $U\cap V=\operatorname{span}\{\vu_2\}$.<br><br>
+<strong>Controllo:</strong> $\vu_2=\vv_1$ sta in $V$ e risolve le equazioni di $U$ ✓; $2+3-1=4$ ✓.<br>
+<span class="small muted">Nell'esercitazione (pp. 3–4) le equazioni di $U$ sono ricopiate come $x+y+3z=0$ e $x-2y+z+2w=0$: da lì viene $z=3y+w$ e il vettore $(-1,1,3,0)$, che non sta in $U$ (nella seconda equazione dà $4$). Con le equazioni giuste $z=-y+w$, e il vettore è $\vu_1=(-1,1,-1,0)$. Le dimensioni e la conclusione $U+V=\R^{4}$ non cambiano. Il minore $3\times3$ di $V$ vale $1$, non $-1$ (non cambia nulla, conta solo che non sia nullo). La domanda finale, «la somma è diretta?», nell'esercitazione resta senza risposta: la risposta è no.</span> $\blacksquare$` },
+
+{ id: 'G7.16', sez: 7, tema: 'Grassmann', d: 2,
+  t: r`(Esercitazione del 21 ottobre.) Sia $f:\R^{3}\to\R^{3}$ l'applicazione lineare di matrice $A=\begin{bmatrix}-2&1&0\\-2&1&0\\4&-2&3\end{bmatrix}$. (i) Trovare una base di $\operatorname{Im}f$. (ii) Verificare che $W=\{(x,y,0):\ x,y\in\R\}$ è un sottospazio di $\R^{3}$ e trovare una base di $W+\operatorname{Im}f$.`,
+  hints: [ r`Le colonne di $A$ generano $\operatorname{Im}f$. Le prime due righe sono uguali: $r(A)\le2$.`,
+           r`Il minore delle righe $2,3$ e colonne $2,3$ vale $3$.`,
+           r`$W+\operatorname{Im}f$ è generato dall'unione delle due basi: quattro vettori di $\R^{3}$, quindi al massimo tre indipendenti.` ],
+  sol: r`<strong>(i)</strong> $R_1=R_2$, quindi $r(A)\le2$, e $\begin{vmatrix}1&0\\-2&3\end{vmatrix}=3\ne0$: $r(A)=2$. Le colonne $2$ e $3$ sono indipendenti:
+$$\operatorname{Im}f=\operatorname{span}\{\vv_1,\vv_2\},\qquad\vv_1=(1,1,-2),\ \vv_2=(0,0,3).$$
+(La prima colonna è $-2\vv_1$.)<br><br>
+<strong>(ii)</strong> $W\ne\emptyset$ e, per $\vw_1=(x_1,y_1,0)$, $\vw_2=(x_2,y_2,0)$ e $a,b\in\R$, $a\vw_1+b\vw_2=(ax_1+bx_2,\ ay_1+by_2,\ 0)\in W$: è un sottospazio, con base $\{\mathbf e_1,\mathbf e_2\}$.<br>
+$W+\operatorname{Im}f$ è generato da $\vv_1,\vv_2,\mathbf e_1,\mathbf e_2$. Nella matrice $H=[\vv_1|\vv_2|\mathbf e_1|\mathbf e_2]$ il minore delle colonne $2,3,4$ vale
+$$\begin{vmatrix}0&1&0\\0&0&1\\3&0&0\end{vmatrix}=3\ne0,$$
+quindi $\dim(W+\operatorname{Im}f)=3$: $W+\operatorname{Im}f=\R^{3}$, con base $\{(0,0,3),\mathbf e_1,\mathbf e_2\}$.<br><br>
+<strong>Controllo con Grassmann:</strong> $\dim(W\cap\operatorname{Im}f)=2+2-3=1$, e infatti $\vv_1+\frac23\vv_2=(1,1,0)$ sta in entrambi ✓.<br>
+Sulla lavagna lo stesso esercizio è svolto con $A=\begin{bmatrix}1&1\\-1&0\\-2&3\end{bmatrix}$ e $W:\ y+z=0$: anche lì $W+\operatorname{Im}f=\R^{3}$, con base $\{(1,0,0),(0,1,-1),(1,-1,-2)\}$ (determinante $-3$). $\blacksquare$` },
+
+{ id: 'G7.17', sez: 7, tema: 'Grassmann', d: 1,
+  t: r`(Lavagna del 27 ottobre.) In $\R^{4}$ siano $V=\operatorname{span}\{(1,0,1,0),(0,1,0,1)\}$ e $W=\operatorname{span}\{(1,1,0,0),(0,0,1,1)\}$. Trovare $\dim(V+W)$ e $\dim(V\cap W)$.`,
+  hints: [ r`$\dim(V+W)$ è il rango della matrice che ha per righe i quattro generatori.`,
+           r`MEG: $R_3-R_1$, poi $R_3-R_2$, poi $R_4+R_3$.`,
+           r`Grassmann: $\dim(V\cap W)=\dim V+\dim W-\dim(V+W)$.` ],
+  sol: r`Con i generatori nelle righe ($R_3-R_1$ e $R_3-R_2$, poi $R_4+R_3$):
+$$\begin{bmatrix}1&0&1&0\\0&1&0&1\\1&1&0&0\\0&0&1&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&1&0\\0&1&0&1\\0&0&-1&-1\\0&0&1&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&1&0\\0&1&0&1\\0&0&-1&-1\\0&0&0&0\end{bmatrix}$$
+Il rango è $3$: $\dim(V+W)=3$. I due generatori di $V$ sono indipendenti, e così quelli di $W$: $\dim V=\dim W=2$, e per Grassmann
+$$\dim(V\cap W)=2+2-3=1.$$
+<strong>Controllo:</strong> il vettore comune si vede: $(1,0,1,0)+(0,1,0,1)=(1,1,1,1)=(1,1,0,0)+(0,0,1,1)$, quindi $V\cap W=\operatorname{span}\{(1,1,1,1)\}$ ✓. $\blacksquare$` },
+
+{ id: 'G8.15', sez: 8, tema: 'Inversa', d: 2,
+  t: r`(Esercitazione del 21 ottobre.) Stabilire se l'endomorfismo di $\R^{3}$ definito da $f(x,y,z)=(2x+2y,\ x-y,\ x-y-z)$ è un automorfismo e, in caso affermativo, trovare la matrice di $f^{-1}$.`,
+  hints: [ r`Le righe di $A_f$ sono i coefficienti delle tre componenti.`,
+           r`$f$ è un automorfismo $\iff A_f$ è invertibile $\iff\det A_f\ne0$. Sviluppa lungo la terza colonna.`,
+           r`$A_f^{-1}=\frac1{\det A_f}C^{T}$, con $C$ la matrice dei complementi algebrici. Attento ai segni.` ],
+  sol: r`$$A_f=\begin{bmatrix}2&2&0\\1&-1&0\\1&-1&-1\end{bmatrix},\qquad\det A_f=-1\cdot\begin{vmatrix}2&2\\1&-1\end{vmatrix}=-1\cdot(-4)=4\ne0,$$
+sviluppando lungo la terza colonna. Quindi $f$ è un <strong>automorfismo</strong>, e $f^{-1}$ ha matrice $A_f^{-1}$.<br><br>
+<strong>Complementi algebrici</strong> $C_{ij}=(-1)^{i+j}\det(A_f)_{ij}$:
+$$C=\begin{bmatrix}1&1&0\\2&-2&4\\0&0&-4\end{bmatrix},\qquad A_f^{-1}=\frac14C^{T}=\frac14\begin{bmatrix}1&2&0\\1&-2&0\\0&4&-4\end{bmatrix}.$$
+Cioè $f^{-1}(x,y,z)=\bigl(\frac14x+\frac12y,\ \frac14x-\frac12y,\ y-z\bigr)$.<br><br>
+<strong>Controllo:</strong> $A_f\begin{bmatrix}1&2&0\\1&-2&0\\0&4&-4\end{bmatrix}=\begin{bmatrix}4&0&0\\0&4&0\\0&0&4\end{bmatrix}$ ✓ (per esempio la terza riga: $(1-1,\ 2+2-4,\ 0+0+4)$).<br>
+<span class="small muted">Il tutor chiama $A^{*}$ la matrice dei complementi algebrici; negli appunti del prof è $C$, e l'inversa si scrive $\frac1{\det A}C^{T}$.</span> $\blacksquare$` },
+
+{ id: 'G9.11', sez: 9, tema: 'Autovalori e autospazi', d: 1,
+  t: r`(Esercitazione del 25 novembre.) Sia $A\in\M_{\R}(2,2)$.<br>(i) Trovare gli autovalori di $A$ sapendo che $\det(A-2I)=\det(A-I)=0$.<br>(ii) Trovare gli autovalori sapendo invece che $\det(I-A)=4$ e $\det(4I-A)=1$.<br>(iii) Stabilire se $A$ è diagonalizzabile sapendo che $\det A=\det(2I-A)=0$.`,
+  hints: [ r`$P_A(\lambda)=\det(A-\lambda I)$: le ipotesi sono valori del polinomio caratteristico.`,
+           r`Per una $2\times2$, $\det(I-A)=(-1)^{2}\det(A-I)=P_A(1)$, e $P_A(\lambda)=\lambda^{2}+p\lambda+q$.`,
+           r`(ii) Due condizioni, due incognite $p$ e $q$.` ],
+  sol: r`<strong>(i)</strong> $P_A(2)=P_A(1)=0$, e $P_A$ ha grado $2$: gli autovalori sono esattamente $1$ e $2$. Distinti, quindi $A$ è diagonalizzabile.<br><br>
+<strong>(ii)</strong> Per una $2\times2$ $\det(I-A)=(-1)^{2}\det(A-I)$, quindi $P_A(1)=4$ e $P_A(4)=1$. Con $P_A(\lambda)=\lambda^{2}+p\lambda+q$:
+$$\begin{cases}1+p+q=4\\16+4p+q=1\end{cases}\Longrightarrow\ 3p=-18,\quad p=-6,\ q=9,$$
+e $P_A(\lambda)=\lambda^{2}-6\lambda+9=(\lambda-3)^{2}$: un solo autovalore, $3$, con $m_a(3)=2$. Sulla diagonalizzabilità non si può dire nulla: $3I$ lo è, $\begin{bmatrix}3&1\\0&3\end{bmatrix}$ no, e soddisfano entrambe le ipotesi.<br><br>
+<strong>(iii)</strong> $\det A=P_A(0)=0$ e $\det(2I-A)=P_A(2)=0$: gli autovalori sono $0$ e $2$, distinti, quindi $A$ è diagonalizzabile.<br><br>
+<strong>Controllo</strong> su $3I$: $\det(-2I)=4$ e $\det(I)=1$ ✓. Su $\begin{bmatrix}3&1\\0&3\end{bmatrix}$: $\det\begin{bmatrix}-2&-1\\0&-2\end{bmatrix}=4$ e $\det\begin{bmatrix}1&-1\\0&1\end{bmatrix}=1$ ✓. $\blacksquare$` },
+
+{ id: 'G9.12', sez: 9, tema: 'Endomorfismi', d: 2,
+  t: r`(Esercitazione del 25 novembre.) Sia $f$ un endomorfismo di $V$ con $f^{2}+f=0$, cioè $f(f(\vv))+f(\vv)=\vzero$ per ogni $\vv\in V$. Dimostrare che ogni autovalore di $f$ sta in $\{0,-1\}$.`,
+  hints: [ r`Parti da un autovalore $\lambda$ e da un suo autovettore $\vv\ne\vzero$: $f(\vv)=\lambda\vv$.`,
+           r`Applica l'ipotesi proprio a $\vv$ e calcola $f(f(\vv))$ con la linearità.`,
+           r`Si arriva a $(\lambda^{2}+\lambda)\vv=\vzero$. Perché se ne deduce $\lambda^{2}+\lambda=0$?` ],
+  sol: r`Sia $\lambda$ un autovalore e $\vv\ne\vzero$ un suo autovettore: $f(\vv)=\lambda\vv$. Per linearità $f(f(\vv))=f(\lambda\vv)=\lambda f(\vv)=\lambda^{2}\vv$. L'ipotesi applicata a $\vv$ dà
+$$\vzero=f(f(\vv))+f(\vv)=\lambda^{2}\vv+\lambda\vv=(\lambda^{2}+\lambda)\vv.$$
+Un multiplo di un vettore non nullo è nullo solo se lo scalare è $0$: $\lambda^{2}+\lambda=\lambda(\lambda+1)=0$, cioè $\lambda=0$ oppure $\lambda=-1$.<br><br>
+<strong>Attenzione:</strong> si dimostra un'inclusione, non un'uguaglianza. $f=0$ verifica l'ipotesi e ha solo l'autovalore $0$; $f=-\mathrm{id}$ ha solo $-1$.<br>
+<strong>Controllo</strong> su un esempio che li ha entrambi: $D=\diag(0,-1)$ dà $D^{2}+D=\diag(0,1)+\diag(0,-1)=O$ ✓. $\blacksquare$` },
+
+{ id: 'G9.13', sez: 9, tema: 'Diagonalizzare', d: 1,
+  t: r`(Esercitazione del 25 novembre.) Trovare autovalori e autovettori di $A=\begin{bmatrix}0&6&0\\1&0&1\\1&0&1\end{bmatrix}$ e stabilire se $A$ è diagonalizzabile.`,
+  hints: [ r`Sviluppa $\det(A-\lambda I)$ lungo la prima riga: vengono due termini.`,
+           r`$P_A(\lambda)=-\lambda(\lambda^{2}-\lambda-6)$.`,
+           r`Tre autovalori distinti: la diagonalizzabilità è già decisa. Per gli autospazi risolvi $(A-\lambda I)\vx=\vzero$.` ],
+  sol: r`Sviluppando lungo la prima riga,
+$$P_A(\lambda)=\begin{vmatrix}-\lambda&6&0\\1&-\lambda&1\\1&0&1-\lambda\end{vmatrix}=-\lambda\bigl(-\lambda(1-\lambda)\bigr)-6\bigl((1-\lambda)-1\bigr)=-\lambda^{3}+\lambda^{2}+6\lambda=-\lambda(\lambda-3)(\lambda+2).$$
+Autovalori $0$, $3$, $-2$: distinti, quindi semplici e regolari, e $A$ è <strong>diagonalizzabile</strong>.<br><br>
+<strong>$\lambda=0$.</strong> $6y=0$, $x+z=0$: $W_0=\operatorname{span}\{(-1,0,1)\}$.<br>
+<strong>$\lambda=3$.</strong> $-3x+6y=0$, $x-3y+z=0$, $x-2z=0$: $x=2z$, $y=z$, e $W_3=\operatorname{span}\{(2,1,1)\}$.<br>
+<strong>$\lambda=-2$.</strong> $2x+6y=0$, $x+2y+z=0$, $x+3z=0$: $x=-3z$, $y=z$, e $W_{-2}=\operatorname{span}\{(-3,1,1)\}$.<br><br>
+<strong>Controllo:</strong> $A(2,1,1)=(6,3,3)=3(2,1,1)$ ✓, $A(-3,1,1)=(6,-2,-2)=-2(-3,1,1)$ ✓, $A(-1,0,1)=(0,0,0)$ ✓. Anche $0+3-2=1=\tr A$ ✓.<br>
+<span class="small muted">Il tutor scrive $\chi_A$ ed $E_\lambda$ per quelli che negli appunti del prof sono $P_A$ e $W_\lambda$.</span> $\blacksquare$` },
+
+{ id: 'G9.14', sez: 9, tema: 'Diagonalizzare', d: 2,
+  t: r`(Esercitazione del 25 novembre.) Verificare che $A=\begin{bmatrix}1&0&-2\\3&2&0\\0&2&6\end{bmatrix}$ è diagonalizzabile e trovare $S$ invertibile e $D$ diagonale con $S^{-1}AS=D$.`,
+  hints: [ r`Sviluppa $\det(A-\lambda I)$ lungo la terza colonna.`,
+           r`$P_A(\lambda)=-12+(1-\lambda)(2-\lambda)(6-\lambda)=-\lambda(\lambda-4)(\lambda-5)$.`,
+           r`Le colonne di $S$ sono gli autovettori, nello stesso ordine degli autovalori in $D$.` ],
+  sol: r`Lungo la terza colonna:
+$$P_A(\lambda)=-2\begin{vmatrix}3&2-\lambda\\0&2\end{vmatrix}+(6-\lambda)\begin{vmatrix}1-\lambda&0\\3&2-\lambda\end{vmatrix}=-12+(6-\lambda)(1-\lambda)(2-\lambda)=-\lambda^{3}+9\lambda^{2}-20\lambda,$$
+cioè $P_A(\lambda)=-\lambda(\lambda-4)(\lambda-5)$. Tre autovalori distinti, $0$, $4$, $5$: $A$ è diagonalizzabile.<br><br>
+<strong>$\lambda=0$.</strong> $x-2z=0$, $3x+2y=0$, $2y+6z=0$: $x=2z$, $y=-3z$. $W_0=\operatorname{span}\{(2,-3,1)\}=\ker A$.<br>
+<strong>$\lambda=4$.</strong> $-3x-2z=0$, $3x-2y=0$, $2y+2z=0$: $y=-z$, $x=-\frac23z$. $W_4=\operatorname{span}\{(-2,-3,3)\}$.<br>
+<strong>$\lambda=5$.</strong> $-4x-2z=0$, $3x-3y=0$, $2y+z=0$: $x=y$, $z=-2y$. $W_5=\operatorname{span}\{(1,1,-2)\}$.
+$$S=\begin{bmatrix}2&-2&1\\-3&-3&1\\1&3&-2\end{bmatrix},\qquad D=\diag(0,4,5).$$
+<strong>Controllo:</strong> $A(-2,-3,3)=(-8,-12,12)=4(-2,-3,3)$ ✓, $A(1,1,-2)=(5,5,-10)=5(1,1,-2)$ ✓, $A(2,-3,1)=(0,0,0)$ ✓. E $0+4+5=9=\tr A$ ✓.<br>
+<strong>Attenzione</strong> all'ordine, come ricorda il tutor: la $j$-esima colonna di $S$ è un autovettore del $j$-esimo elemento di $D$. $\blacksquare$` },
+
+{ id: 'G9.15', sez: 9, tema: 'Diagonalizzabilità con parametro', d: 2,
+  t: r`(Esercitazione del 25 novembre.) Sia $A=\begin{bmatrix}-5&0&6\\k&1&-3\\-9&0&10\end{bmatrix}$, con $k\in\R$. (i) Trovare gli autovalori di $A$. (ii) Per quali $k$ la matrice $A$ è diagonalizzabile? (iii) Quando è possibile, trovare $S$ con $S^{-1}AS$ diagonale.`,
+  hints: [ r`La seconda colonna ha un solo elemento non nullo: sviluppa lungo quella.`,
+           r`Gli autovalori non dipendono da $k$: $4$ semplice e $1$ doppio.`,
+           r`$m_g(1)=3-r(A-I)$. In $A-I$ la seconda colonna è nulla: guarda il minore $\begin{vmatrix}-6&6\\k&-3\end{vmatrix}$.` ],
+  sol: r`<strong>(i)</strong> Lungo la seconda colonna:
+$$P_A(\lambda)=(1-\lambda)\begin{vmatrix}-5-\lambda&6\\-9&10-\lambda\end{vmatrix}=(1-\lambda)(\lambda^{2}-5\lambda+4)=(1-\lambda)^{2}(4-\lambda).$$
+Autovalori $4$ con $m_a(4)=1$ e $1$ con $m_a(1)=2$, per ogni $k$.<br><br>
+<strong>(ii)</strong> $4$ è semplice, quindi regolare. Per $1$:
+$$A-I=\begin{bmatrix}-6&0&6\\k&0&-3\\-9&0&9\end{bmatrix},\qquad\begin{vmatrix}-6&6\\k&-3\end{vmatrix}=18-6k.$$
+<ul><li>$k\ne3$: $r(A-I)=2$ (non di più, perché c'è una colonna nulla), $m_g(1)=1\lt2$. Non diagonalizzabile.</li>
+<li>$k=3$: le righe sono $(-6,0,6)$, $(3,0,-3)$, $(-9,0,9)$, tutte multiple di $(1,0,-1)$: $r(A-I)=1$, $m_g(1)=2=m_a(1)$. Diagonalizzabile.</li></ul>
+<strong>(iii)</strong> Per $k=3$. <strong>$\lambda=4$:</strong> $-9x+6z=0$ e $3x-3y-3z=0$ danno $x=\frac23z$, $y=-\frac13z$: $W_4=\operatorname{span}\{(2,-1,3)\}$. <strong>$\lambda=1$:</strong> l'unica equazione è $x=z$, con $y$ libera: $W_1=\operatorname{span}\{(0,1,0),(1,0,1)\}$.
+$$S=\begin{bmatrix}2&0&1\\-1&1&0\\3&0&1\end{bmatrix},\qquad S^{-1}AS=\diag(4,1,1).$$
+<strong>Controllo:</strong> con $k=3$, $A(2,-1,3)=(8,-4,12)$ ✓, $A(1,0,1)=(1,0,1)$ ✓, $A(0,1,0)=(0,1,0)$ ✓. $\blacksquare$` },
+
+{ id: 'G9.16', sez: 9, tema: 'Endomorfismi', d: 2,
+  t: r`(Esercitazione del 25 novembre.) Sia $A=\begin{bmatrix}1&2&1\\0&1&0\\0&-2&0\end{bmatrix}$ e $f_A(\vx)=A\vx$.<br>(i) Trovare una base $B=\{\vb_1,\vb_2,\vb_3\}$ di $\R^{3}$ fatta di autovettori di $A$.<br>(ii) Scrivere la matrice $M^{B}_{B}(f_A)$.<br>(iii) Trovare una base di $\ker f_A$ e una di $\operatorname{Im}f_A$.`,
+  hints: [ r`Sviluppa $\det(A-\lambda I)$ lungo la prima colonna.`,
+           r`$1$ è doppio: controlla $r(A-I)$.`,
+           r`(ii) $f_A(\vb_j)=\lambda_j\vb_j$: le coordinate rispetto a $B$ si leggono subito.`,
+           r`(iii) Il nucleo è l'autospazio di $0$.` ],
+  sol: r`<strong>(i)</strong> Lungo la prima colonna $P_A(\lambda)=(1-\lambda)\begin{vmatrix}1-\lambda&0\\-2&-\lambda\end{vmatrix}=-\lambda(1-\lambda)^{2}$: autovalori $0$ semplice e $1$ doppio. $A-I=\begin{bmatrix}0&2&1\\0&0&0\\0&-2&-1\end{bmatrix}$ ha rango $1$, quindi $m_g(1)=2=m_a(1)$ e $A$ è diagonalizzabile.<br>
+<strong>$\lambda=0$:</strong> $x+2y+z=0$, $y=0$: $W_0=\operatorname{span}\{(1,0,-1)\}$. <strong>$\lambda=1$:</strong> $2y+z=0$, con $x$ libera: $W_1=\operatorname{span}\{(1,0,0),(0,1,-2)\}$.
+$$B=\{\vb_1,\vb_2,\vb_3\}=\{(1,0,-1),\,(1,0,0),\,(0,1,-2)\}.$$
+<strong>(ii)</strong> $f_A(\vb_1)=0\cdot\vb_1$, $f_A(\vb_2)=\vb_2$, $f_A(\vb_3)=\vb_3$. Le colonne della matrice sono le coordinate di queste immagini rispetto a $B$:
+$$M^{B}_{B}(f_A)=\begin{bmatrix}0&0&0\\0&1&0\\0&0&1\end{bmatrix}.$$
+Secondo modo: con $S=[\vb_1|\vb_2|\vb_3]$, $\det S=-1$, $S^{-1}=\begin{bmatrix}0&-2&-1\\1&2&1\\0&1&0\end{bmatrix}$ e $M^{B}_{B}(f_A)=S^{-1}AS$, che dà la stessa matrice.<br><br>
+<strong>(iii)</strong> $\ker f_A=W_0=\operatorname{span}\{(1,0,-1)\}$. Per l'immagine bastano due colonne indipendenti di $A$: $\operatorname{Im}f_A=\operatorname{span}\{(1,0,0),(2,1,-2)\}$. Oppure $\operatorname{Im}f_A=W_1$: ogni $\vv\in W_1$ è uguale a $f_A(\vv)$, e le dimensioni coincidono.<br><br>
+<strong>Controllo:</strong> $A(0,1,-2)=(2-2,\ 1,\ -2)=(0,1,-2)$ ✓, $A(1,0,-1)=(0,0,0)$ ✓; $(2,1,-2)=2(1,0,0)+(0,1,-2)\in W_1$ ✓; rango più nullità, $2+1=3$ ✓. $\blacksquare$` },
+
+{ id: 'G9.17', sez: 9, tema: 'Diagonalizzabilità con parametro', d: 2,
+  t: r`(Esercitazione del 25 novembre.) Sia $A=\begin{bmatrix}1&0&5\\k-1&k&-5\\-1&0&7\end{bmatrix}$, con $k\in\R$. (i) Trovare gli autovalori al variare di $k$. (ii) Studiare la diagonalizzabilità al variare di $k$.`,
+  hints: [ r`Sviluppa lungo la seconda colonna.`,
+           r`Gli autovalori sono $k$, $2$, $6$: i casi da guardare a parte sono $k=2$ e $k=6$.`,
+           r`In quei due casi conta il rango di $A-2I$ e di $A-6I$.` ],
+  sol: r`<strong>(i)</strong> $P_A(\lambda)=(k-\lambda)\begin{vmatrix}1-\lambda&5\\-1&7-\lambda\end{vmatrix}=(k-\lambda)(\lambda^{2}-8\lambda+12)=(k-\lambda)(\lambda-2)(\lambda-6)$: autovalori $k$, $2$, $6$.<br><br>
+<strong>(ii)</strong>
+<ul><li>$k\ne2$ e $k\ne6$: tre autovalori distinti, $A$ diagonalizzabile.</li>
+<li>$k=2$: $2$ è doppio. $A-2I=\begin{bmatrix}-1&0&5\\1&0&-5\\-1&0&5\end{bmatrix}$ ha rango $1$, quindi $m_g(2)=2=m_a(2)$: diagonalizzabile.</li>
+<li>$k=6$: $6$ è doppio. $A-6I=\begin{bmatrix}-5&0&5\\5&0&-5\\-1&0&1\end{bmatrix}$ ha rango $1$, quindi $m_g(6)=2$: diagonalizzabile.</li></ul>
+$$\boxed{A\ \text{è diagonalizzabile per ogni}\ k\in\R}$$
+<strong>Controllo:</strong> la somma degli autovalori deve essere $\tr A=1+k+7=k+8$, e infatti $k+2+6=k+8$ ✓.<br>
+<strong>Morale:</strong> un parametro che fa coincidere due autovalori non rovina per forza la diagonalizzabilità: va controllato il rango, caso per caso. $\blacksquare$` },
+
+{ id: 'G9.18', sez: 9, tema: 'Matrici simili', d: 2,
+  t: r`(Esercitazione del 25 novembre.) Date $A=\begin{bmatrix}1&0&-1\\1&-1&h\\0&0&1\end{bmatrix}$ e $B=\begin{bmatrix}h&-1&0\\-1&1&h\\0&0&1\end{bmatrix}$, con $h\in\R$, è possibile che $A$ e $B$ rappresentino lo stesso endomorfismo di $\R^{3}$ rispetto a basi diverse?`,
+  hints: [ r`Due matrici rappresentano lo stesso endomorfismo (con la stessa base in partenza e in arrivo) se e solo se sono simili.`,
+           r`Matrici simili hanno lo stesso polinomio caratteristico: sviluppa entrambi lungo la terza riga.`,
+           r`Scorciatoia: traccia e determinante sono invarianti per similitudine.` ],
+  sol: r`$A$ e $B$ rappresentano lo stesso endomorfismo se e solo se sono <a href="sezioni/8-determinanti.html#simili">simili</a>, e matrici simili hanno lo stesso polinomio caratteristico. Lungo la terza riga:
+$$P_A(\lambda)=(1-\lambda)\begin{vmatrix}1-\lambda&0\\1&-1-\lambda\end{vmatrix}=(1-\lambda)(\lambda^{2}-1)=-\lambda^{3}+\lambda^{2}+\lambda-1,$$
+$$P_B(\lambda)=(1-\lambda)\bigl((h-\lambda)(1-\lambda)-1\bigr)=-\lambda^{3}+(h+2)\lambda^{2}-2h\lambda+h-1.$$
+Devono coincidere tutti i coefficienti: quello di $\lambda^{2}$ dà $h+2=1$, cioè $h=-1$, quello di $\lambda$ dà $-2h=1$, cioè $h=-\frac12$. Impossibile: per <strong>nessun</strong> $h$ le due matrici sono simili.<br><br>
+<strong>Controllo con traccia e determinante:</strong> $\tr A=1$ e $\tr B=h+2$ impongono $h=-1$; ma allora $\det A=-1$, mentre $\det B=1\cdot\begin{vmatrix}-1&-1\\-1&1\end{vmatrix}=-2$ ✓.<br>
+<span class="small muted">Il tutor chiede che i coefficienti siano «proporzionali» (rango $1$ della matrice $2\times4$ dei coefficienti). Qui funziona perché i due coefficienti di $\lambda^{3}$ sono uguali, ma la condizione giusta è che siano <strong>uguali</strong>: due polinomi proporzionali non sono lo stesso polinomio.</span> $\blacksquare$` },
+
+{ id: 'G9.19', sez: 9, tema: 'Potenze', d: 2,
+  t: r`(Esercitazione del 2 dicembre.) Calcolare $A^{n}$ per ogni $n\ge1$, con $A=\begin{bmatrix}\frac52&-1\\3&-1\end{bmatrix}$.`,
+  hints: [ r`Se $A=SDS^{-1}$, allora $A^{n}=SD^{n}S^{-1}$: i fattori interni $S^{-1}S$ si semplificano.`,
+           r`$P_A(\lambda)=\lambda^{2}-\frac32\lambda+\frac12$: autovalori $1$ e $\frac12$.`,
+           r`$W_1=\operatorname{span}\{(2,3)\}$ e $W_{1/2}=\operatorname{span}\{(1,2)\}$; $S=\begin{bmatrix}2&1\\3&2\end{bmatrix}$ ha determinante $1$.` ],
+  sol: r`<strong>Autovalori.</strong> $\tr A=\frac32$ e $\det A=-\frac52+3=\frac12$, quindi $P_A(\lambda)=\lambda^{2}-\frac32\lambda+\frac12=(\lambda-1)\bigl(\lambda-\frac12\bigr)$. Distinti: $A$ è diagonalizzabile.<br>
+<strong>$\lambda=1$:</strong> $\frac32x-y=0$, $W_1=\operatorname{span}\{(2,3)\}$. <strong>$\lambda=\frac12$:</strong> $2x-y=0$, $W_{1/2}=\operatorname{span}\{(1,2)\}$.<br><br>
+<strong>Potenze.</strong> Con $S=\begin{bmatrix}2&1\\3&2\end{bmatrix}$, $\det S=1$, $S^{-1}=\begin{bmatrix}2&-1\\-3&2\end{bmatrix}$ e $D=\diag\bigl(1,\frac12\bigr)$:
+$$A^{n}=SD^{n}S^{-1}=\begin{bmatrix}2&\frac1{2^{n}}\\[2pt]3&\frac2{2^{n}}\end{bmatrix}\begin{bmatrix}2&-1\\-3&2\end{bmatrix}=\begin{bmatrix}4-\frac3{2^{n}}&-2+\frac2{2^{n}}\\[2pt]6-\frac6{2^{n}}&-3+\frac4{2^{n}}\end{bmatrix}.$$
+<strong>Controllo:</strong> per $n=1$ si ritrova $A$: $4-\frac32=\frac52$, $-2+1=-1$, $6-3=3$, $-3+2=-1$ ✓. Per $n=2$ la formula dà $\begin{bmatrix}\frac{13}4&-\frac32\\[2pt]\frac92&-2\end{bmatrix}$, uguale ad $A\cdot A$ ✓. Per $n\to\infty$, $A^{n}\to\begin{bmatrix}4&-2\\6&-3\end{bmatrix}$, che lascia fermo $(2,3)$ e manda $(1,2)$ in $\vzero$.<br>
+<span class="small muted">Nell'esercitazione la seconda riga di $SD^{n}$ è scritta $\bigl(3,\ \frac1{2^{n+1}}\bigr)$ invece di $\bigl(3,\ \frac2{2^{n}}\bigr)$: la prima riga di $A^{n}$ è giusta, la seconda no (per $n=1$ darebbe $6-\frac34=\frac{21}4$ al posto di $3$). La matrice di passaggio, che il tutor chiama $P$, negli appunti del prof è $S$.</span> $\blacksquare$` },
+
+{ id: 'G9.20', sez: 9, tema: 'Matrici simili', d: 1,
+  t: r`(Esercitazione del 2 dicembre.) Per quali $h\in\R$ le matrici $A=\begin{bmatrix}1&0&0\\0&2&3\\0&3&2\end{bmatrix}$ e $B=\begin{bmatrix}1&3&0\\0&5&0\\0&0&-h\end{bmatrix}$ sono simili?`,
+  hints: [ r`Matrici simili hanno gli stessi autovalori: è una condizione necessaria.`,
+           r`$B$ è triangolare: gli autovalori si leggono sulla diagonale.`,
+           r`Se entrambe hanno tre autovalori distinti, sono entrambe simili alla stessa matrice diagonale.` ],
+  sol: r`$P_A(\lambda)=(1-\lambda)\bigl((2-\lambda)^{2}-9\bigr)=(1-\lambda)(\lambda^{2}-4\lambda-5)=(1-\lambda)(\lambda-5)(\lambda+1)$: autovalori $1$, $5$, $-1$. $B$ è triangolare: autovalori $1$, $5$, $-h$.<br>
+<strong>Necessario:</strong> stessi autovalori, cioè $-h=-1$, $h=1$.<br>
+<strong>Sufficiente:</strong> per $h=1$ entrambe hanno i tre autovalori distinti $1,-1,5$, quindi sono diagonalizzabili e simili a $D=\diag(1,-1,5)$. La similitudine è una relazione di equivalenza: da $A\sim D$ e $B\sim D$ segue $A\sim B$.
+$$\boxed{A\sim B\iff h=1}$$
+<strong>Controllo</strong> con gli invarianti: $\tr A=5$ e $\tr B=6-h$; $\det A=1\cdot(4-9)=-5$ e $\det B=-5h$. Entrambi danno $h=1$ ✓. $\blacksquare$` },
+
+{ id: 'G9.21', sez: 9, tema: 'Matrici simili', d: 2,
+  t: r`(Esercitazione del 2 dicembre.) Mostrare che $A=\begin{bmatrix}1&2\\0&1\end{bmatrix}$ e $B=\begin{bmatrix}1&0\\1&1\end{bmatrix}$ sono simili e trovare una matrice di passaggio.`,
+  hints: [ r`Nessuna delle due è diagonalizzabile: $m_g(1)=1$ in entrambe. La strada «tutte e due simili alla stessa diagonale» qui è chiusa.`,
+           r`Cerca direttamente $S=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ con $B=S^{-1}AS$, cioè $AS=SB$ e $\det S\ne0$.`,
+           r`$AS=SB$ è un sistema lineare omogeneo in $a,b,c,d$.` ],
+  sol: r`Entrambe sono triangolari con l'autovalore doppio $1$, e $A-I$, $B-I$ hanno rango $1$: $m_g(1)=1\lt2$, nessuna delle due è diagonalizzabile. Si cerca $S$ a mano:
+$$AS=\begin{bmatrix}a+2c&b+2d\\c&d\end{bmatrix},\qquad SB=\begin{bmatrix}a+b&b\\c+d&d\end{bmatrix}.$$
+$AS=SB$ dà $b=2c$ e $d=0$ (le altre due equazioni ripetono $d=0$ o sono identità): $S=\begin{bmatrix}a&2c\\c&0\end{bmatrix}$, con $\det S=-2c^{2}\ne0\iff c\ne0$. Per esempio, con $a=0$ e $c=1$:
+$$S=\begin{bmatrix}0&2\\1&0\end{bmatrix},\qquad S^{-1}=\begin{bmatrix}0&1\\\frac12&0\end{bmatrix}.$$
+<strong>Controllo:</strong> $S^{-1}AS=\begin{bmatrix}0&1\\\frac12&0\end{bmatrix}\begin{bmatrix}2&2\\1&0\end{bmatrix}=\begin{bmatrix}1&0\\1&1\end{bmatrix}=B$ ✓.<br>
+<strong>Morale:</strong> in generale gli stessi autovalori non bastano ($I$ e $A$ hanno gli stessi, ma $I$ è simile solo a sé stessa). Quando non si può passare per una diagonale, si risolve $AS=SB$.<br>
+<span class="small muted">Il tutor cerca $P$ con $PAP^{-1}=B$, cioè $P=S^{-1}$ nella convenzione del prof ($B=S^{-1}AS$), e trova $P=\begin{bmatrix}0&2c\\c&d\end{bmatrix}$ con $c\ne0$: sono le inverse delle $S$ trovate qui.</span> $\blacksquare$` },
+
 /* ---------- Sezione 10 · Spazi euclidei (Lezioni 11, 12, 14) ---------- */
 
 { id: 'G10.1', sez: 10, tema: 'Prodotto scalare', d: 1,
