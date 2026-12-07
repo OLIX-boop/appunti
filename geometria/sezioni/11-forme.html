@@ -58,13 +58,17 @@
     <a href="#due-per-due" class="sub">Il caso $2\times2$</a>
     <a href="#sylvester">4 · Criterio di Sylvester</a>
     <a href="#quale-strumento" class="sub">Quale strumento usare</a>
+    <a href="#segnatura">5 · Segnatura e forma di Sylvester</a>
+    <a href="#forma-sylvester" class="sub">La forma canonica di Sylvester</a>
+    <a href="#cartesio" class="sub">La regola di Cartesio</a>
+    <a href="#segnatura-esempio" class="sub">L'esempio della nota</a>
     <a href="#test">Mettiti alla prova</a>
     <a href="#errori">Errori tipici</a>
   </aside>
 
   <main>
     <div class="page-head">
-      <div class="eyebrow">Sezione 11 · Geometria e Algebra Lineare · Lezioni 12bis e 12tres</div>
+      <div class="eyebrow">Sezione 11 · Geometria e Algebra Lineare · Lezioni 12bis, 12tres e nota del 4/12</div>
       <h1>Forme quadratiche</h1>
       <p class="lead">Un polinomio di secondo grado senza termini lineari né costanti si scrive con una matrice simmetrica. Il suo segno, cioè se è sempre positivo, sempre negativo o di tutti e due i segni, si legge dagli autovalori della matrice oppure, senza calcolarli, dai suoi minori di testa.</p>
     </div>
@@ -73,7 +77,11 @@
       <div class="box-title">↳ Dove stiamo andando</div>
       <p class="mb0">La domanda di tutto il capitolo è una sola: <strong>che segno ha $Q(\vx)$ quando $\vx$ varia?</strong> Serve per decidere se una forma bilineare è un <a href="10-euclidei.html#prodotto-scalare">prodotto scalare</a>, e nella <a href="12-quadriche.html">Sezione 12</a> per riconoscere coniche e quadriche (ellisse o iperbole, ellissoide o iperboloide). Lo strumento è il <a href="10-euclidei.html#spettrale">teorema spettrale</a>: nella base giusta la forma diventa una somma di quadrati con gli autovalori come coefficienti. All'esame esce quasi ogni volta un quiz su «segnatura o definitezza di una forma quadratica».</p>
     </div>
-    <p class="small muted">Dagli appunti: <em>12bis Forme quadratiche</em> (pagine numerate dal prof 26-34 e 44-50) e <em>12tres Criterio di Sylvester</em> (pagine 35-38, poi altri esempi). Le pagine 39-43 non ci sono. Il criterio di Sylvester comincia con «Nel caso $n>2$…», quindi qui viene dopo il caso $2\times2$; i numeri dei teoremi (Teorema 4 per gli autovalori, Teorema 3 per Sylvester) sono quelli del prof.</p>
+    <div class="box warnb">
+      <div class="box-title">★ Novità della nota del 4 dicembre</div>
+      <p class="mb0">Il nuovo <a href="#segnatura">§5 · Segnatura e forma canonica di Sylvester</a>: la <a href="#forma-metrica">forma canonica metrica</a>, la <a href="#forma-sylvester">forma di Sylvester</a> con soli $\pm1$ e $0$, la <a href="#segnatura-def">segnatura</a> $(n_+,n_-,n_0)$, la <a href="#cartesio">regola di Cartesio</a> e <a href="#segnatura-esempio">l'esempio della nota</a>. Nei quiz d'esame «segnatura o definitezza» esce quasi sempre.</p>
+    </div>
+    <p class="small muted">Dagli appunti: <em>12bis Forme quadratiche</em> (pagine numerate dal prof 26-34 e 44-50) e <em>12tres Criterio di Sylvester</em> (pagine 35-38, poi altri esempi). Le pagine 39-43 non ci sono. Il §5 viene dalla nota <em>Segnatura e la forma canonica di Sylvester</em>, aggiunta il 4 dicembre. Il criterio di Sylvester comincia con «Nel caso $n>2$…», quindi qui viene dopo il caso $2\times2$; i numeri dei teoremi (Teorema 4 per gli autovalori, Teorema 3 per Sylvester) sono quelli del prof.</p>
 
     <h2 id="mappa">Mappa del capitolo</h2>
     <div id="mappaBox"></div>
@@ -238,6 +246,92 @@
     </div>
 
     <!-- ============================================================ -->
+    <h2 id="segnatura">5 · Segnatura e forma canonica di Sylvester</h2>
+    <p class="small muted">Dalla nota <em>Segnatura e la forma canonica di Sylvester</em>, aggiunta dal prof il 4 dicembre 2026.</p>
+    <p>Il Teorema 4 dice <em>se</em> la forma è definita guardando i segni degli autovalori. La nota del prof fa un passo in più: conta <strong>quanti</strong> autovalori sono positivi, negativi e nulli, e mostra che con un cambio di base si può ridurre la forma a soli $+1$, $-1$ e $0$.</p>
+
+    <h3 id="forma-metrica">La forma canonica metrica</h3>
+    <div class="box prop">
+      <div class="box-title">Forma canonica metrica (nota del 4/12)</div>
+      <p>Sia $Q(\vx):=\langle A\vx,\vx\rangle$ una forma quadratica in $\R^n$, con $A$ simmetrica. Per il <a href="10-euclidei.html#spettrale">teorema spettrale</a> c'è una base ortonormale $\mathcal B:=\{\mathbf u_1,\dots,\mathbf u_n\}$ di $\R^n$ formata da autovettori di $A$, con $A\mathbf u_j=\lambda_j\mathbf u_j$. Passando dalla base canonica a $\mathcal B$:
+      $$Q(y_1\mathbf u_1+y_2\mathbf u_2+\dots+y_n\mathbf u_n)=\lambda_1y_1^2+\lambda_2y_2^2+\dots+\lambda_ny_n^2.$$
+      Questa è la <strong>forma canonica metrica</strong> di $Q$.</p>
+      <p class="mb0">Le nuove coordinate sono $\vy=S^{-1}\vx$, dove $S=[\mathbf u_1|\dots|\mathbf u_n]$ è ortogonale, quindi $S^{-1}=S^T$: la mappa $\vx\mapsto S^{-1}\vx$ è un'<strong>isometria</strong>. Per questo si dice «metrica»: il cambio di coordinate non cambia le distanze.</p>
+    </div>
+    <p class="small muted">Negli appunti c'è scritto «base formata dagli auto<em>valori</em> di $A$»: sono gli auto<em>vettori</em>.</p>
+
+    <h3 id="forma-sylvester">La forma canonica di Sylvester</h3>
+    <div class="box prop">
+      <div class="box-title">Forma canonica di Sylvester (nota del 4/12) <span class="badge star">da conoscere</span></div>
+      <p>Se si ammettono basi qualsiasi, non solo ortonormali, la formula si semplifica ancora. Con le nuove coordinate $z_j:=\sqrt{|\lambda_j|}\,y_j$,
+      $$Q=\lambda_1y_1^2+\dots+\lambda_ny_n^2=\operatorname{sgn}(\lambda_1)z_1^2+\operatorname{sgn}(\lambda_2)z_2^2+\dots+\operatorname{sgn}(\lambda_n)z_n^2,$$
+      dove $\operatorname{sgn}x$ vale $1$ se $x>0$, $-1$ se $x\lt0$ e $0$ se $x=0$. Le $z_j$ sono le coordinate rispetto alla base $\mathbf v_j:=\frac{1}{\sqrt{|\lambda_j|}}\mathbf u_j$.</p>
+      <p class="mb0">Mettendo prima gli autovalori positivi, poi i negativi, poi quelli nulli:
+      $$Q(z_1\mathbf v_1+\dots+z_n\mathbf v_n)=z_1^2+\dots+z_{n_+}^2-\bigl(z_{n_++1}^2+\dots+z_{n_++n_-}^2\bigr),$$
+      dove $n_+$ è il numero degli autovalori positivi e $n_-$ quello dei negativi. È la <strong>forma canonica di Sylvester</strong>.</p>
+    </div>
+    <p class="small muted">Per un autovalore nullo $\frac{1}{\sqrt{|\lambda_j|}}$ non ha senso: lì si tiene $\mathbf v_j=\mathbf u_j$, e il termine vale comunque $0\cdot z_j^2$. La nota lo lascia sottinteso. La nuova base non è più ortonormale, quindi questa forma <strong>non</strong> conserva le misure: è la stessa differenza che c'è fra forma metrica e forma affine nella <a href="12-quadriche.html#classificazione">Sezione 12</a>, dove un'ellisse diventa la circonferenza unitaria.</p>
+
+    <h3 id="segnatura-def">La segnatura</h3>
+    <div class="box def">
+      <div class="box-title">Segnatura (nota del 4/12) <span class="badge purple">esce nei quiz d'esame</span></div>
+      <p class="mb0">La <strong>segnatura</strong> di $Q$ è la terna $(n_+,n_-,n_0)$: il numero degli autovalori di $A$ positivi, negativi e nulli, contati con la loro molteplicità. Quindi $n_++n_-+n_0=n$.</p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">✓ La segnatura dice già il tipo</div>
+      <p>Per il Teorema 4 del §3, in $\R^n$:</p>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Segnatura</th><th>Tipo di $Q$</th></tr></thead>
+        <tbody>
+          <tr><td>$(n,0,0)$</td><td>definita positiva</td></tr>
+          <tr><td>$(0,n,0)$</td><td>definita negativa</td></tr>
+          <tr><td>$n_-=0$, $n_0\ge1$</td><td>semidefinita positiva, non definita</td></tr>
+          <tr><td>$n_+=0$, $n_0\ge1$</td><td>semidefinita negativa, non definita</td></tr>
+          <tr><td>$n_+\ge1$ e $n_-\ge1$</td><td>indefinita</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mb0">E $n_++n_-$ è il rango di $A$, perché $A$ è simile a $\diag(\lambda_1,\dots,\lambda_n)$. (La tabella e il rango sono un collegamento nostro, non della nota.)</p>
+    </div>
+
+    <h3 id="cartesio">Trovarla senza gli autovalori: la regola di Cartesio</h3>
+    <div class="box prop">
+      <div class="box-title">Regola dei segni di Cartesio (nota del 4/12)</div>
+      <p>Si scrivono in fila i segni dei coefficienti del polinomio caratteristico $P_A(\lambda)=\det(A-\lambda I)$, dal grado più alto al più basso, saltando quelli nulli, e si contano i <strong>cambi di segno</strong>.</p>
+      <ul class="mb0">
+        <li>$n_+$ = numero dei cambi di segno dei coefficienti di $P_A(\lambda)$;</li>
+        <li>$n_-$ = numero dei cambi di segno dei coefficienti di $P_A(-\lambda)$, cioè dopo aver sostituito $\lambda$ con $-\lambda$;</li>
+        <li>$n_0$ = molteplicità della radice $0$, cioè il grado più basso con coefficiente non nullo.</li>
+      </ul>
+    </div>
+    <div class="box tip">
+      <div class="box-title">✓ Perché qui il conteggio è esatto</div>
+      <p class="mb0">Per un polinomio qualsiasi la regola di Cartesio dà solo un massimo: le radici positive sono al più quante i cambi di segno, e ne differiscono per un numero pari. Quando invece tutte le radici sono reali il conto è esatto, ed è proprio il caso del polinomio caratteristico di una matrice <strong>simmetrica</strong>, per il <a href="10-euclidei.html#spettrale">teorema spettrale</a>: il prof scrive infatti «ci sono esattamente 2 radici positive». (La versione generale e il motivo sono nostri: la nota usa la regola solo sull'esempio.)</p>
+    </div>
+
+    <h3 id="segnatura-esempio">L'esempio della nota</h3>
+    <div class="box ex">
+      <div class="box-title">Esempio (nota del 4/12)</div>
+      <p><em>Trovare la segnatura e scrivere la forma canonica di Sylvester di $Q(x,y,z):=x^2+y^2+z^2+xy+2xz$.</em></p>
+      <p>La matrice ha la metà dei coefficienti misti fuori dalla diagonale:
+      $$A=\begin{bmatrix}1&1/2&1\\1/2&1&0\\1&0&1\end{bmatrix},\qquad \det(A-\lambda I)=\begin{vmatrix}1-\lambda&1/2&1\\1/2&1-\lambda&0\\1&0&1-\lambda\end{vmatrix}.$$
+      Il prof sviluppa lungo la prima riga e non cerca le radici:
+      $$\det(A-\lambda I)=(1-\lambda)^3-\tfrac14(1-\lambda)-(1-\lambda)=-\lambda^3+3\lambda^2-\tfrac74\lambda-\tfrac14.$$</p>
+      <p>Poi applica Cartesio. I segni dei coefficienti sono $-,+,-,-$: <strong>due</strong> cambi, quindi ci sono esattamente $2$ radici positive. Con $-\lambda$ al posto di $\lambda$ il polinomio diventa $\lambda^3+3\lambda^2+\frac74\lambda-\frac14$, con segni $+,+,+,-$: <strong>un</strong> cambio, quindi una radice negativa. Il termine noto $-\frac14$ non è nullo, quindi $0$ non è radice.</p>
+      <p>La segnatura è $(2,1,0)$, e la forma canonica di Sylvester è
+      $$Q=z_1^2+z_2^2-z_3^2.$$</p>
+      <p class="mb0"><strong>Controllo</strong> con gli autovalori veri: posto $\mu:=1-\lambda$, il polinomio è $\mu^3-\frac54\mu=\mu\bigl(\mu^2-\frac54\bigr)$, quindi $\lambda_1=1$, $\lambda_2=1+\frac{\sqrt5}{2}>0$ e $\lambda_3=1-\frac{\sqrt5}{2}\lt0$ (perché $\sqrt5>2$): due positivi e uno negativo ✓. Inoltre $\lambda_1+\lambda_2+\lambda_3=3=\tr A$ e $\lambda_1\lambda_2\lambda_3=1-\frac54=-\frac14=\det A$ ✓. La forma è indefinita, e Sylvester lo diceva già: i minori di testa sono $1$, $\frac34$, $-\frac14$.</p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">✓ Come la chiedono all'esame</div>
+      <p>Nei quiz di Parte A esce quasi sempre una domanda su «segnatura o definitezza»: <a href="../esami.html#argomenti">Cosa esce all'esame</a>. Di solito non serve calcolare gli autovalori:</p>
+      <ul class="mb0">
+        <li>se $A$ è $2\times2$ bastano $\det A$ e $\tr A$: $\det A\lt0$ dà $(1,1,0)$, $\det A=0$ dà un $n_0\ge1$;</li>
+        <li>se $A$ è $3\times3$, $\det A$ è il prodotto degli autovalori e $\tr A$ la loro somma: per esempio $\det A\lt0$ e $\tr A>0$ dà $(2,1,0)$, come qui sopra;</li>
+        <li>altrimenti la regola di Cartesio sul polinomio caratteristico.</li>
+      </ul>
+    </div>
+
+    <!-- ============================================================ -->
     <h2 id="test">Mettiti alla prova</h2>
     <div id="quizBox"></div>
 
@@ -250,6 +344,8 @@
         <li><strong>Sylvester per le definite negative: «tutti i $\Delta_k\lt0$».</strong> È sbagliato: i segni devono alternare $-,+,-,\dots$, perché $\Delta_2$ è un prodotto di due autovalori negativi.</li>
         <li><strong>Dedurre «semidefinita» da un minore di testa nullo.</strong> L'esempio $(x+y)^2-z^2$ ha due minori nulli ed è indefinita.</li>
         <li><strong>Ridurre la matrice col MEG e leggere il segno dalla matrice ridotta.</strong> Il MEG cambia gli autovalori (<a href="9-diagonalizzazione.html#controlli">Sezione 9</a>).</li>
+        <li><strong>Contare la segnatura senza molteplicità.</strong> Gli autovalori $2,2,-1$ danno $(2,1,0)$, non $(1,1,0)$: deve tornare $n_++n_-+n_0=n$.</li>
+        <li><strong>Prendere i coefficienti di $Q$ come segnatura.</strong> $x^2+y^2+3xy$ ha due quadrati positivi ma segnatura $(1,1,0)$: $\det A=1-\frac94\lt0$. La segnatura viene dagli autovalori, non dalla diagonale.</li>
         <li><strong>Dire «definita» quando $Q\ge0$.</strong> Definita vuol dire $Q(\vx)>0$ per ogni $\vx\ne\vzero$, con il maggiore stretto.</li>
       </ul>
     </div>
@@ -267,15 +363,15 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../../assets/js/materie.js?v=20261104"></script>
-<script src="../data/topics.js?v=20261126"></script>
-<script src="../data/quiz.js?v=20261126"></script>
-<script src="../data/mappe.js?v=20261204"></script>
+<script src="../data/topics.js?v=20261207"></script>
+<script src="../data/quiz.js?v=20261207"></script>
+<script src="../data/mappe.js?v=20261207"></script>
 <script src="../data/primalettura.js?v=20261105c"></script>
 <script src="../data/primalettura-altre.js?v=20261111"></script>
-<script src="../data/primalettura-10-12.js?v=20261204a"></script>
+<script src="../data/primalettura-10-12.js?v=20261207"></script>
 <script src="../data/schemi.js?v=20261105c"></script>
 <script src="../data/schemi-altre.js?v=20261111"></script>
-<script src="../data/schemi-10-12.js?v=20261204"></script>
+<script src="../data/schemi-10-12.js?v=20261207"></script>
 <script src="../../assets/js/app.js?v=20261204"></script>
 <script src="../../assets/js/capitolo.js?v=20261117b"></script>
 <script>

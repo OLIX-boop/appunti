@@ -289,7 +289,8 @@
         { id: 'g11-03', t: r`Teorema 4: definità e segni degli autovalori`, mark: '*', q: 'Lez. 12bis' },
         { id: 'g11-04', t: r`Il caso $2\times2$: determinante e traccia`, q: 'Lez. 12bis' },
         { id: 'g11-05', t: r`Minori di testa; criterio di Sylvester`, mark: '*', q: 'Lez. 12tres' },
-        { id: 'g11-06', t: r`Minori nulli: Sylvester non distingue semidefinite e indefinite`, q: 'Lez. 12tres' }
+        { id: 'g11-06', t: r`Minori nulli: Sylvester non distingue semidefinite e indefinite`, q: 'Lez. 12tres' },
+        { id: 'g11-07', t: r`Forma canonica metrica e di Sylvester; segnatura $(n_+,n_-,n_0)$; regola di Cartesio`, mark: '*', q: 'Nota 4/12' }
       ]
     },
     {

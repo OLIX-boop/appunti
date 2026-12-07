@@ -89,7 +89,7 @@
       <div class="box-title">↳ Dove stiamo andando</div>
       <p class="mb0">Tutto il capitolo è un'applicazione del <a href="10-euclidei.html#spettrale">teorema spettrale</a>. L'equazione ha tre pezzi: una <a href="11-forme.html">forma quadratica</a>, una parte lineare, un termine noto. La <strong>traslazione</strong> nel centro elimina la parte lineare, la <strong>rotazione</strong> nella base di autovettori elimina i termini misti. Restano i segni degli autovalori e del termine noto, e una tabella dice che figura è. All'esame le coniche e le quadriche escono sia nei quiz («che conica è?») sia come esercizio di Parte B: <a href="../esami.html#argomenti">Cosa esce all'esame</a>. Per gli esercizi, in fondo al capitolo c'è <a href="#schema">lo schema completo</a>: la procedura, tutti i casi e come si trova ogni elemento.</p>
     </div>
-    <p class="small muted">Dagli appunti: <em>Lezione 15</em> (versione 2024), in tre PDF: <em>Quadriche</em> (pp. 1-57 del prof: definizioni, centro, forma canonica, coniche), <em>parte 2</em> (pp. 58-77: quadriche di $\R^3$ con centro) e <em>parte 3</em> (pp. 78-125: paraboloidi, riassunto, simmetrie, rotazione). Il prodotto vettoriale e il completamento ortogonale sono nella <a href="10-euclidei.html">Sezione 10</a>.</p>
+    <p class="small muted">Dagli appunti: <em>Lezione 15</em> (versione 2024), in tre PDF: <em>Quadriche</em> (pp. 1-57 del prof: definizioni, centro, forma canonica, coniche), <em>parte 2</em> (pp. 58-77: quadriche di $\R^3$ con centro) e <em>parte 3</em> (pp. 78-125: paraboloidi, riassunto, simmetrie, rotazione). Il prodotto vettoriale e il completamento ortogonale sono nella <a href="10-euclidei.html">Sezione 10</a>. Il 4 dicembre il prof ha ricaricato <em>Quadriche</em> con le evidenziature fatte a lezione (stesso testo) e ha aggiunto la nota <em>Riguardo al concetto del centro</em>: è nel <a href="#centro-conto">§3</a>.</p>
 
     <h2 id="mappa">Mappa del capitolo</h2>
     <div id="mappaBox"></div>
@@ -151,6 +151,41 @@
       quindi nelle coordinate $\vy$ la parte lineare sparisce:
       $$S:\ \langle\vy,A\vy\rangle+\tilde c=0,\qquad\tilde c:=c-\langle\vx_0,A\vx_0\rangle.$$</p>
       <p class="mb0">Siccome $\langle-\vy,A(-\vy)\rangle=\langle\vy,A\vy\rangle$, vale $\vy\in S\iff-\vy\in S$: la quadrica è simmetrica rispetto all'origine delle $\vy$, cioè rispetto al suo centro. Un modo comodo di calcolare il nuovo termine noto: $\tilde c=c+\langle\vx_0,\vb\rangle$.</p>
+    </div>
+    <p id="centro-conto">In una nota aggiunta il 4 dicembre, <em>Riguardo al concetto del centro</em>, il prof rifà questo conto in un altro modo: invece di partire da $A\vx_0=-\vb$, sostituisce $\vx=\vx_0+\vy$ con un $\vx_0$ <strong>qualsiasi</strong> e guarda che cosa succede alla parte lineare. Così si vede da dove viene la condizione del centro.</p>
+    <details class="reveal proof">
+      <summary>Il conto con $\vx=\vx_0+\vy$, a passi coperti (nota «Riguardo al concetto del centro»)</summary>
+      <div class="reveal-body">
+        <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+        <div class="steps">
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">Che regola serve per spostare $A$ da un lato all'altro del prodotto scalare?</div>
+            <div class="step-content">Per ogni matrice $B$: $\langle B\mathbf u,\mathbf v\rangle=(B\mathbf u)^T\mathbf v=\mathbf u^TB^T\mathbf v=\langle\mathbf u,B^T\mathbf v\rangle$. Se $A$ è simmetrica, $A^T=A$ e quindi $\langle A\vx,\vy\rangle=\langle A\vy,\vx\rangle$.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">Che cosa diventa la parte quadratica $\langle A\vx,\vx\rangle$?</div>
+            <div class="step-content">Si sviluppa per linearità: $\langle A(\vx_0+\vy),\vx_0+\vy\rangle=\langle A\vx_0,\vx_0\rangle+\langle A\vx_0,\vy\rangle+\langle A\vy,\vx_0\rangle+\langle A\vy,\vy\rangle$. I due termini in mezzo sono uguali per il passo precedente, quindi
+            $$\langle A\vx,\vx\rangle=\underbrace{\langle A\vx_0,\vx_0\rangle}_{\text{costante}}+\underbrace{2\langle A\vx_0,\vy\rangle}_{\text{lineare in }\vy}+\underbrace{\langle A\vy,\vy\rangle}_{\text{quadratica}}.$$</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">E la parte lineare $2\langle\vb,\vx\rangle$?</div>
+            <div class="step-content">$2\langle\vb,\vx_0+\vy\rangle=2\langle\vb,\vx_0\rangle+2\langle\vb,\vy\rangle$: un pezzo costante e uno lineare.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">Raccogliendo per grado, che equazione si ottiene?</div>
+            <div class="step-content">$$\langle A\vy,\vy\rangle+2\langle A\vx_0+\vb,\vy\rangle+\bigl(\langle A\vx_0,\vx_0\rangle+2\langle\vb,\vx_0\rangle+c\bigr)=0.$$
+            La parte quadratica è la stessa di prima: una traslazione non la tocca.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">Quando sparisce la parte lineare?</div>
+            <div class="step-content">Il coefficiente lineare è $A\vx_0+\vb$: la parte lineare sparisce per ogni $\vy$ esattamente quando $A\vx_0=-\vb$, cioè quando $\vx_0$ è un centro. Ecco da dove viene la definizione.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">Quanto vale allora il nuovo termine noto?</div>
+            <div class="step-content">Con $A\vx_0=-\vb$: $\langle A\vx_0,\vx_0\rangle+2\langle\vb,\vx_0\rangle=-\langle\vb,\vx_0\rangle+2\langle\vb,\vx_0\rangle=\langle\vb,\vx_0\rangle=-\langle A\vx_0,\vx_0\rangle$. Quindi
+            $$\tilde c=c+\langle\vb,\vx_0\rangle=c-\langle A\vx_0,\vx_0\rangle,$$
+            le due formule del riquadro sopra. $\blacksquare$</div></div></div>
+        </div>
+      </div>
+    </details>
+    <div class="box tip">
+      <div class="box-title">✓ Il controllo sull'esempio della circonferenza</div>
+      <p class="mb0">$x^2+y^2+2x=0$: $\vb=(1,0)$, centro $\vx_0=(-1,0)$, quindi $\tilde c=0+\langle(1,0),(-1,0)\rangle=-1$. Nelle coordinate del centro l'equazione è $\tilde x^2+\tilde y^2-1=0$: la circonferenza di raggio $1$ ✓.</p>
     </div>
     <div class="box ex">
       <div class="box-title">Tre esempi (Lezione 15)</div>
@@ -594,15 +629,15 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../../assets/js/materie.js?v=20261104"></script>
-<script src="../data/topics.js?v=20261126"></script>
-<script src="../data/quiz.js?v=20261126"></script>
-<script src="../data/mappe.js?v=20261204"></script>
+<script src="../data/topics.js?v=20261207"></script>
+<script src="../data/quiz.js?v=20261207"></script>
+<script src="../data/mappe.js?v=20261207"></script>
 <script src="../data/primalettura.js?v=20261105c"></script>
 <script src="../data/primalettura-altre.js?v=20261111"></script>
-<script src="../data/primalettura-10-12.js?v=20261204a"></script>
+<script src="../data/primalettura-10-12.js?v=20261207"></script>
 <script src="../data/schemi.js?v=20261105c"></script>
 <script src="../data/schemi-altre.js?v=20261111"></script>
-<script src="../data/schemi-10-12.js?v=20261204"></script>
+<script src="../data/schemi-10-12.js?v=20261207"></script>
 <script src="../../assets/js/app.js?v=20261204"></script>
 <script src="../../assets/js/capitolo.js?v=20261117b"></script>
 <script>

@@ -166,14 +166,15 @@
       ]
     },
     11: {
-      frase: r`Una forma quadratica è una matrice simmetrica. Il suo segno si legge dai segni degli autovalori, oppure, senza calcolarli, dai minori di testa.`,
+      frase: r`Una forma quadratica è una matrice simmetrica. Il suo segno si legge dai segni degli autovalori, oppure, senza calcolarli, dai minori di testa; contarli dà la segnatura.`,
       nodi: [
         { id: 'definizione', r: 0, t: 'Forme quadratiche', a: '#definizione', idea: r`$Q(\vx)=\langle A\vx,\vx\rangle$ con $A$ simmetrica.` },
         { id: 'spettrale', r: 0, t: 'Teorema spettrale', a: '10-euclidei.html#spettrale', ext: true, idea: r`Dalla Sezione 10: una matrice simmetrica si diagonalizza con una base ortonormale.` },
         { id: 'segno', r: 1, t: 'Definite e indefinite', a: '#segno', da: ['definizione'], idea: r`Sempre positiva, sempre $\ge0$, o di tutti e due i segni.` },
         { id: 'autovalori', r: 2, t: 'Il segno dagli autovalori', a: '#autovalori', da: ['segno', 'spettrale'], idea: r`Nella base giusta $Q=\sum\lambda_iy_i^2$: decidono i segni dei $\lambda_i$.` },
         { id: 'duepdue', r: 3, t: r`Il caso $2\times2$`, a: '#due-per-due', da: ['autovalori'], idea: r`Basta il segno di $\det A$, e poi quello di $a_{11}$.` },
-        { id: 'sylvester', r: 3, t: 'Criterio di Sylvester', a: '#sylvester', da: ['autovalori'], idea: r`I minori di testa: tutti positivi, o a segni alterni.` }
+        { id: 'sylvester', r: 3, t: 'Criterio di Sylvester', a: '#sylvester', da: ['autovalori'], idea: r`I minori di testa: tutti positivi, o a segni alterni.` },
+        { id: 'segnatura', r: 3, t: 'Segnatura', a: '#segnatura', da: ['autovalori'], idea: r`Quanti autovalori positivi, negativi e nulli: $(n_+,n_-,n_0)$, e la forma diventa $\pm z_1^2\pm z_2^2\dots$` }
       ]
     },
     12: {

@@ -186,7 +186,17 @@
             r`Un $\Delta_k=0$ dice solo «non definita».`
           ],
           domanda: r`Una simmetrica $3\times3$ ha minori di testa $2$, $-1$, $3$. Che cosa dice Sylvester?`,
-          risposta: r`Sono tutti non nulli, ma né $+,+,+$ né $-,+,-$: è indefinita.` }
+          risposta: r`Sono tutti non nulli, ma né $+,+,+$ né $-,+,-$: è indefinita.` },
+        { h2: 'segnatura', titolo: 'Segnatura e forma di Sylvester',
+          frase: r`La segnatura $(n_+,n_-,n_0)$ conta quanti autovalori sono positivi, negativi e nulli; con un cambio di base la forma diventa $z_1^2+\dots+z_{n_+}^2-(\dots)$, con soli $+1$, $-1$ e $0$.`,
+          punti: [
+            r`Nella base ortonormale di autovettori: $\lambda_1y_1^2+\dots+\lambda_ny_n^2$, la forma <strong>metrica</strong>.`,
+            r`Con $z_j=\sqrt{|\lambda_j|}\,y_j$ restano solo i segni: la forma <strong>di Sylvester</strong>.`,
+            r`Gli autovalori si contano con la molteplicità: $n_++n_-+n_0=n$.`,
+            r`Senza autovalori: $\det$ e traccia, oppure la regola di Cartesio.`
+          ],
+          domanda: r`$A$ simmetrica $3\times3$ ha autovalori $4$, $4$, $-1$. Segnatura e forma di Sylvester?`,
+          risposta: r`$(2,1,0)$, e $Q=z_1^2+z_2^2-z_3^2$: il $4$ doppio conta due volte.` }
       ]
     },
     12: {

@@ -148,6 +148,11 @@
 { id: 'RD54', sez: 11, tipo: 'def', q: r`Forma quadratica definita positiva (e le altre)`, link: 'sezioni/11-forme.html#segno', uscita: 'gennaio 2026',
   a: r`$A$ simmetrica e $Q(\vx)=\langle A\vx,\vx\rangle$ sono: definite positive se $Q(\vx)>0$ per ogni $\vx\ne\vzero$; semidefinite positive se $Q(\vx)\ge0$ per ogni $\vx$; indefinite se esistono $\vx',\vx''$ con $Q(\vx')>0$ e $Q(\vx'')\lt0$. Negative: con i segni rovesciati.` },
 
+{ id: 'RD58', sez: 11, tipo: 'def', q: r`Segnatura di una forma quadratica`, link: 'sezioni/11-forme.html#segnatura-def',
+  a: r`La terna $(n_+,n_-,n_0)$: quanti autovalori della matrice simmetrica $A$ sono positivi, negativi e nulli, contati con la loro molteplicità. Quindi $n_++n_-+n_0=n$.` },
+{ id: 'RD59', sez: 11, tipo: 'def', q: r`Forma canonica metrica e forma canonica di Sylvester`, link: 'sezioni/11-forme.html#forma-sylvester',
+  a: r`Metrica: nella base ortonormale di autovettori $Q=\lambda_1y_1^2+\dots+\lambda_ny_n^2$ (il cambio è un'isometria). Sylvester: con $z_j=\sqrt{|\lambda_j|}\,y_j$, in una base non più ortonormale, $Q=z_1^2+\dots+z_{n_+}^2-\bigl(z_{n_++1}^2+\dots+z_{n_++n_-}^2\bigr)$.` },
+
 /* --- Sezione 12 --- */
 { id: 'RD55', sez: 12, tipo: 'def', q: r`Quadrica`, link: 'sezioni/12-quadriche.html#definizione',
   a: r`L'insieme $S=\{\vx\in\R^n:\ \langle\vx,A\vx\rangle+2\langle\vx,\vb\rangle+c=0\}$ con $A$ simmetrica e non nulla: forma quadratica + forma lineare + termine noto. In $\R^2$ si chiama conica.` },
@@ -278,6 +283,9 @@
 { id: 'RP49', sez: 11, tipo: 'perche', q: r`Una simmetrica con la diagonale positiva è definita positiva?`, link: 'sezioni/11-forme.html#segno',
   a: r`No: $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ ha $\det=-3\lt0$, è indefinita; infatti $Q(1,-1)=1-4+1=-2$. Vale solo il contrario: una definita positiva ha $a_{ii}=Q(\mathbf e_i)>0$.` },
 
+{ id: 'RP56', sez: 11, tipo: 'perche', q: r`Perché per una matrice simmetrica la regola di Cartesio dà esattamente il numero degli autovalori positivi?`, link: 'sezioni/11-forme.html#cartesio',
+  a: r`In generale i cambi di segno dei coefficienti sono solo un massimo per le radici positive, e la differenza è pari. Il polinomio caratteristico di una simmetrica ha tutte le radici reali (teorema spettrale), e con radici tutte reali il conto è esatto. Le negative si contano su $P_A(-\lambda)$.` },
+
 /* --- Sezione 12 --- */
 { id: 'RP50', sez: 12, tipo: 'perche', q: r`Perché il centro si trova risolvendo $A\vx_0=-\vb$?`, link: 'sezioni/12-quadriche.html#centro',
   a: r`Con $\vx=\vx_0+\tilde\vx$ la parte lineare diventa $2\langle\tilde\vx,A\vx_0+\vb\rangle$: sparisce esattamente quando $A\vx_0=-\vb$. Senza parte lineare l'equazione non cambia scambiando $\tilde\vx$ con $-\tilde\vx$: $\vx_0$ è un centro di simmetria.` },
@@ -346,6 +354,8 @@
   a: r`$Q(x,y)=xy$: $Q(1,1)=1>0$ e $Q(1,-1)=-1\lt0$. Matrice $\begin{bmatrix}0&1/2\\1/2&0\end{bmatrix}$, $\det=-\tfrac14\lt0$: autovalori $\pm\tfrac12$.` },
 { id: 'RE26', sez: 11, tipo: 'esempio', q: r`Una forma quadratica definita negativa su $\R^3$`, link: 'sezioni/11-forme.html#sylvester',
   a: r`$Q=-x^2-y^2-z^2$, matrice $-I$: $Q(\vx)=-\|\vx\|^2\lt0$ per $\vx\ne\vzero$. Con Sylvester: $\Delta_1=-1$, $\Delta_2=1$, $\Delta_3=-1$, segni alterni.` },
+{ id: 'RE29', sez: 11, tipo: 'esempio', q: r`Una forma quadratica su $\R^3$ con segnatura $(1,1,1)$`, link: 'sezioni/11-forme.html#segnatura-def',
+  a: r`$Q(x,y,z)=x^2-y^2$, con matrice $\operatorname{diag}(1,-1,0)$: gli autovalori sono $1$, $-1$, $0$, uno per segno. È già in forma di Sylvester, ed è indefinita: $Q(1,0,0)=1$, $Q(0,1,0)=-1$.` },
 { id: 'RE27', sez: 12, tipo: 'esempio', q: r`Una conica senza centro e una con infiniti centri`, link: 'sezioni/12-quadriche.html#centro',
   a: r`Senza centro: la parabola $y=x^2$, dove $A\vx_0=-\vb$ chiede $0=\tfrac12$. Infiniti centri: $(x-y)^2=1$, due rette parallele; $A=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$, $\vb=\vzero$, e i centri sono $\ker A$, la retta $y=x$.` },
 { id: 'RE28', sez: 12, tipo: 'esempio', q: r`Una quadrica di rotazione`, link: 'sezioni/12-quadriche.html#rotazione',

@@ -1063,6 +1063,18 @@
   a: 0,
   why: r`Serve $A$ simmetrica (per la simmetria) e definita positiva. La prima ha $\det=1>0$ e $a_{11}=2>0$. La seconda è indefinita ($\det=-3$), la terza non è simmetrica, la quarta è solo semidefinita: $\langle(0,1),(0,1)\rangle_A=0$.` },
 
+{ id: 'GQ146', sez: 11, tag: 'segnatura',
+  q: r`La forma $Q(x,y,z)=x^2+y^2-z^2+4xy$ ha segnatura:`,
+  opts: [ r`$(1,2,0)$`, r`$(2,1,0)$`, r`$(1,1,0)$`, r`$(1,1,1)$` ],
+  a: 0,
+  why: r`$A=\begin{bmatrix}1&2&0\\2&1&0\\0&0&-1\end{bmatrix}$. Il blocco $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ ha $\det=-3$ e traccia $2$, quindi autovalori $3$ e $-1$; il terzo autovalore è $-1$. Uno positivo e due negativi. $(2,1,0)$ legge i segni della diagonale, $(1,1,0)$ dimentica la molteplicità (la somma deve fare $3$), $(1,1,1)$ vorrebbe un autovalore nullo, ma $\det A=3\ne0$.` },
+
+{ id: 'GQ147', sez: 11, tag: 'Cartesio',
+  q: r`Una matrice simmetrica $3\times3$ ha polinomio caratteristico $P_A(\lambda)=-\lambda^3+2\lambda^2+\lambda-2$. La sua segnatura è:`,
+  opts: [ r`$(2,1,0)$`, r`$(1,2,0)$`, r`$(2,0,1)$`, r`non si può dire senza trovare le radici` ],
+  a: 0,
+  why: r`Regola di Cartesio: i segni $-,+,+,-$ hanno due cambi, quindi due radici positive; $P_A(-\lambda)=\lambda^3+2\lambda^2-\lambda-2$ ha segni $+,+,-,-$, un cambio, quindi una negativa; il termine noto $-2\ne0$ esclude lo zero. Il conto è esatto perché le radici di una simmetrica sono tutte reali. Controllo: $P_A(\lambda)=-(\lambda-2)(\lambda-1)(\lambda+1)$.` },
+
 /* ---------- Sezione 12 · Coniche e quadriche (Lezione 15) ---------- */
 
 { id: 'GQ136', sez: 12, tag: 'che conica è',

@@ -76,6 +76,10 @@ aggiungere una materia sono nel `README.md`.
     l'autospazio, $m_a$ e $m_g$, autovalore **regolare**/**irregolare** se $m_g=m_a$ o no,
     $S^{-1}AS=D$ con gli autovettori nelle colonne di $S$, «diagonalizzabile» senza campo = su $\C$.
     La parte 2 della Lezione 10 rimanda a «Lezione 8» e «Lezione 7» con la numerazione del 2024.
+    Forme quadratiche (nota del 4/12, Sezione 11 §5): «forma canonica metrica» nella base ortonormale
+    di autovettori, «forma canonica di Sylvester» con soli $\pm1$ e $0$, segnatura $(n_+,n_-,n_0)$,
+    regola di Cartesio sul polinomio caratteristico. Il 4/12 `15 Quadriche.pdf` è stato ricaricato
+    con le sole evidenziature della lezione: stesso testo, refusi compresi.
   - Se una convenzione del corso differisce dai libri, si scrive quella del corso e si aggiunge
     una nota breve che spiega la differenza.
 - **Refusi negli appunti del prof**: si segnalano in piccolo (`small muted`) nel punto in cui

@@ -323,6 +323,17 @@
       T(220, 166, 'un Δₖ = 0 ⇒ solo «non definita»', 's-p s-ros'));
   }
 
+  function s11segnatura() {
+    return svg(440, 200, 'Dalla forma canonica metrica a quella di Sylvester: si riscalano le coordinate e restano solo i segni',
+      catena(6, [{ t: ['Q(x) = ⟨Ax, x⟩'] }, { t: ['λ₁y₁² + λ₂y₂² + …', 'metrica'], c: 's-blu' }, { t: ['± z₁² ± z₂² …', 'Sylvester'], c: 's-ver' }], 50) +
+      T(160, 72, 'base ortonormale', 's-p s-mut') + T(312, 72, 'zⱼ = √|λⱼ| yⱼ', 's-p s-mut') +
+      T(24, 100, 'esempio: autovalori 3, −2, 0', 's-p s-g', 'start') +
+      T(24, 122, 'metrica:', 's-p s-mut', 'start') + T(110, 122, '3y₁² − 2y₂² + 0·y₃²', 's-p s-blu', 'start') +
+      T(24, 144, 'Sylvester:', 's-p s-mut', 'start') + T(110, 144, 'z₁² − z₂²', 's-p s-ver', 'start') +
+      T(24, 172, 'segnatura (n₊, n₋, n₀) = (1, 1, 1)', 's-p s-g', 'start') +
+      T(24, 192, 'quanti autovalori > 0, &lt; 0, = 0', 's-p s-mut', 'start'));
+  }
+
   /* ---------- Sezione 12 ---------- */
 
   function s12definizione() {
@@ -482,7 +493,7 @@
       csb: s10csb, 'basi-ortogonali': s10basi, fourier: s10fourier, 'gram-schmidt': s10gs, 'matrici-ortogonali': s10ortogonali,
       spettrale: s10spettrale, isometrie: s10isometrie, orientazione: s10orientazione, complemento: s10complemento, vettoriale: s10vettoriale
     },
-    11: { definizione: s11definizione, segno: s11segno, autovalori: s11autovalori, sylvester: s11sylvester },
+    11: { definizione: s11definizione, segno: s11segno, autovalori: s11autovalori, sylvester: s11sylvester, segnatura: s11segnatura },
     12: {
       definizione: s12definizione, classificazione: s12classificazione, centro: s12centro, canonica: s12canonica, coniche: s12coniche,
       'quadriche-r3': s12r3, cilindri: s12cilindri, paraboloidi: s12paraboloidi, riassunto: s12riassunto, simmetria: s12simmetria, rotazione: s12rotazione,
