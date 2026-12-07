@@ -83,7 +83,8 @@ aggiungere una materia sono nel `README.md`.
 - **Stelline.** Per Analisi `*` = dimostrazione richiesta allo scritto e `**` = all'orale: vengono
   dal programma ufficiale (badge «dim. scritto · n° N» / «dim. orale»). Per Geometria non c'è un
   documento equivalente: le stelline sono **redazionali** («risultato centrale» / «da conoscere»)
-  e non vanno mai presentate come richieste del docente.
+  e non vanno mai presentate come richieste del docente. Lo stesso vale per le **fasce** dei teoremi
+  di Geometria (vedi «Ripasso»).
 - Quando un argomento non è ancora negli appunti pubblicati (com'era il metodo dei minori di
   Kronecker, usato dal tutor di Geometria il 7 ottobre e arrivato solo con la Lezione 9), si usa
   la definizione standard e lo si **dichiara** esplicitamente; appena il prof lo tratta, si
@@ -176,8 +177,9 @@ coperti** (ogni passo: `.step-cue` = la domanda, `.step-content` = la risposta, 
   - I distrattori sono errori plausibili, cioè le idee sbagliate tipiche; `why` spiega perché la
     giusta è giusta **e** perché le altre sono sbagliate.
 - **Flashcard** (`analisi/data/definizioni.js`): `{ id: 'D50', sez, topic, t, d }`. Dal 06/11/2026
-  nessuna pagina le mostra: l'Allenamento è stato eliminato con i parziali, e la pagina col suo motore
-  `assets/js/srs.js` si recupera dalla storia di git se servirà per la sessione.
+  nessuna pagina le mostra: l'Allenamento di Analisi è stato eliminato con i parziali (la pagina è
+  nella storia di git, `git show 6d1ff2c^:analisi/primo-parziale.html`). Il suo motore
+  `assets/js/srs.js` è tornato il 07/12/2026 per il ripasso di Geometria.
 - **Teoremi** (`data/teoremi.js`): `{ id, n, sez, mark, q, titolo, enunciato, idea, steps:
   [{cue, body}], note }`; `n` è il numero della dimostrazione nel programma ufficiale, se c'è.
 - **Tutti i conti numerici si verificano** prima di scriverli: aritmetica esatta con
@@ -209,6 +211,29 @@ coperti** (ogni passo: `.step-cue` = la domanda, `.step-content` = la risposta, 
 - Ogni `h2` numerato di una sezione ha il suo passo, nello stesso ordine: se aggiungi un paragrafo agli
   appunti (Lezione nuova), aggiungi anche il passo, lo schema e il nodo della mappa, e controlla sul
   browser che il passo si veda. Le parti da seconda lettura si elencano in `seconda`.
+
+### Ripasso (`geometria/ripasso.html`)
+
+- Lo studente ha letto tutto il programma una volta e vuole consolidarlo per l'esame con **mini ripassi
+  quotidiani** (07/12/2026). Metodo concordato: richiamo attivo prima di girare la scheda, ripetizione
+  dilazionata, tipi mescolati, e i capitoli **in ordine inverso**, a blocchi: 12-11-10, poi 9-8, poi
+  5-6-7, poi 0-4, perché gli ultimi li ha studiati da solo. Le sezioni vecchie restano nel giro dal
+  primo giorno: due nuove su tre vengono dal blocco scelto, una dal resto, dalla Sezione 1 in su.
+- Le schede sono in `geometria/data/ripasso.js` (`AM.RIPASSO_GEO`): `{ id, sez, tipo, q, a, link,
+  uscita }` con `tipo` = `def` (definizione con le parole del prof), `perche` (domanda «perché» o «come
+  si vede»), `esempio` (esempio da costruire **già giustificato**, come vuole la Parte C). `link` è
+  un'ancora che esiste, relativa a `geometria/`; `uscita` è la prova in cui il prof l'ha chiesta. Gli
+  id (`RD…`, `RP…`, `RE…`) non si cambiano e non si riusano. La pagina aggiunge i teoremi di
+  `teoremi.js` e i quiz di `quiz.js`; ogni numero degli esempi si verifica con Node come gli altri.
+- Le **fasce** dei teoremi sono in fondo a `geometria/data/teoremi.js` (`FASCE`, `USCITI`): 1 da
+  dimostrare, 2 enunciato e idea, 3 da usare. Sono redazionali e la pagina Teoremi lo dichiara. Ogni
+  teorema nuovo va messo in una fascia; quando esce una prova nuova si aggiornano `USCITI`, le `uscita`
+  di `ripasso.js` e la `teoria` di `esami.js`.
+- Chiavi di `localStorage`: `srs2:g:<id>` per le schede (`g:t:` teoremi, `g:z:` quiz),
+  `srs2:serie:geo` e `srs2:conte:geo:<data>` per la serie, `geo:ripasso:cfg` per le impostazioni. Dopo
+  un collaudo nel browser si cancellano tutte, sennò lo studente trova schede già viste.
+- Quando arriva una lezione nuova di Geometria, si aggiungono anche le sue definizioni, i «perché» e
+  gli esempi di Parte C.
 
 ### Laboratorio (`geometria/laboratorio.html`)
 

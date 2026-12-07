@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <link rel="stylesheet" href="../assets/css/style.css?v=20261104">
+<link rel="stylesheet" href="../assets/css/ripasso.css?v=20261207">
 </head>
 <body>
 
@@ -22,6 +23,7 @@
     <a class="brand" href="../index.html"><span class="brand-mark">G</span> Geometria</a>
     <nav class="topnav">
       <a href="index.html">Piano</a>
+      <a href="ripasso.html">Ripasso</a>
       <a href="sezioni/0-preliminari.html">0 · Preliminari</a>
       <a href="sezioni/1-sistemi.html">1 · Sistemi</a>
       <a href="sezioni/2-matrici.html">2 · Matrici</a>
@@ -60,13 +62,21 @@
     </div>
 
     <div class="box warnb">
-      <div class="box-title">⚠ Le stelline qui sono redazionali</div>
-      <p class="mb0">A differenza di Analisi — dove il programma ufficiale marca con $(*)$ e $(**)$ le dimostrazioni richieste allo scritto e all'orale — per questo corso <strong>non ho un documento equivalente</strong>. Le etichette <span class="badge star">risultato centrale</span> e <span class="badge star2">da conoscere</span> indicano il peso del risultato secondo questi appunti, <em>non</em> una richiesta della docenza. Se recuperi un programma con le dimostrazioni richieste, le riallineo.</p>
+      <div class="box-title">⚠ Le tre fasce sono nostre, non del prof</div>
+      <p>All'esame la Parte C chiede ogni volta <strong>un enunciato con dimostrazione</strong>, ma per questo corso non c'è un elenco ufficiale delle dimostrazioni richieste, come invece c'è per Analisi. Finora sono uscite Grassmann (gennaio 2025), l'invertibilità del prodotto (febbraio 2025), il determinante di matrici simili (settembre 2025) e le coordinate in una base ortogonale (gennaio 2026): tutte brevi e centrali. Da qui le fasce:</p>
+      <ul class="mb0">
+        <li><span class="badge fascia1">da dimostrare</span> 20 dimostrazioni brevi e centrali, comprese le quattro già uscite: si ricostruiscono da un foglio bianco.</li>
+        <li><span class="badge fascia2">enunciato e idea</span> l'enunciato esatto e l'idea della dimostrazione in una riga.</li>
+        <li><span class="badge fascia3">da usare</span> basta saperli applicare negli esercizi.</li>
+      </ul>
     </div>
+    <p class="small muted">Le dimostrazioni di fascia 1 tornano anche nel <a href="ripasso.html">ripasso quotidiano</a>. Le etichette «risultato centrale» e «da conoscere» delle sezioni sono un'altra cosa, anche loro redazionali: dicono il peso del risultato nel capitolo.</p>
 
     <div class="chips" id="filters">
       <button class="chip on" data-f="all">Tutti</button>
-      <button class="chip" data-f="star">Risultati centrali</button>
+      <button class="chip" data-f="f1">Da dimostrare</button>
+      <button class="chip" data-f="f2">Enunciato e idea</button>
+      <button class="chip" data-f="f3">Da usare</button>
       <button class="chip" data-f="g1">Sezione 1 · Sistemi</button>
       <button class="chip" data-f="g2">Sezione 2 · Matrici</button>
       <button class="chip" data-f="g3">Sezione 3 · Spazi vettoriali</button>
@@ -96,7 +106,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../assets/js/materie.js?v=20261104"></script>
 <script src="data/topics.js?v=20261126"></script>
-<script src="data/teoremi.js?v=20261126"></script>
+<script src="data/teoremi.js?v=20261207"></script>
 <script src="../assets/js/plot.js?v=20261104"></script>
 <script src="../assets/js/app.js?v=20261204"></script>
 <script>
@@ -107,13 +117,13 @@ document.addEventListener('am:ready', function () {
 
   function match(t) {
     if (filtro === 'all') return true;
-    if (filtro === 'star') return t.mark === '*';
+    if (filtro.charAt(0) === 'f') return t.fascia === +filtro.slice(1);
     return t.sez === +filtro.slice(1);
   }
+  var FASCIA = { 1: 'da dimostrare', 2: 'enunciato e idea', 3: 'da usare' };
   function badge(t) {
-    return t.mark === '*'
-      ? '<span class="badge star">★ risultato centrale</span>'
-      : '<span class="badge star2">★★ da conoscere</span>';
+    return '<span class="badge fascia' + t.fascia + '">' + FASCIA[t.fascia] + '</span>' +
+      (t.uscito ? ' <span class="badge uscito">uscito a ' + t.uscito + '</span>' : '');
   }
   function card(t) {
     var steps = t.steps.map(function (s) {
@@ -141,9 +151,7 @@ document.addEventListener('am:ready', function () {
       var g = sel.filter(function (t) { return t.sez === s; });
       if (!g.length) return '';
       return '<h4>' + SEZNOMI[s] + '</h4>' + g.map(function (t) {
-        var st = t.mark === '*'
-          ? '<span style="color:var(--danger)">★</span> '
-          : '<span style="color:var(--accent)">★★</span> ';
+        var st = '<span class="pallino fascia' + t.fascia + '" title="' + FASCIA[t.fascia] + '"></span>';
         return '<a href="#' + t.id + '">' + st + t.titolo + '</a>';
       }).join('');
     }).join('');

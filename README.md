@@ -37,8 +37,10 @@ assets/
   js/meg.js                eliminazione di Gauss su frazioni esatte
   js/laboratorio.js        i quattro livelli del Laboratorio delle basi
   js/capitolo.js           mappa del capitolo e prima lettura di Geometria
+  js/srs.js                ripetizione dilazionata del ripasso quotidiano
   css/laboratorio.css      stile del laboratorio
   css/capitolo.css         stile di mappa e prima lettura
+  css/ripasso.css          ripasso quotidiano e fasce dei teoremi
 analisi/
   index.html               prima parte (Sezioni 1–3)
   seconda.html             seconda parte (Sezioni 4–6)
@@ -48,12 +50,12 @@ analisi/
   data/                    topics (1–3) · topics2 (4–6) · teoremi · quesiti · esercizi · quiz · voce
   materiale/               PDF del corso
 geometria/
-  index.html teoremi.html esercizi.html laboratorio.html
+  index.html ripasso.html teoremi.html esercizi.html laboratorio.html
   sezioni/0-preliminari.html 1-sistemi.html 2-matrici.html 3-spazi.html
            4-complessi.html 5-lineari.html 6-posizione.html
            7-grassmann.html 8-determinanti.html 9-diagonalizzazione.html
            10-euclidei.html 11-forme.html 12-quadriche.html
-  data/                    topics · teoremi · esercizi · quiz · laboratorio · esami · metodo
+  data/                    topics · teoremi · esercizi · quiz · laboratorio · esami · metodo · ripasso
                            mappe · primalettura · primalettura-altre · primalettura-10-12
                            schemi · schemi-altre · schemi-10-12
   materiale/               PDF del corso

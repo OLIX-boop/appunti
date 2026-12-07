@@ -739,6 +739,27 @@ $$\operatorname{span}\{\vv_1,\dots,\vv_n\}=\Big\{\sum_{j=1}^{n}\alpha_j\vv_j\ :\
   }
   ];
 
+  /* Le tre fasce per l'esame (scelta nostra, non del prof, decisa il 07/12/2026).
+     La Parte C chiede ogni volta un enunciato con dimostrazione, ma non c'è un elenco
+     ufficiale: in fascia 1 vanno le dimostrazioni brevi e centrali, comprese le quattro
+     già uscite; in fascia 2 l'enunciato esatto e l'idea; in fascia 3 basta saperli usare. */
+  const FASCE = {
+    1: ['G-trasp', 'G-struttura', 'G-inv1', 'G-prod', 'G-span', 'G-kerim', 'G-iniettiva', 'G-dip', 'G-nullita',
+        'G-intersez', 'G-grassmann', 'G-simili', 'G-autospazio', 'G-lemma-autospazi', 'G-invarianza',
+        'G-csb', 'G-ortogonale-indip', 'G-fourier', 'G-spettrale', 'G-segno-autovalori'],
+    2: ['G-zero', 'G-rc', 'G-omog', 'G-inv2', 'G-cramer', 'G-comp', 'G-controimm', 'G-LAinv', 'G-rappr',
+        'G-passaggio', 'G-trasf', 'G-sommaSub', 'G-diretta', 'G-detRango', 'G-diag', 'G-det-tr',
+        'G-carnot', 'G-triangolare', 'G-complemento'],
+    3: ['G-op', 'G-meg', 'G-rango', 'G-noncomm', 'G-somma', 'G-assiomi', 'G-tfa', 'G-basiKn', 'G-dipL',
+        'G-rette3d', 'G-inclusione', 'G-normale', 'G-laplaceInv', 'G-regolaCramer', 'G-area']
+  };
+  // dimostrazioni già chieste nella Parte C (da data/esami.js)
+  const USCITI = { 'G-grassmann': 'gennaio 2025', 'G-prod': 'febbraio 2025', 'G-simili': 'settembre 2025', 'G-fourier': 'gennaio 2026' };
+  TEOREMI.forEach(function (t) {
+    t.fascia = +Object.keys(FASCE).find(function (f) { return FASCE[f].indexOf(t.id) >= 0; });
+    if (USCITI[t.id]) t.uscito = USCITI[t.id];
+  });
+
   const AM = (window.AM = window.AM || {});
   AM.TEOREMI_GEO = TEOREMI;
 })();
