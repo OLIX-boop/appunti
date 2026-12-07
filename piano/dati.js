@@ -92,7 +92,7 @@
       '2026-12-10': {
         tipo: 'pieno', titolo: 'Sezione 11 e prime dimostrazioni di Analisi', orario: 'circa 5 ore', ripasso: true,
         compiti: [
-          { id: '1210-g11', m: 'geo', t: 'Sezione 11, forme quadratiche: prima lettura dei paragrafi 1–4', min: 50, link: 'geometria/sezioni/11-forme.html' },
+          { id: '1210-g11', m: 'geo', t: 'Sezione 11, forme quadratiche: prima lettura dei paragrafi 1–5 (il 5, segnatura e forma di Sylvester, è nuovo)', min: 60, link: 'geometria/sezioni/11-forme.html' },
           { id: '1210-g11e', m: 'geo', t: 'Esercizi G11.1–G11.5', min: 60, link: 'geometria/esercizi.html#G11.1' },
           { id: '1210-gsegno', m: 'geo', t: 'Teorema del segno dagli autovalori (fascia 1): a passi coperti, poi a foglio bianco', min: 20, link: 'geometria/teoremi.html#G-segno-autovalori' },
           { id: '1210-t1516', m: 'an', t: 'Dimostrazioni n° 15 e 16 (zeri, valori intermedi) a passi coperti, poi la 15 a foglio bianco', min: 60, link: 'analisi/teoremi.html#T15' },
