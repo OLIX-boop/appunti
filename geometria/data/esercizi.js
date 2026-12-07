@@ -1600,7 +1600,8 @@ Base di autovettori: $\{1,\ 1+x,\ (1+x)^{2}\}$.<br><br>
            r`(c) Prima di risolvere sistemi, guarda se $H$ sta già dentro $K$.` ],
   sol: r`<strong>(a)</strong> $L(\mathbf e_1)=1+t^{2}$, $L(\mathbf e_2)=t$, $L(\mathbf e_3)=1+t^{2}$. Quindi $\operatorname{im}L=\operatorname{span}\{1+t^{2},\,t\}$, e i due polinomi sono indipendenti: base $\{1+t^{2},t\}$, dimensione $2$. Per rango + nullità $\dim\ker L=3-2=1$ (infatti $\ker L$: $a+c=0$, $b=0$, cioè $\operatorname{span}\{(1,0,-1)\}$).<br><br>
 <strong>(b)</strong> $L=F$ vuol dire $a+c=b$, $b=a+c$, $a+c=c$, cioè $a=0$ e $b=c$. Quindi $H=\operatorname{span}\{(0,1,1)\}$.<br><br>
-<strong>(c)</strong> $(0,1,1)=\frac12(2,2,3)-\frac12(2,0,1)$, quindi $H\subseteq K$ e $H\cap K=H=\operatorname{span}\{(0,1,1)\}$.<br><br>
+<strong>(c)</strong> $(0,1,1)=\frac12(2,2,3)-\frac12(2,0,1)$, quindi $H\subseteq K$ e $H\cap K=H=\operatorname{span}\{(0,1,1)\}$.<br>
+Alla lavagna del 27 ottobre il tutor risolve (c) con le equazioni cartesiane. $H$ è $x=0$, $y=z$. Un vettore sta in $K$ se e solo se $\det\begin{bmatrix}2&2&x\\2&0&y\\3&1&z\end{bmatrix}=2x+4y-4z=0$. Il sistema delle tre equazioni dà di nuovo $\operatorname{span}\{(0,1,1)\}$, perché con $x=0$ e $y=z$ la terza è già soddisfatta. Funziona sempre, ma qui accorgersi che $H\subseteq K$ fa prima.<br><br>
 <strong>Controllo:</strong> $L(0,1,1)=1+t+t^{2}=F(0,1,1)$ ✓. Il punto (d) di questa prova è l'esercizio G6.14. $\blacksquare$` },
 
 { id: 'G5.32', sez: 5, tema: 'Tema d\'esame', d: 2,
@@ -1651,6 +1652,7 @@ $$\mathcal B:\ x-y+z=-1,\quad w=1.$$
   sol: r`<strong>È una retta.</strong> $L(a,b,c)=1+t^{2}$ vuol dire $a+c=1$, $b=0$ (la terza equazione ripete la prima): due equazioni indipendenti in $\R^{3}$, quindi $3-2=1$ parametro. Con $a=s$: $\ell_1:\ (s,0,1-s)=(0,0,1)+s(1,0,-1)$.<br><br>
 <strong>Posizione.</strong> Le direzioni $(1,0,-1)$ e $(1,0,0)$ non sono parallele. Punto comune: $(s,0,1-s)=(t,0,2)$ dà $s=t$ e $1-s=2$, cioè $s=t=-1$. Le rette sono <strong>incidenti</strong> in $(-1,0,2)$.<br><br>
 <strong>Controllo:</strong> $L(-1,0,2)=1+0\,t+1\,t^{2}$ ✓ e $(-1,0,2)=(0,0,2)-1\cdot(1,0,0)$ ✓.<br>
+Alla lavagna del 27 ottobre il tutor parametrizza $\ell_1$ con $z=t$, cioè $(1-t,0,t)$, e trova lo stesso punto per $t=2$; che le rette non siano parallele lo legge dal rango della matrice delle direzioni, $r\begin{bmatrix}-1&0&1\\1&0&0\end{bmatrix}=2$.<br>
 <strong>Attenzione:</strong> «non parallele» non vuol dire «sghembe»: il punto comune va cercato. $\blacksquare$` },
 
 { id: 'G7.13', sez: 7, tema: 'Tema d\'esame', d: 2,
@@ -1740,8 +1742,7 @@ $$A_f=\begin{bmatrix}1&-1\\1&0\\1&2\end{bmatrix}.$$
 Il minore delle prime due righe vale $\begin{vmatrix}1&-1\\1&0\end{vmatrix}=1\ne0$, quindi $r(A_f)=2=\dim\operatorname{Im}f$. Per rango più nullità
 $$2=\dim\operatorname{Im}f+\dim\ker f=2+\dim\ker f\quad\Longrightarrow\quad\ker f=\{\vzero\},$$
 e $f$ è <strong>iniettiva</strong>.<br><br>
-<strong>Controllo:</strong> $f(x,y)=(x-y,\ x,\ x+2y)=\vzero$ dà $x=0$ dalla seconda coordinata, e poi $y=0$ ✓.<br>
-Sulla lavagna la stessa domanda è svolta con $f(\mathbf e_1)=\mathbf e_1+3\mathbf e_2+\mathbf e_3$: il minore diventa $\begin{vmatrix}1&-1\\3&0\end{vmatrix}=3$ e la conclusione non cambia. $\blacksquare$` },
+<strong>Controllo:</strong> $f(x,y)=(x-y,\ x,\ x+2y)=\vzero$ dà $x=0$ dalla seconda coordinata, e poi $y=0$ ✓. $\blacksquare$` },
 
 { id: 'G5.35', sez: 5, tema: 'Nucleo e immagine', d: 1,
   t: r`(Esercitazione del 21 ottobre, tema del 2021.) Per quali $t\in\R$ l'applicazione lineare $f:\R^{2}\to\R^{2}$, $f(x,y)=\bigl(x+ty,\ (t-1)x+2y\bigr)$, è iniettiva?`,
@@ -1765,8 +1766,7 @@ $$f(aA+bB)=2(aA+bB)=a(2A)+b(2B)=af(A)+bf(B).$$
 <strong>$g$ non è lineare.</strong> Già la somma non si conserva:
 $$g(A+B)=A+B+2I_n,\qquad g(A)+g(B)=A+B+4I_n,$$
 e $2I_n\ne4I_n$. Non si conserva nemmeno il prodotto per scalari: $g(aA)=aA+2I_n$, mentre $ag(A)=aA+2aI_n$, diversi per $a\ne1$.<br><br>
-<strong>Controllo</strong> con la scorciatoia: un'applicazione lineare manda la matrice nulla nella matrice nulla, perché $f(O)=f(0\cdot O)=0\cdot f(O)=O$. Qui $f(O)=O$, mentre $g(O)=2I_n\ne O$ ✓.<br>
-Sulla lavagna lo stesso esempio è $A\mapsto A+I_n$, con la stessa conclusione. $\blacksquare$` },
+<strong>Controllo</strong> con la scorciatoia: un'applicazione lineare manda la matrice nulla nella matrice nulla, perché $f(O)=f(0\cdot O)=0\cdot f(O)=O$. Qui $f(O)=O$, mentre $g(O)=2I_n\ne O$ ✓. $\blacksquare$` },
 
 { id: 'G5.37', sez: 5, tema: 'Nucleo e immagine', d: 2,
   t: r`(Esercitazione del 27 ottobre.) Sia $f:\M_{\R}(2,2)\to\R[x]_{\le3}$ definita da
@@ -1953,15 +1953,6 @@ $$\begin{vmatrix}1&1&-4\\3&1&4\\-1&2&1\end{vmatrix}=1\cdot(1-8)-1\cdot(3+4)-4\cd
 i tre vettori sono indipendenti, quindi le rette non sono complanari ✓.<br>
 <span class="small muted">Nell'esercitazione la prima equazione diventa $5\tau=2$: è $7\tau=2$, cioè $\tau=\frac27$. La conclusione non cambia, perché la terza dà comunque $\tau=\frac87$.</span> $\blacksquare$` },
 
-{ id: 'G6.19', sez: 6, tema: 'Rette nello spazio', d: 1,
-  t: r`(Lavagna del 27 ottobre.) Stabilire la posizione reciproca delle rette $r_1:\ x=t,\ y=0,\ z=1-t$ e $r_2:\ x=1-t,\ y=0,\ z=t$.`,
-  hints: [ r`Confronta le direzioni: $(1,0,-1)$ e $(-1,0,1)$.`,
-           r`Se sono parallele, basta controllare se un punto di $r_1$ sta su $r_2$.` ],
-  sol: r`Le direzioni $(1,0,-1)$ e $(-1,0,1)$ sono proporzionali: le rette sono parallele o coincidenti. Il punto $(0,0,1)$ di $r_1$ ($t=0$) sta su $r_2$ ($t=1$), quindi le rette <strong>coincidono</strong>.<br>
-Lo si vede anche dalle equazioni cartesiane: entrambe sono $y=0$, $x+z=1$.<br>
-<strong>Controllo</strong> con il punto della lavagna: $P(-1,0,2)$ sta su $r_1$ per $t=-1$ e su $r_2$ per $t=2$ ✓.<br>
-<strong>Morale:</strong> due parametrizzazioni diverse possono descrivere la stessa retta. Prima di cercare punti comuni conviene confrontare le direzioni. $\blacksquare$` },
-
 { id: 'G7.15', sez: 7, tema: 'Grassmann', d: 2,
   t: r`(Esercitazione del 21 ottobre.) In $\R^{4}$, con coordinate $(x,y,z,w)$, siano
 $$U:\ \begin{cases}x+y+3w=0\\x+2y+z+2w=0\\y+z-w=0\end{cases}\qquad V=\operatorname{span}\{(-3,0,1,1),(1,0,0,0),(0,1,0,0)\}.$$
@@ -1995,19 +1986,23 @@ $$\operatorname{Im}f=\operatorname{span}\{\vv_1,\vv_2\},\qquad\vv_1=(1,1,-2),\ \
 $W+\operatorname{Im}f$ è generato da $\vv_1,\vv_2,\mathbf e_1,\mathbf e_2$. Nella matrice $H=[\vv_1|\vv_2|\mathbf e_1|\mathbf e_2]$ il minore delle colonne $2,3,4$ vale
 $$\begin{vmatrix}0&1&0\\0&0&1\\3&0&0\end{vmatrix}=3\ne0,$$
 quindi $\dim(W+\operatorname{Im}f)=3$: $W+\operatorname{Im}f=\R^{3}$, con base $\{(0,0,3),\mathbf e_1,\mathbf e_2\}$.<br><br>
-<strong>Controllo con Grassmann:</strong> $\dim(W\cap\operatorname{Im}f)=2+2-3=1$, e infatti $\vv_1+\frac23\vv_2=(1,1,0)$ sta in entrambi ✓.<br>
-Sulla lavagna lo stesso esercizio è svolto con $A=\begin{bmatrix}1&1\\-1&0\\-2&3\end{bmatrix}$ e $W:\ y+z=0$: anche lì $W+\operatorname{Im}f=\R^{3}$, con base $\{(1,0,0),(0,1,-1),(1,-1,-2)\}$ (determinante $-3$). $\blacksquare$` },
+<strong>Controllo con Grassmann:</strong> $\dim(W\cap\operatorname{Im}f)=2+2-3=1$, e infatti $\vv_1+\frac23\vv_2=(1,1,0)$ sta in entrambi ✓. $\blacksquare$` },
 
-{ id: 'G7.17', sez: 7, tema: 'Grassmann', d: 1,
-  t: r`(Lavagna del 27 ottobre.) In $\R^{4}$ siano $V=\operatorname{span}\{(1,0,1,0),(0,1,0,1)\}$ e $W=\operatorname{span}\{(1,1,0,0),(0,0,1,1)\}$. Trovare $\dim(V+W)$ e $\dim(V\cap W)$.`,
-  hints: [ r`$\dim(V+W)$ è il rango della matrice che ha per righe i quattro generatori.`,
-           r`MEG: $R_3-R_1$, poi $R_3-R_2$, poi $R_4+R_3$.`,
-           r`Grassmann: $\dim(V\cap W)=\dim V+\dim W-\dim(V+W)$.` ],
-  sol: r`Con i generatori nelle righe ($R_3-R_1$ e $R_3-R_2$, poi $R_4+R_3$):
-$$\begin{bmatrix}1&0&1&0\\0&1&0&1\\1&1&0&0\\0&0&1&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&1&0\\0&1&0&1\\0&0&-1&-1\\0&0&1&1\end{bmatrix}\longrightarrow\begin{bmatrix}1&0&1&0\\0&1&0&1\\0&0&-1&-1\\0&0&0&0\end{bmatrix}$$
-Il rango è $3$: $\dim(V+W)=3$. I due generatori di $V$ sono indipendenti, e così quelli di $W$: $\dim V=\dim W=2$, e per Grassmann
-$$\dim(V\cap W)=2+2-3=1.$$
-<strong>Controllo:</strong> il vettore comune si vede: $(1,0,1,0)+(0,1,0,1)=(1,1,1,1)=(1,1,0,0)+(0,0,1,1)$, quindi $V\cap W=\operatorname{span}\{(1,1,1,1)\}$ ✓. $\blacksquare$` },
+{ id: 'G7.17', sez: 7, tema: 'Grassmann', d: 2,
+  t: r`(Lavagna del 27 ottobre.) In $\R^{4}$ siano $V=\operatorname{span}\{(1,1,0,1),(2,0,0,1)\}$ e $W=\operatorname{span}\{(1,1,0,0),(0,0,0,1)\}$. (i) Trovare dimensione e base di $V+W$. (ii) Trovare dimensione e base di $V\cap W$. (iii) La somma $V+W$ è diretta?`,
+  hints: [ r`I due generatori di $V$ non sono proporzionali, e nemmeno quelli di $W$: $\dim V=\dim W=2$.`,
+           r`$V+W$ è generato dai quattro vettori insieme. Guarda la terza coordinata: il rango può arrivare a $4$?`,
+           r`Grassmann dà $\dim(V\cap W)$. Per una base scrivi le equazioni cartesiane di $V$ e di $W$ e mettile insieme.` ],
+  sol: r`<strong>(i)</strong> $V+W$ è generato dai quattro vettori. Nelle colonne:
+$$\begin{bmatrix}1&2&1&0\\1&0&1&0\\0&0&0&0\\1&1&0&1\end{bmatrix}$$
+La terza riga è nulla, quindi il rango è al più $3$, e il minore delle righe $1,2,4$ e colonne $2,3,4$ vale $\begin{vmatrix}2&1&0\\0&1&0\\1&0&1\end{vmatrix}=2\ne0$. Quindi $\dim(V+W)=3$, con base $\{(2,0,0,1),(1,1,0,0),(0,0,0,1)\}$: è l'iperpiano $x_3=0$.<br><br>
+<strong>(ii)</strong> Per Grassmann $\dim(V\cap W)=\dim V+\dim W-\dim(V+W)=2+2-3=1$. Per una base il tutor scrive le equazioni cartesiane. Per $V$ riduce $[\,\vv_1|\vv_2|\vx\,]$ con $R_2-R_1$ e $R_4-R_1$, poi $R_2\leftrightarrow R_4$ e $R_4-2R_2$:
+$$\left[\begin{array}{cc|c}1&2&x_1\\1&0&x_2\\0&0&x_3\\1&1&x_4\end{array}\right]\longrightarrow\left[\begin{array}{cc|c}1&2&x_1\\0&-1&x_4-x_1\\0&0&x_3\\0&0&x_1+x_2-2x_4\end{array}\right]$$
+$\vx\in V$ se e solo se il sistema è compatibile: $V:\ x_3=0,\ x_1+x_2-2x_4=0$. Allo stesso modo ($R_2-R_1$) $W:\ x_3=0,\ x_2-x_1=0$. Insieme danno $x_1=x_2=x_4$ e $x_3=0$:
+$$V\cap W=\operatorname{span}\{(1,1,0,1)\}.$$
+<strong>(iii)</strong> No: $V\cap W\ne\{\vzero\}$.<br><br>
+<strong>Controllo:</strong> $(1,1,0,1)$ è il primo generatore di $V$ ed è $(1,1,0,0)+(0,0,0,1)\in W$ ✓. Il secondo generatore di $V$ soddisfa le equazioni di $V$: $2+0-2\cdot1=0$ ✓.<br>
+<strong>Morale:</strong> prima dei conti conviene guardare i generatori: qui il primo di $V$ è la somma dei due di $W$, e l'intersezione si vede subito. $\blacksquare$` },
 
 { id: 'G8.15', sez: 8, tema: 'Inversa', d: 2,
   t: r`(Esercitazione del 21 ottobre.) Stabilire se l'endomorfismo di $\R^{3}$ definito da $f(x,y,z)=(2x+2y,\ x-y,\ x-y-z)$ è un automorfismo e, in caso affermativo, trovare la matrice di $f^{-1}$.`,

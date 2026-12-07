@@ -39,7 +39,10 @@ aggiungere una materia sono nel `README.md`.
   lette dalle immagini. Gemini può anche andare in loop su una pagina (Esercitazione 7, p. 2: 196 KB di
   spazi): se un `.md` è enorme, quella pagina si legge dall'immagine. Sulle pagine quasi vuote Gemini può inventare testo leggendo l'inchiostro
   dell'altra facciata: un esercizio senza enunciato si controlla sull'immagine (è successo con
-  l'esercitazione del 14 ottobre, p. 14). Se lo script non è utilizzabile (manca la
+  l'esercitazione del 14 ottobre, p. 14). Le **lavagne** (`lavagna_*.pdf`: una pagina sola con
+  un'immagine alta 5000 px, inchiostro sbiadito) Gemini le inventa in parte: il 07/12/2026 ne erano
+  usciti due esercizi e tre «varianti» che sulla lavagna non c'erano. Le lavagne si leggono a ritagli
+  con PyMuPDF (`get_pixmap(dpi=200…430, clip=…)`), mai dalla trascrizione. Se lo script non è utilizzabile (manca la
   chiave, quota finita su tutti i modelli) si torna alle immagini in griglie 2×2 a risoluzione
   moderata.
 - Il sito usa **le convenzioni e la notazione del prof**, non quelle dei libri. Casi già
