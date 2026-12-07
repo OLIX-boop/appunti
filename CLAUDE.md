@@ -263,9 +263,30 @@ coperti** (ogni passo: `.step-cue` = la domanda, `.step-content` = la risposta, 
 - Quando arriva a lezione un tipo «in arrivo» (prodotto scalare, coniche, forme quadratiche), si
   aggiungono la sua scheda, i punti dell'allenatore e la voce in `tipi` di `metodo.js`.
 
-### Verifiche in PDF (fuori dal sito)
+### Piano di studio (`piano.html`)
 
-- Vanno sul Desktop, **non** nel repository e non sul sito.
+- Dal 07/12/2026 il piano verso gli esami di gennaio sta in `piano.html` (radice del sito, nella
+  topnav dell'hub): si apre sul giorno di oggi, con i compiti da spuntare, la settimana, i conti
+  alla rovescia e i criteri del 23/12. Dati in `piano/dati.js` (`window.PIANO`), logica in
+  `assets/js/piano.js`, stile in `assets/css/piano.css`; spunte in `AM.store` con chiave
+  `piano:<id>` e `piano:crit:<id>` (in `localStorage` diventano `am1:piano:…`, da cancellare dopo
+  ogni collaudo).
+- Gli id dei compiti (`1208-g0`, `1210-lim`…) **non si cambiano e non si riusano**: sono le spunte
+  dello studente. Le settimane si dettagliano una alla volta, al controllo della settimana prima;
+  un giorno senza `compiti` mostra il riassunto della sua settimana.
+- La pagina è pubblica: niente dati personali (lavoro, voti, matricola).
+- Gli esercizi del manuale (Zanichelli) si citano solo per numero, mai trascritti.
+
+### Verifiche in PDF
+
+- Dal 07/12/2026 lo studente vuole i PDF scaricabili dal sito: sorgenti HTML in `piano/sorgenti/`
+  (stile comune `stile.css`), PDF in `piano/pdf/`, stampati con
+  `python strumenti/pdf.py <html> <pdf>` (Chrome headless, cornice e controlli con PyMuPDF). Il
+  piano li linka dal compito del giorno.
+- Formato del piano: ogni esercizio è seguito da uno **spazio bianco** (`.spazio`) e poi dalla sua
+  soluzione (`.sol`), così si risolve senza sbirciare e non si sfoglia per trovare la correzione.
+- Le verifiche più lunghe fatte prima (struttura qui sotto) stavano sul Desktop; quelle nuove
+  vanno nel repository come sopra.
 - Struttura: copertina breve (due righe di istruzioni e l'indice); Parte A vero/falso con
   motivazione, con le sue soluzioni subito dopo; Parte B a blocchi, ognuno con un **Promemoria**
   della teoria minima, gli esercizi spezzati in passi a), b), c), i riquadri «Fermati e rifletti» e
@@ -334,4 +355,4 @@ Procedura:
 - Non rinumerare gli id degli argomenti senza migrare i progressi in `localStorage`.
 - Non togliere i PDF dei docenti da `materiale/`: la decisione di includerli è dello studente ed è
   chiusa.
-- Non mettere le verifiche in PDF nel repository.
+- Non mettere dati personali dello studente nel piano o nei PDF del sito.

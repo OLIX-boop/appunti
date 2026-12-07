@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piano di studio — Appunti PoliMi</title>
+<meta name="description" content="Piano di studio giorno per giorno fino agli esami di gennaio: Analisi 1, Geometria e Algebra Lineare, Fondamenti di Informatica.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/appunti-32.png">
+<link rel="apple-touch-icon" href="assets/icons/appunti-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fa8">
+<meta name="apple-mobile-web-app-title" content="Piano">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261123a">
+<link rel="stylesheet" href="assets/css/piano.css?v=20261207">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">P</span> Appunti · PoliMi</a>
+    <nav class="topnav">
+      <a href="index.html">Materie</a>
+      <a href="piano.html">Piano</a>
+      <a href="analisi/seconda.html">Analisi 1</a>
+      <a href="geometria/index.html">Geometria</a>
+      <a href="informatica/index.html">Informatica</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema chiaro/scuro" title="Tema chiaro/scuro">◐</button>
+  </div>
+</header>
+
+<div class="layout no-sidebar">
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Dall'8 dicembre agli esami di gennaio</div>
+      <h1>Piano di studio</h1>
+      <p class="lead">Entro il 23 dicembre si studia tutto; dopo le vacanze solo temi vecchi, simulazioni e punti deboli.</p>
+    </div>
+
+    <h2 id="giorno" class="sr-only">Il giorno</h2>
+    <div class="giorno" id="giornoBox"></div>
+
+    <h3 id="settimanaTitolo" style="margin-top:22px">Settimana</h3>
+    <div class="settimana-giorni" id="settimanaBox"></div>
+
+    <h2 id="esami">Gli esami</h2>
+    <div class="esami" id="esamiBox"></div>
+
+    <h2 id="regole">Le regole del piano</h2>
+    <div class="box tip">
+      <div class="box-title">Compiti, cuscinetti, giorni storti</div>
+      <ul class="mb0">
+        <li>Ogni giorno ha i compiti <b>da fare</b> e quelli <b>se resta tempo</b>: i secondi si saltano senza sensi di colpa.</li>
+        <li>Un compito saltato non passa al giorno dopo, ma al <b>cuscinetto</b> successivo (ven 18/12, mer 23/12, mer 6/01, ven 22/01).</li>
+        <li><b>Giorno storto:</b> fai solo i 15 minuti di ripasso e il primo compito della materia con l'esame più vicino.</li>
+        <li>Al <b>controllo</b> di ogni settimana mi scrivi in chat com'è andata, e la settimana dopo si sistema qui.</li>
+        <li>La vigilia di ogni esame è leggera: un ripasso breve e poi riposo.</li>
+      </ul>
+    </div>
+
+    <h2 id="calendario">Tutto il calendario</h2>
+    <details class="reveal">
+      <summary>Le settimane fino al 29 gennaio</summary>
+      <div id="calendarioBox"></div>
+    </details>
+
+    <h2 id="criteri">Messo molto bene entro il 23 dicembre</h2>
+    <p class="muted">Il traguardo della prima fase, materia per materia. Spunta quando è vero.</p>
+    <div class="criteri" id="criteriBox"></div>
+
+    <div class="box warnb" style="margin-top:26px">
+      <div class="box-title">Come usarla</div>
+      <p class="mb0">Sul telefono aggiungi questa pagina alla schermata Home: si apre sempre sul giorno di oggi. Le spunte
+      restano nel browser del dispositivo su cui le metti, quindi usa sempre lo stesso.</p>
+    </div>
+  </main>
+</div>
+
+<footer>
+  Piano di studio · Appunti interattivi, Ingegneria Informatica, Politecnico di Milano<br>
+  Appunti non ufficiali.
+</footer>
+
+<script src="assets/js/app.js?v=20261204"></script>
+<script src="piano/dati.js?v=20261207"></script>
+<script src="assets/js/piano.js?v=20261207"></script>
+</body>
+</html>

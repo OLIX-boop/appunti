@@ -1,0 +1,37 @@
+/* Stile dei PDF di esercizi del piano (stampati con strumenti/pdf.py).
+   Font di sistema e formule MathJax in SVG: i font web nei PDF si vedono male in molti lettori. */
+@page { size: A4; margin: 22mm 21mm 22mm 21mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.6pt; line-height: 1.45; color: #1d2430; margin: 0; }
+h1, h2, h3 { font-family: Cambria, Georgia, serif; color: #173f6e; line-height: 1.2; }
+h1 { font-size: 21pt; margin: 0 0 4pt; }
+h2 { font-size: 14.5pt; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 1.2pt solid #c9d6e6; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+.sotto { color: #5a6577; font-size: 10pt; margin-bottom: 10pt; }
+.istr { background: #eef4fb; border-left: 3pt solid #1f5fa8; padding: 6pt 9pt; margin: 8pt 0; }
+.indice { margin: 6pt 0 0; padding-left: 16pt; }
+.indice li { margin-bottom: 2pt; }
+.tempo { display: inline-block; font-size: 8.8pt; font-weight: 600; color: #1f5fa8; border: 0.8pt solid #9db7d8; border-radius: 8pt; padding: 0 6pt; margin-left: 4pt; }
+.quiz { margin: 0 0 9pt; break-inside: avoid; }
+.quiz .q { margin-bottom: 3pt; }
+.opz { display: grid; grid-template-columns: 1fr 1fr; gap: 1pt 14pt; padding-left: 14pt; }
+.opz div::before { content: attr(data-l) "  "; font-weight: 700; color: #173f6e; }
+.es { break-inside: avoid; }
+.punto { margin: 3pt 0 3pt 14pt; }
+/* lo spazio bianco prima della soluzione: chi scorre non la vede per sbaglio */
+.spazio { height: 105mm; display: flex; align-items: flex-end; justify-content: center; }
+.spazio span { font-size: 8.8pt; color: #8a94a6; border-top: 0.8pt dashed #b7c0cc; padding-top: 3pt; width: 100%; text-align: center; }
+.sol { background: #f3f8f3; border-left: 3pt solid #2f8a57; padding: 7pt 10pt; margin: 6pt 0 14pt; }
+.sol h3 { color: #2f6e45; margin-top: 0; }
+.nota { font-size: 9pt; color: #6b7585; }
+.ferma { background: #fff6e5; border-left: 3pt solid #c98a12; padding: 6pt 9pt; margin: 8pt 0; break-inside: avoid; }
+.trappola { background: #fdeeee; border-left: 3pt solid #c0392b; padding: 6pt 9pt; margin: 8pt 0; break-inside: avoid; }
+table { border-collapse: collapse; margin: 6pt 0; }
+th, td { border: 0.8pt solid #b7c4d6; padding: 3pt 7pt; text-align: left; vertical-align: top; }
+th { background: #e8eff8; }
+td.c { text-align: center; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 9.4pt; background: #f6f7f9; border: 0.8pt solid #dde2ea; padding: 6pt 8pt; margin: 4pt 0 8pt; white-space: pre-wrap; break-inside: avoid; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 9.6pt; }
+a { color: #1f5fa8; text-decoration: none; }
+mjx-container[display="true"] { margin: 5pt 0 !important; }

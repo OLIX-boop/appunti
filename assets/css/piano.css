@@ -1,0 +1,69 @@
+/* Piano di studio (piano.html) */
+.esami { display: grid; gap: 10px; grid-template-columns: repeat(3, 1fr); margin: 10px 0 22px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.page-head .lead { margin-bottom: 14px; }
+.card.esame { color: inherit; display: block; }
+.card.esame:hover { text-decoration: none; border-color: var(--accent-border); }
+.e-materia { font-weight: 700; font-size: 15px; }
+.e-data { font-size: 13px; color: var(--text-muted); }
+.e-quando { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); margin: 4px 0 2px; }
+
+.giorno { border: 1px solid var(--border); background: var(--bg-elev); border-radius: var(--radius-lg); box-shadow: var(--shadow); padding: 16px 18px; }
+.g-testa { display: flex; align-items: center; gap: 10px; }
+.g-testa .btn { min-width: 40px; min-height: 40px; font-size: 18px; }
+.g-data { flex: 1; text-align: center; }
+.g-etichetta { font-family: var(--font-serif); font-size: 24px; font-weight: 600; line-height: 1.2; }
+.g-sub { color: var(--text-muted); font-size: 13.5px; }
+.g-tipo { text-align: center; margin: 8px 0 4px; }
+.g-titolo { text-align: center; margin: 6px 0 12px; font-size: 18px; }
+.g-barra { margin: 10px 0 4px; }
+.g-gruppo { margin: 16px 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
+
+.compiti { list-style: none; padding: 0; margin: 0; }
+.compito { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 10px 0; border-top: 1px solid var(--border); }
+.compito:first-child { border-top: 0; }
+.compito label { display: flex; gap: 10px; align-items: flex-start; flex: 1 1 260px; cursor: pointer; font-size: 15px; line-height: 1.5; }
+.compito input { width: 20px; height: 20px; margin-top: 2px; flex: 0 0 auto; accent-color: var(--ok); }
+.compito.fatto .c-testo { color: var(--text-faint); text-decoration: line-through; }
+.c-min { white-space: nowrap; font-size: 12.5px; color: var(--text-faint); }
+.c-azioni { display: flex; gap: 6px; margin-left: 30px; }
+.c-azioni .btn { min-height: 34px; }
+
+.badge.c-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+.badge.c-accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+.badge.c-purple { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+.badge.c-warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+.badge.t-controllo { background: var(--warn-soft); color: var(--warn); border-color: var(--warn-border); }
+.badge.t-cuscinetto, .badge.t-libero { background: var(--ok-soft); color: var(--ok); border-color: var(--ok-border); }
+.badge.t-esame { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+.badge.t-vigilia { background: var(--purple-soft); color: var(--purple); border-color: var(--purple-border); }
+
+.sintesi { list-style: none; padding: 0; margin: 6px 0 10px; font-size: 14.5px; }
+.sintesi li { margin-bottom: 6px; }
+
+.chips, .settimana-giorni { display: flex; flex-wrap: wrap; gap: 6px; }
+.settimana-giorni { margin: 8px 0 18px; }
+.chip-g { display: flex; flex-direction: column; align-items: center; min-width: 58px; padding: 6px 8px; border-radius: 10px;
+  border: 1px solid var(--border); background: var(--bg-elev); color: var(--text); font: inherit; cursor: pointer; }
+.chip-g .cg-data { font-size: 13px; font-weight: 600; }
+.chip-g .cg-n { font-size: 11.5px; color: var(--text-muted); min-height: 15px; }
+.chip-g.t-cuscinetto, .chip-g.t-libero { background: var(--ok-soft); }
+.chip-g.t-controllo { background: var(--warn-soft); }
+.chip-g.t-vigilia { background: var(--purple-soft); }
+.chip-g.t-esame { background: var(--danger-soft); border-color: var(--danger); }
+.chip-g.t-pausa, .chip-g.t-weekend { opacity: .55; }
+.chip-g.oggi { box-shadow: 0 0 0 2px var(--accent) inset; }
+.chip-g.scelto { outline: 2px solid var(--text); outline-offset: 1px; }
+
+.settimana { padding: 12px 0; border-top: 1px solid var(--border); }
+.settimana h3 { margin: 0 0 4px; font-size: 16px; }
+.criteri { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+
+@media (max-width: 480px) {
+  .card.esame { padding: 10px; }
+  .e-quando { font-size: 19px; }
+  .card.esame .muted { display: none; }
+  .giorno { padding: 12px 12px; }
+  .g-etichetta { font-size: 21px; }
+  .c-azioni { margin-left: 30px; }
+}

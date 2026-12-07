@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Giorno zero · 8 dicembre</title>
+<link rel="stylesheet" href="stile.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$']], displayMath: [['$$', '$$']],
+    macros: { R: '\\mathbb{R}', M: '\\mathbb{M}', span: '\\operatorname{span}', Im: '\\operatorname{Im}', v: '\\mathbf{v}', w: '\\mathbf{w}' }
+  },
+  svg: { fontCache: 'none' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<h1>Giorno zero</h1>
+<p class="sotto">Martedì 8 dicembre · diagnosi su temi veri · circa 2 ore con le correzioni</p>
+
+<div class="istr">Ogni parte si fa a tempo, su carta e senza appunti. Quando il tempo scade, scorri alla soluzione,
+correggi e segna i punti nella griglia in fondo: non serve andare bene, serve sapere da dove partire.</div>
+
+<ol class="indice">
+  <li>G1 · Geometria, 10 quiz del tema del 23 giugno 2026 <span class="tempo">30 min</span></li>
+  <li>G2 · Geometria, esercizio 2 dello stesso tema <span class="tempo">25 min</span></li>
+  <li>I1 · Informatica, complemento a due (tema del 13 giugno 2026) <span class="tempo">10 min</span></li>
+  <li>I2 · Informatica, funzione ricorsiva su una lista <span class="tempo">30 min</span></li>
+  <li>Griglia dei punti e cosa fare dopo</li>
+</ol>
+
+<!-- ============================ G1 ============================ -->
+<h2>G1 · Geometria, Parte A <span class="tempo">30 min</span></h2>
+<p class="nota">Tema del prof. Gumenyuk, 23 giugno 2026. Una sola risposta giusta per domanda; 1 punto ciascuna.</p>
+
+<div class="quiz"><p class="q"><b>1)</b> La segnatura (pos, neg, null) della forma quadratica $q_A(x,y,z)$ associata alla matrice
+$A=\begin{bmatrix}\pi & e & -\sqrt3\\ e & -\pi & 0\\ -\sqrt3 & 0 & -1\end{bmatrix}$ è:</p>
+<div class="opz"><div data-l="A">$(2,1,0)$</div><div data-l="B">$(1,2,0)$</div><div data-l="C">$(1,1,1)$</div><div data-l="D">$(0,3,0)$</div></div></div>
+
+<div class="quiz"><p class="q"><b>2)</b> Il sistema lineare
+$\begin{cases}-y+2z+6w=0\\ 6x+2y+4z+8w=1\\ y-2z-6w=0\\ 3x+y+2z+4w=-1\end{cases}$</p>
+<div class="opz"><div data-l="A">non ha soluzione</div><div data-l="B">ha infinite soluzioni dipendenti da 4 parametri</div><div data-l="C">ha un'unica soluzione</div><div data-l="D">ha infinite soluzioni dipendenti da 2 parametri</div></div></div>
+
+<div class="quiz"><p class="q"><b>3)</b> Data la generica matrice $M\in\M_{\R}(n,n)$, quale delle seguenti matrici è sicuramente simmetrica?</p>
+<div class="opz"><div data-l="A">$A^TMA$, essendo $A\in\M_{\R}(n,n)$</div><div data-l="B">$MM^T$</div><div data-l="C">$M-M^T$</div><div data-l="D">$M^2$</div></div></div>
+
+<div class="quiz"><p class="q"><b>4)</b> Nello spazio vettoriale $V:=\R^3$, l'insieme $U$ dei vettori $\v=(x,y,z)$ tali che $x^2+y^2-2x+1=0$</p>
+<div class="opz"><div data-l="A">è vuoto.</div><div data-l="B">è contenuto in un sottospazio vettoriale di dimensione 2.</div><div data-l="C">è un sottospazio vettoriale di dimensione 1.</div><div data-l="D">ha cardinalità finita.</div></div></div>
+
+<div class="quiz"><p class="q"><b>5)</b> Nello spazio vettoriale $V:=\R[x]_3$ dei polinomi $P(x)=a+bx+cx^2+dx^3$, il sottospazio $U$ definito da
+$a+b+c+d=a-b+c-d=b+d=0$ ha base:</p>
+<div class="opz" style="grid-template-columns:1fr"><div data-l="A">$\{1,\,x,\,x^2,\,x^3\}$</div><div data-l="B">$\{1+x+x^2+x^3,\ 1-x+x^2-x^3,\ x+x^3\}$</div><div data-l="C">$\{1-x^2,\ x-x^3\}$</div><div data-l="D">$\{1+x-x^2-x^3\}$</div></div></div>
+
+<div class="quiz"><p class="q"><b>6)</b> Il sottospazio affine $S:\ x+y+z+w-1=x-y+z-w-1=y+w=0$ di $\R^4$ ha rappresentazione parametrica</p>
+<div class="opz" style="grid-template-columns:1fr">
+<div data-l="A">$(x,y,z,w)=t_1(1,0,-1,0)+t_2(0,1,0,-1)$</div>
+<div data-l="B">$(x,y,z,w)=(0,0,1,0)+t_1(1,1,-1,-1)$</div>
+<div data-l="C">$(x,y,z,w)=(1,1,0,-1)+t_1(1,1,1,1)+t_2(1,-1,1,-1)+t_3(0,1,0,1)$</div>
+<div data-l="D">$(x,y,z,w)=(1,0,0,0)+t_1(1,1,-1,-1)+t_2(1,-1,-1,1)$</div></div></div>
+
+<div class="quiz"><p class="q"><b>7)</b> In $\R^4$, la distanza del punto $P:=(1,0,1,0)$ dall'iperpiano affine $x+y+z+w=-1$ è:</p>
+<div class="opz"><div data-l="A">$\tfrac32$</div><div data-l="B">$\tfrac12$</div><div data-l="C">$0$</div><div data-l="D">$1$</div></div></div>
+
+<div class="quiz"><p class="q"><b>8)</b> Dati due vettori $\v,\w$ appartenenti a uno spazio vettoriale euclideo, vale sempre</p>
+<div class="opz"><div data-l="A">$\|\v\|+\|\w\|\le\|\v+\w\|$</div><div data-l="B">$\langle\v,\w\rangle\le\|\v\|\,\|\w\|$</div><div data-l="C">$\|\v\|^2+\|\w\|^2=\|\v+\w\|^2$</div><div data-l="D">$\|\v\|-\|\w\|=\langle\v,\w\rangle$</div></div></div>
+
+<div class="quiz"><p class="q"><b>9)</b> Consideriamo l'applicazione lineare $L_A:\R^3\to\R^3$ associata alla matrice
+$A:=\begin{bmatrix}1&1&1\\0&1&0\\1&0&1\end{bmatrix}$. Allora:</p>
+<div class="opz"><div data-l="A">l'applicazione $L_A$ è invertibile.</div><div data-l="B">nessuna delle altre risposte è corretta.</div><div data-l="C">l'immagine dell'applicazione $L_A$ è una retta.</div><div data-l="D">il nucleo dell'applicazione $L_A$ è un piano.</div></div></div>
+
+<div class="quiz"><p class="q"><b>10)</b> Consideriamo l'applicazione lineare $L_A:\R^2\to\R^2$ associata alla matrice simmetrica $A\in\M_{\R}(2,2)$ di rango 1.
+Se $\v=\begin{bmatrix}1\\2\end{bmatrix}$ è autovettore di $L_A$ associato all'autovalore $\lambda_1=2$, allora:</p>
+<div class="opz"><div data-l="A">$\ker(L_A)=\span\left\{\begin{bmatrix}4\\-2\end{bmatrix}\right\}$</div><div data-l="B">$\Im(L_A)=\R^2$</div><div data-l="C">la molteplicità geometrica di $\lambda_1$ è 2</div><div data-l="D">esiste un secondo autovalore $\lambda_2\lt 0$</div></div></div>
+
+<div class="spazio"><span>la soluzione di G1 è qui sotto: prima scrivi le tue 10 risposte</span></div>
+
+<div class="sol">
+<h3>Soluzione di G1</h3>
+<table><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td class="c">B</td><td class="c">A</td><td class="c">B</td><td class="c">B</td><td class="c">C</td><td class="c">D</td><td class="c">A</td><td class="c">B</td><td class="c">B</td><td class="c">A</td></tr></table>
+<p><b>1. B.</b> $\det A=\pi^2+e^2+3\pi>0$ è il prodotto dei tre autovalori: o sono tutti positivi, o uno è positivo e due negativi.
+La traccia $\pi-\pi-1=-1\lt 0$ è la loro somma ed esclude «tutti positivi». Quindi $(1,2,0)$.</p>
+<p><b>2. A.</b> Nella seconda e nella quarta equazione i coefficienti sono uno il doppio dell'altro, ma i termini noti no:
+$1\ne 2\cdot(-1)$. Il sistema è impossibile.</p>
+<p><b>3. B.</b> $(MM^T)^T=(M^T)^TM^T=MM^T$. $M-M^T$ è antisimmetrica; $A^TMA$ e $M^2$ sono simmetriche solo se lo è $M$.</p>
+<p><b>4. B.</b> L'equazione è $(x-1)^2+y^2=0$, cioè $x=1,\ y=0$: la retta $\{(1,0,z)\}$. Non passa per l'origine, quindi non è un
+sottospazio, ma sta nel piano $y=0$, che è un sottospazio di dimensione 2.</p>
+<p><b>5. C.</b> Sommando e sottraendo le prime due equazioni: $c=-a$ e $d=-b$. Allora $P(x)=a(1-x^2)+b(x-x^3)$.</p>
+<p><b>6. D.</b> Il sistema equivale a $x+z=1,\ y+w=0$: un piano affine (2 parametri). $(1,0,0,0)$ lo soddisfa, le due direzioni
+soddisfano $x+z=0,\ y+w=0$ e sono indipendenti. A passa per l'origine, che non sta in $S$; B ha un parametro solo, C ne ha tre.</p>
+<p><b>7. A.</b> $d=\dfrac{|1+0+1+0+1|}{\sqrt{1+1+1+1}}=\dfrac32$.</p>
+<p><b>8. B.</b> È la disuguaglianza di Cauchy-Schwarz. A è la triangolare scritta al contrario; C vale solo se $\v\perp\w$.</p>
+<p><b>9. B.</b> La terza riga è la prima meno la seconda: rango 2, $\det A=0$. Non è invertibile, l'immagine è un piano e il nucleo una retta.</p>
+<p><b>10. A.</b> Rango 1 su $\R^2$: l'altro autovalore è $0$. Per il teorema spettrale il suo autospazio, cioè il nucleo, è
+ortogonale a $\v$: $\span\{(2,-1)\}=\span\{(4,-2)\}$. B no (rango 1), C no ($m_g\le m_a=1$), D no (è $0$).</p>
+</div>
+
+<!-- ============================ G2 ============================ -->
+<h2>G2 · Geometria, un esercizio della Parte B <span class="tempo">25 min</span></h2>
+<div class="es">
+<p class="nota">Esercizio 2 del tema del 23 giugno 2026. Ogni risposta va giustificata.</p>
+<p>Sia $V:=\M_{\R}(3,3)$ e sia $\Phi:V\to V,\ \Phi(M)=M^T$. Si considerino i sottoinsiemi
+$$S:=\{M\in V:\ M^T=M\},\qquad A:=\{M\in V:\ M^T=-M\}.$$</p>
+<p class="punto"><b>2.1</b> Verificare che $\Phi$ è un endomorfismo di $V$.</p>
+<p class="punto"><b>2.2</b> Verificare che $S$ e $A$ sono sottospazi vettoriali di $V$.</p>
+<p class="punto"><b>2.3</b> Determinare una base di $S$ e una base di $A$. Calcolare $\dim S$ e $\dim A$.</p>
+<p class="punto"><b>2.4</b> Determinare gli autospazi di $\Phi$ e stabilire se $\Phi$ è diagonalizzabile.</p>
+</div>
+
+<div class="spazio"><span>la soluzione di G2 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione di G2</h3>
+<p><b>2.1</b> Per ogni $\alpha,\beta\in\R$ e $M,N\in V$: $\Phi(\alpha M+\beta N)=(\alpha M+\beta N)^T=\alpha M^T+\beta N^T=\alpha\Phi(M)+\beta\Phi(N)$.
+$\Phi$ è lineare, e dominio e codominio sono lo stesso spazio: è un endomorfismo.</p>
+<p><b>2.2</b> La matrice nulla sta in $S$. Se $M,N\in S$: $(\alpha M+\beta N)^T=\alpha M^T+\beta N^T=\alpha M+\beta N$, quindi
+$\alpha M+\beta N\in S$. Per $A$ è uguale: $(\alpha M+\beta N)^T=\alpha(-M)+\beta(-N)=-(\alpha M+\beta N)$.</p>
+<p><b>2.3</b> Con $M=\begin{bmatrix}x_1&x_2&x_3\\x_4&x_5&x_6\\x_7&x_8&x_9\end{bmatrix}$, $M\in S$ se e solo se $x_2=x_4,\ x_3=x_7,\ x_6=x_8$:
+tre equazioni indipendenti in nove incognite, 6 variabili libere, quindi $\dim S=6$. Una base:</p>
+$$\begin{bmatrix}1&0&0\\0&0&0\\0&0&0\end{bmatrix},\ \begin{bmatrix}0&1&0\\1&0&0\\0&0&0\end{bmatrix},\ \begin{bmatrix}0&0&0\\0&1&0\\0&0&0\end{bmatrix},\ \begin{bmatrix}0&0&1\\0&0&0\\1&0&0\end{bmatrix},\ \begin{bmatrix}0&0&0\\0&0&1\\0&1&0\end{bmatrix},\ \begin{bmatrix}0&0&0\\0&0&0\\0&0&1\end{bmatrix}.$$
+<p>$M\in A$ se e solo se $x_1=x_5=x_9=0,\ x_4=-x_2,\ x_7=-x_3,\ x_8=-x_6$: 3 variabili libere, $\dim A=3$. Una base:</p>
+$$\begin{bmatrix}0&-1&0\\1&0&0\\0&0&0\end{bmatrix},\ \begin{bmatrix}0&0&-1\\0&0&0\\1&0&0\end{bmatrix},\ \begin{bmatrix}0&0&0\\0&0&-1\\0&1&0\end{bmatrix}.$$
+<p><b>2.4</b> $\Phi(M)=M$ vuol dire $M\in S$, e $\Phi(M)=-M$ vuol dire $M\in A$: $S$ e $A$ sono gli autospazi di $\lambda_1=1$ e
+$\lambda_2=-1$, con $m_g(1)=6$ e $m_g(-1)=3$. Non ci sono altri autospazi, perché la somma delle molteplicità geometriche
+supererebbe $9=\dim V$. Siccome $6+3=9=\dim V$, $\Phi$ è diagonalizzabile.</p>
+<p><b>Controllo.</b> $\dim S+\dim A=9$, e infatti ogni matrice si scrive $M=\tfrac12(M+M^T)+\tfrac12(M-M^T)$, simmetrica più antisimmetrica.</p>
+<p class="nota">Nella soluzione del prof, al punto 2.3, c'è scritto $\dim(S)=9$: è un refuso, le variabili libere sono 6 e la sua base ha 6 matrici.</p>
+</div>
+
+<!-- ============================ I1 ============================ -->
+<h2>I1 · Informatica, rappresentazione dei numeri <span class="tempo">10 min</span></h2>
+<div class="es">
+<p class="nota">Quesito 1 del tema del prof. Caglioti, 13 giugno 2026 (3 punti). Mostra tutti i passaggi.</p>
+<p>Sono dati i due valori $N=-\mathrm{BA}_{16}$ e $M=114_{10}$. Si indichi il minimo numero $k$ di bit sufficiente a rappresentare
+in complemento a due entrambi i numeri. Si convertano $N$ e $M$ in complemento a due sul numero di bit individuato. Si effettuino
+le operazioni $(N+M)$ e $(N-M)$ indicando se si genera riporto dalla colonna dei bit più significativi (sì o no) e se si verifica
+overflow (sì o no).</p>
+</div>
+
+<div class="spazio" style="height:80mm"><span>la soluzione di I1 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione di I1</h3>
+<p><b>Valori.</b> $N=-(11\cdot16+10)=-186$, $M=114$. Con $k$ bit si rappresentano gli interi da $-2^{k-1}$ a $2^{k-1}-1$:
+con 8 bit $[-128,127]$ e $-186$ resta fuori; con 9 bit $[-256,255]$ ci stanno entrambi. Quindi $k=9$.</p>
+<p><b>Conversioni.</b> $M=114=64+32+16+2$, quindi $M=\mathtt{001110010}$.
+$186=128+32+16+8+2=\mathtt{010111010}$; si invertono i bit, $\mathtt{101000101}$, e si somma 1: $N=\mathtt{101000110}$.</p>
+<pre>
+  N    101000110          N     101000110
++ M    001110010        + (-M)  110001110
+       ---------               ----------
+N+M    110111000        N-M   1 011010100
+</pre>
+<p>Per $-M$: $\mathtt{001110010}$ invertito dà $\mathtt{110001101}$, più 1 fa $\mathtt{110001110}$.</p>
+<p><b>$N+M$</b> $=\mathtt{110111000}=-72$ (controllo: $-186+114=-72$). Riporto: <b>no</b>. Overflow: <b>no</b>, perché due addendi
+di segno opposto non lo producono mai.</p>
+<p><b>$N-M$</b> si calcola come $N+(-M)$. Riporto: <b>sì</b>. Overflow: <b>sì</b>: due negativi danno un risultato che comincia
+con 0, cioè $\mathtt{011010100}=212$. Infatti $-186-114=-300\lt -256$ non si rappresenta su 9 bit.</p>
+<div class="trappola"><b>Trappola.</b> Riporto e overflow sono due cose diverse: in $N-M$ ci sono entrambi, ma un riporto da solo
+(due numeri di segno opposto) non è un errore.</div>
+</div>
+
+<!-- ============================ I2 ============================ -->
+<h2>I2 · Informatica, lista dinamica e ricorsione <span class="tempo">30 min</span></h2>
+<div class="es">
+<p class="nota">Quesito 2 dello stesso tema (8 punti). Scrivi solo la funzione, con le linee guida del corso: niente
+<code>break</code> e <code>continue</code>, prima tutte le dichiarazioni e poi le istruzioni, niente assegnamenti dentro le condizioni.</p>
+<p>Si scriva una funzione, preferibilmente ricorsiva e non contenente cicli,
+<code>int CancellaSePariASommaSuccessivi(Lista *pL)</code> che (i) modifica una lista dinamica di interi, passatale come parametro,
+cancellando da questa ciascun elemento il cui valore è pari alla somma dei valori di tutti gli elementi successivi e (ii)
+restituisce al chiamante il valore della somma di tutti gli elementi della lista originaria, cioè non ancora modificata.</p>
+<p>Ad esempio, se alla funzione viene trasmessa la lista 6→10→4→3→2→1, essa cancella gli elementi 10 (pari a 4+3+2+1) e 3
+(pari a 2+1) e restituisce 26 (pari a 6+10+4+3+2+1).</p>
+<pre>typedef struct EL { int info; struct EL *prox; } Nodo;
+typedef Nodo *Lista;</pre>
+</div>
+
+<div class="spazio"><span>la soluzione di I2 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione di I2</h3>
+<pre>int CancellaSePariASommaSuccessivi(Lista *pL)
+{
+    int somma, sommaSucc;
+    Lista daCancellare;
+
+    somma = 0;
+    if (*pL != NULL) {
+        sommaSucc = CancellaSePariASommaSuccessivi(&amp;((*pL)-&gt;prox));
+        somma = (*pL)-&gt;info + sommaSucc;
+        if ((*pL)-&gt;info == sommaSucc) {
+            daCancellare = *pL;
+            *pL = (*pL)-&gt;prox;
+            free(daCancellare);
+        }
+    }
+    return somma;
+}</pre>
+<p><b>Perché funziona.</b> La chiamata sul resto della lista restituisce la somma degli elementi successivi della lista
+<b>originale</b>, anche se nel frattempo ne ha cancellati alcuni: è proprio il numero con cui va confrontato l'elemento corrente.
+Il parametro <code>Lista *pL</code> serve a cancellare anche il primo elemento: si scrive nel puntatore che punta all'elemento.</p>
+<p><b>Controllo</b> (compilato con gcc e provato): 6→10→4→3→2→1 diventa 6→4→2→1 e restituisce 26; 3→1→1→1 diventa 1→1
+e restituisce 6; la lista vuota resta vuota e restituisce 0.</p>
+<div class="trappola"><b>Errori tipici.</b> Confrontare con la somma della lista già modificata (nell'esempio 10 non verrebbe
+più cancellato: 4+2+1 = 7). Dimenticare <code>free</code>. Passare <code>Lista</code> invece di <code>Lista *</code>: il primo
+elemento non si potrebbe cancellare.</div>
+</div>
+
+<!-- ============================ Griglia ============================ -->
+<h2>Griglia dei punti</h2>
+<table>
+<tr><th>Parte</th><th>Punti</th><th>Se è andata male, riparti da</th></tr>
+<tr><td>G1 · quiz</td><td>___ / 10</td><td>le domande sbagliate: 1, 10 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/11-forme.html#autovalori">Sezione 11</a> e
+<a href="https://olix-boop.github.io/appunti/geometria/sezioni/10-euclidei.html#spettrale">teorema spettrale</a>; 6, 7, 8 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/10-euclidei.html">Sezione 10</a>;
+2, 4, 5 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/1-sistemi.html">Sezioni 1</a> e <a href="https://olix-boop.github.io/appunti/geometria/sezioni/3-spazi.html">3</a>; 9 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/5-lineari.html">Sezione 5</a></td></tr>
+<tr><td>G2 · esercizio</td><td>___ / 4<br><span class="nota">un punto per 2.1–2.4</span></td><td>2.1–2.3 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/5-lineari.html">Sezione 5</a>; 2.4 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/9-diagonalizzazione.html">Sezione 9</a></td></tr>
+<tr><td>I1 · complemento a due</td><td>___ / 3</td><td>la soluzione qui sopra, poi un altro quesito 1 di un tema vecchio</td></tr>
+<tr><td>I2 · lista ricorsiva</td><td>___ / 8</td><td>gli esercizi delle lezioni 11 e 12 sulle liste dinamiche</td></tr>
+</table>
+<div class="ferma"><b>Poi scrivimi in chat i quattro punteggi</b> e quali domande hai sbagliato: servono a sistemare la settimana del 14.</div>
+
+</body>
+</html>
