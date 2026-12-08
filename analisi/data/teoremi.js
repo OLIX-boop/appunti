@@ -582,6 +582,69 @@ Se $\ell=1$ il criterio non decide.`,
       { cue: 'Conclusione', body: r`I due limiti laterali del rapporto incrementale esistono finiti e valgono $L$: $f$ è derivabile in $x_0$ e $f'(x_0)=L$. $\blacksquare$` }
     ],
     note: r`Se i limiti laterali di $f'$ sono $L_1\ne L_2$ o infiniti, si ottengono $f'_+(x_0)=L_1$ e $f'_-(x_0)=L_2$, e $f$ non è derivabile. Se $\lim f'$ non esiste il teorema tace: $x^2\sin\frac1x$ è derivabile in $0$ (Lezione 17). La continuità serve: $\operatorname{sgn}x$ ha $f'\to0$ ma non è derivabile in $0$. Nel programma ha la stellina doppia ma nessun quesito dedicato.`
+  },
+  {
+    id: 'T24', n: 24, sez: 5, mark: '*', q: '2.43',
+    titolo: 'Formula di Taylor con resto di Peano',
+    enunciato: r`Siano $f:(a,b)\to\R$ e $x_0\in(a,b)$, con $f$ derivabile $m$ volte in $x_0$. Allora $$f(x)=P_m(x;x_0)+o\big((x-x_0)^m\big)\quad\text{per }x\to x_0,$$ dove $P_m(x;x_0)=\sum_{k=0}^m\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k$ è il polinomio di Taylor di ordine $m$ e centro $x_0$.`,
+    idea: r`La tesi è un limite $\frac00$. De l'Hôpital abbassa di uno l'esponente del denominatore ogni volta; all'ultimo passo non si deriva più, ma si riconosce il rapporto incrementale che definisce $f^{(m)}(x_0)$.`,
+    steps: [
+      { cue: r`Che cosa vuol dire la tesi, come limite (caso $m=3$)?`, body: r`$\displaystyle\lim_{x\to x_0}\frac{f(x)-\big[f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}2(x-x_0)^2+\frac{f'''(x_0)}{3!}(x-x_0)^3\big]}{(x-x_0)^3}=0$: è una forma $\frac00$.` },
+      { cue: 'Primo de l\'Hôpital', body: r`$\displaystyle\overset{H}=\lim_{x\to x_0}\frac{f'(x)-\big[f'(x_0)+f''(x_0)(x-x_0)+\frac{f'''(x_0)}2(x-x_0)^2\big]}{3(x-x_0)^2}$, ancora $\frac00$.` },
+      { cue: 'Secondo de l\'Hôpital', body: r`$\displaystyle\overset{H}=\lim_{x\to x_0}\frac{f''(x)-\big[f''(x_0)+f'''(x_0)(x-x_0)\big]}{6(x-x_0)}$.` },
+      { cue: 'Perché non un terzo de l\'Hôpital, e come si chiude?', body: r`$f$ è derivabile tre volte solo in $x_0$: di $f'''(x)$ vicino a $x_0$ non si sa nulla. Si spezza: $\frac16\left\{\frac{f''(x)-f''(x_0)}{x-x_0}-f'''(x_0)\right\}\to\frac16\{f'''(x_0)-f'''(x_0)\}=0$, per la definizione di $f'''(x_0)$.` },
+      { cue: r`Perché le uguaglianze sono lecite? E per $m$ qualsiasi?`, body: r`L'ultimo limite esiste, quindi esistono e coincidono anche i precedenti (de l'Hôpital letto a ritroso; le derivate dei denominatori non si annullano per $x\ne x_0$). Per $m$ generico si applica de l'Hôpital $m-1$ volte e poi la definizione di $f^{(m)}(x_0)$. $\blacksquare$` }
+    ],
+    note: r`La prof la dimostra per $m=3$ (Lezione 20) e dice «per $m$ generico dovrei applicare de l'Hôpital $m-1$ volte». All'esame conviene dirlo esplicitamente, e spiegare perché l'ultimo passo non è un de l'Hôpital. Con resto di Lagrange (ipotesi più forti, $f$ derivabile $m+1$ volte nell'intervallo): $f(x)=P_m(x)+\frac{f^{(m+1)}(\xi)}{(m+1)!}(x-x_0)^{m+1}$, e per $m=0$ è il teorema di Lagrange.`
+  },
+  {
+    id: 'T25', n: 25, sez: 6, mark: '*', q: '2.48',
+    titolo: "Struttura dell'integrale indefinito",
+    enunciato: r`Sia $F$ una primitiva di $f$ nell'intervallo $(a,b)$. Allora $\int f(x)\,dx=F(x)+c$ al variare di $c\in\R$: tutte le primitive di $f$ differiscono fra loro al più per una costante.`,
+    idea: r`Due cose: $F+c$ è ancora una primitiva (la costante ha derivata nulla); e se $G$ è un'altra primitiva, $G-F$ ha derivata nulla in un intervallo, quindi è costante per il corollario di Lagrange.`,
+    steps: [
+      { cue: r`$F+c$ è una primitiva?`, body: r`$\frac{d}{dx}\big(F(x)+c\big)=F'(x)+0=f(x)$ per ogni $x\in(a,b)$.` },
+      { cue: r`Data un'altra primitiva $G$, che cosa si guarda?`, body: r`$\frac{d}{dx}\big(G(x)-F(x)\big)=f(x)-f(x)=0$ per ogni $x\in(a,b)$.` },
+      { cue: 'Quale teorema chiude, e dove serve l\'intervallo?', body: r`Il corollario di Lagrange: derivata nulla in un <strong>intervallo</strong> implica funzione costante. Esiste $c\in\R$ con $G(x)=F(x)+c$ per ogni $x\in(a,b)$. $\blacksquare$` }
+    ],
+    note: r`L'intervallo è essenziale: su $\R\setminus\{0\}$, $\log|x|$ e la funzione che vale $\log|x|+1$ per $x>0$ e $\log|x|+5$ per $x\lt0$ sono primitive di $\frac1x$ che non differiscono per una costante.`
+  },
+  {
+    id: 'T-sost', sez: 6, mark: '**', q: '2.50',
+    titolo: 'Integrazione per sostituzione',
+    enunciato: r`$$\int f[g(x)]\,g'(x)\,dx=\int f(u)\,du\qquad\text{con }u=g(x):$$ se $F$ è una primitiva di $f$, allora $\int f[g(x)]\,g'(x)\,dx=F[g(x)]+c$. Con $x=g(u)$, $g$ invertibile: $\int f(x)\,dx=\int f[g(u)]\,g'(u)\,du$, e poi $u=g^{-1}(x)$.`,
+    idea: r`È la regola della funzione composta letta al contrario.`,
+    steps: [
+      { cue: 'Che cosa va verificato?', body: r`Che $F[g(x)]$ sia una primitiva di $f[g(x)]\,g'(x)$: si deriva.` },
+      { cue: 'Il conto', body: r`Per la derivata della composta $D\big[F[g(x)]\big]=F'[g(x)]\,g'(x)=f[g(x)]\,g'(x)$, perché $F'=f$. $\blacksquare$` },
+      { cue: 'La scrittura formale per gli esercizi', body: r`$u=g(x)\Rightarrow\frac{du}{dx}=g'(x)\Rightarrow du=g'(x)\,dx$.` }
+    ],
+    note: r`Esempi della Lezione 21: $\int\frac{e^x}{1+e^{2x}}dx=\operatorname{arctg}(e^x)+c$ con $u=e^x$; $\int\frac{dx}{1+\sqrt{1+x}}=2\sqrt{1+x}-2\log(\sqrt{1+x}+1)+c$ con $1+x=u^2$. Casi particolari: $\int g^\alpha g'\,dx=\frac{g^{\alpha+1}}{\alpha+1}+c$, $\int\frac{g'}g\,dx=\log|g|+c$.`
+  },
+  {
+    id: 'T-parti', sez: 6, mark: '**', q: '2.49',
+    titolo: 'Integrazione per parti',
+    enunciato: r`$$\int f(x)\,g'(x)\,dx=f(x)\,g(x)-\int f'(x)\,g(x)\,dx.$$`,
+    idea: r`È la regola di derivazione del prodotto letta al contrario.`,
+    steps: [
+      { cue: 'Da quale regola si parte?', body: r`$D[f(x)g(x)]=f'(x)g(x)+f(x)g'(x)$.` },
+      { cue: 'Integrando', body: r`$fg$ è una primitiva del secondo membro, quindi per la linearità $f(x)g(x)=\int f'(x)g(x)\,dx+\int f(x)g'(x)\,dx$.` },
+      { cue: 'Conclusione', body: r`Si isola $\int f g'\,dx$: $\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$. $\blacksquare$` }
+    ],
+    note: r`Esempi della Lezione 22: $\int(x+1)e^x\,dx=xe^x+c$; $\int\log x\,dx=x(\log x-1)+c$ scrivendo $\log x=\log x\cdot1$; $\int\sin^2x\,dx=-\frac12\sin x\cos x+\frac x2+c$, dove l'integrale di partenza ricompare a destra e si risolve un'equazione.`
+  },
+  {
+    id: 'T26', n: 26, sez: 6, mark: '*', q: '2.55',
+    titolo: 'Teorema della media integrale',
+    enunciato: r`Sia $f$ integrabile in $[a,b]$, con $m=\inf_{[a,b]}f$ e $M=\sup_{[a,b]}f$. Allora $m(b-a)\le\int_a^bf(x)\,dx\le M(b-a)$. Se inoltre $f$ è continua in $[a,b]$, esiste $\xi\in[a,b]$ tale che $\int_a^bf(x)\,dx=f(\xi)(b-a)$.`,
+    idea: r`La prima parte è la monotonia dell'integrale applicata a $m\le f\le M$. Dividendo per $b-a$ il valor medio cade fra $m$ e $M$, e una funzione continua lo assume (valori intermedi).`,
+    steps: [
+      { cue: 'Da dove si parte?', body: r`$m\le f(x)\le M$ per ogni $x\in[a,b]$, per definizione di inf e sup.` },
+      { cue: 'Prima parte', body: r`Per la monotonia dell'integrale: $\int_a^bm\,dx\le\int_a^bf(x)\,dx\le\int_a^bM\,dx$, cioè $m(b-a)\le\int_a^bf\le M(b-a)$.` },
+      { cue: 'Seconda parte: quale numero si considera?', body: r`$\eta:=\frac1{b-a}\int_a^bf(x)\,dx$, che per la prima parte sta in $[m,M]$.` },
+      { cue: 'Dove entra la continuità?', body: r`$f$ continua in $[a,b]$ assume minimo $m$ e massimo $M$ (Weierstrass) e tutti i valori intermedi: esiste $\xi\in[a,b]$ con $f(\xi)=\eta$, cioè $\int_a^bf(x)\,dx=f(\xi)(b-a)$. $\blacksquare$` }
+    ],
+    note: r`Interpretazione: un rettangolo di base $b-a$ e altezza $f(\xi)$ ha la stessa area della regione sotto il grafico; $f(\xi)$ è il valor medio di $f$. Senza continuità la seconda parte è falsa: $f=0$ su $[0,1]$ e $1$ su $(1,2]$ ha valor medio $\frac12$, che non è un valore di $f$.`
   }
   ];
 

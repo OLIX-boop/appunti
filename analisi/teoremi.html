@@ -27,6 +27,7 @@
       <a href="sezioni/3-serie.html">3 · Serie</a>
       <a href="sezioni/4-limiti.html">4 · Limiti</a>
       <a href="sezioni/5-derivate.html">5 · Derivate</a>
+      <a href="sezioni/6-integrali.html">6 · Integrali</a>
       <a href="formulario.html">Formulario</a>
       <a href="teoremi.html">Teoremi</a>
       <a href="quesiti.html">Quesiti</a>
@@ -49,7 +50,7 @@
     <div class="page-head">
       <div class="eyebrow">Prima e seconda parte · le dimostrazioni</div>
       <h1>Teoremi e dimostrazioni</h1>
-      <p class="lead">Le <strong>14 dimostrazioni richieste alla prova scritta</strong> per la prima parte, più quelle richieste solo all'orale. Della seconda parte ci sono già le n° 15–23 (zeri, valori intermedi, Weierstrass, derivabilità e continuità, differenziabilità, Fermat, Rolle, Lagrange, test di monotonia) e le sei da orale delle Sezioni 4 e 5; le n° 24–28 arrivano con le lezioni. Ogni passo è coperto: prova a ricordare cosa viene dopo, poi clicca per rivelarlo. È l'unico modo per capire se la sai davvero.</p>
+      <p class="lead">Le <strong>14 dimostrazioni richieste alla prova scritta</strong> per la prima parte, più quelle richieste solo all'orale. Della seconda parte ci sono già le n° 15–26 (zeri, valori intermedi, Weierstrass, derivabilità e continuità, differenziabilità, Fermat, Rolle, Lagrange, test di monotonia, Taylor con resto di Peano, struttura dell'integrale indefinito, media integrale) e le otto da orale delle Sezioni 4, 5 e 6; le n° 27 e 28 arrivano con le lezioni. Ogni passo è coperto: prova a ricordare cosa viene dopo, poi clicca per rivelarlo. È l'unico modo per capire se la sai davvero.</p>
     </div>
 
     <div class="box tip">
@@ -94,13 +95,14 @@
 
     <div class="chips" id="filters">
       <button class="chip on" data-f="all">Tutte</button>
-      <button class="chip" data-f="scritto">Solo scritto (23)</button>
+      <button class="chip" data-f="scritto">Solo scritto (26)</button>
       <button class="chip" data-f="orale">Solo orale</button>
       <button class="chip" data-f="s1">Sezione 1</button>
       <button class="chip" data-f="s2">Sezione 2</button>
       <button class="chip" data-f="s3">Sezione 3</button>
       <button class="chip" data-f="s4">Sezione 4</button>
       <button class="chip" data-f="s5">Sezione 5</button>
+      <button class="chip" data-f="s6">Sezione 6</button>
     </div>
 
     <div class="btnrow">
@@ -129,8 +131,8 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../assets/js/materie.js?v=20261123a"></script>
 <script src="data/topics.js?v=20261123a"></script>
-<script src="data/teoremi.js?v=20261123a"></script>
-<script src="data/voce.js?v=20261123a"></script>
+<script src="data/teoremi.js?v=20261208"></script>
+<script src="data/voce.js?v=20261208"></script>
 <script src="../assets/js/plot.js?v=20261123a"></script>
 <script src="../assets/js/app.js?v=20261204"></script>
 <script>
@@ -178,7 +180,7 @@ document.addEventListener('am:ready', function () {
     var sel = T.filter(match);
     list.innerHTML = sel.length ? sel.map(card).join('') :
       '<div class="box"><p class="mb0 muted">Nessuna dimostrazione con questo filtro.</p></div>';
-    toc.innerHTML = [1, 2, 3, 4, 5].map(function (s) {
+    toc.innerHTML = [1, 2, 3, 4, 5, 6].map(function (s) {
       var g = sel.filter(function (t) { return t.sez === s; });
       if (!g.length) return '';
       return '<h4>Sezione ' + s + '</h4>' + g.map(function (t) {

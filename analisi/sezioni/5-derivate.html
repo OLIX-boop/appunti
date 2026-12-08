@@ -31,6 +31,7 @@
       <a href="../seconda.html">Piano</a>
       <a href="4-limiti.html">4 · Limiti</a>
       <a href="5-derivate.html">5 · Derivate</a>
+      <a href="6-integrali.html">6 · Integrali</a>
       <a href="../teoremi.html">Teoremi</a>
       <a href="../quesiti.html">Quesiti</a>
       <a href="../domande.html">Domande</a>
@@ -66,6 +67,18 @@
     <a href="#monotonia">15 · Costanti e monotonia</a>
     <a href="#punti-critici">16 · Classificare i punti critici</a>
     <a href="#limite-derivata">17 · Limite della derivata</a>
+    <a href="#derivate-successive">18 · Derivate successive</a>
+    <a href="#convesse">19 · Convesse e concave</a>
+    <a href="#convesse-tangenti">20 · Convessità e tangenti</a>
+    <a href="#derivata-seconda">21 · Segno della derivata seconda</a>
+    <a href="#flessi">22 · Punti di flesso</a>
+    <a href="#studio">23 · Studio di funzione</a>
+    <a href="#hopital">24 · De l'Hôpital</a>
+    <a href="#taylor">25 · Polinomio di Taylor</a>
+    <a href="#peano">26 · Taylor con resto di Peano</a>
+    <a href="#taylor-lagrange">27 · Taylor con resto di Lagrange</a>
+    <a href="#mac-laurin">28 · Sviluppi di Mac-Laurin</a>
+    <a href="#limiti-taylor">29 · Limiti con Taylor</a>
     <a href="#test">Mettiti alla prova</a>
     <a href="#errori">Errori tipici</a>
   </aside>
@@ -79,11 +92,21 @@
 
     <div class="box tip">
       <div class="box-title">↳ Dove stiamo andando</div>
-      <p class="mb0">Si parte dalla <strong>definizione</strong> (un limite della Sezione 4, nient'altro) e dal suo disegno, la tangente. Poi due teoremi da scritto che dicono che cos'è davvero una funzione derivabile: è <strong>differenziabile</strong>, cioè vicino al punto si confonde con una retta (n° 19), ed è <strong>continua</strong> (n° 18). Le <strong>regole di calcolo</strong> (somma, prodotto, quoziente, composta, inversa) servono a non usare più la definizione. Dopo arrivano i teoremi che legano il segno della derivata al comportamento della funzione: Fermat, Rolle, Lagrange.</p>
+      <p class="mb0">Si parte dalla <strong>definizione</strong> (un limite della Sezione 4, nient'altro) e dal suo disegno, la tangente. Poi due teoremi da scritto che dicono che cos'è davvero una funzione derivabile: è <strong>differenziabile</strong>, cioè vicino al punto si confonde con una retta (n° 19), ed è <strong>continua</strong> (n° 18). Le <strong>regole di calcolo</strong> (somma, prodotto, quoziente, composta, inversa) servono a non usare più la definizione. Dopo arrivano i teoremi che legano il segno della derivata al comportamento della funzione: Fermat, Rolle, Lagrange. Con la derivata seconda si legge la forma del grafico (convessità e flessi) e si fa lo <strong>studio di funzione</strong>. Alla fine due strumenti per i limiti difficili: <strong>de l'Hôpital</strong> e i polinomi di <strong>Taylor</strong> (n° 24).</p>
     </div>
 
     <div class="box warnb">
-      <div class="box-title">★ Novità delle Lezioni 16–18 (11, 16 e 18 novembre)</div>
+      <div class="box-title">★ Novità delle Lezioni 19–21 (23, 27 e 30 novembre)</div>
+      <ul class="mb0">
+        <li><strong>Lezione 19:</strong> <a href="#limite-derivata">come si studia la derivabilità di una funzione a tratti</a>, <a href="#derivate-successive">derivate successive e punti critici</a>, <a href="#convesse">funzioni convesse e concave</a>, <a href="#convesse-tangenti">criterio del primo ordine</a>, <a href="#derivata-seconda">criterio del secondo ordine</a>, <a href="#flessi">punti di flesso</a>, <a href="#studio">studio del grafico</a> di $(2x-1)e^{2/x}$</li>
+        <li><strong>Lezione 20:</strong> <a href="#hopital">teorema di de l'Hôpital</a>, <a href="#taylor">polinomio di Taylor</a>, <a href="#peano">formula di Taylor con resto di Peano</a> (n° 24), <a href="#taylor-lagrange">resto di Lagrange</a>, <a href="#mac-laurin">sviluppi di Mac-Laurin</a> con il widget «Indovina il termine successivo», <a href="#limiti-taylor">limiti con Taylor</a></li>
+        <li><strong>Lezione 21:</strong> lo sviluppo di $\log(1+\sin x)$ nel <a href="#limiti-taylor">paragrafo 29</a>; il resto della lezione apre la <a href="6-integrali.html">Sezione 6</a></li>
+        <li><strong>Esercitazioni 10 e 11 (25 novembre e 4 dicembre):</strong> convessità, flessi, studio di funzione, sviluppi di Taylor, limiti e serie, nella <a href="../esercizi.html?sez=5">palestra</a> (E5.27–E5.51)</li>
+      </ul>
+    </div>
+
+    <div class="box warnb">
+      <div class="box-title">Lezioni 16–18 (11, 16 e 18 novembre)</div>
       <ul class="mb0">
         <li><strong>Lezione 16:</strong> <a href="#derivata">definizione di derivata</a>, <a href="#geometrico">significato geometrico</a> con il widget secante → tangente, <a href="#differenziabile">differenziabilità</a> (n° 19), <a href="#continua">derivabile ⇒ continua</a> (n° 18), <a href="#elementari">derivate elementari</a>, <a href="#regole">regole di derivazione</a>, <a href="#composta">composta e inversa</a></li>
         <li><strong>Lezione 17:</strong> <a href="#nonderivabili">derivata destra e sinistra, punti angolosi, cuspidi, flessi a tangente verticale</a> con il widget «Che punto è?», <a href="#funzione-derivata">la funzione derivata</a> (e $x^2\sin\frac1x$, derivabile con derivata non continua), <a href="#estremi-relativi">massimi e minimi relativi, punti critici</a>, <a href="#fermat">teorema di Fermat</a> (n° 20)</li>
@@ -102,7 +125,7 @@
       <div class="pbar" data-progress-for="s5"><span style="width:0"></span></div>
     </div>
     <div id="checklistBox"></div>
-    <p class="small muted" id="checklistNota">La checklist contiene tutto il programma della sezione: con le Lezioni 16–18 sono arrivate le prime sedici voci, da derivate successive e convessità in poi arrivano con le prossime lezioni.</p>
+    <p class="small muted" id="checklistNota">La checklist contiene tutto il programma della sezione, e con la Lezione 20 la sezione è completa.</p>
 
     <!-- ============================================================ -->
     <h2 id="derivata">1 · La derivata</h2>
@@ -731,6 +754,326 @@
       <p class="mb0">Per quali $\alpha,\beta\in\R$ è derivabile in $0$? (1) <strong>Continuità:</strong> $\lim_{x\to0^+}(\alpha x^2+\beta x)=0=f(0)$ e $\lim_{x\to0^-}(x^3+x)=0$: è continua per ogni $\alpha,\beta$. (2) <strong>Derivabilità:</strong> $f'(x)=2\alpha x+\beta\to\beta$ per $x\to0^+$ e $f'(x)=3x^2+1\to1$ per $x\to0^-$. Quindi $f$ è derivabile in $0$ se e solo se $\beta=1$, per ogni $\alpha\in\R$. Con il rapporto incrementale: $\frac{\alpha h^2+\beta h}h\to\beta$ e $\frac{h^3+h}h\to1$, stesso risultato.</p>
     </div>
     <p class="small muted">Nell'Esercitazione 9 il tutor lo chiama teorema «tappabuchi»: tappa il buco in $x_0$ dove le regole di derivazione non arrivano.</p>
+    <div class="box tip">
+      <div class="box-title">↳ Come si studia la derivabilità di una funzione a tratti (Lezione 19)</div>
+      <p>Siano $\psi,\varphi:\R\to\R$ derivabili e $f(x)=\psi(x)$ per $x\ge x_0$, $f(x)=\varphi(x)$ per $x\lt x_0$.</p>
+      <ol class="mb0">
+        <li><strong>$f$ è continua in $x_0$?</strong> Si verifica che $\displaystyle\lim_{x\to x_0^-}\varphi(x)=\lim_{x\to x_0^+}\psi(x)=f(x_0)$. Se non lo è, $f$ non è derivabile e ci si ferma qui.</li>
+        <li><strong>$f$ è derivabile in $x_0$?</strong> Ci sono due strade.<br>(a) La definizione: si confrontano $\displaystyle\lim_{h\to0^+}\frac{\psi(x_0+h)-\psi(x_0)}h$ e $\displaystyle\lim_{h\to0^-}\frac{\varphi(x_0+h)-\varphi(x_0)}h$.<br>(b) Il teorema di questo paragrafo: si calcolano $\lim_{x\to x_0^-}f'(x)$ e $\lim_{x\to x_0^+}f'(x)$. Se valgono entrambi $L$, allora $f'(x_0)=L$. Se esistono ma sono diversi, oppure infiniti, $f$ non è derivabile in $x_0$. Se non esistono, si torna alla strada (a).</li>
+      </ol>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esempio (Lezione 19) · un gradino</div>
+      <p class="mb0">Sia $f(x)=0$ per $0\le x\le1$ e $f(x)=1$ per $1\lt x\le2$. Da sinistra $f\to0=f(1)$, da destra $f\to1$, quindi $f$ non è continua in $1$ e <strong>non è derivabile</strong>. Eppure $f'(x)=0$ in $(0,1)\cup(1,2)$ e $\lim_{x\to1^\pm}f'(x)=0$: chi salta il passo 1 conclude, sbagliando, che $f'(1)=0$. Negli appunti la prof scrive in grande: «non ha senso valutare la derivabilità».</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="derivate-successive">18 · Derivate successive e punti critici</h2>
+    <div class="box def">
+      <div class="box-title">Definizione (Lezione 19)</div>
+      <p class="mb0">Sia $f:(a,b)\to\R$ derivabile in $(a,b)$. La funzione derivata $x\mapsto f'(x)$ può essere a sua volta derivabile oppure no; se lo è, la sua derivata si chiama <strong>derivata seconda</strong> e si indica $$f''(x),\qquad D^2f(x),\qquad \frac{d^2f}{dx^2}(x).$$ Ripetendo il procedimento resta definita la <strong>derivata $m$-esima</strong> $f^{(m)}(x)$, $D^mf(x)$, $\dfrac{d^mf}{dx^m}(x)$. Il numero $m$ è l'<strong>ordine di derivazione</strong>.</p>
+    </div>
+    <div class="box teo">
+      <div class="box-title">Teorema (Lezione 19)</div>
+      <p class="mb0">Sia $f:(a,b)\to\R$ derivabile due volte in $(a,b)$ e sia $x_0\in(a,b)$ un punto stazionario, cioè $f'(x_0)=0$. Se $f''(x_0)>0$, $x_0$ è un punto di <strong>minimo relativo</strong>. Se $f''(x_0)\lt0$, $x_0$ è un punto di <strong>massimo relativo</strong>.</p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">↳ Perché funziona</div>
+      <p class="mb0">$f''(x_0)$ è il limite del rapporto incrementale di $f'$, e siccome $f'(x_0)=0$ quel rapporto è $\frac{f'(x)}{x-x_0}$. Se il limite è positivo, per la permanenza del segno il rapporto è positivo vicino a $x_0$. Quindi $f'(x)\lt0$ a sinistra di $x_0$ e $f'(x)>0$ a destra: è il caso «$-$ poi $+$» della tabella del <a href="#punti-critici">paragrafo 16</a>, un minimo relativo. Con $f''(x_0)\lt0$ i segni si scambiano.</p>
+    </div>
+    <div class="box trap">
+      <div class="box-title">✗ Con $f''(x_0)=0$ il teorema non dice niente</div>
+      <p class="mb0">$x^4$, $-x^4$ e $x^3$ hanno tutte $f'(0)=f''(0)=0$. La prima ha in $0$ un minimo, la seconda un massimo, la terza nessuno dei due. In questo caso si torna al segno di $f'$ a destra e a sinistra.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="convesse">19 · Funzioni convesse e concave</h2>
+    <p>Sia $f:(a,b)\to\R$ continua e siano $x_1\lt x_2$ in $(a,b)$, con $P_1=(x_1,f(x_1))$ e $P_2=(x_2,f(x_2))$. La retta per $P_1$ e $P_2$ è
+    $$y=f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1),$$
+    e quando $x$ varia fra $x_1$ e $x_2$ il punto $(x,y)$ percorre il segmento $\overline{P_1P_2}$ (Lezione 19).</p>
+    <div class="box def">
+      <div class="box-title">Definizione (Lezione 19)</div>
+      <p>$f$ è <strong>convessa</strong> nell'intervallo $(a,b)$ se, per ogni $x_1,x_2\in(a,b)$, il grafico di $f$ compreso fra $P_1$ e $P_2$ sta <strong>al di sotto</strong> del segmento $\overline{P_1P_2}$:
+      $$f(x)\le f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)\qquad\forall x_1,x_2\in(a,b),\ \forall x\in(x_1,x_2).\qquad(\ast)$$
+      $f$ è <strong>concava</strong> in $(a,b)$ se vale $(\ast)$ con $\ge$: il grafico sta sopra il segmento.</p>
+      <p class="mb0"><strong>Osservazioni.</strong> Scrivendo i punti fra $x_1$ e $x_2$ come $\lambda x_1+(1-\lambda)x_2$, la $(\ast)$ diventa $$f(\lambda x_1+(1-\lambda)x_2)\le\lambda f(x_1)+(1-\lambda)f(x_2)\qquad\forall\lambda\in[0,1],\ \forall x_1,x_2\in(a,b).$$ A sinistra ci sono i valori di $f$ in tutti i punti compresi fra $x_1$ e $x_2$, a destra le ordinate dei punti corrispondenti sul segmento. Inoltre $f$ è concava in $(a,b)$ se e solo se $-f$ è convessa in $(a,b)$: basta studiare le convesse.</p>
+    </div>
+    <svg class="retta" viewBox="0 0 340 205" role="img" aria-label="Una funzione convessa: la secante fra P1 e P2 sta sopra il grafico, la tangente sta sotto">
+      <path d="M30,90 Q170,230 310,90" fill="none" style="stroke:var(--accent);stroke-width:2.4"/>
+      <line x1="72" y1="125.7" x2="282" y2="115.2" style="stroke:var(--danger);stroke-width:1.8"/>
+      <line x1="30" y1="107.5" x2="191" y2="188" style="stroke:var(--ok);stroke-width:1.8;stroke-dasharray:6 4"/>
+      <circle cx="72" cy="125.7" r="4" style="fill:var(--danger)"/>
+      <circle cx="282" cy="115.2" r="4" style="fill:var(--danger)"/>
+      <circle cx="100" cy="142.5" r="4" style="fill:var(--ok)"/>
+      <text x="50" y="140">P₁</text>
+      <text x="288" y="110">P₂</text>
+      <text x="300" y="78">f</text>
+      <text x="128" y="114" style="fill:var(--danger)">secante: sta sopra</text>
+      <text x="168" y="200" style="fill:var(--ok)">tangente: sta sotto</text>
+    </svg>
+    <p class="small muted">Una funzione convessa: fra $P_1$ e $P_2$ il grafico è sotto la secante (definizione), ed è sopra ogni sua tangente (paragrafo 20). Il disegno è $f(x)=0{,}35(x-2)^2+0{,}6$.</p>
+    <div class="box tip">
+      <div class="box-title">↳ La versione del tutor (Esercitazione 10)</div>
+      <p class="mb0">Il tutor scrive la stessa definizione su un intervallo $I$ qualsiasi, con il segmento $\{\lambda x_1+(1-\lambda)x_0:\lambda\in[0,1]\}$ fra $x_0\lt x_1$: $f$ è convessa se $f(\lambda x_1+(1-\lambda)x_0)\le\lambda f(x_1)+(1-\lambda)f(x_0)$. I nomi dei punti cambiano, il contenuto no. Aggiunge una proprietà: una funzione convessa (o concava) in un intervallo aperto è <strong>continua</strong>, ma può non essere derivabile.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="convesse-tangenti">20 · Convessità e rette tangenti</h2>
+    <div class="box teo">
+      <div class="box-title">Teorema · criterio del primo ordine (Lezione 19)</div>
+      <p class="mb0">Sia $f:(a,b)\to\R$ derivabile in $(a,b)$. Allora
+      $$f\ \text{è convessa in }(a,b)\iff f(x_2)\ge f(x_1)+f'(x_1)(x_2-x_1)\qquad\forall x_1,x_2\in(a,b).$$
+      $f$ è concava in $(a,b)$ se e solo se vale la stessa disuguaglianza con $\le$.</p>
+    </div>
+    <p>A destra c'è la retta tangente al grafico nel punto $(x_1,f(x_1))$, cioè $y=f(x_1)+f'(x_1)(x-x_1)$, calcolata in $x_2$. Il teorema dice che una funzione derivabile è convessa se e solo se il suo grafico sta <strong>sopra tutte le sue tangenti</strong>, e concava se sta sotto. Nel disegno qui sopra si vedono le due cose insieme: secante sopra, tangente sotto.</p>
+    <div class="box ex">
+      <div class="box-title">Esercizio (Esercitazione 10) · due disuguaglianze</div>
+      <p>(a) $\log(1+x)\le x$ per ogni $x>-1$. $f(x)=\log(1+x)$ ha $f''(x)=-\frac1{(1+x)^2}\lt0$ in $(-1,+\infty)$, quindi è concava (paragrafo 21). Allora il grafico sta sotto ogni tangente: $\log(1+x)\le\log(1+x_0)+\frac1{1+x_0}(x-x_0)$, e con $x_0=0$ si ottiene $\log(1+x)\le x$.</p>
+      <p class="mb0">(b) $(1+x)^\alpha\ge1+\alpha x$ per ogni $x>-1$ e ogni $\alpha\ge1$ reale. $f(x)=(1+x)^\alpha$ ha $f''(x)=\alpha(\alpha-1)(1+x)^{\alpha-2}\ge0$, quindi è convessa e sta sopra la sua tangente in $0$, che è $y=1+\alpha x$. Generalizza la <strong>disuguaglianza di Bernoulli</strong> della Sezione 1, che era per $n\in\N$.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="derivata-seconda">21 · Segno della derivata seconda e convessità</h2>
+    <div class="box teo">
+      <div class="box-title">Teorema · criterio del secondo ordine (Lezione 19)</div>
+      <p class="mb0">Sia $f:(a,b)\to\R$ derivabile due volte in $(a,b)$. Allora
+      $$f\ \text{è convessa in }(a,b)\iff f''(x)\ge0\quad\forall x\in(a,b),$$
+      e $f$ è concava in $(a,b)$ se e solo se $f''(x)\le0$ per ogni $x\in(a,b)$.</p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">↳ Perché</div>
+      <p class="mb0">$f''\ge0$ in un intervallo vuol dire, per il test di monotonia applicato a $f'$, che $f'$ è crescente: le pendenze delle tangenti aumentano da sinistra a destra, e il grafico «curva verso l'alto». È la stessa idea del <a href="#monotonia">paragrafo 15</a> spostata di un piano: il segno di $f'$ dice come va $f$, il segno di $f''$ dice come va $f'$.</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esempio (Lezione 19) · $|x|$</div>
+      <p class="mb0">$f(x)=|x|$ è convessa su $\R$: il grafico sta sotto ogni sua secante. Ma non è derivabile in $0$, quindi nessuno dei due criteri si può applicare su un intervallo che contiene $0$. I criteri sono condizioni comode, non la definizione.</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esercizio (Esercitazione 10) · un parametro</div>
+      <p class="mb0">Per quali $\alpha>0$ la funzione $f(x)=e^x-\frac\alpha{20}x^5$ è convessa in $(0,+\infty)$? $f''(x)=e^x-\alpha x^3$, e $f''\ge0$ in $(0,+\infty)$ equivale a $g(x)=\frac{e^x}{x^3}\ge\alpha$ per ogni $x>0$. $g'(x)=\frac{e^x}{x^4}(x-3)$: $g$ decresce in $(0,3)$ e cresce in $(3,+\infty)$, con minimo assoluto $g(3)=\frac{e^3}{27}$. Quindi $f$ è convessa se e solo se $0\lt\alpha\le\frac{e^3}{27}$.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="flessi">22 · Punti di flesso</h2>
+    <div class="box def">
+      <div class="box-title">Definizione (Lezione 19)</div>
+      <p class="mb0">Un <strong>punto di flesso</strong> è un punto in cui $f$ <strong>cambia concavità</strong>: in un intorno di $x_0$, $f$ è convessa da una parte e concava dall'altra.</p>
+    </div>
+    <p>Quando $f$ è derivabile due volte, i flessi si cercano nel segno di $f''$: sono i punti in cui $f''$ cambia segno. Lo stesso nome compare già in due paragrafi: il <a href="#nonderivabili">flesso a tangente verticale</a> (come $\sqrt[3]x$ in $0$) e il punto critico con $f'$ dello stesso segno dalle due parti del <a href="#punti-critici">paragrafo 16</a>, che negli esempi è un flesso a tangente orizzontale (come $x^3$ in $0$, dove $f''=6x$ cambia segno).</p>
+    <div class="box ex">
+      <div class="box-title">Esercizio (Lezione 19) · $f(x)=x^2e^x$</div>
+      <p>$f$ è definita su $\R$ e derivabile due volte, quindi si usa il criterio del secondo ordine. $$f'(x)=2xe^x+x^2e^x=e^x(x^2+2x),\qquad f''(x)=e^x(x^2+2x)+e^x(2x+2)=e^x(x^2+4x+2).$$ $e^x>0$, e $x^2+4x+2=0$ per $x_{1,2}=-2\pm\sqrt2$. Quindi $f''>0$ per $x\lt-2-\sqrt2$ e per $x>-2+\sqrt2$, $f''\lt0$ in mezzo.</p>
+      <p class="mb0">$f$ è <strong>convessa</strong> in $(-\infty,-2-\sqrt2)$ e in $(-2+\sqrt2,+\infty)$, <strong>concava</strong> in $(-2-\sqrt2,-2+\sqrt2)$, e $x=-2\pm\sqrt2$ sono <strong>punti di flesso</strong>.</p>
+    </div>
+    <p class="small muted">Nell'Esercitazione 10 il tutor chiama <em>ascendente</em> un flesso in cui $f$ passa da concava a convessa e <em>discendente</em> il contrario. Con questi nomi, in $x^2e^x$ il flesso in $-2-\sqrt2$ è discendente e quello in $-2+\sqrt2$ ascendente.</p>
+    <div class="box trap">
+      <div class="box-title">✗ $f''(x_0)=0$ non basta</div>
+      <p class="mb0">$f(x)=x^4$ ha $f''(0)=0$, ma $f''(x)=12x^2\ge0$ da tutte e due le parti: $f$ è convessa su tutto $\R$ e $0$ non è un flesso, è un minimo. Conta il <strong>cambio di segno</strong> di $f''$, non il suo zero.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="studio">23 · Studio del grafico di una funzione</h2>
+    <p>Lo schema della prof, nell'ordine (Lezioni 19–20):</p>
+    <ol>
+      <li><strong>insieme di definizione e limiti</strong> agli estremi del dominio, e dove $f$ è continua;</li>
+      <li><strong>segno</strong> di $f$ e zeri;</li>
+      <li><strong>asintoti</strong>: verticali (dai limiti del punto 1), orizzontali, obliqui (Sezione 4, <a href="4-limiti.html#asintoti">paragrafo 10</a>);</li>
+      <li><strong>intervalli di monotonia</strong>, massimi e minimi relativi: segno di $f'$;</li>
+      <li><strong>convessità, concavità e flessi</strong>: segno di $f''$;</li>
+      <li><strong>grafico</strong>, che deve essere d'accordo con tutto quello che hai trovato.</li>
+    </ol>
+    <p>Negli esercizi d'esame si aggiungono spesso le <strong>simmetrie</strong> (se $f$ è pari basta studiarla per $x\ge0$) e i <strong>punti di non derivabilità</strong>, come nello studio dell'Esercitazione 10 nella palestra.</p>
+    <details class="reveal proof"><summary>Studio completo di $f(x)=(2x-1)e^{2/x}$, a passi coperti (Lezioni 19–20)</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(1) Dominio e limiti: dove può succedere qualcosa?</div>
+          <div class="step-content">$D=\R\setminus\{0\}=(-\infty,0)\cup(0,+\infty)$, e $f$ è continua in $D$. I limiti: $\lim_{x\to\pm\infty}f(x)=\pm\infty$, perché $e^{2/x}\to1$. In $0$ conta da che parte si arriva: per $x\to0^-$, $\frac2x\to-\infty$ e $e^{2/x}\to0$, quindi $f\to(-1)\cdot0=0$; per $x\to0^+$, $e^{2/x}\to+\infty$ e $2x-1\to-1$, quindi $f\to-\infty$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(2) Segno: chi decide?</div>
+          <div class="step-content">$e^{2/x}>0$ sempre, quindi decide $2x-1$: $f(x)=0\iff x=\frac12$, $f>0$ per $x>\frac12$, $f\lt0$ per $x\lt\frac12$ (con $x\ne0$).</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(3) Asintoti: verticale e obliquo?</div>
+          <div class="step-content">$x=0$ è <strong>asintoto verticale destro</strong> (limite $-\infty$ da destra). Per $x\to+\infty$: $$m=\lim\frac{f(x)}x=\lim\left(2-\frac1x\right)e^{2/x}=2,$$ $$q=\lim\big[(2x-1)e^{2/x}-2x\big]=\lim\Big\{2x\big(e^{2/x}-1\big)-e^{2/x}\Big\}=\lim\Big\{2x\Big(\frac2x+o\big(\tfrac1x\big)\Big)-e^{2/x}\Big\}=4-1=3.$$ $y=2x+3$ è asintoto obliquo per $x\to+\infty$, e gli stessi conti valgono per $x\to-\infty$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(4) Monotonia: come si semplifica $f'$?</div>
+          <div class="step-content">$$f'(x)=2e^{2/x}+(2x-1)e^{2/x}\left(-\frac2{x^2}\right)=2e^{2/x}\left(1-\frac2x+\frac1{x^2}\right)=\frac{2e^{2/x}}{x^2}(x-1)^2.$$ $f'(x)=0\iff x=1$, e $f'>0$ in $D\setminus\{1\}$: $f$ è crescente in $(-\infty,0)$ e in $(0,+\infty)$, e $x=1$ è un punto di flesso a tangente orizzontale. Non è crescente su tutto $D$: a sinistra di $0$ arriva a $0$, a destra riparte da $-\infty$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(5) Convessità: dove cambia segno $f''$?</div>
+          <div class="step-content">$f''(x)=\dfrac{4e^{2/x}}{x^4}(x-1)$, quindi $f''>0$ per $x>1$ e $f''\lt0$ per $x\lt1$, $x\ne0$. $f$ è <strong>concava</strong> in $(-\infty,0)$ e in $(0,1)$, <strong>convessa</strong> in $(1,+\infty)$, e $x=1$, con $f(1)=e^2$, è un punto di flesso.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(6) Il grafico</div>
+          <div class="step-content">È qui sotto: la curva blu, l'asintoto $y=2x+3$ tratteggiato, lo zero in $\frac12$ e il flesso in $(1,e^2)$. Controlla che tutti i punti precedenti si vedano.</div></div></div>
+      </div>
+    </div></details>
+    <div class="widget">
+      <div class="widget-head"><span>Il grafico dello studio di funzione</span><span class="faint" style="text-transform:none;font-weight:400">passo (6) dello studio</span></div>
+      <div class="widget-body">
+        <canvas class="plot" id="sfPlot"></canvas>
+        <div class="readout">Blu: $f$. Tratteggiata: l'asintoto obliquo $y=2x+3$ e l'asintoto verticale destro $x=0$. Pallini: lo zero $x=\frac12$ e il flesso $(1,e^2)\approx(1;\,7{,}39)$.</div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="hopital">24 · Teorema di de l'Hôpital</h2>
+    <div class="box tip">
+      <div class="box-title">↳ L'idea (Lezione 20)</div>
+      <p class="mb0">Siano $f,g$ derivabili in $(a,b)$ e $x_0\in(a,b)$ con $f(x_0)=g(x_0)=0$, e immaginiamo $g'(x_0)\ne0$. Allora $$\frac{f(x)}{g(x)}=\frac{f(x)-f(x_0)}{g(x)-g(x_0)}=\frac{\dfrac{f(x)-f(x_0)}{x-x_0}}{\dfrac{g(x)-g(x_0)}{x-x_0}}\xrightarrow{x\to x_0}\frac{f'(x_0)}{g'(x_0)}:$$ sopra e sotto ci sono due rapporti incrementali. Il teorema dice che la stessa cosa funziona con i limiti delle derivate, anche quando le derivate in $x_0$ non ci sono.</p>
+    </div>
+    <div class="box teo">
+      <div class="box-title">Teorema di de l'Hôpital (Lezione 20)</div>
+      <p>Siano $f$ e $g$ due funzioni derivabili in $(a,b)\setminus\{x_0\}$ tali che $$\lim_{x\to x_0}f(x)=\lim_{x\to x_0}g(x)=0.$$ Se $g'(x)\ne0$ per ogni $x\in(a,b)\setminus\{x_0\}$ e se <strong>esiste</strong> $\displaystyle\lim_{x\to x_0}\frac{f'(x)}{g'(x)}$, allora esiste anche $\displaystyle\lim_{x\to x_0}\frac{f(x)}{g(x)}$ e $$\lim_{x\to x_0}\frac{f(x)}{g(x)}=\lim_{x\to x_0}\frac{f'(x)}{g'(x)}.$$</p>
+      <p class="mb0">Il teorema vale anche: (1) se $f$ e $g$ sono <strong>infinite</strong> invece che infinitesime, $\lim f=\lim g=\pm\infty$ (anche con segni opposti); (2) per i limiti $x\to x_0^-$ e $x\to x_0^+$; (3) per $x\to+\infty$, con $f,g$ derivabili in $(a,+\infty)$, e per $x\to-\infty$, con $f,g$ derivabili in $(-\infty,a)$.</p>
+    </div>
+    <p>L'esistenza del limite delle derivate è una <strong>condizione sufficiente</strong>, come la chiama la prof. Le uguaglianze si scrivono dopo aver visto che l'ultimo limite esiste, e valgono «a ritroso».</p>
+    <div class="box ex">
+      <div class="box-title">Esempio (Lezione 20) · $\displaystyle\lim_{x\to0}\frac{x-\sin x}{x^3}$</div>
+      <p>È una forma $\frac00$. Con gli asintotici si ottiene solo $x-\sin x=x-x+o(x)=o(x)$, e $\frac{o(x)}{x^3}$ è ancora indeterminato: un'informazione troppo imprecisa. Con de l'Hôpital, tre volte: $$\lim_{x\to0}\frac{x-\sin x}{x^3}\overset{H}=\lim_{x\to0}\frac{1-\cos x}{3x^2}\overset{H}=\lim_{x\to0}\frac{\sin x}{6x}\overset{H}=\lim_{x\to0}\frac{\cos x}6=\frac16.$$</p>
+      <p class="mb0">I primi due passaggi sono ancora $\frac00$; l'ultimo limite esiste, e solo allora si possono mettere le uguaglianze. Con Taylor lo stesso limite si fa in una riga (paragrafo 29).</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esercizi (Lezione 20) · le gerarchie degli infiniti, $\alpha>0$, $a>1$</div>
+      <p>$$\lim_{x\to+\infty}\frac{\log_ax}{x^\alpha}\overset{H}=\lim_{x\to+\infty}\frac{\frac1x\log_ae}{\alpha x^{\alpha-1}}=\lim_{x\to+\infty}\frac{\log_ae}{\alpha x^\alpha}=0,$$ $$\lim_{x\to+\infty}\frac{x^\alpha}{a^x}\overset{H}=\lim_{x\to+\infty}\frac{\alpha x^{\alpha-1}}{a^x\log a}\overset{H}=\cdots=0.$$ Nel secondo si deriva finché l'esponente di $x$ diventa $\le0$: il numeratore resta limitato e il denominatore va a $+\infty$.</p>
+      <p class="mb0"><strong>Altre forme indeterminate.</strong> $0\cdot\infty$ si riporta a $\frac00$ o a $\frac\infty\infty$: $f\,g=\frac f{1/g}=\frac g{1/f}$. Per esempio $$\lim_{x\to0^+}x^\alpha\log_ax=\lim_{x\to0^+}\frac{\log_ax}{x^{-\alpha}}\overset{H}=\lim_{x\to0^+}\frac{\frac{\log_ae}x}{-\alpha x^{-\alpha-1}}=\lim_{x\to0^+}\frac{\log_ae}{-\alpha}x^\alpha=0.$$</p>
+    </div>
+    <p class="small muted">Negli appunti l'ultimo passaggio del secondo esercizio è $\frac{\alpha!}{a^x(\log a)^\alpha}$: vale quando $\alpha$ è intero. Per $\alpha$ reale ci si ferma alla prima derivata in cui l'esponente $\alpha-k$ è $\le0$, e il limite è $0$ lo stesso.</p>
+    <div class="box trap">
+      <div class="box-title">✗ Quando de l'Hôpital non serve (Lezione 20)</div>
+      <ul class="mb0">
+        <li>$\displaystyle\lim_{x\to+\infty}\frac{x+\sin(x^2)}{1+x^2}$ è $\frac\infty\infty$, ma $\frac{f'}{g'}=\frac1{2x}+\cos(x^2)$ <strong>non ha limite</strong>: il teorema non si applica. Il limite però esiste: $\frac{x-1}{1+x^2}\le\frac{x+\sin(x^2)}{1+x^2}\le\frac{x+1}{1+x^2}$, e per i due carabinieri vale $0$.</li>
+        <li>$\displaystyle\lim_{x\to+\infty}\frac{\sqrt{1+x^2}}x$: derivando si ottiene $\frac x{\sqrt{1+x^2}}$, cioè il rapporto capovolto, e derivando ancora si torna a quello di partenza. Si gira in tondo. Si risolve con l'algebra: $\frac{|x|\sqrt{1/x^2+1}}x\to1$.</li>
+      </ul>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="taylor">25 · Polinomio di Taylor e resto</h2>
+    <p><strong>Domanda</strong> (Lezione 20): qual è il polinomio di primo grado che approssima meglio $f$ vicino a $x_0$? Fra le rette per $(x_0,f(x_0))$, cioè $r(x)=f(x_0)+m(x-x_0)$, si misura quanto la retta si allontana dalla funzione:
+    $$\frac{f(x)-r(x)}{x-x_0}=\frac{f(x)-f(x_0)}{x-x_0}-m\xrightarrow{x\to x_0}f'(x_0)-m,$$
+    che è $0$ se e solo se $m=f'(x_0)$. La risposta è la <strong>retta tangente</strong>, l'unica con $f(x)-r(x)=o(x-x_0)$. Si scrive $P_1(x;x_0)=f(x_0)+f'(x_0)(x-x_0)$ e $R_1(x;x_0)=f(x)-P_1(x;x_0)=o(x-x_0)$: è la differenziabilità del <a href="#differenziabile">paragrafo 3</a>.</p>
+    <p>Con un polinomio di secondo grado $P_2(x)=a_0+a_1(x-x_0)+a_2(x-x_0)^2$ si chiede che abbia in $x_0$ lo stesso valore, la stessa derivata prima e la stessa derivata seconda di $f$: $a_0=f(x_0)$, $a_1=f'(x_0)$, e $P_2''(x)=2a_2=f''(x_0)$, cioè $a_2=\frac{f''(x_0)}2$.</p>
+    <div class="box def">
+      <div class="box-title">Definizione (Lezione 20)</div>
+      <p class="mb0">Siano $f:(a,b)\to\R$ e $x_0\in(a,b)$, con $f$ derivabile $m$ volte in $x_0$. Il <strong>polinomio di Taylor di ordine $m$ e centro $x_0$</strong> è $$P_m(x;x_0)=f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}{2!}(x-x_0)^2+\dots+\frac{f^{(m)}(x_0)}{m!}(x-x_0)^m=\sum_{k=0}^m\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k.$$ L'errore che si commette approssimando $f$ con $P_m$ è il <strong>resto $m$-esimo</strong> $R_m(x;x_0)=f(x)-P_m(x;x_0)$.</p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">↳ Perché i fattoriali</div>
+      <p class="mb0">Derivando $k$ volte $(x-x_0)^k$ si ottiene $k!$, e tutte le potenze più basse spariscono. Dividere per $k!$ serve a far sì che $P_m^{(k)}(x_0)=f^{(k)}(x_0)$ per ogni $k\le m$: $P_m$ è il polinomio di grado $m$ che in $x_0$ ha le stesse derivate di $f$ fino all'ordine $m$.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="peano">26 · Formula di Taylor con resto di Peano <span class="badge star">dim. scritto · n° 24</span></h2>
+    <div class="box teo">
+      <div class="box-title">Teorema (Lezione 20)</div>
+      <p class="mb0">Siano $f:(a,b)\to\R$ e $x_0\in(a,b)$, con $f$ derivabile $m$ volte in $x_0$. Allora $$f(x)=P_m(x;x_0)+o\big((x-x_0)^m\big)\qquad\text{per }x\to x_0,$$ o equivalentemente $R_m(x;x_0)=o\big((x-x_0)^m\big)$. È la <strong>formula di Taylor di ordine $m$ e centro $x_0$ con resto di Peano</strong>.</p>
+    </div>
+    <details class="reveal proof"><summary>Dimostrazione a passi coperti (Lezione 20, caso $m=3$)</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che cosa vuol dire, come limite, la tesi?</div>
+          <div class="step-content">$f(x)-P_3(x)=o\big((x-x_0)^3\big)$ equivale a $$\lim_{x\to x_0}\frac{f(x)-\Big[f(x_0)+f'(x_0)(x-x_0)+\frac{f''(x_0)}2(x-x_0)^2+\frac{f'''(x_0)}{3!}(x-x_0)^3\Big]}{(x-x_0)^3}=0.$$ Numeratore e denominatore tendono a $0$: è una forma $\frac00$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che strumento si usa su una forma $\frac00$ con funzioni derivabili?</div>
+          <div class="step-content">De l'Hôpital. Derivando sopra e sotto: $$\overset{H}=\lim_{x\to x_0}\frac{f'(x)-\Big[f'(x_0)+f''(x_0)(x-x_0)+\frac{f'''(x_0)}2(x-x_0)^2\Big]}{3(x-x_0)^2},$$ ancora $\frac00$; e una seconda volta: $$\overset{H}=\lim_{x\to x_0}\frac{f''(x)-\big[f''(x_0)+f'''(x_0)(x-x_0)\big]}{6(x-x_0)}.$$ Il denominatore ha derivata diversa da $0$ per $x\ne x_0$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Perché non si applica de l'Hôpital una terza volta?</div>
+          <div class="step-content">Servirebbe il limite di $f'''(x)-f'''(x_0)$ per $x\to x_0$, ma $f$ è derivabile tre volte <strong>solo in $x_0$</strong>: non sappiamo nemmeno se $f'''(x)$ esista vicino a $x_0$, né se abbia limite. Non si può.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Allora come si conclude?</div>
+          <div class="step-content">Si spezza la frazione e si riconosce un rapporto incrementale: $$\lim_{x\to x_0}\left[\frac{f''(x)-f''(x_0)}{6(x-x_0)}-\frac{f'''(x_0)}6\right]=\frac16\left\{\lim_{x\to x_0}\frac{f''(x)-f''(x_0)}{x-x_0}-f'''(x_0)\right\}=\frac16\big\{f'''(x_0)-f'''(x_0)\big\}=0,$$ perché $f'''(x_0)$ è per definizione la derivata di $f''$ in $x_0$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Perché le uguaglianze con $H$ sono lecite, e che cosa cambia per $m$ qualsiasi?</div>
+          <div class="step-content">L'ultimo limite esiste (vale $0$), quindi esiste il penultimo e vale lo stesso, e così via fino al primo: le uguaglianze valgono a ritroso, come nell'esempio di $\frac{x-\sin x}{x^3}$. Per $m$ generico si applica de l'Hôpital $m-1$ volte e alla fine si usa la definizione di $f^{(m)}(x_0)$. $\blacksquare$</div></div></div>
+      </div>
+    </div></details>
+    <div class="box tip">
+      <div class="box-title">↳ Che cosa dice, a parole</div>
+      <p class="mb0">Vicino a $x_0$, $f$ e il suo polinomio di Taylor di ordine $m$ differiscono per una quantità che va a zero <strong>più in fretta</strong> di $(x-x_0)^m$. È quello che serve nei limiti: si sostituisce $f$ con un polinomio e l'errore finisce in un $o(\cdot)$. Il resto di Peano non dice <em>quanto</em> vale l'errore in un punto fissato: per quello c'è Lagrange.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="taylor-lagrange">27 · Formula di Taylor con resto di Lagrange</h2>
+    <div class="box teo">
+      <div class="box-title">Osservazione (Lezione 20)</div>
+      <p class="mb0">Sia $f:(a,b)\to\R$ derivabile $m+1$ volte in $(a,b)$ e sia $x_0\in(a,b)$. Allora per ogni $x\in(a,b)$ $$f(x)=P_m(x;x_0)+\frac{f^{(m+1)}(\xi)}{(m+1)!}(x-x_0)^{m+1}\qquad\text{con }\xi\text{ compreso fra }x\text{ e }x_0.$$ È la <strong>formula di Taylor con resto di Lagrange</strong>.</p>
+    </div>
+    <p>Per $m=0$ ($f$ derivabile una volta) la formula è $f(x)=f(x_0)+f'(\xi)(x-x_0)$: il <a href="#lagrange">teorema di Lagrange</a>. Il resto ha la forma del termine successivo del polinomio, con la derivata calcolata in un punto $\xi$ che non si conosce. Le ipotesi sono più forti di quelle di Peano: $f^{(m+1)}$ deve esistere in tutto l'intervallo, non solo in $x_0$.</p>
+    <div class="box ex">
+      <div class="box-title">Esempio · quanto sbaglia $\sin x\approx x$</div>
+      <p class="mb0">Per $\sin x$ con $x_0=0$ e $m=2$: $P_2(x)=x$ e $f'''(x)=-\cos x$, quindi $\sin x=x-\frac{\cos\xi}{3!}x^3$ e $$|\sin x-x|\le\frac{|x|^3}6\qquad\forall x\in\R.$$ Per $x=0{,}5$: $|\sin0{,}5-0{,}5|\approx0{,}0206$, e la stima dà $0{,}0208$. È una stima esplicita, valida per ogni $x$: Peano non la dà. <span class="small muted">(Esempio nostro, non negli appunti.)</span></p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="mac-laurin">28 · Sviluppi di Mac-Laurin delle funzioni elementari</h2>
+    <p>Con centro $x_0=0$ il polinomio di Taylor si chiama <strong>polinomio di Mac-Laurin</strong> (Lezione 20). Le derivate in $0$ delle funzioni elementari si calcolano una volta per tutte.</p>
+    <div class="box ex">
+      <div class="box-title">Come si ottengono (Lezione 20)</div>
+      <p><strong>$e^x$:</strong> $f^{(m)}(x)=e^x$, quindi $f^{(m)}(0)=1$ per ogni $m$ e $$e^x=1+x+\frac{x^2}2+\frac{x^3}{3!}+\dots+\frac{x^m}{m!}+o(x^m).$$</p>
+      <p class="mb0"><strong>$\sin x$:</strong> $f'=\cos x$, $f''=-\sin x$, $f'''=-\cos x$, $f^{(4)}=\sin x$, e poi si ricomincia. In $0$ i valori sono $0,1,0,-1,0,\dots$: le derivate pari sono nulle e le dispari valgono $\pm1$ a segni alterni. Così nello sviluppo restano solo le potenze dispari.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Funzione</th><th>Sviluppo di Mac-Laurin (formulario del corso)</th></tr></thead>
+        <tbody>
+          <tr><td>$e^x$</td><td>$1+x+\dfrac{x^2}{2!}+\dfrac{x^3}{3!}+\dots+\dfrac{x^n}{n!}+o(x^n)$</td></tr>
+          <tr><td>$\log(1+x)$</td><td>$x-\dfrac{x^2}2+\dfrac{x^3}3-\dots+(-1)^{n+1}\dfrac{x^n}n+o(x^n)$</td></tr>
+          <tr><td>$\dfrac1{1-x}$</td><td>$1+x+x^2+\dots+x^n+o(x^n)$</td></tr>
+          <tr><td>$\sin x$</td><td>$x-\dfrac{x^3}{3!}+\dfrac{x^5}{5!}-\dots+(-1)^n\dfrac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})$</td></tr>
+          <tr><td>$\cos x$</td><td>$1-\dfrac{x^2}{2!}+\dfrac{x^4}{4!}-\dots+(-1)^n\dfrac{x^{2n}}{(2n)!}+o(x^{2n+1})$</td></tr>
+          <tr><td>$\operatorname{arctg}x$</td><td>$x-\dfrac{x^3}3+\dfrac{x^5}5-\dots+(-1)^n\dfrac{x^{2n+1}}{2n+1}+o(x^{2n+2})$</td></tr>
+          <tr><td>$\arcsin x$</td><td>$x+\dfrac12\cdot\dfrac{x^3}3+\dfrac{1\cdot3}{2\cdot4}\cdot\dfrac{x^5}5+\dots+\dfrac{(2n-1)!!}{(2n)!!}\cdot\dfrac{x^{2n+1}}{2n+1}+o(x^{2n+2})$</td></tr>
+          <tr><td>$\sinh x$</td><td>$x+\dfrac{x^3}{3!}+\dfrac{x^5}{5!}+\dots+\dfrac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})$</td></tr>
+          <tr><td>$\cosh x$</td><td>$1+\dfrac{x^2}{2!}+\dfrac{x^4}{4!}+\dots+\dfrac{x^{2n}}{(2n)!}+o(x^{2n+1})$</td></tr>
+          <tr><td>$\operatorname{tg}x$</td><td>$x+\dfrac{x^3}3+\dfrac2{15}x^5+o(x^6)$</td></tr>
+          <tr><td>$(1+x)^\alpha$</td><td>$1+\alpha x+\dfrac{\alpha(\alpha-1)}{2!}x^2+\dfrac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3+o(x^3)$</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Il formulario è il PDF «Formulario AM1 – Taylor» pubblicato dalla prof. Nella Lezione 20 lo sviluppo del logaritmo ha il segno $(-1)^m\frac{x^m}m$: il segno giusto dell'ultimo termine è $(-1)^{m+1}$, come nel formulario ($x$ ha segno $+$). La prof scrive anche $2m!$ per $(2m)!$.</p>
+    <div class="box tip">
+      <div class="box-title">↳ Perché $\sin x$ ha $o(x^{2n+2})$ e $\cos x$ ha $o(x^{2n+1})$</div>
+      <p class="mb0">Dopo l'ultimo termine dispari di $\sin x$, quello di grado $2n+2$ è nullo (derivata pari). Quindi $P_{2n+1}=P_{2n+2}$, e Peano all'ordine $2n+2$ dà un resto $o(x^{2n+2})$, più preciso di $o(x^{2n+1})$. Lo stesso per $\cos x$, con il termine dispari nullo. Nella Lezione 20 la prof scrive prima $o(x^{2m+1})$ per il seno e poi aggiunge, in rosa, che si può scrivere $o(x^{2m+2})$. Nell'Esercitazione 11 compare anche $\arccos y=\frac\pi2-y-\frac{y^3}6-\frac3{40}y^5+\dots$, che viene dall'identità $\arccos y=\frac\pi2-\arcsin y$.</p>
+    </div>
+    <div class="widget">
+      <div class="widget-head"><span>Indovina il termine successivo</span><span class="faint" style="text-transform:none;font-weight:400">prima rispondi, poi controlla</span></div>
+      <div class="widget-body">
+        <div class="controls">
+          <div class="ctrl"><label for="tySel">funzione</label>
+            <select id="tySel">
+              <option value="0">$e^x$</option>
+              <option value="1">$\sin x$</option>
+              <option value="2">$\cos x$</option>
+              <option value="3">$\log(1+x)$</option>
+              <option value="4">$\dfrac1{1-x}$</option>
+            </select>
+          </div>
+          <button class="btn sm ghost" id="tyReset">Ricomincia</button>
+        </div>
+        <canvas class="plot" id="tyPlot"></canvas>
+        <div class="readout" id="tyOut"></div>
+        <div class="btnrow" id="tyBtns" style="margin-top:10px"></div>
+        <div class="readout" id="tyMsg" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="limiti-taylor">29 · Applicazioni al calcolo dei limiti</h2>
+    <p>Si sostituisce ogni funzione con il suo sviluppo, si semplifica, e l'errore resta in un $o(\cdot)$. Le regole di calcolo con l'o-piccolo sono quelle della <a href="4-limiti.html#ordini">Sezione 4</a>: per $x\to0$, $o(x^n)\pm o(x^n)=o(x^n)$, $c\cdot o(x^n)=o(x^n)$, $x^m\cdot o(x^n)=o(x^{m+n})$, e $o(x^m)$ è anche $o(x^n)$ se $m\ge n$.</p>
+    <div class="box ex">
+      <div class="box-title">Esercizi (Lezione 20)</div>
+      <p>$\displaystyle\lim_{x\to0}\frac{x-\sin x}{x^3}$: con $\sin x=x-\frac{x^3}{3!}+o(x^4)$, $$\lim_{x\to0}\frac{x-x+\frac{x^3}6+o(x^4)}{x^3}=\lim_{x\to0}\left(\frac{x^3/6}{x^3}+\frac{o(x^4)}{x^3}\right)=\frac16.$$</p>
+      <p class="mb0">$\displaystyle\lim_{x\to0}\frac{x-\sin x-x^3/6}{x^4}$: con $\sin x=x-\frac{x^3}6+o(x^3)$ resta $\frac{o(x^3)}{x^4}=\frac{o(x^3)}{x^3}\cdot\frac1x$, cioè $\frac00$ per $\frac1x$: non si sa. La prof corregge in arancione: con $\sin x=x-\frac{x^3}6+o(x^4)$ resta $\frac{o(x^4)}{x^4}\to0$. Il limite vale $0$.</p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">↳ Fino a che ordine si sviluppa?</div>
+      <p class="mb0">Fino all'ordine del denominatore, o fino al primo termine che non si cancella. Il secondo esempio mostra che cosa succede se ci si ferma prima: l'$o(\cdot)$ è più grande del denominatore e non si conclude niente.</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esercizio (Lezione 21) · uno sviluppo composto</div>
+      <p>Lo sviluppo di ordine $4$ e centro $0$ di $\log(1+\sin x)$. Si pone $t=\sin x\to0$ e si usa $\log(1+t)=t-\frac{t^2}2+\frac{t^3}3-\frac{t^4}4+o(t^4)$, con $t=x-\frac{x^3}6+o(x^4)$: $$t^2=x^2-\frac{x^4}3+o(x^4),\qquad t^3=x^3+o(x^4),\qquad t^4=x^4+o(x^4).$$ Sommando, $$\log(1+\sin x)=x-\frac{x^3}6-\frac{x^2}2+\frac{x^4}6+\frac{x^3}3-\frac{x^4}4+o(x^4)=x-\frac{x^2}2+\frac{x^3}6-\frac{x^4}{12}+o(x^4).$$</p>
+      <p class="mb0">Quindi $\displaystyle\lim_{x\to0}\frac{\log(1+\sin x)-x+\frac{x^2}2-\frac{x^3}6}{x^4}=\lim_{x\to0}\left(-\frac{x^4}{12x^4}+\frac{o(x^4)}{x^4}\right)=-\frac1{12}$.</p>
+    </div>
+    <p>Gli esercizi dell'Esercitazione 11 (sviluppi composti, derivate in $0$ lette dallo sviluppo, limiti e serie con Taylor) sono nella <a href="../esercizi.html?sez=5">palestra</a>.</p>
 
     <!-- ============================================================ -->
     <h2 id="test">Mettiti alla prova</h2>
@@ -750,12 +1093,21 @@
         <li><strong>Applicare Rolle, Lagrange o il test di monotonia fuori da un intervallo</strong>: $\frac1x$ ha $f'\lt0$ ma non è decrescente su $\R\setminus\{0\}$; $\operatorname{arctg}x+\operatorname{arctg}\frac1x$ ha $f'=0$ ma non è costante.</li>
         <li><strong>Calcolare $f'(x_0)$ come $\lim_{x\to x_0}f'(x)$ senza controllare la continuità</strong>, o concludere «non derivabile» perché quel limite non esiste: $x^2\sin\frac1x$ è derivabile in $0$.</li>
         <li><strong>Chiamare cuspide ogni punto di non derivabilità.</strong> Cuspide vuol dire derivate laterali infinite di segno opposto; con derivate laterali finite e diverse è un punto angoloso.</li>
+        <li><strong>Studiare la derivabilità di una funzione a tratti senza controllare prima la continuità</strong>: il gradino della Lezione 19 ha $f'\to0$ da tutte e due le parti e non è derivabile.</li>
+        <li><strong>Dedurre un flesso da $f''(x_0)=0$.</strong> $x^4$ ha $f''(0)=0$ ed è convessa ovunque. Il flesso è dove $f''$ <em>cambia segno</em>; e con $f''(x_0)=0$ anche il test per i punti critici non dice niente.</li>
+        <li><strong>Usare i criteri di convessità dove $f$ non è derivabile</strong>: $|x|$ è convessa, ma in $0$ non ha né $f'$ né $f''$. Lì vale la definizione con le secanti.</li>
+        <li><strong>Applicare de l'Hôpital a un limite che non è una forma $\frac00$ o $\frac\infty\infty$</strong>, o concludere che il limite non esiste perché $\lim\frac{f'}{g'}$ non esiste: $\frac{x+\sin(x^2)}{1+x^2}\to0$.</li>
+        <li><strong>Derivare il quoziente con la regola del quoziente</strong> invece di derivare numeratore e denominatore separatamente: in de l'Hôpital si fa $\frac{f'}{g'}$, non $\left(\frac fg\right)'$.</li>
+        <li><strong>Sviluppare troppo poco.</strong> Con $\sin x=x-\frac{x^3}6+o(x^3)$ il limite di $\frac{x-\sin x-x^3/6}{x^4}$ resta $\frac{o(x^3)}{x^4}$, che non si sa quanto vale. Si sviluppa fino all'ordine del denominatore.</li>
+        <li><strong>Dimenticare il fattoriale</strong> nel polinomio di Taylor: il coefficiente di $(x-x_0)^k$ è $\frac{f^{(k)}(x_0)}{k!}$, non $f^{(k)}(x_0)$. È l'errore della soluzione «per casa» dell'Esercitazione 11 (E5.33).</li>
+        <li><strong>Sbagliare i segni di $\log(1+x)$</strong>: il termine $x^n$ ha segno $(-1)^{n+1}$, e il primo, $x$, è positivo.</li>
       </ul>
     </div>
 
     <div class="btnrow" style="margin-top:36px">
-      <a class="btn primary" href="../esercizi.html?sez=5">Esercizi della Sezione 5 →</a>
+      <a class="btn primary" href="6-integrali.html">Sezione 6 · Integrali →</a>
       <a class="btn" href="4-limiti.html">← Sezione 4</a>
+      <a class="btn" href="../esercizi.html?sez=5">Esercizi della Sezione 5</a>
       <a class="btn" href="../seconda.html">Piano della seconda parte</a>
     </div>
   </main>
@@ -766,8 +1118,8 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../../assets/js/materie.js?v=20261123a"></script>
-<script src="../data/topics2.js?v=20261123a"></script>
-<script src="../data/quiz.js?v=20261123a"></script>
+<script src="../data/topics2.js?v=20261208"></script>
+<script src="../data/quiz.js?v=20261208"></script>
 <script src="../../assets/js/plot.js?v=20261123a"></script>
 <script src="../../assets/js/app.js?v=20261204"></script>
 <script>
@@ -883,6 +1235,100 @@ document.addEventListener('am:ready', function () {
       };
     });
     refresh();
+  })();
+
+  /* ---------- Studio di funzione: (2x-1)e^{2/x} ---------- */
+  (function () {
+    var f = function (x) { return x === 0 ? NaN : (2 * x - 1) * Math.exp(2 / x); };
+    var p = new Plot('sfPlot', { height: 300, xmin: -5, xmax: 5, ymin: -9, ymax: 15 });
+    p.draw(function (g) {
+      g.fn(function (x) { return 2 * x + 3; }, { color: 'danger', width: 1.5, dash: [6, 4] });
+      g.vline(0, { color: 'danger', width: 1.2, dash: [4, 4], alpha: 0.7 });
+      g.fn(f, { color: 'accent', width: 2.4, samples: 1600, from: -5, to: -0.001 });
+      g.fn(f, { color: 'accent', width: 2.4, samples: 1600, from: 0.001, to: 5 });
+      g.dot(0.5, 0, { color: 'text', r: 4 });
+      g.dot(1, Math.E * Math.E, { color: 'ok', r: 4.5, ring: true });
+      g.text(1.15, Math.E * Math.E - 0.6, 'flesso (1, e²)', { color: 'ok', baseline: 'top', halo: true });
+      g.text(-4.8, -4.2, 'y = 2x + 3', { color: 'danger', halo: true });
+    });
+  })();
+
+  /* ---------- Indovina il termine successivo (Mac-Laurin) ---------- */
+  (function () {
+    // ogni passo: il termine giusto {c, k, s} e due sbagliati {s, perche}
+    var F = [
+      { nome: 'eˣ', f: Math.exp, x1: 1, w: { xmin: -3, xmax: 3, ymin: -2, ymax: 8 }, start: [{ c: 1, k: 0, s: '1' }], passi: [
+        { ok: { c: 1, k: 1, s: '+ x' }, no: [{ s: '− x', perche: 'f\'(0) = e⁰ = +1: il coefficiente di x è positivo' }, { s: '+ x²/2', perche: 'prima viene il termine di grado 1, e f\'(0) = 1 non è zero' }] },
+        { ok: { c: 1 / 2, k: 2, s: '+ x²/2' }, no: [{ s: '+ x²', perche: 'manca il fattoriale: il coefficiente è f\'\'(0)/2! = 1/2' }, { s: '− x²/2', perche: 'tutte le derivate di eˣ in 0 valgono +1: nessun segno meno' }] },
+        { ok: { c: 1 / 6, k: 3, s: '+ x³/6' }, no: [{ s: '+ x³/3', perche: 'si divide per 3! = 6, non per 3' }, { s: '− x³/6', perche: 'f\'\'\'(0) = +1' }] },
+        { ok: { c: 1 / 24, k: 4, s: '+ x⁴/24' }, no: [{ s: '+ x⁴/4', perche: 'si divide per 4! = 24, non per 4' }, { s: '+ x⁴/12', perche: '4! = 24, non 12' }] },
+        { ok: { c: 1 / 120, k: 5, s: '+ x⁵/120' }, no: [{ s: '+ x⁵/5', perche: 'si divide per 5! = 120' }, { s: '− x⁵/120', perche: 'in eˣ i segni sono tutti +' }] }
+      ] },
+      { nome: 'sin x', f: Math.sin, x1: 2, w: { xmin: -5, xmax: 5, ymin: -2.5, ymax: 2.5 }, start: [{ c: 1, k: 1, s: 'x' }], passi: [
+        { ok: { c: -1 / 6, k: 3, s: '− x³/6' }, no: [{ s: '+ x³/6', perche: 'f\'\'\'(0) = −cos 0 = −1: il segno è meno' }, { s: '− x²/2', perche: 'f\'\'(0) = −sin 0 = 0: il seno non ha il termine di grado 2 (quello è il coseno)' }] },
+        { ok: { c: 1 / 120, k: 5, s: '+ x⁵/120' }, no: [{ s: '− x⁵/120', perche: 'i segni si alternano: dopo il meno viene il più' }, { s: '+ x⁴/24', perche: 'le derivate pari del seno in 0 sono nulle: restano solo le potenze dispari' }] },
+        { ok: { c: -1 / 5040, k: 7, s: '− x⁷/5040' }, no: [{ s: '+ x⁷/5040', perche: 'i segni si alternano: tocca al meno' }, { s: '− x⁷/7', perche: 'si divide per 7! = 5040, non per 7 (così è l\'arcotangente)' }] }
+      ] },
+      { nome: 'cos x', f: Math.cos, x1: 2, w: { xmin: -5, xmax: 5, ymin: -2.5, ymax: 2.5 }, start: [{ c: 1, k: 0, s: '1' }], passi: [
+        { ok: { c: -1 / 2, k: 2, s: '− x²/2' }, no: [{ s: '+ x²/2', perche: 'f\'\'(0) = −cos 0 = −1: il segno è meno' }, { s: '− x', perche: 'f\'(0) = −sin 0 = 0: il coseno non ha il termine di grado 1' }] },
+        { ok: { c: 1 / 24, k: 4, s: '+ x⁴/24' }, no: [{ s: '− x⁴/24', perche: 'i segni si alternano: dopo il meno viene il più' }, { s: '+ x⁴/4', perche: 'si divide per 4! = 24' }] },
+        { ok: { c: -1 / 720, k: 6, s: '− x⁶/720' }, no: [{ s: '+ x⁶/720', perche: 'i segni si alternano: tocca al meno' }, { s: '− x⁶/6', perche: 'si divide per 6! = 720' }] }
+      ] },
+      { nome: 'log(1 + x)', f: function (x) { return x > -1 ? Math.log(1 + x) : NaN; }, x1: 0.5, w: { xmin: -0.95, xmax: 2, ymin: -3, ymax: 1.6 }, start: [{ c: 1, k: 1, s: 'x' }], passi: [
+        { ok: { c: -1 / 2, k: 2, s: '− x²/2' }, no: [{ s: '+ x²/2', perche: 'f\'\'(0) = −1/(1+0)² = −1: il segno è meno' }, { s: '− x²', perche: 'il coefficiente è f\'\'(0)/2! = −1/2' }] },
+        { ok: { c: 1 / 3, k: 3, s: '+ x³/3' }, no: [{ s: '− x³/3', perche: 'i segni si alternano: il termine xⁿ ha segno (−1)ⁿ⁺¹, positivo per n = 3' }, { s: '+ x³/6', perche: 'f\'\'\'(0) = 2, e 2/3! = 1/3: nel logaritmo i fattoriali si semplificano' }] },
+        { ok: { c: -1 / 4, k: 4, s: '− x⁴/4' }, no: [{ s: '+ x⁴/4', perche: 'tocca al meno: (−1)⁴⁺¹ = −1' }, { s: '− x⁴/24', perche: 'f⁽⁴⁾(0) = −6 e −6/4! = −1/4' }] }
+      ] },
+      { nome: '1/(1 − x)', f: function (x) { return x < 1 ? 1 / (1 - x) : NaN; }, x1: 0.5, w: { xmin: -2, xmax: 0.95, ymin: -1, ymax: 8 }, start: [{ c: 1, k: 0, s: '1' }], passi: [
+        { ok: { c: 1, k: 1, s: '+ x' }, no: [{ s: '− x', perche: 'f\'(0) = 1/(1−0)² = +1 (alterna i segni 1/(1 + x), non questa)' }, { s: '+ x/2', perche: 'il coefficiente è f\'(0)/1! = 1' }] },
+        { ok: { c: 1, k: 2, s: '+ x²' }, no: [{ s: '+ x²/2', perche: 'f\'\'(0) = 2 e 2/2! = 1: tutti i coefficienti valgono 1' }, { s: '− x²', perche: 'tutte le derivate in 0 sono positive: f⁽ᵏ⁾(0) = k!' }] },
+        { ok: { c: 1, k: 3, s: '+ x³' }, no: [{ s: '+ x³/6', perche: 'f\'\'\'(0) = 3! = 6 e 6/3! = 1' }, { s: '− x³', perche: 'nessun segno meno: è la serie geometrica' }] }
+      ] }
+    ];
+    var i = 0, termini = F[0].start.slice(), passo = 0, out = document.getElementById('tyOut'), msg = document.getElementById('tyMsg'), btns = document.getElementById('tyBtns');
+    var p = new Plot('tyPlot', Object.assign({ height: 280 }, F[0].w));
+    function P(x) { return termini.reduce(function (s, t) { return s + t.c * Math.pow(x, t.k); }, 0); }
+    function scritto() { return termini.map(function (t) { return t.s; }).join(' ').replace(/^\+ /, ''); }
+    function fmt(v) { return (Math.round(v * 1e4) / 1e4).toString().replace('.', ',').replace('-', '−'); }
+    p.draw(function (g) {
+      var S = F[i];
+      g.fn(S.f, { color: 'accent', width: 2.4, samples: 800 });
+      g.fn(P, { color: 'danger', width: 1.9, samples: 800 });
+      g.dot(S.x1, S.f(S.x1), { color: 'accent', r: 4 });
+      g.dot(S.x1, P(S.x1), { color: 'danger', r: 4, ring: true });
+    });
+    function refresh() {
+      var S = F[i], n = termini[termini.length - 1].k;
+      out.innerHTML = '<span style="color:var(--accent)">f(x) = <b>' + S.nome + '</b></span> &nbsp;·&nbsp; <span style="color:var(--danger)">polinomio di grado ' + n + ': <b>' + scritto() + '</b></span><br>' +
+        'in x = ' + fmt(S.x1) + ': |f − P| = <b>' + fmt(Math.abs(S.f(S.x1) - P(S.x1))) + '</b>' +
+        (passo < S.passi.length ? '<br><span style="color:var(--text-faint)">Qual è il prossimo termine non nullo dello sviluppo?</span>' : '');
+    }
+    function bottoni() {
+      var S = F[i];
+      if (passo >= S.passi.length) { btns.innerHTML = ''; return; }
+      var Q = S.passi[passo];
+      var opz = [{ s: Q.ok.s, giusta: true }].concat(Q.no);
+      opz = AM.shuffle ? AM.shuffle(opz) : opz;
+      btns.innerHTML = opz.map(function (o, k) { return '<button class="btn sm" data-k="' + k + '">' + o.s + '</button>'; }).join('');
+      btns.querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () {
+          var o = opz[+b.dataset.k];
+          msg.style.display = '';
+          if (o.giusta) {
+            termini.push(Q.ok); passo++;
+            msg.innerHTML = '<span style="color:var(--ok)"><b>✓ Giusto: ' + Q.ok.s + '.</b></span> ' +
+              (passo < S.passi.length ? 'Il polinomio rosso si è avvicinato alla curva blu: guarda l\'errore.' : 'Hai scritto lo sviluppo fino al grado ' + Q.ok.k + ': confrontalo con la tabella qui sopra.');
+            p.redraw(); refresh(); bottoni();
+          } else {
+            msg.innerHTML = '<span style="color:var(--danger)"><b>✗ No, non ' + o.s + ':</b></span> ' + o.perche + '.';
+          }
+        };
+      });
+    }
+    function inizio() { var S = F[i]; termini = S.start.slice(); passo = 0; msg.style.display = 'none'; p.setWindow(S.w); p.redraw(); refresh(); bottoni(); }
+    document.getElementById('tySel').onchange = function () { i = +this.value; inizio(); };
+    document.getElementById('tyReset').onclick = inizio;
+    inizio();
   })();
 });
 </script>

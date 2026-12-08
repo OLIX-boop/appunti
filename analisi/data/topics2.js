@@ -81,6 +81,36 @@
         { id: 's5-27', t: 'Formule di Mac-Laurin di alcune funzioni elementari', q: '2.45' },
         { id: 's5-28', t: 'Applicazioni al calcolo di limiti', q: '—' }
       ]
+    },
+    {
+      n: 6,
+      slug: 'sezioni/6-integrali.html',
+      titolo: 'Calcolo integrale',
+      sommario: r`Primitive e tecniche di integrazione, integrale di Riemann, media integrale, funzione integrale e teorema fondamentale, integrali impropri.`,
+      topics: [
+        { id: 's6-01', t: 'Primitive, integrale indefinito', q: '2.46, 2.47' },
+        { id: 's6-02', t: "Struttura dell'integrale indefinito", mark: '*', q: '2.48' },
+        { id: 's6-03', t: 'Integrazione per parti', mark: '**', q: '2.49' },
+        { id: 's6-04', t: 'Integrazione per sostituzione', mark: '**', q: '2.50' },
+        { id: 's6-05', t: 'Integrazione di funzioni razionali', q: '—' },
+        { id: 's6-06', t: 'Calcolo di integrali indefiniti', q: '—' },
+        { id: 's6-07', t: 'Partizione di un intervallo, somme integrali inferiori e superiori', q: '2.51' },
+        { id: 's6-08', t: 'Funzione integrabile secondo Riemann e integrale', q: '2.52' },
+        { id: 's6-09', t: "Proprietà dell'integrale", q: '2.53' },
+        { id: 's6-10', t: 'Le funzioni continue e le funzioni monotòne in un intervallo chiuso e limitato sono integrabili', q: '2.54' },
+        { id: 's6-11', t: 'Teorema della media integrale', mark: '*', q: '2.55' },
+        { id: 's6-12', t: 'Funzione integrale', q: '2.56' },
+        { id: 's6-13', t: 'Teorema e formula fondamentale del calcolo integrale', mark: '*', q: '2.56' },
+        { id: 's6-14', t: 'Calcolo di integrali definiti, integrazione per parti e per sostituzione', mark: '**', q: '2.57, 2.58' },
+        { id: 's6-15', t: 'Aree di regioni piane', q: '2.59' },
+        { id: 's6-16', t: 'Integrali impropri su intervalli illimitati', q: '2.60' },
+        { id: 's6-17', t: 'Integrali impropri su intervalli limitati per funzioni non limitate', q: '2.61' },
+        { id: 's6-18', t: 'Teorema del confronto per gli integrali impropri', mark: '*', q: '2.62' },
+        { id: 's6-19', t: 'Teorema del confronto asintotico', q: '2.63' },
+        { id: 's6-20', t: 'Convergenza assoluta di integrali impropri', q: '2.64' },
+        { id: 's6-21', t: 'Rapporto tra convergenza assoluta e semplice', q: '2.65' },
+        { id: 's6-22', t: 'Criterio integrale per serie', q: '2.66' }
+      ]
     }
   ];
 

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sezione 6 · Calcolo integrale — Analisi 1</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../assets/icons/analisi-32.png">
+<link rel="apple-touch-icon" href="../../assets/icons/analisi-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f5fa8">
+<meta name="apple-mobile-web-app-title" content="Analisi 1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../../assets/css/style.css?v=20261123a">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="brand" href="../../index.html"><span class="brand-mark">∫</span> Analisi 1</a>
+    <nav class="topnav">
+      <a href="../seconda.html">Piano</a>
+      <a href="4-limiti.html">4 · Limiti</a>
+      <a href="5-derivate.html">5 · Derivate</a>
+      <a href="6-integrali.html">6 · Integrali</a>
+      <a href="../teoremi.html">Teoremi</a>
+      <a href="../quesiti.html">Quesiti</a>
+      <a href="../domande.html">Domande</a>
+      <a href="../esercizi.html?sez=6">Esercizi</a>
+      <a href="../index.html">Prima parte</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema chiaro/scuro">◐</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h4>Sezione 6</h4>
+    <a href="#checklist">Checklist del programma</a>
+    <a href="#primitive">1 · Primitive</a>
+    <a href="#struttura">2 · Struttura dell'integrale indefinito</a>
+    <a href="#immediati">3 · Integrali immediati e linearità</a>
+    <a href="#sostituzione">4 · Integrazione per sostituzione</a>
+    <a href="#sostituzione-inversa" class="sub">Sostituzione con $x=g(u)$</a>
+    <a href="#parti">5 · Integrazione per parti</a>
+    <a href="#razionali">6 · Funzioni razionali</a>
+    <a href="#somme">7 · Partizioni e somme integrali</a>
+    <a href="#riemann">8 · Integrale di Riemann</a>
+    <a href="#proprieta">9 · Proprietà dell'integrale</a>
+    <a href="#media">10 · Media integrale</a>
+    <a href="#funzione-integrale">11 · Funzione integrale</a>
+    <a href="#test">Mettiti alla prova</a>
+    <a href="#errori">Errori tipici</a>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Sezione 6 · Seconda parte</div>
+      <h1>Calcolo integrale</h1>
+      <p class="lead">Due domande che sembrano lontane. La prima: data $f$, trovare una funzione $F$ con $F'=f$ (la derivata al contrario). La seconda: misurare l'area sotto il grafico di $f$. Il teorema fondamentale del calcolo integrale dice che sono la stessa domanda.</p>
+    </div>
+
+    <div class="box tip">
+      <div class="box-title">↳ Dove stiamo andando</div>
+      <p class="mb0">Prima l'<strong>integrale indefinito</strong>: le primitive, perché differiscono solo per una costante (n° 25), e le tecniche per trovarle, cioè tabella, <strong>sostituzione</strong>, <strong>per parti</strong> e funzioni razionali. Poi l'<strong>integrale definito</strong> di Riemann, costruito con rettangoli sempre più fini, le sue proprietà e il <strong>teorema della media</strong> (n° 26). La <strong>funzione integrale</strong> fa da ponte fra i due mondi: è il teorema fondamentale (n° 27), che con le prossime lezioni porterà anche le aree e gli integrali impropri.</p>
+    </div>
+
+    <div class="box warnb">
+      <div class="box-title">★ Novità delle Lezioni 21 e 22 (30 novembre e 2 dicembre)</div>
+      <ul class="mb0">
+        <li><strong>Lezione 21:</strong> <a href="#primitive">primitive e integrale indefinito</a>, <a href="#struttura">struttura dell'integrale indefinito</a> (n° 25), <a href="#immediati">integrali immediati e linearità</a>, <a href="#sostituzione">integrazione per sostituzione</a></li>
+        <li><strong>Lezione 22:</strong> <a href="#parti">integrazione per parti</a>, <a href="#razionali">funzioni razionali</a>, <a href="#somme">partizioni e somme integrali</a> con il widget delle somme, <a href="#riemann">integrale di Riemann</a>, <a href="#proprieta">proprietà</a>, <a href="#media">teorema della media integrale</a> (n° 26), <a href="#funzione-integrale">funzione integrale</a> e l'enunciato del teorema fondamentale</li>
+        <li>Gli esercizi sono nella <a href="../esercizi.html?sez=6">palestra</a> (E6.1–E6.12), i quesiti 2.46–2.56 in <a href="../quesiti.html">Quesiti</a>, le dimostrazioni in <a href="../teoremi.html">Teoremi</a></li>
+      </ul>
+    </div>
+
+    <h2 id="checklist">Checklist del programma</h2>
+    <div class="card" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+        <strong>Avanzamento Sezione 6</strong>
+        <span class="muted small"><span data-progress-txt="s6">0/0</span> · <span data-progress-pct="s6">0%</span></span>
+      </div>
+      <div class="pbar" data-progress-for="s6"><span style="width:0"></span></div>
+    </div>
+    <div id="checklistBox"></div>
+    <p class="small muted">La checklist contiene tutto il programma della sezione. Le Lezioni 21 e 22 arrivano fino alla funzione integrale; teorema fondamentale con dimostrazione, aree, integrali impropri e criterio integrale arrivano con le prossime lezioni.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="primitive">1 · Primitive e integrale indefinito</h2>
+    <div class="box def">
+      <div class="box-title">Definizioni (Lezione 21)</div>
+      <p>Sia $f$ una funzione definita in $(a,b)$ e sia $F$ una funzione derivabile in $(a,b)$. $F$ si dice <strong>primitiva</strong> (o <strong>antiderivata</strong>) di $f$ in $(a,b)$ se $$F'(x)=f(x)\qquad\forall x\in(a,b).$$</p>
+      <p class="mb0">L'insieme di tutte le primitive di $f$ si chiama <strong>integrale indefinito</strong> di $f$ e si indica con $\displaystyle\int f(x)\,dx$.</p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">↳ Che cosa c'è di nuovo</div>
+      <p class="mb0">Derivare è un calcolo con regole fisse. Trovare una primitiva è il problema inverso: si parte da $f$ e si cerca chi, derivato, dà $f$. Per questo non c'è un algoritmo unico, ma un repertorio di tecniche. E il controllo è sempre lo stesso: <strong>si deriva il risultato</strong> e si deve ritrovare $f$.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="struttura">2 · Struttura dell'integrale indefinito <span class="badge star">dim. scritto · n° 25</span></h2>
+    <div class="box teo">
+      <div class="box-title">Proposizione (Lezione 21)</div>
+      <p class="mb0">Sia $F$ una primitiva di $f$ in $(a,b)$. Allora $$\int f(x)\,dx=F(x)+c\qquad\text{al variare di }c\in\R,$$ cioè tutte le primitive di $f$ differiscono fra loro al più per una costante.</p>
+    </div>
+    <details class="reveal proof"><summary>Dimostrazione a passi coperti (Lezione 21)</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che cosa ci sono da dimostrare? Le due inclusioni.</div>
+          <div class="step-content">(i) Ogni funzione $F+c$ è una primitiva di $f$. (ii) Ogni primitiva $G$ di $f$ è della forma $F+c$ per qualche $c\in\R$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(i) Perché $F+c$ è ancora una primitiva?</div>
+          <div class="step-content">Perché la derivata di una costante è $0$: $$\frac{d}{dx}\big(F(x)+c\big)=F'(x)+0=f(x)\qquad\forall x\in(a,b).$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">(ii) Data un'altra primitiva $G$, quale funzione si guarda?</div>
+          <div class="step-content">La differenza $G-F$: $$\frac{d}{dx}\big(G(x)-F(x)\big)=f(x)-f(x)=0\qquad\forall x\in(a,b),$$ perché entrambe sono primitive di $f$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quale teorema trasforma «derivata nulla» in «costante»? Dove serve che $(a,b)$ sia un intervallo?</div>
+          <div class="step-content">Il corollario del teorema di Lagrange (Sezione 5, <a href="5-derivate.html#monotonia">paragrafo 15</a>): una funzione con derivata nulla in un <strong>intervallo</strong> è costante. Quindi esiste $c\in\R$ con $G(x)-F(x)=c$, cioè $G(x)=F(x)+c$ per ogni $x\in(a,b)$. $\blacksquare$</div></div></div>
+      </div>
+    </div></details>
+    <div class="box trap">
+      <div class="box-title">✗ Senza intervallo non vale</div>
+      <p class="mb0">$f(x)=\frac1x$ su $\R\setminus\{0\}$, che non è un intervallo. $F(x)=\log|x|$ è una primitiva, ma lo è anche $G(x)=\log|x|+1$ per $x>0$ e $G(x)=\log|x|+5$ per $x\lt0$: $G-F$ ha derivata nulla e non è costante. È lo stesso controesempio di $\operatorname{arctg}x+\operatorname{arctg}\frac1x$ nella Sezione 5. Per questo $\int\frac1x\,dx=\log|x|+c$ va letto su un intervallo alla volta.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="immediati">3 · Integrali immediati e linearità</h2>
+    <p>Calcolare un integrale indefinito vuol dire cercare una primitiva. Leggendo al contrario la tabella delle derivate si ottengono gli <strong>integrali immediati</strong> (Lezione 21); a ogni primitiva si aggiunge $+c$.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>$f(x)$</th><th>una primitiva $F(x)$</th><th>$f(x)$</th><th>una primitiva $F(x)$</th></tr></thead>
+        <tbody>
+          <tr><td>$k$, $k\in\R$</td><td>$kx$</td><td>$e^x$</td><td>$e^x$</td></tr>
+          <tr><td>$x^\alpha$, $\alpha\ne-1$</td><td>$\dfrac{x^{\alpha+1}}{\alpha+1}$</td><td>$a^x$, $a>0$, $a\ne1$</td><td>$\dfrac{a^x}{\log a}$</td></tr>
+          <tr><td>$\dfrac1x$</td><td>$\log|x|$</td><td>$\dfrac1{1+x^2}$</td><td>$\operatorname{arctg}x$</td></tr>
+          <tr><td>$\sin x$</td><td>$-\cos x$</td><td>$\dfrac1{\sqrt{1-x^2}}$</td><td>$\arcsin x$</td></tr>
+          <tr><td>$\cos x$</td><td>$\sin x$</td><td>$-\dfrac1{\sqrt{1-x^2}}$</td><td>$\arccos x$</td></tr>
+          <tr><td>$\dfrac1{\cos^2x}=1+\operatorname{tg}^2x$</td><td>$\operatorname{tg}x$</td><td>$\cosh x$</td><td>$\sinh x$</td></tr>
+          <tr><td>$\dfrac1{\sin^2x}$</td><td>$-\operatorname{ctg}x$</td><td>$\sinh x$</td><td>$\cosh x$</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box prop">
+      <div class="box-title">Linearità (Lezione 21)</div>
+      <p class="mb0">Poiché $D[\alpha F(x)+\beta G(x)]=\alpha F'(x)+\beta G'(x)$, $$\int\big[\alpha f(x)+\beta g(x)\big]dx=\alpha\int f(x)\,dx+\beta\int g(x)\,dx.$$ Esempio: $\displaystyle\int(5x^3+2x-1)\,dx=5\int x^3dx+2\int x\,dx-\int dx=\frac54x^4+x^2-x+c$, con $c\in\R$.</p>
+    </div>
+    <div class="box trap">
+      <div class="box-title">✗ Non c'è una regola per il prodotto</div>
+      <p class="mb0">$\int f\,g\,dx$ <strong>non</strong> è $\int f\,dx\cdot\int g\,dx$: per esempio $\int x\cdot x\,dx=\frac{x^3}3$, mentre $\frac{x^2}2\cdot\frac{x^2}2=\frac{x^4}4$. Il prodotto si tratta con l'integrazione per parti (paragrafo 5).</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="sostituzione">4 · Integrazione per sostituzione <span class="badge star2">dim. orale</span></h2>
+    <p>Si parte dalla regola della funzione composta, $\frac{d}{dx}F[g(x)]=F'[g(x)]\,g'(x)$, letta al contrario (Lezione 21):
+    $$\int F'[g(x)]\,g'(x)\,dx=F[g(x)]+c,\qquad c\in\R.$$
+    Così si ottengono gli <strong>integrali quasi immediati</strong>:</p>
+    <div class="tablewrap">
+      <table>
+        <tbody>
+          <tr><td>$\displaystyle\int[g(x)]^\alpha g'(x)\,dx=\frac{[g(x)]^{\alpha+1}}{\alpha+1}+c$, $\alpha\ne-1$</td><td>$\displaystyle\int\frac{g'(x)}{g(x)}\,dx=\log|g(x)|+c$</td></tr>
+          <tr><td>$\displaystyle\int\sin[g(x)]\,g'(x)\,dx=-\cos g(x)+c$</td><td>$\displaystyle\int e^{g(x)}g'(x)\,dx=e^{g(x)}+c$</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box teo">
+      <div class="box-title">Integrazione per sostituzione (Lezione 21)</div>
+      <p class="mb0">$$\int f[g(x)]\,g'(x)\,dx=\int f(u)\,du\qquad\text{con }u=g(x).$$ Si calcola una primitiva $F(u)$ di $f(u)$ e poi si sostituisce $u$ con $g(x)$: $\int f(u)\,du=F(u)+c$ diventa $F[g(x)]+c$.</p>
+    </div>
+    <details class="reveal proof"><summary>Perché è vera (Lezione 21), a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che cosa bisogna verificare?</div>
+          <div class="step-content">Che $F[g(x)]$, con $F$ primitiva di $f$, sia una primitiva di $f[g(x)]\,g'(x)$: basta derivarla.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quale regola di derivazione si usa, e dove entra l'ipotesi su $F$?</div>
+          <div class="step-content">La derivata della funzione composta: $D\big[F[g(x)]\big]=F'[g(x)]\,g'(x)$, e $F'=f$ perché $F$ è una primitiva di $f$. Quindi $D\big[F[g(x)]\big]=f[g(x)]\,g'(x)$. $\blacksquare$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Come si ricorda la formula negli esercizi?</div>
+          <div class="step-content">Formalmente: $u=g(x)\Rightarrow\frac{du}{dx}=g'(x)\Rightarrow du=g'(x)\,dx$. Il pezzo $g'(x)\,dx$ dell'integrale diventa $du$.</div></div></div>
+      </div>
+    </div></details>
+    <div class="box ex">
+      <div class="box-title">Esercizio (Lezione 21) · $\displaystyle\int\frac{e^x}{1+e^{2x}}\,dx$</div>
+      <p class="mb0">Si riconosce $g(x)=e^x$ con $g'(x)=e^x$: $\displaystyle\int\frac{e^x}{1+(e^x)^2}\,dx$. Con $u=e^x$, $du=e^x\,dx$: $$\int\frac{du}{1+u^2}=\operatorname{arctg}u+c=\operatorname{arctg}(e^x)+c.$$ <strong>Controllo:</strong> $D\operatorname{arctg}(e^x)=\frac{e^x}{1+e^{2x}}$.</p>
+    </div>
+    <h3 id="sostituzione-inversa">Sostituzione con $x=g(u)$</h3>
+    <p>Scambiando il ruolo di $x$ e $u$ (Lezione 21): se $g$ è invertibile, con $x=g(u)$, cioè $u=g^{-1}(x)$,
+    $$\int f(x)\,dx=\int f[g(u)]\,g'(u)\,du,\qquad\text{formalmente }\frac{dx}{du}=g'(u),\ dx=g'(u)\,du.$$
+    Alla fine si torna a $x$ con $u=g^{-1}(x)$.</p>
+    <div class="box ex">
+      <div class="box-title">Esercizio (Lezione 21) · $\displaystyle\int\frac{dx}{1+\sqrt{1+x}}$, $x\ge-1$</div>
+      <p class="mb0">La radice dà fastidio: si pone $1+x=u^2$, cioè $x=u^2-1$, $u=\sqrt{1+x}\ge0$, $dx=2u\,du$. $$\int\frac{2u\,du}{1+u}=2\int\frac{u+1-1}{1+u}\,du=2\left\{\int du-\int\frac{du}{1+u}\right\}=2\big\{u-\log|1+u|\big\}+c,$$ e tornando a $x$: $2\sqrt{1+x}-2\log\big(\sqrt{1+x}+1\big)+c$, al variare di $c\in\R$.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="parti">5 · Integrazione per parti <span class="badge star2">dim. orale</span></h2>
+    <div class="box teo">
+      <div class="box-title">Formula di integrazione per parti (Lezione 22)</div>
+      <p class="mb0">$$\int f(x)\,g'(x)\,dx=f(x)\,g(x)-\int f'(x)\,g(x)\,dx.$$</p>
+    </div>
+    <details class="reveal proof"><summary>Da dove viene (Lezione 22), a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quale regola di derivazione si legge al contrario?</div>
+          <div class="step-content">Quella del prodotto: $D[f(x)g(x)]=f'(x)g(x)+f(x)g'(x)$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che cosa si ottiene integrando i due membri?</div>
+          <div class="step-content">$fg$ è una primitiva del secondo membro, quindi, per la linearità, $$f(x)g(x)=\int f'(x)g(x)\,dx+\int f(x)g'(x)\,dx$$ (a meno di costanti, che finiscono negli integrali indefiniti).</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Conclusione</div>
+          <div class="step-content">Si porta $\int f'g\,dx$ dall'altra parte: $\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx$. $\blacksquare$</div></div></div>
+      </div>
+    </div></details>
+    <div class="box tip">
+      <div class="box-title">↳ Come si sceglie chi è $f$ e chi è $g'$</div>
+      <p class="mb0">$g'$ è il fattore di cui si sa trovare subito una primitiva; $f$ è quello che <strong>si semplifica derivando</strong> (un polinomio scende di grado, $\log x$ diventa $\frac1x$). Se dopo il passaggio l'integrale a destra è più difficile di quello di partenza, la scelta era quella sbagliata.</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esempi (Lezione 22)</div>
+      <p><strong>$\displaystyle\int(x+1)e^x\,dx$.</strong> $f(x)=x+1$, $f'(x)=1$; $g'(x)=e^x$, $g(x)=e^x$: $$\int(x+1)e^x\,dx=(x+1)e^x-\int e^x\,dx=(x+1)e^x-e^x+c=xe^x+c.$$</p>
+      <p><strong>$\displaystyle\int\log x\,dx$.</strong> Si scrive $\log x=\log x\cdot1$: $f(x)=\log x$, $f'(x)=\frac1x$; $g'(x)=1$, $g(x)=x$: $$\int\log x\,dx=x\log x-\int\frac1x\cdot x\,dx=x(\log x-1)+c.$$</p>
+      <p class="mb0"><strong>$I=\displaystyle\int\sin^2x\,dx$.</strong> $f(x)=\sin x$, $g'(x)=\sin x$, $g(x)=-\cos x$: $$I=-\sin x\cos x+\int\cos^2x\,dx=-\sin x\cos x+\int(1-\sin^2x)\,dx=-\sin x\cos x+x-I+c.$$ L'integrale di partenza ricompare: $2I=-\sin x\cos x+x+c$, e $I=-\frac12\sin x\cos x+\frac x2+c$. In alternativa si usa $\sin^2x=\frac{1-\cos(2x)}2$.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="razionali">6 · Integrazione di funzioni razionali</h2>
+    <p>Sia $f(x)=\frac{P(x)}{Q(x)}$ con $Q$ polinomio di secondo grado e $P$ di primo grado (Lezione 22). Si distinguono tre casi secondo le radici di $Q$.</p>
+    <div class="box prop">
+      <div class="box-title">1° caso · $Q$ ha due radici reali distinte $x_1$, $x_2$</div>
+      <p class="mb0">(a) $Q(x)=(x-x_1)(x-x_2)$, a meno del coefficiente direttore. (b) Si cercano $A,B\in\R$ con $\dfrac{P(x)}{Q(x)}=\dfrac A{x-x_1}+\dfrac B{x-x_2}$. (c) Allora $$\int\frac{P(x)}{Q(x)}\,dx=A\log|x-x_1|+B\log|x-x_2|+c.$$</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esempio (Lezione 22) · $\displaystyle\int\frac{x+7}{x^2-x-2}\,dx$</div>
+      <p class="mb0">$x^2-x-2=(x+1)(x-2)$. $\frac{x+7}{(x+1)(x-2)}=\frac A{x+1}+\frac B{x-2}=\frac{A(x-2)+B(x+1)}{(x+1)(x-2)}$, quindi $x+7=(A+B)x-2A+B$: $A+B=1$, $-2A+B=7$, da cui $A=-2$, $B=3$. $$\int\frac{x+7}{x^2-x-2}\,dx=-2\log|x+1|+3\log|x-2|+c.$$</p>
+    </div>
+    <div class="box prop">
+      <div class="box-title">2° caso · $Q$ ha una sola radice $x_0$, doppia</div>
+      <p class="mb0">(a) $Q(x)=(x-x_0)^2$. (b) Si cercano $A,B\in\R$ con $\dfrac{P(x)}{Q(x)}=\dfrac A{x-x_0}+\dfrac B{(x-x_0)^2}$. (c) Allora $$\int\frac{P(x)}{Q(x)}\,dx=A\log|x-x_0|-\frac B{x-x_0}+c,$$ perché $\int B(x-x_0)^{-2}dx=B\frac{(x-x_0)^{-1}}{-1}+c$.</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esempio (Lezione 22) · $\displaystyle\int\frac{x}{x^2+2x+1}\,dx$</div>
+      <p class="mb0">$x^2+2x+1=(x+1)^2$. $\frac x{(x+1)^2}=\frac A{x+1}+\frac B{(x+1)^2}=\frac{A(x+1)+B}{(x+1)^2}$: $A=1$, $A+B=0$, quindi $B=-1$. $$\int\frac{x}{x^2+2x+1}\,dx=\log|x+1|+\frac1{x+1}+c.$$</p>
+    </div>
+    <div class="box prop">
+      <div class="box-title">3° caso · $Q$ non ha radici reali ($\Delta\lt0$)</div>
+      <p class="mb0">Si cercano $A,B\in\R$ con $\dfrac{P(x)}{Q(x)}=\dfrac{A\,Q'(x)+B}{Q(x)}$. Allora $$\int\frac{P(x)}{Q(x)}\,dx=A\underbrace{\int\frac{Q'(x)}{Q(x)}\,dx}_{\log|Q(x)|+c}+\int\frac B{Q(x)}\,dx,$$ e il secondo integrale si riporta a $\int\frac{du}{1+u^2}=\operatorname{arctg}u+c$ completando il quadrato.</p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esempio (Lezione 22) · $\displaystyle\int\frac{1-2x}{x^2+2x+5}\,dx$</div>
+      <p>$Q(x)=x^2+2x+5$ ha $\Delta=4-20=-16\lt0$, quindi $Q>0$ su $\R$; $Q'(x)=2x+2$. Da $1-2x=A(2x+2)+B$: $2A=-2$ e $2A+B=1$, cioè $A=-1$, $B=3$. $$\int\frac{1-2x}{x^2+2x+5}\,dx=-\underbrace{\int\frac{2x+2}{x^2+2x+5}\,dx}_{I_1}+\underbrace{\int\frac3{x^2+2x+5}\,dx}_{I_2},\qquad I_1=\log(x^2+2x+5)+c.$$</p>
+      <p>Per $I_2$ si completa il quadrato: $x^2+2x+5=(x+1)^2+4=4\left\{\left(\frac{x+1}2\right)^2+1\right\}$. Con $u=\frac{x+1}2$, $du=\frac12dx$: $$I_2=\frac34\int\frac{dx}{\left(\frac{x+1}2\right)^2+1}=\frac34\int\frac{2\,du}{u^2+1}=\frac32\operatorname{arctg}u+c=\frac32\operatorname{arctg}\left(\frac{x+1}2\right)+c.$$</p>
+      <p class="mb0">In tutto: $\displaystyle\int\frac{1-2x}{x^2+2x+5}\,dx=-\log(x^2+2x+5)+\frac32\operatorname{arctg}\left(\frac{x+1}2\right)+c$.</p>
+    </div>
+    <div class="box prop">
+      <div class="box-title">Numeratore di grado $\ge2$ (Lezione 22)</div>
+      <p class="mb0">Se $\frac{S(x)}{Q(x)}$ ha $Q$ di secondo grado e $S$ di grado $\ge2$, prima si fa la <strong>divisione fra polinomi</strong>: $S(x)=P(x)\,Q(x)+R(x)$, con $P$ quoziente e $R$ resto di grado al più $1$. Allora $$\int\frac{S(x)}{Q(x)}\,dx=\underbrace{\int P(x)\,dx}_{\text{polinomio}}+\underbrace{\int\frac{R(x)}{Q(x)}\,dx}_{\text{casi precedenti}}.$$</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="somme">7 · Partizioni e somme integrali</h2>
+    <p>Sia $f:[a,b]\to\R$ <strong>limitata</strong>: esistono $m,M\in\R$ con $m\le f(x)\le M$ per ogni $x\in[a,b]$. Si vuole misurare la regione $R=\{(x,y)\in\R^2:a\le x\le b,\ 0\le y\le f(x)\}$ (Lezione 22).</p>
+    <div class="box def">
+      <div class="box-title">Definizioni (Lezione 22)</div>
+      <p>Una <strong>partizione</strong> $\mathcal P$ di $[a,b]$ è un insieme ordinato di punti $a=x_0\lt x_1\lt x_2\lt\dots\lt x_m=b$. Per $k=1,\dots,m$ si pone $$M_k=\sup_{[x_{k-1},x_k]}f,\qquad m_k=\inf_{[x_{k-1},x_k]}f.$$</p>
+      <p class="mb0">$S(\mathcal P)=\displaystyle\sum_{k=1}^mM_k(x_k-x_{k-1})$ è la <strong>somma integrale superiore</strong> subordinata alla partizione $\mathcal P$, e $s(\mathcal P)=\displaystyle\sum_{k=1}^mm_k(x_k-x_{k-1})$ la <strong>somma integrale inferiore</strong>. Poiché $M_k\ge m_k$ per ogni $k$, $S(\mathcal P)\ge s(\mathcal P)$.</p>
+    </div>
+    <p>$S(\mathcal P)$ è l'area di rettangoli che contengono la regione, $s(\mathcal P)$ quella di rettangoli contenuti nella regione: l'area vera, se c'è, sta in mezzo. Raffinando la partizione le somme superiori scendono e quelle inferiori salgono.</p>
+    <div class="widget">
+      <div class="widget-head"><span>Somme inferiori e superiori</span><span class="faint" style="text-transform:none;font-weight:400">prima rispondi, poi controlla</span></div>
+      <div class="widget-body">
+        <div class="controls">
+          <div class="ctrl"><label for="rsSel">funzione</label>
+            <select id="rsSel">
+              <option value="0">$x^2$ su $[0,2]$</option>
+              <option value="1">$\sqrt x$ su $[0,4]$</option>
+              <option value="2">$\sin x$ su $[0,\pi]$</option>
+            </select>
+          </div>
+          <div class="ctrl"><label for="rsN">parti uguali $m$</label><input type="range" id="rsN" min="1" max="40" value="4" step="1"><output data-out="rsN"></output></div>
+        </div>
+        <canvas class="plot" id="rsPlot"></canvas>
+        <div class="readout" id="rsOut"></div>
+        <p class="small" style="margin:10px 0 6px"><strong>Domanda.</strong> Per una funzione <strong>crescente</strong> su $[a,b]$, con $m$ parti uguali, quanto vale $S(\mathcal P)-s(\mathcal P)$?</p>
+        <div class="btnrow" id="rsBtns" style="margin-top:0"></div>
+        <div class="readout" id="rsMsg" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="riemann">8 · Integrale di Riemann</h2>
+    <div class="box def">
+      <div class="box-title">Definizioni (Lezione 22)</div>
+      <p>Al variare della partizione si pone $$S(f):=\inf\{S(\mathcal P):\mathcal P\text{ partizione di }[a,b]\},\qquad s(f):=\sup\{s(\mathcal P):\mathcal P\text{ partizione di }[a,b]\}.$$ In generale $s(f)\le S(f)$.</p>
+      <p>$f$ si dice <strong>integrabile secondo Riemann</strong> in $[a,b]$ se $s(f)=S(f)$.</p>
+      <p class="mb0">Se $f$ è integrabile, il numero $$\int_a^bf(x)\,dx=s(f)=S(f)$$ è l'<strong>integrale definito</strong> di $f$ in $[a,b]$.</p>
+    </div>
+    <p class="small muted">Negli appunti $S(f)$ e $s(f)$ sono chiamati ancora «somma integrale superiore» e «inferiore»; molti libri li chiamano <em>integrale superiore</em> e <em>integrale inferiore</em>, per distinguerli dalle somme $S(\mathcal P)$ e $s(\mathcal P)$ di una singola partizione.</p>
+    <div class="box teo">
+      <div class="box-title">Teoremi (Lezione 22)</div>
+      <ul class="mb0">
+        <li>Se $f:[a,b]\to\R$ è <strong>continua</strong> in $[a,b]$, allora $f$ è integrabile in $[a,b]$.</li>
+        <li>Se $f:[a,b]\to\R$ è <strong>monotòna e limitata</strong>, allora $f$ è integrabile in $[a,b]$.</li>
+      </ul>
+    </div>
+    <div class="box tip">
+      <div class="box-title">↳ Perché le monotòne sono integrabili (l'idea del widget)</div>
+      <p class="mb0">Se $f$ è crescente e la partizione ha $m$ parti lunghe $\frac{b-a}m$, su ogni parte il sup è il valore a destra e l'inf quello a sinistra: $M_k-m_k=f(x_k)-f(x_{k-1})$. Sommando, i termini si cancellano a catena: $$S(\mathcal P)-s(\mathcal P)=\frac{b-a}m\sum_{k=1}^m\big[f(x_k)-f(x_{k-1})\big]=\frac{b-a}m\big[f(b)-f(a)\big]\xrightarrow{m\to\infty}0.$$ Quindi $S(f)-s(f)$ è minore di ogni numero positivo, ed è $0$. <span class="small muted">(Ragionamento nostro: negli appunti il teorema è solo enunciato.)</span></p>
+    </div>
+    <div class="box trap">
+      <div class="box-title">✗ Non tutte le funzioni limitate sono integrabili</div>
+      <p class="mb0">La funzione di Dirichlet, $f(x)=1$ se $x\in\Q$ e $f(x)=0$ se $x\notin\Q$, su $[0,1]$: ogni intervallino contiene razionali e irrazionali, quindi $M_k=1$ e $m_k=0$ per ogni partizione. Allora $S(\mathcal P)=1$ e $s(\mathcal P)=0$ sempre, $S(f)=1\ne0=s(f)$: non è integrabile secondo Riemann. È l'esempio standard per il quesito 2.54; negli appunti non c'è ancora.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="proprieta">9 · Proprietà dell'integrale definito</h2>
+    <div class="box prop">
+      <div class="box-title">Proprietà (Lezione 22)</div>
+      <ul class="mb0">
+        <li><strong>Linearità.</strong> Se $f,g$ sono integrabili in $[a,b]$, anche $f+g$ lo è e $\int_a^b(f+g)\,dx=\int_a^bf\,dx+\int_a^bg\,dx$; per ogni $\alpha\in\R$, $\alpha f$ è integrabile e $\int_a^b\alpha f(x)\,dx=\alpha\int_a^bf(x)\,dx$.</li>
+        <li><strong>Monotonia.</strong> Se $f\le g$ sono integrabili in $[a,b]$, allora $\int_a^bf(x)\,dx\le\int_a^bg(x)\,dx$.</li>
+        <li><strong>Additività rispetto all'intervallo.</strong> Se $f$ è integrabile in $[a,b]$ e in $[b,c]$, con $a\lt b\lt c$, allora è integrabile in $[a,c]$ e $\int_a^cf(x)\,dx=\int_a^bf(x)\,dx+\int_b^cf(x)\,dx$.</li>
+        <li><strong>Verso.</strong> $\int_a^bf(x)\,dx=-\int_b^af(x)\,dx$.</li>
+        <li><strong>Valore assoluto.</strong> $\left|\int_a^bf(x)\,dx\right|\le\int_a^b|f(x)|\,dx$.</li>
+      </ul>
+    </div>
+    <details class="reveal proof"><summary>Dimostrazione del valore assoluto (Lezione 22), a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quali due disuguaglianze puntuali si usano?</div>
+          <div class="step-content">$f(x)\le|f(x)|$ e $f(x)\ge-|f(x)|$ per ogni $x$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quale proprietà le porta sugli integrali?</div>
+          <div class="step-content">La monotonia: $\int_a^bf\,dx\le\int_a^b|f|\,dx$ e $\int_a^bf\,dx\ge-\int_a^b|f|\,dx$, cioè $$-\int_a^b|f(x)|\,dx\le\int_a^bf(x)\,dx\le\int_a^b|f(x)|\,dx.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Conclusione</div>
+          <div class="step-content">$-a\le t\le a\iff|t|\le a$, con $t=\int_a^bf\,dx$. $\blacksquare$</div></div></div>
+      </div>
+    </div></details>
+    <p class="small muted">Osservazione degli appunti: con gli estremi in un ordine qualsiasi vale $\left|\int_\alpha^\beta f(x)\,dx\right|\le\left|\int_\alpha^\beta|f(x)|\,dx\right|$, sia per $\alpha\lt\beta$ sia per $\alpha>\beta$: se $\alpha>\beta$ l'integrale di $|f|$ è negativo, e serve il modulo anche a destra.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="media">10 · Teorema della media integrale <span class="badge star">dim. scritto · n° 26</span></h2>
+    <div class="box teo">
+      <div class="box-title">Teorema della media integrale (Lezione 22)</div>
+      <p>Sia $f$ integrabile in $[a,b]$ e siano $m=\inf_{[a,b]}f$, $M=\sup_{[a,b]}f$. Allora $$m(b-a)\le\int_a^bf(x)\,dx\le M(b-a).$$</p>
+      <p class="mb0">Se inoltre $f$ è <strong>continua</strong> in $[a,b]$, esiste $\xi\in[a,b]$ tale che $$\int_a^bf(x)\,dx=f(\xi)(b-a).$$</p>
+    </div>
+    <p>A sinistra e a destra ci sono le aree di due rettangoli di base $b-a$, alti $m$ e $M$. Nella seconda parte c'è un rettangolo alto $f(\xi)$ con la stessa area della regione sotto il grafico: $f(\xi)=\frac1{b-a}\int_a^bf$ è il <strong>valor medio</strong> di $f$ su $[a,b]$.</p>
+    <details class="reveal proof"><summary>Dimostrazione a passi coperti (Lezione 22)</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Prima parte: da quale disuguaglianza fra funzioni si parte?</div>
+          <div class="step-content">Per definizione di inf e sup, $m\le f(x)\le M$ per ogni $x\in[a,b]$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quale proprietà dell'integrale si usa?</div>
+          <div class="step-content">La monotonia, integrando i tre membri: $$\underbrace{\int_a^bm\,dx}_{m(b-a)}\le\int_a^bf(x)\,dx\le\underbrace{\int_a^bM\,dx}_{M(b-a)}.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Seconda parte: come si riscrive la prima per avere un numero solo in mezzo?</div>
+          <div class="step-content">Dividendo per $b-a>0$: $$m\le\eta:=\frac{\int_a^bf(x)\,dx}{b-a}\le M,\qquad\text{cioè }\eta\in[m,M].$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Dove entra la continuità? Quale teorema dà $\xi$?</div>
+          <div class="step-content">$f$ è continua in $[a,b]$, quindi (Weierstrass) $m$ e $M$ sono il minimo e il massimo di $f$, e per il <strong>teorema dei valori intermedi</strong> (Sezione 4) $f$ assume ogni valore fra $m$ e $M$. Esiste $\xi\in[a,b]$ con $f(\xi)=\eta$, cioè $$f(\xi)=\frac1{b-a}\int_a^bf(x)\,dx.\qquad\blacksquare$$</div></div></div>
+      </div>
+    </div></details>
+    <div class="box trap">
+      <div class="box-title">✗ Senza continuità il punto $\xi$ può mancare</div>
+      <p class="mb0">$f=0$ su $[0,1]$ e $f=1$ su $(1,2]$ è monotòna, quindi integrabile, e $\int_0^2f=1$: il valor medio è $\frac12$. Ma $f$ vale solo $0$ e $1$, e nessun $\xi$ ha $f(\xi)=\frac12$. La prima parte vale lo stesso: $0\cdot2\le1\le1\cdot2$.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="funzione-integrale">11 · Funzione integrale e teorema fondamentale</h2>
+    <p>Alla fine della Lezione 22 la prof mette a confronto i due integrali.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th></th><th>Integrale indefinito $\int f(x)\,dx$</th><th>Integrale definito $\int_a^bf(x)\,dx$</th></tr></thead>
+        <tbody>
+          <tr><td><strong>forza</strong></td><td>calcolo della primitiva</td><td>esistenza dell'area</td></tr>
+          <tr><td><strong>debolezza</strong></td><td>esistenza della primitiva</td><td>calcolo dell'area</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Il teorema fondamentale unisce le due forze: dà l'esistenza delle primitive delle funzioni continue, e calcola l'area con una primitiva.</p>
+    <div class="box def">
+      <div class="box-title">Definizione (Lezione 22)</div>
+      <p class="mb0">Sia $f$ integrabile in $[a,b]$. La <strong>funzione integrale</strong> di $f$ è $$F(x)=\int_a^xf(t)\,dt\qquad\forall x\in[a,b]:$$ per ogni $x$ è un integrale definito, con l'estremo destro che varia.</p>
+    </div>
+    <div class="box teo">
+      <div class="box-title">Teorema fondamentale del calcolo integrale (Lezione 22, enunciato)</div>
+      <p><strong>Prima parte.</strong> Sia $f$ continua in $[a,b]$. La sua funzione integrale $F(x)=\int_a^xf(t)\,dt$ è derivabile e $F'(x)=f(x)$ per ogni $x\in[a,b]$, cioè $F$ è una primitiva di $f$.</p>
+      <p class="mb0"><strong>Seconda parte.</strong> Se inoltre $G$ è una primitiva di $f$ in $[a,b]$, allora $F(x)=G(x)-G(a)$ per ogni $x\in[a,b]$. In particolare $$\int_a^bf(x)\,dx=F(b)=G(b)-G(a).$$</p>
+    </div>
+    <p class="small muted">Il teorema fondamentale è la dimostrazione n° 27 dello scritto: negli appunti del 2 dicembre c'è solo l'enunciato, la dimostrazione si aggiunge qui quando arriva la lezione.</p>
+    <div class="box ex">
+      <div class="box-title">Esempio · un integrale definito con una primitiva</div>
+      <p class="mb0">$\int_0^2x^2\,dx=\left[\frac{x^3}3\right]_0^2=\frac83$: è il valore a cui tendono le somme del widget del paragrafo 7. E $\int_0^\pi\sin x\,dx=[-\cos x]_0^\pi=1+1=2$. <span class="small muted">(Esempi nostri, per vedere il teorema in azione.)</span></p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="test">Mettiti alla prova</h2>
+    <div id="quizBox"></div>
+
+    <h2 id="errori">Errori tipici della Sezione 6</h2>
+    <div class="box trap">
+      <ul class="mb0">
+        <li><strong>Dimenticare il $+c$</strong>: l'integrale indefinito è un insieme di funzioni, non una funzione sola.</li>
+        <li><strong>Scrivere $\int\frac1x\,dx=\log x$</strong>: serve il modulo, $\log|x|+c$, e vale su un intervallo alla volta.</li>
+        <li><strong>Integrare un prodotto come prodotto degli integrali</strong>: $\int x\cdot x\,dx=\frac{x^3}3$, non $\frac{x^4}4$.</li>
+        <li><strong>Usare $\int x^\alpha dx=\frac{x^{\alpha+1}}{\alpha+1}$ con $\alpha=-1$</strong>: lì il denominatore è zero, e la primitiva è $\log|x|$.</li>
+        <li><strong>Nella sostituzione, cambiare la variabile ma non il $dx$</strong>: con $u=e^x$ si deve scrivere $du=e^x\,dx$, e alla fine si torna a $x$.</li>
+        <li><strong>Nelle razionali, cercare $A$ e $B$ senza prima fare la divisione</strong> quando il numeratore ha grado $\ge2$.</li>
+        <li><strong>Confondere $S(\mathcal P)$ con $S(f)$</strong>: la prima è la somma di una partizione, la seconda l'inf su tutte le partizioni.</li>
+        <li><strong>Credere che ogni funzione limitata sia integrabile</strong>: la funzione di Dirichlet non lo è.</li>
+        <li><strong>Applicare la seconda parte della media integrale senza continuità</strong>: per una funzione a gradino il valor medio può non essere un valore di $f$.</li>
+        <li><strong>Non controllare il risultato</strong>: una primitiva si verifica sempre derivandola.</li>
+      </ul>
+    </div>
+
+    <div class="btnrow" style="margin-top:36px">
+      <a class="btn primary" href="../esercizi.html?sez=6">Esercizi della Sezione 6 →</a>
+      <a class="btn" href="5-derivate.html">← Sezione 5</a>
+      <a class="btn" href="../seconda.html">Piano della seconda parte</a>
+    </div>
+  </main>
+</div>
+
+<footer>Analisi Matematica 1 · Sezione 6 · Appunti non ufficiali</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../../assets/js/materie.js?v=20261123a"></script>
+<script src="../data/topics2.js?v=20261208"></script>
+<script src="../data/quiz.js?v=20261208"></script>
+<script src="../../assets/js/plot.js?v=20261123a"></script>
+<script src="../../assets/js/app.js?v=20261204"></script>
+<script>
+document.addEventListener('am:ready', function () {
+  AM.renderChecklist('#checklistBox', 6);
+  AM.mountQuiz('#quizBox', AM.quizPerSezione(6), { statKey: 'sez6' });
+
+  /* ---------- Somme inferiori e superiori ---------- */
+  (function () {
+    var F = [
+      { f: function (x) { return x * x; }, a: 0, b: 2, crit: [], I: 8 / 3, nome: 'x² su [0, 2]', w: { xmin: -0.2, xmax: 2.2, ymin: -0.4, ymax: 4.4 }, cresce: true },
+      { f: Math.sqrt, a: 0, b: 4, crit: [], I: 16 / 3, nome: '√x su [0, 4]', w: { xmin: -0.3, xmax: 4.3, ymin: -0.3, ymax: 2.4 }, cresce: true },
+      { f: Math.sin, a: 0, b: Math.PI, crit: [Math.PI / 2], I: 2, nome: 'sin x su [0, π]', w: { xmin: -0.2, xmax: 3.4, ymin: -0.2, ymax: 1.25 }, cresce: false }
+    ];
+    var i = 0, m = 4;
+    var out = document.getElementById('rsOut'), msg = document.getElementById('rsMsg'), btns = document.getElementById('rsBtns');
+    var p = new Plot('rsPlot', Object.assign({ height: 280 }, F[0].w));
+    function fmt(v) { return (Math.round(v * 1e4) / 1e4).toString().replace('.', ',').replace('-', '−'); }
+    function estremi(S, x0, x1) {
+      var pts = [x0, x1].concat(S.crit.filter(function (c) { return c > x0 && c < x1; }));
+      var v = pts.map(S.f);
+      return { M: Math.max.apply(null, v), m: Math.min.apply(null, v) };
+    }
+    function somme() {
+      var S = F[i], h = (S.b - S.a) / m, sup = 0, inf = 0, R = [];
+      for (var k = 1; k <= m; k++) {
+        var x0 = S.a + (k - 1) * h, x1 = S.a + k * h, e = estremi(S, x0, x1);
+        sup += e.M * h; inf += e.m * h; R.push({ x0: x0, x1: x1, M: e.M, m: e.m });
+      }
+      return { S: sup, s: inf, R: R };
+    }
+    function rett(g, x0, x1, y, col, alpha) {
+      var c = g.ctx; c.save(); c.fillStyle = g.col(col); c.globalAlpha = alpha;
+      var X0 = g.X(x0), X1 = g.X(x1), Y0 = g.Y(0), Y = g.Y(y);
+      c.fillRect(X0, Math.min(Y, Y0), X1 - X0, Math.abs(Y0 - Y));
+      c.globalAlpha = Math.min(1, alpha * 3); c.strokeStyle = g.col(col); c.lineWidth = 1;
+      c.strokeRect(X0, Math.min(Y, Y0), X1 - X0, Math.abs(Y0 - Y));
+      c.restore();
+    }
+    p.draw(function (g) {
+      var S = F[i], r = somme();
+      r.R.forEach(function (q) { rett(g, q.x0, q.x1, q.M, 'danger', 0.12); });
+      r.R.forEach(function (q) { rett(g, q.x0, q.x1, q.m, 'ok', 0.22); });
+      g.fn(S.f, { color: 'accent', width: 2.4, from: S.a, to: S.b, samples: 600 });
+    });
+    function refresh() {
+      var S = F[i], r = somme();
+      out.innerHTML = 'f(x) = <b>' + S.nome + '</b>, ' + m + (m === 1 ? ' parte' : ' parti') + ' lunghe ' + fmt((S.b - S.a) / m) + '<br>' +
+        '<span style="color:var(--danger)">somma superiore S(P) = <b>' + fmt(r.S) + '</b></span> &nbsp;·&nbsp; ' +
+        '<span style="color:var(--ok)">somma inferiore s(P) = <b>' + fmt(r.s) + '</b></span><br>' +
+        'S(P) − s(P) = <b>' + fmt(r.S - r.s) + '</b> &nbsp;·&nbsp; <span style="color:var(--text-faint)">l\'integrale vale ' + fmt(S.I) + '</span>';
+    }
+    var OPZ = [
+      { s: '(b − a)·(f(b) − f(a)) / m', giusta: true },
+      { s: '(b − a) / m', perche: 'questa è la lunghezza di una parte: manca quanto cresce f. Prova con x² e con √x, che hanno f(b) − f(a) diversi' },
+      { s: '(b − a)·f(b) / m', perche: 'questa è solo l\'area dell\'ultimo rettangolo superiore. Su ogni parte la differenza fra i due rettangoli è h·(f(xₖ) − f(xₖ₋₁)), e sommando i termini si cancellano a catena' }
+    ];
+    var ord = AM.shuffle ? AM.shuffle(OPZ.slice()) : OPZ.slice();
+    btns.innerHTML = ord.map(function (o, k) { return '<button class="btn sm" data-k="' + k + '">' + o.s + '</button>'; }).join('');
+    btns.querySelectorAll('button').forEach(function (b) {
+      b.onclick = function () {
+        var o = ord[+b.dataset.k];
+        msg.style.display = '';
+        msg.innerHTML = o.giusta
+          ? '<span style="color:var(--ok)"><b>✓ Giusto.</b></span> Su ogni parte la differenza fra rettangolo rosso e verde è h·(f(xₖ) − f(xₖ₋₁)), e sommando resta h·(f(b) − f(a)). Controlla: per x² su [0, 2] è 8/m, per √x su [0, 4] è 8/m anche lei. Va a 0 quando m cresce: è il motivo per cui le monotòne sono integrabili. Per sin x, che non è monotòna, la formula non vale.'
+          : '<span style="color:var(--danger)"><b>✗ No:</b></span> ' + o.perche + '.';
+      };
+    });
+    document.getElementById('rsSel').onchange = function () { i = +this.value; p.setWindow(F[i].w); p.redraw(); refresh(); };
+    plotSlider('rsN', function (v) { m = Math.round(v); p.redraw(); refresh(); });
+  })();
+});
+</script>
+</body>
+</html>

@@ -1750,7 +1750,319 @@ Per disparità su $[-1,0]$: massimo in $-\frac1e$, minimi in $-1$ e $0$. In tutt
            r`Semplice: Leibniz. Serve che $b_n=\sqrt n\operatorname{tg}\frac1n$ sia decrescente: studia $g(x)=\sqrt x\operatorname{tg}\frac1x$.`,
            r`Con $t=\frac1x\in(0,1]$, $g'\lt0$ diventa $\sin(2t)\lt4t$.` ],
   sol: r`<strong>Assoluta.</strong> $|a_n|=\sqrt n\operatorname{tg}\frac1n\sim\frac{\sqrt n}n=\frac1{\sqrt n}$, e $\sum\frac1{\sqrt n}$ diverge: per il confronto asintotico la serie <strong>non converge assolutamente</strong>.<br>
-<strong>Semplice.</strong> $b_n=\sqrt n\operatorname{tg}\frac1n>0$ e $b_n\to0$. Per la decrescenza, $g(x)=\sqrt x\operatorname{tg}\frac1x$ su $[1,+\infty)$ ha $$g'(x)=\frac{\operatorname{tg}\frac1x}{2\sqrt x}-\frac{\sqrt x}{x^2\cos^2\frac1x}=\frac1{x^{3/2}}\left[\frac{\operatorname{tg}t}{2t}-\frac1{\cos^2t}\right]_{t=1/x},$$ e $\frac{\operatorname{tg}t}{2t}\lt\frac1{\cos^2t}\iff\sin t\cos t\lt2t\iff\sin(2t)\lt4t$, vero per ogni $t>0$ perché $\sin(2t)\le2t$. Quindi $g'\lt0$, $b_n$ è decrescente, e per <strong>Leibniz</strong> la serie <strong>converge semplicemente</strong>. $\blacksquare$<br><strong>Controllo:</strong> $b_1\approx1{,}557$, $b_2\approx0{,}773$, e $b_n$ decresce per $n\le2000$.` }
+<strong>Semplice.</strong> $b_n=\sqrt n\operatorname{tg}\frac1n>0$ e $b_n\to0$. Per la decrescenza, $g(x)=\sqrt x\operatorname{tg}\frac1x$ su $[1,+\infty)$ ha $$g'(x)=\frac{\operatorname{tg}\frac1x}{2\sqrt x}-\frac{\sqrt x}{x^2\cos^2\frac1x}=\frac1{x^{3/2}}\left[\frac{\operatorname{tg}t}{2t}-\frac1{\cos^2t}\right]_{t=1/x},$$ e $\frac{\operatorname{tg}t}{2t}\lt\frac1{\cos^2t}\iff\sin t\cos t\lt2t\iff\sin(2t)\lt4t$, vero per ogni $t>0$ perché $\sin(2t)\le2t$. Quindi $g'\lt0$, $b_n$ è decrescente, e per <strong>Leibniz</strong> la serie <strong>converge semplicemente</strong>. $\blacksquare$<br><strong>Controllo:</strong> $b_1\approx1{,}557$, $b_2\approx0{,}773$, e $b_n$ decresce per $n\le2000$.` },
+
+{ id: 'E5.27', sez: 5, tema: 'Convessità e flessi', d: 2,
+  t: r`Determinare gli intervalli di convessità e di concavità di $f(x)=\dfrac x2+\log\left(\dfrac{x-1}{x-2}\right)$. <span class="small muted">(Esercitazione 10)</span>`,
+  hints: [ r`Prima il dominio: $\frac{x-1}{x-2}>0$.`,
+           r`$\log\frac{x-1}{x-2}=\log|x-1|-\log|x-2|$ nel dominio: la derivata diventa $\frac1{x-1}-\frac1{x-2}$.`,
+           r`$f'(x)=\frac12-\frac1{(x-1)(x-2)}$: per $f''$ ricorda che $D\left[-\frac1u\right]=\frac{u'}{u^2}$.` ],
+  sol: r`<strong>Dominio:</strong> $\frac{x-1}{x-2}>0\iff x\lt1$ oppure $x>2$, cioè $(-\infty,1)\cup(2,+\infty)$.<br>
+<strong>Derivate:</strong> $f'(x)=\frac12+\frac1{x-1}-\frac1{x-2}=\frac12-\frac1{(x-1)(x-2)}$, e $$f''(x)=\frac{[(x-1)(x-2)]'}{(x-1)^2(x-2)^2}=\frac{2x-3}{(x-1)^2(x-2)^2}.$$
+<strong>Segno:</strong> il denominatore è positivo, quindi $f''(x)\ge0\iff x\ge\frac32$; intersecato con il dominio, $x>2$.<br>
+<strong>Conclusione:</strong> $f$ è <strong>convessa in $(2,+\infty)$</strong> e <strong>concava in $(-\infty,1)$</strong>. Non ci sono flessi: $\frac32$, dove $f''$ cambierebbe segno, non sta nel dominio.<br>
+<strong>Controllo:</strong> $f''(0)=\frac{-3}{1\cdot4}=-\frac34\lt0$ e $f''(3)=\frac3{4\cdot1}=\frac34>0$.<br>
+<strong>Morale:</strong> la concavità può cambiare «attraverso un buco» del dominio senza che ci sia un flesso.` },
+
+{ id: 'E5.28', sez: 5, tema: 'Convessità e flessi', d: 2,
+  t: r`Per quali valori di $\alpha>0$ la funzione $f(x)=e^x-\dfrac\alpha{20}x^5$ è convessa in $(0,+\infty)$? <span class="small muted">(Esercitazione 10)</span>`,
+  hints: [ r`Test del secondo ordine: serve $f''(x)\ge0$ per ogni $x>0$.`,
+           r`$f''(x)=e^x-\alpha x^3$. Separa il parametro: dividi per $x^3>0$.`,
+           r`Serve $\alpha\le\frac{e^x}{x^3}$ per ogni $x>0$, cioè $\alpha\le\min_{x>0}\frac{e^x}{x^3}$.` ],
+  sol: r`$f'(x)=e^x-\frac\alpha4x^4$, $f''(x)=e^x-\alpha x^3$. $f$ è convessa in $(0,+\infty)$ se e solo se $e^x\ge\alpha x^3$ per ogni $x>0$, cioè (dividendo per $x^3>0$) $$g(x):=\frac{e^x}{x^3}\ge\alpha\quad\forall x>0.$$
+$g'(x)=\frac{e^xx^3-3x^2e^x}{x^6}=\frac{e^x}{x^4}(x-3)$: $g$ decresce in $(0,3)$ e cresce in $(3,+\infty)$, quindi ha minimo assoluto $g(3)=\frac{e^3}{27}$.<br>
+<strong>Risposta:</strong> $f$ è convessa in $(0,+\infty)$ se e solo se $0\lt\alpha\le\dfrac{e^3}{27}\approx0{,}744$.<br>
+<strong>Controllo:</strong> con $\alpha=\frac{e^3}{27}$, $f''(3)=e^3-\frac{e^3}{27}\cdot27=0$, e altrove $f''>0$: è il caso limite.` },
+
+{ id: 'E5.29', sez: 5, tema: 'Convessità e flessi', d: 2,
+  t: r`Determinare i punti di flesso di $f(x)=\dfrac{x^3+9x}{x^2+1}$ e i suoi intervalli di convessità e concavità. <span class="small muted">(Esercitazione 10)</span>`,
+  hints: [ r`Prima di derivare, dividi: $x^3+9x=x(x^2+1)+8x$.`,
+           r`$f(x)=x+\frac{8x}{x^2+1}$, $f'(x)=1-8\frac{x^2-1}{(x^2+1)^2}$.`,
+           r`$f''(x)=\frac{16\,x(x^2-3)}{(x^2+1)^3}$: studia il segno di $x(x^2-3)$.` ],
+  sol: r`Dominio $\R$. Con la divisione, $f(x)=x+\frac{8x}{x^2+1}$, quindi $f'(x)=1+\frac{8(x^2+1)-16x^2}{(x^2+1)^2}=1-8\frac{x^2-1}{(x^2+1)^2}$ e $$f''(x)=-8\,\frac{2x(x^2+1)^2-(x^2-1)\cdot2(x^2+1)\cdot2x}{(x^2+1)^4}=\frac{16}{(x^2+1)^3}\,x(x^2-3).$$
+$f''\ge0\iff x(x^2-3)\ge0\iff-\sqrt3\le x\le0$ oppure $x\ge\sqrt3$.<br>
+<strong>Conclusione:</strong> convessa in $(-\sqrt3,0)$ e in $(\sqrt3,+\infty)$, concava in $(-\infty,-\sqrt3)$ e in $(0,\sqrt3)$; <strong>flessi in $x=-\sqrt3$, $0$, $\sqrt3$</strong>. Con i nomi del tutor, $\pm\sqrt3$ sono flessi ascendenti (da concava a convessa) e $0$ è discendente.<br>
+<strong>Controllo:</strong> $f''(1)=\frac{16\cdot(-2)}8=-4\lt0$, $f''(-1)=\frac{16\cdot2}8=4>0$.<br>
+<strong>Morale:</strong> dividere prima di derivare dimezza i conti.` },
+
+{ id: 'E5.30', sez: 5, tema: 'Studio di funzione', d: 3,
+  t: r`Studiare $f(x)=e^{\operatorname{arctg}|x^2-1|}$: dominio, segno, simmetrie, estremi relativi e assoluti, asintoti, flessi, convessità e concavità, punti di non derivabilità; tracciarne un grafico qualitativo. <span class="small muted">(Esercitazione 10)</span>`,
+  hints: [ r`$f$ è pari: basta $x\ge0$. Togli il valore assoluto separando $[0,1]$ e $(1,+\infty)$.`,
+           r`Per $x\to\pm\infty$, $\operatorname{arctg}\to\frac\pi2$. In $x=1$ calcola i limiti del rapporto incrementale con $e^t-1\sim t$ e $\operatorname{arctg}t\sim t$.`,
+           r`$f''$ su $(0,1)$ ha il segno di $3x^4-2$; su $(1,+\infty)$ il segno opposto a $3x^4-4x^2-2$.` ],
+  sol: r`<strong>Dominio, segno, simmetria:</strong> $\R$, $f>0$, $f$ pari. $f(0)=e^{\pi/4}$, $f(\pm1)=e^0=1$.<br>
+<strong>Asintoti:</strong> $f(x)\to e^{\pi/2}$ per $x\to\pm\infty$: $y=e^{\pi/2}$ asintoto orizzontale da entrambe le parti, quindi niente obliqui.<br>
+<strong>Derivata prima</strong> ($x\ge0$): per $x\in(0,1)$, $f'(x)=e^{\operatorname{arctg}(1-x^2)}\frac{-2x}{1+(1-x^2)^2}\lt0$; per $x>1$, $f'(x)=e^{\operatorname{arctg}(x^2-1)}\frac{2x}{1+(x^2-1)^2}>0$.<br>
+<strong>In $0$:</strong> $f'(x)\to0$ per $x\to0^\pm$ e $f$ è continua, quindi $f'(0)=0$.<br>
+<strong>In $1$:</strong> $\frac{f(x)-1}{x-1}\sim\frac{1-x^2}{x-1}\to-2$ per $x\to1^-$ e $\sim\frac{x^2-1}{x-1}\to2$ per $x\to1^+$: <strong>punto angoloso</strong>.<br>
+<strong>Estremi:</strong> $x=\pm1$ sono punti di <strong>minimo assoluto</strong> ($f=1$); $x=0$ è un massimo relativo ma non assoluto, perché $e^{\pi/4}\lt e^{\pi/2}$. $f$ non ha massimo assoluto: $\sup f=e^{\pi/2}$ non è raggiunto.<br>
+<span class="small muted">Negli appunti dell'esercitazione si legge «$x=1$ sarà un punto di massimo globale»: è un refuso, $f$ decresce prima di $1$ e cresce dopo, quindi è un minimo.</span><br>
+<strong>Derivata seconda:</strong> per $x\in(0,1)$, $f''(x)=\frac{2e^{\operatorname{arctg}(1-x^2)}}{[1+(1-x^2)^2]^2}(3x^4-2)$; per $x>1$, $f''(x)=\frac{-2e^{\operatorname{arctg}(x^2-1)}}{[1+(x^2-1)^2]^2}(3x^4-4x^2-2)$.<br>
+<strong>Concavità ($x\ge0$):</strong> concava in $\left(0,\sqrt[4]{2/3}\right)$, convessa in $\left(\sqrt[4]{2/3},1\right)$ e in $\left(1,\sqrt{\frac{2+\sqrt{10}}3}\right)$, concava in $\left(\sqrt{\frac{2+\sqrt{10}}3},+\infty\right)$. Flessi in $\pm\sqrt[4]{2/3}\approx\pm0{,}904$ e in $\pm\sqrt{\frac{2+\sqrt{10}}3}\approx\pm1{,}312$; il resto per simmetria.<br>
+<strong>Controllo:</strong> $3\cdot\frac23-2=0$ e $3t^2-4t-2=0$ per $t=x^2=\frac{2+\sqrt{10}}3$; numericamente $f''$ cambia segno in quei punti.` },
+
+{ id: 'E5.31', sez: 5, tema: 'Studio di funzione', d: 2,
+  t: r`Studiare la funzione $f(x)=\dfrac{x^3-3x+2}{x^2-1}$. <span class="small muted">(Esercitazione 10, per casa; soluzione nostra)</span>`,
+  hints: [ r`Scomponi: $x^3-3x+2=(x-1)^2(x+2)$ e $x^2-1=(x-1)(x+1)$.`,
+           r`Per $x\ne\pm1$, $f(x)=\frac{(x-1)(x+2)}{x+1}=x-\frac2{x+1}$.`,
+           r`Da questa forma: $f'=1+\frac2{(x+1)^2}$, $f''=-\frac4{(x+1)^3}$, asintoto obliquo $y=x$.` ],
+  sol: r`<strong>Dominio:</strong> $\R\setminus\{-1,1\}$. Per $x\ne\pm1$, $f(x)=\frac{(x-1)^2(x+2)}{(x-1)(x+1)}=\frac{(x-1)(x+2)}{x+1}=x-\frac2{x+1}$.<br>
+<strong>Zeri e segno:</strong> $f=0$ solo in $x=-2$ ($x=1$ è escluso). $f\lt0$ in $(-\infty,-2)$ e in $(-1,1)$, $f>0$ in $(-2,-1)$ e in $(1,+\infty)$. $f(0)=-2$.<br>
+<strong>Limiti e asintoti:</strong> $\lim_{x\to1}f(x)=0$: in $1$ il grafico ha un «buco» (discontinuità eliminabile, se si estende $f$). $\lim_{x\to-1^+}f=-\infty$, $\lim_{x\to-1^-}f=+\infty$: $x=-1$ asintoto verticale. $f(x)-x=-\frac2{x+1}\to0$: $y=x$ asintoto obliquo a $\pm\infty$.<br>
+<strong>Monotonia:</strong> $f'(x)=1+\frac2{(x+1)^2}>0$: $f$ è crescente su ciascun intervallo del dominio, senza estremi relativi.<br>
+<strong>Concavità:</strong> $f''(x)=-\frac4{(x+1)^3}$: convessa in $(-\infty,-1)$, concava in $(-1,1)$ e in $(1,+\infty)$. Nessun flesso ($-1$ non è nel dominio).<br>
+<strong>Controllo:</strong> $f(-3)=-2$, $f(-1{,}5)=2{,}5$, $f(2)=\frac43$, coerenti con il segno; $f'(0)=3$ sia dalla formula sia numericamente.` },
+
+{ id: 'E5.32', sez: 5, tema: 'Sviluppi di Taylor', d: 2,
+  t: r`Scrivere lo sviluppo di Taylor del III ordine, con resto di Peano, di $f(x)=\log(2+x+x^2)$ centrato in $x_0=-1$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Servono $f(-1)$, $f'(-1)$, $f''(-1)$, $f'''(-1)$.`,
+           r`$f'(x)=\frac{2x+1}{2+x+x^2}$, $f''(x)=\frac{-2x^2-2x+3}{(2+x+x^2)^2}$.`,
+           r`I coefficienti sono $\frac{f^{(k)}(-1)}{k!}$ e le potenze sono di $(x+1)$.` ],
+  sol: r`$f(-1)=\log2$; $f'(x)=\frac{2x+1}{2+x+x^2}$, $f'(-1)=-\frac12$; $f''(x)=\frac{-2x^2-2x+3}{(2+x+x^2)^2}$, $f''(-1)=\frac34$; $$f'''(x)=\frac{(-4x-2)(2+x+x^2)^2-(-2x^2-2x+3)\cdot2(2+x+x^2)(2x+1)}{(2+x+x^2)^4},\quad f'''(-1)=\frac{2\cdot4+3\cdot4}{16}=\frac54.$$
+Quindi $$\log(2+x+x^2)=\log2-\frac12(x+1)+\frac38(x+1)^2+\frac5{24}(x+1)^3+o\big((x+1)^3\big).$$
+<strong>Controllo:</strong> derivate numeriche in $-1$: $-0{,}5$, $0{,}75$, $1{,}25$.` },
+
+{ id: 'E5.33', sez: 5, tema: 'Sviluppi di Taylor', d: 2,
+  t: r`Scrivere lo sviluppo di Taylor del II ordine, con resto di Peano, di $f(x)=\sqrt[4]{3x-2}+\sin\left(\frac\pi2x\right)$ centrato in $x_0=1$. <span class="small muted">(Esercitazione 11, per casa)</span>`,
+  hints: [ r`$f(1)=1+1=2$.`,
+           r`$f'(x)=\frac34(3x-2)^{-3/4}+\frac\pi2\cos\left(\frac\pi2x\right)$.`,
+           r`Non dimenticare il $\frac1{2!}$ davanti a $f''(1)$.` ],
+  sol: r`$f(1)=2$. $f'(x)=\frac34(3x-2)^{-3/4}+\frac\pi2\cos\left(\frac\pi2x\right)$, $f'(1)=\frac34$. $f''(x)=-\frac{27}{16}(3x-2)^{-7/4}-\frac{\pi^2}4\sin\left(\frac\pi2x\right)$, $f''(1)=-\frac{27}{16}-\frac{\pi^2}4=-\frac{27+4\pi^2}{16}$. Quindi $$f(x)=2+\frac34(x-1)-\frac{27+4\pi^2}{32}(x-1)^2+o\big((x-1)^2\big).$$
+<span class="small muted">La soluzione proposta nell'esercitazione ha $\frac{27+4\pi^2}{16}$ come coefficiente: quello è $f''(1)$ cambiato di segno, manca la divisione per $2!$.</span><br>
+<strong>Controllo:</strong> numericamente $\frac{f''(1)}2\approx-2{,}078=-\frac{27+4\pi^2}{32}$.` },
+
+{ id: 'E5.34', sez: 5, tema: 'Sviluppi di Taylor', d: 2,
+  t: r`Scrivere lo sviluppo di Mac-Laurin del IV ordine di $f(x)=e^{\sin^2x}$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`$\sin^2x\to0$: usa $e^y=1+y+\frac{y^2}2+\dots$ con $y=\sin^2x$.`,
+           r`$\sin^2x=\left(x-\frac{x^3}6+o(x^3)\right)^2=x^2-\frac{x^4}3+o(x^4)$.`,
+           r`Di $y^2$ serve solo il termine $x^4$; $y^3$ ha già grado $6$.` ],
+  sol: r`$\sin^2x=x^2-\frac{x^4}3+o(x^4)$, quindi con $y=\sin^2x$: $$e^{\sin^2x}=1+\left(x^2-\frac{x^4}3\right)+\frac12x^4+o(x^4)=1+x^2+\frac{x^4}6+o(x^4).$$
+<strong>Controllo:</strong> per $x=0{,}01$, $\frac{f(x)-(1+x^2+x^4/6)}{x^4}$ è piccolo (resto $o(x^4)$).<br>
+<strong>Attenzione:</strong> $(x^2)^2=x^4$ sembra «di ordine superiore», ma è proprio dell'ordine richiesto.` },
+
+{ id: 'E5.35', sez: 5, tema: 'Sviluppi di Taylor', d: 2,
+  t: r`Scrivere lo sviluppo di Mac-Laurin del VI ordine di $f(x)=\operatorname{arctg}(\cos x-1)$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`$y=\cos x-1=-\frac{x^2}2+\frac{x^4}{24}-\frac{x^6}{720}+o(x^6)$.`,
+           r`$\operatorname{arctg}y=y-\frac{y^3}3+o(y^4)$, e $y^3$ comincia con $x^6$.`,
+           r`$y^3=\left(-\frac{x^2}2\right)^3+o(x^6)=-\frac{x^6}8+o(x^6)$.` ],
+  sol: r`Con $y=\cos x-1=-\frac{x^2}2+\frac{x^4}{24}-\frac{x^6}{720}+o(x^6)$: $$\operatorname{arctg}y=y-\frac{y^3}3+o(x^6)=-\frac{x^2}2+\frac{x^4}{24}-\frac{x^6}{720}+\frac{x^6}{24}+o(x^6)=-\frac{x^2}2+\frac{x^4}{24}+\frac{29}{720}x^6+o(x^6).$$
+<strong>Controllo:</strong> $-\frac1{720}+\frac{30}{720}=\frac{29}{720}$; numericamente il coefficiente di $x^6$ è $\approx0{,}0403$.` },
+
+{ id: 'E5.36', sez: 5, tema: 'Sviluppi di Taylor', d: 3,
+  t: r`Data $f(x)=\log\left(e^{x^3}+\dfrac{x^8}{120}\right)$, calcolare $f^{(6)}(0)$ e $f^{(8)}(0)$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Non derivare otto volte: scrivi lo sviluppo di Mac-Laurin dell'VIII ordine e leggi i coefficienti.`,
+           r`$e^{x^3}+\frac{x^8}{120}-1=x^3+\frac{x^6}2+\frac{x^8}{120}+o(x^8)$.`,
+           r`$\log(1+y)=y-\frac{y^2}2+\dots$ con $y^2=x^6+o(x^8)$; il coefficiente di $x^k$ è $\frac{f^{(k)}(0)}{k!}$.` ],
+  sol: r`$y=e^{x^3}+\frac{x^8}{120}-1=x^3+\frac{x^6}2+\frac{x^8}{120}+o(x^8)$, $y^2=x^6+o(x^8)$, $y^3=o(x^8)$. Quindi $$f(x)=y-\frac{y^2}2+o(x^8)=x^3+\frac{x^6}2+\frac{x^8}{120}-\frac{x^6}2+o(x^8)=x^3+\frac{x^8}{120}+o(x^8).$$
+Per l'unicità dello sviluppo, $\frac{f^{(6)}(0)}{6!}=0$ e $\frac{f^{(8)}(0)}{8!}=\frac1{120}$: $$f^{(6)}(0)=0,\qquad f^{(8)}(0)=\frac{8!}{120}=\frac{8!}{5!}=8\cdot7\cdot6=336.$$
+<strong>Controllo:</strong> $40320/120=336$.` },
+
+{ id: 'E5.37', sez: 5, tema: 'Limiti con Taylor', d: 2,
+  t: r`Calcolare, se esistono, $\displaystyle\lim_{x\to\pm\infty}\left(\frac{x^2e^{-1/|x|}}{x+5}-x\right)$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`$-\frac1{|x|}\to0$: sviluppa $e^y=1+y+\frac{y^2}2+o(y^2)$.`,
+           r`Attenzione al valore assoluto: per $x\to-\infty$, $-\frac1{|x|}=\frac1x$.`,
+           r`Metti tutto su $x+5$: il numeratore diventa $-6x+\dots$ oppure $-4x+\dots$.` ],
+  sol: r`<strong>$x\to+\infty$:</strong> $e^{-1/x}=1-\frac1x+\frac1{2x^2}+o\left(\frac1{x^2}\right)$, quindi $$\frac{x^2e^{-1/x}-x(x+5)}{x+5}=\frac{x^2-x+\frac12+o(1)-x^2-5x}{x+5}=\frac{-6x+\frac12+o(1)}{x+5}\to-6.$$
+<strong>$x\to-\infty$:</strong> $-\frac1{|x|}=\frac1x$ e $e^{1/x}=1+\frac1x+\frac1{2x^2}+o\left(\frac1{x^2}\right)$: il numeratore è $-4x+\frac12+o(1)$, e il limite è $-4$.<br>
+<strong>Controllo:</strong> con $x=\pm10^6$ si ottiene $-6{,}000$ e $-4{,}000$.` },
+
+{ id: 'E5.38', sez: 5, tema: 'Limiti con Taylor', d: 3,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to+\infty}x^3\left[\operatorname{arctg}x-\arccos\frac1x\right]$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Forma $\infty\cdot0$. Per $x>0$, $\operatorname{arctg}x=\frac\pi2-\operatorname{arctg}\frac1x$.`,
+           r`Con $y=\frac1x\to0$: $\operatorname{arctg}y=y-\frac{y^3}3+o(y^3)$ e $\arccos y=\frac\pi2-y-\frac{y^3}6+o(y^3)$.`,
+           r`$\arccos y=\frac\pi2-\arcsin y$: lo sviluppo viene da quello di $\arcsin$.` ],
+  sol: r`Per $x>0$, $\operatorname{arctg}x-\arccos\frac1x=\frac\pi2-\operatorname{arctg}\frac1x-\arccos\frac1x$. Con $y=\frac1x$: $$\frac\pi2-\left(y-\frac{y^3}3\right)-\left(\frac\pi2-y-\frac{y^3}6\right)+o(y^3)=\frac{y^3}2+o(y^3)=\frac1{2x^3}+o\left(\frac1{x^3}\right).$$ Quindi $x^3\left[\operatorname{arctg}x-\arccos\frac1x\right]=\frac12+o(1)\to\dfrac12$.<br>
+<strong>Controllo:</strong> con $x=100$ si ottiene $\approx0{,}500$.` },
+
+{ id: 'E5.39', sez: 5, tema: 'Limiti con Taylor', d: 2,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to0}\frac{x\sin^2x-x^3}{5x\log(1+x^4)}$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Denominatore: $\log(1+x^4)\sim x^4$, quindi $\sim5x^5$.`,
+           r`Il numeratore va sviluppato fino all'ordine $5$: serve $\sin^2x$ fino all'ordine $4$.` ],
+  sol: r`Denominatore: $5x\log(1+x^4)\sim5x^5$. Numeratore: $\sin^2x=x^2-\frac{x^4}3+o(x^4)$, quindi $x\sin^2x-x^3=-\frac{x^5}3+o(x^5)$. Il limite è $$\frac{-x^5/3}{5x^5}\to-\frac1{15}.$$
+<strong>Controllo:</strong> con $x=0{,}01$ il rapporto vale $\approx-0{,}0667$.` },
+
+{ id: 'E5.40', sez: 5, tema: "de l'Hôpital", d: 1,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to0}\frac{\operatorname{arctg}(1+x^2)-\frac\pi4}{\sin x}$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`È una forma $\frac00$: $\operatorname{arctg}1=\frac\pi4$.`,
+           r`de l'Hôpital: $f'(x)=\frac{2x}{1+(1+x^2)^2}$, $g'(x)=\cos x\ne0$ vicino a $0$.` ],
+  sol: r`$f(x)=\operatorname{arctg}(1+x^2)-\frac\pi4\to0$, $g(x)=\sin x\to0$; entrambe derivabili, $g'(x)=\cos x\ne0$ vicino a $0$, e $$\frac{f'(x)}{g'(x)}=\frac{2x}{[1+(1+x^2)^2]\cos x}\to\frac0{2}=0.$$ Per de l'Hôpital il limite è $0$.<br>
+<strong>Senza de l'Hôpital:</strong> $f'(0)=0$, quindi $f(x)=o(x)$, mentre $\sin x=x+o(x)$: il rapporto è $\frac{o(x)}{x(1+o(1))}\to0$.` },
+
+{ id: 'E5.41', sez: 5, tema: 'Limiti con Taylor', d: 2,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to2}\frac{e^{3(x-2)}-(x-1)^3-\frac32(x-2)^2}{(x-2)^4}$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Poni $t=x-2\to0$: $x-1=t+1$.`,
+           r`$e^{3t}=1+3t+\frac92t^2+\frac92t^3+\frac{27}8t^4+o(t^4)$.`,
+           r`Il numeratore comincia con $t^3$, il denominatore è $t^4$: guarda i due lati.` ],
+  sol: r`Con $t=x-2$: $e^{3t}-(t+1)^3-\frac32t^2=\left(1+3t+\frac92t^2+\frac92t^3+\frac{27}8t^4\right)-(1+3t+3t^2+t^3)-\frac32t^2+o(t^4)=\frac72t^3+\frac{27}8t^4+o(t^4)$. Quindi $$\frac{\dots}{t^4}=\frac7{2t}+\frac{27}8+o(1)\to\begin{cases}+\infty&t\to0^+\\-\infty&t\to0^-\end{cases}$$ e il limite <strong>non esiste</strong>.<br>
+<strong>Controllo:</strong> con $t=\pm10^{-3}$ il rapporto vale circa $\pm3500$.` },
+
+{ id: 'E5.42', sez: 5, tema: "de l'Hôpital", d: 2,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to0^+}\frac{2x^2\sin\frac1x}{x+\sin x}$. Si può usare de l'Hôpital? <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Verifica le ipotesi una per una: derivabilità, $g'\ne0$, forma $\frac00$, esistenza del limite di $\frac{f'}{g'}$.`,
+           r`$f'(x)=4x\sin\frac1x-2\cos\frac1x$: il secondo pezzo non ha limite.`,
+           r`Allora carabinieri: per $x\in(0,\pi)$, $x+\sin x>x$.` ],
+  sol: r`Ipotesi di de l'Hôpital: $f,g$ derivabili per $x>0$, $g'(x)=1+\cos x\ne0$ vicino a $0$, forma $\frac00$ (perché $|f(x)|\le2x^2\to0$). Ma $$\frac{f'(x)}{g'(x)}=\frac{4x\sin\frac1x}{1+\cos x}-\frac{2\cos\frac1x}{1+\cos x}$$ non ha limite (il primo pezzo $\to0$, il secondo oscilla): <strong>de l'Hôpital non si applica</strong>.<br>
+Però per $x\in(0,\pi)$ si ha $\sin x>0$, quindi $0\le\left|\frac{2x^2\sin(1/x)}{x+\sin x}\right|\le\frac{2x^2}x=2x\to0$, e per i carabinieri il limite è <strong>$0$</strong>.<br>
+<strong>Morale:</strong> se $\frac{f'}{g'}$ non ha limite, de l'Hôpital tace: non dice che il limite non esiste.` },
+
+{ id: 'E5.43', sez: 5, tema: 'Limiti con Taylor', d: 2,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to0^+}\left(\frac{\operatorname{tg}x}x\right)^{1/x^3}$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Forma $1^\infty$: scrivi la potenza come $e^{\frac1{x^3}\log\frac{\operatorname{tg}x}x}$.`,
+           r`$\log(1+u)\sim u$ con $u=\frac{\operatorname{tg}x}x-1$.`,
+           r`$\operatorname{tg}x=x+\frac{x^3}3+o(x^3)$, quindi $u=\frac{x^2}3+o(x^2)$.` ],
+  sol: r`$\left(\frac{\operatorname{tg}x}x\right)^{1/x^3}=e^{\frac{\log(\operatorname{tg}x/x)}{x^3}}$. Poiché $\frac{\operatorname{tg}x}x-1=\frac{x^2}3+o(x^2)\to0$, $\log\frac{\operatorname{tg}x}x\sim\frac{x^2}3$, e $$\frac{\log(\operatorname{tg}x/x)}{x^3}\sim\frac1{3x}\to+\infty\quad(x\to0^+).$$ Quindi il limite è $e^{+\infty}=+\infty$.<br>
+<strong>Controllo:</strong> con $x=0{,}01$, $\frac{\log(\operatorname{tg}x/x)}{x^3}\approx33{,}3\approx\frac1{3x}$.` },
+
+{ id: 'E5.44', sez: 5, tema: 'Serie con Taylor', d: 3,
+  t: r`Stabilire al variare di $\alpha>0$ il carattere della serie $\displaystyle\sum_{n=1}^{+\infty}\frac{\log\left(1+\frac1{n^3}\right)-\sinh\frac1{n^3}}{1-\cos\frac1{n^\alpha}}$. <span class="small muted">(Esercitazione 11)</span>`,
+  hints: [ r`Con $y=\frac1{n^3}$: $\log(1+y)=y-\frac{y^2}2+o(y^2)$ e $\sinh y=y+o(y^2)$.`,
+           r`$1-\cos\frac1{n^\alpha}\sim\frac1{2n^{2\alpha}}$.`,
+           r`$a_n\sim-\frac1{n^{6-2\alpha}}$: termini definitivamente negativi, confronto asintotico con $-a_n$.` ],
+  sol: r`Numeratore: $\left(\frac1{n^3}-\frac1{2n^6}\right)-\left(\frac1{n^3}+\frac1{6n^9}\right)+o\left(\frac1{n^6}\right)\sim-\frac1{2n^6}$. Denominatore: $\sim\frac1{2n^{2\alpha}}$. Quindi $$a_n\sim-\frac1{n^{6-2\alpha}}.$$ I termini sono definitivamente negativi: la serie ha lo stesso carattere di $\sum(-a_n)$, a termini positivi, e per confronto asintotico con la serie armonica generalizzata <strong>converge se e solo se $6-2\alpha>1$, cioè $0\lt\alpha\lt\frac52$</strong>; per $\alpha\ge\frac52$ <strong>diverge a $-\infty$</strong>.<br>
+<strong>Controllo:</strong> per $\alpha=1$ e $n=20$, $a_n\cdot n^4\approx-1$.` },
+
+{ id: 'E5.45', sez: 5, tema: 'Sviluppi di Taylor', d: 3,
+  t: r`Scrivere lo sviluppo di Mac-Laurin del VI ordine di $f(x)=\log\left(\sinh^2x+1\right)$. <span class="small muted">(Esercitazione 11, per casa; soluzione nostra)</span>`,
+  hints: [ r`$\sinh^2x+1=\cosh^2x$, quindi $f(x)=2\log\cosh x$.`,
+           r`$\cosh x=1+u$ con $u=\frac{x^2}2+\frac{x^4}{24}+\frac{x^6}{720}+o(x^6)$.`,
+           r`$\log(1+u)=u-\frac{u^2}2+\frac{u^3}3+o(u^3)$; $u^2=\frac{x^4}4+\frac{x^6}{24}+o(x^6)$, $u^3=\frac{x^6}8+o(x^6)$.` ],
+  sol: r`$f(x)=\log\cosh^2x=2\log\cosh x$. Con $u=\cosh x-1$: $$\log\cosh x=u-\frac{u^2}2+\frac{u^3}3+o(x^6)=\frac{x^2}2+\left(\frac1{24}-\frac18\right)x^4+\left(\frac1{720}-\frac1{48}+\frac1{24}\right)x^6+o(x^6)=\frac{x^2}2-\frac{x^4}{12}+\frac{x^6}{45}+o(x^6).$$ Quindi $$\log(\sinh^2x+1)=x^2-\frac{x^4}6+\frac{2}{45}x^6+o(x^6).$$
+<strong>Controllo:</strong> $\frac{1-15+30}{720}=\frac{16}{720}=\frac1{45}$; numericamente il coefficiente di $x^6$ è $\approx0{,}0444$.` },
+
+{ id: 'E5.46', sez: 5, tema: 'Sviluppi di Taylor', d: 2,
+  t: r`Scrivere lo sviluppo di Mac-Laurin del V ordine di $f(x)=\cos(\sin x)$. <span class="small muted">(Esercitazione 11, per casa; soluzione nostra)</span>`,
+  hints: [ r`$\cos y=1-\frac{y^2}2+\frac{y^4}{24}+o(y^5)$ con $y=\sin x$.`,
+           r`$\sin^2x=x^2-\frac{x^4}3+o(x^5)$ e $\sin^4x=x^4+o(x^5)$.`,
+           r`$f$ è pari: il termine di grado $5$ è nullo.` ],
+  sol: r`Con $y=\sin x$: $$\cos(\sin x)=1-\frac12\left(x^2-\frac{x^4}3\right)+\frac{x^4}{24}+o(x^5)=1-\frac{x^2}2+\frac{5}{24}x^4+o(x^5).$$ Il resto è $o(x^5)$ perché $f$ è pari e non ha termini dispari.<br>
+<strong>Controllo:</strong> $\frac16+\frac1{24}=\frac5{24}$; numericamente $\frac{f(x)-(1-x^2/2+5x^4/24)}{x^5}\to0$.` },
+
+{ id: 'E5.47', sez: 5, tema: 'Limiti con Taylor', d: 2,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to0}\frac{\sqrt[4]{1-4x^2+x^4}-1+x^2}{x^4}$. <span class="small muted">(Esercitazione 11, per casa; soluzione nostra)</span>`,
+  hints: [ r`$(1+y)^{1/4}=1+\frac y4-\frac3{32}y^2+o(y^2)$ con $y=-4x^2+x^4$.`,
+           r`$y^2=16x^4+o(x^4)$.` ],
+  sol: r`Con $y=-4x^2+x^4$: $(1+y)^{1/4}=1+\frac{-4x^2+x^4}4-\frac3{32}\cdot16x^4+o(x^4)=1-x^2+\frac{x^4}4-\frac32x^4+o(x^4)=1-x^2-\frac54x^4+o(x^4)$. Il numeratore è $-\frac54x^4+o(x^4)$ e il limite è $\boxed{-\frac54}$.<br>
+<strong>Controllo:</strong> $\binom{1/4}2=\frac{\frac14\left(-\frac34\right)}2=-\frac3{32}$; con $x=0{,}01$ il rapporto vale $\approx-1{,}250$.` },
+
+{ id: 'E5.48', sez: 5, tema: 'Limiti con Taylor', d: 2,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to0}\frac{\log(1+\sin^2x)-x^2}{\operatorname{tg}^3x}$. <span class="small muted">(Esercitazione 11, per casa; soluzione nostra)</span>`,
+  hints: [ r`Denominatore: $\operatorname{tg}^3x\sim x^3$.`,
+           r`$\log(1+y)=y-\frac{y^2}2+o(y^2)$ con $y=\sin^2x=x^2-\frac{x^4}3+o(x^4)$.` ],
+  sol: r`$\log(1+\sin^2x)=\sin^2x-\frac{\sin^4x}2+o(x^4)=x^2-\frac{x^4}3-\frac{x^4}2+o(x^4)=x^2-\frac56x^4+o(x^4)$. Il numeratore è $\sim-\frac56x^4$, il denominatore $\sim x^3$: il rapporto è $\sim-\frac56x\to\boxed0$.<br>
+<strong>Controllo:</strong> con $x=0{,}01$ il rapporto vale $\approx-0{,}0083\approx-\frac56\cdot0{,}01$.` },
+
+{ id: 'E5.49', sez: 5, tema: 'Limiti con Taylor', d: 2,
+  t: r`Calcolare, se esiste, $\displaystyle\lim_{x\to0}\frac{\cos x-\frac12\sin x-\log\left((1+x)^{1/x}\right)}{x^2}$. <span class="small muted">(Esercitazione 11, per casa; soluzione nostra)</span>`,
+  hints: [ r`$\log\left((1+x)^{1/x}\right)=\frac{\log(1+x)}x$.`,
+           r`Servono tutti i pezzi fino all'ordine $2$: $\frac{\log(1+x)}x=1-\frac x2+\frac{x^2}3+o(x^2)$.` ],
+  sol: r`$\cos x=1-\frac{x^2}2+o(x^2)$, $\frac12\sin x=\frac x2+o(x^2)$, $\frac{\log(1+x)}x=1-\frac x2+\frac{x^2}3+o(x^2)$. Il numeratore è $$1-\frac{x^2}2-\frac x2-1+\frac x2-\frac{x^2}3+o(x^2)=-\frac56x^2+o(x^2),$$ e il limite è $\boxed{-\frac56}$.<br>
+<strong>Controllo:</strong> con $x=0{,}001$ il rapporto vale $\approx-0{,}833$.` },
+
+{ id: 'E5.50', sez: 5, tema: 'Serie con Taylor', d: 1,
+  t: r`Stabilire il carattere di $\displaystyle\sum_{n=1}^{+\infty}\left(\frac1{\sqrt n}-\sin\frac1{\sqrt n}\right)$. <span class="small muted">(Esercitazione 11, per casa; soluzione nostra)</span>`,
+  hints: [ r`$y-\sin y=\frac{y^3}6+o(y^3)$ con $y=\frac1{\sqrt n}$.` ],
+  sol: r`Con $y=\frac1{\sqrt n}\to0$: $y-\sin y\sim\frac{y^3}6=\frac1{6n^{3/2}}$. I termini sono positivi (perché $\sin y\lt y$ per $y>0$) e $\sum\frac1{n^{3/2}}$ converge ($\frac32>1$): per confronto asintotico la serie <strong>converge</strong>.<br>
+<strong>Controllo:</strong> per $n=10^4$, $a_n\cdot6n^{3/2}\approx1{,}000$.` },
+
+{ id: 'E5.51', sez: 5, tema: 'Serie con Taylor', d: 2,
+  t: r`Stabilire il carattere di $\displaystyle\sum_{n=1}^{+\infty}\frac{e^{2/n^3}-1}{\sin\frac1n-\frac1n}\cdot\log\left(\left(1+\frac1{4n}\right)^n\right)$. <span class="small muted">(Esercitazione 11, per casa; soluzione nostra)</span>`,
+  hints: [ r`$e^{2/n^3}-1\sim\frac2{n^3}$ e $\sin\frac1n-\frac1n\sim-\frac1{6n^3}$.`,
+           r`$\log\left(\left(1+\frac1{4n}\right)^n\right)=n\log\left(1+\frac1{4n}\right)\to\frac14$.`,
+           r`Il termine generale tende a un numero diverso da $0$.` ],
+  sol: r`$\frac{e^{2/n^3}-1}{\sin\frac1n-\frac1n}\sim\frac{2/n^3}{-1/(6n^3)}=-12$ e $n\log\left(1+\frac1{4n}\right)\to\frac14$, quindi $a_n\to-3\ne0$. Manca la condizione necessaria: la serie non converge; i termini sono definitivamente negativi, quindi <strong>diverge a $-\infty$</strong>.<br>
+<strong>Controllo:</strong> per $n=1000$, $a_n\approx-3{,}000$.<br>
+<strong>Morale:</strong> prima di qualunque criterio, controlla che $a_n\to0$.` },
+
+{ id: 'E6.1', sez: 6, tema: 'Primitive immediate', d: 1,
+  t: r`Calcolare $\displaystyle\int\left(3x^2-\frac4x+e^x\right)dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Linearità: integra un pezzo alla volta.`,
+           r`$\int\frac{dx}x=\log|x|+c$.` ],
+  sol: r`$\displaystyle\int\left(3x^2-\frac4x+e^x\right)dx=x^3-4\log|x|+e^x+c$, su ciascun intervallo che non contiene $0$.<br>
+<strong>Controllo:</strong> $D\left[x^3-4\log|x|+e^x\right]=3x^2-\frac4x+e^x$.` },
+
+{ id: 'E6.2', sez: 6, tema: 'Sostituzione', d: 1,
+  t: r`Calcolare $\displaystyle\int xe^{x^2}\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`$x$ è quasi la derivata dell'esponente $x^2$.`,
+           r`$u=x^2$, $du=2x\,dx$.` ],
+  sol: r`Con $u=x^2$, $du=2x\,dx$: $\displaystyle\int xe^{x^2}dx=\frac12\int e^u\,du=\frac12e^{x^2}+c$.<br>
+<strong>Controllo:</strong> $D\left[\frac12e^{x^2}\right]=\frac12e^{x^2}\cdot2x=xe^{x^2}$.` },
+
+{ id: 'E6.3', sez: 6, tema: 'Per parti', d: 1,
+  t: r`Calcolare $\displaystyle\int x\cos x\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Per parti: quale fattore conviene derivare?`,
+           r`$f=x$ (si semplifica derivando), $g'=\cos x$, $g=\sin x$.` ],
+  sol: r`Con $f=x$, $g'=\cos x$: $\displaystyle\int x\cos x\,dx=x\sin x-\int\sin x\,dx=x\sin x+\cos x+c$.<br>
+<strong>Controllo:</strong> $D[x\sin x+\cos x]=\sin x+x\cos x-\sin x=x\cos x$.` },
+
+{ id: 'E6.4', sez: 6, tema: 'Per parti', d: 2,
+  t: r`Calcolare $\displaystyle\int x^2e^x\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Per parti con $f=x^2$, $g'=e^x$: il grado del polinomio scende di uno.`,
+           r`Resta $\int2xe^x\,dx$: ancora per parti, come nell'esempio $(x+1)e^x$ della Lezione 22.` ],
+  sol: r`$\displaystyle\int x^2e^x\,dx=x^2e^x-2\int xe^x\,dx=x^2e^x-2\left(xe^x-e^x\right)+c=(x^2-2x+2)e^x+c$.<br>
+<strong>Controllo:</strong> $D\left[(x^2-2x+2)e^x\right]=(2x-2)e^x+(x^2-2x+2)e^x=x^2e^x$.<br>
+<strong>Morale:</strong> con $x^ne^x$ servono $n$ integrazioni per parti.` },
+
+{ id: 'E6.5', sez: 6, tema: 'Per parti', d: 2,
+  t: r`Calcolare $\displaystyle\int e^x\sin x\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Nessuno dei due fattori si semplifica derivando: fai due volte per parti, con lo stesso ruolo per $e^x$.`,
+           r`Dopo due passaggi ricompare l'integrale di partenza, come per $\sin^2x$ nella Lezione 22.`,
+           r`Chiama $I$ l'integrale e risolvi l'equazione $I=\dots-I$.` ],
+  sol: r`Sia $I=\int e^x\sin x\,dx$. Per parti con $g'=e^x$: $I=e^x\sin x-\int e^x\cos x\,dx$, e ancora $\int e^x\cos x\,dx=e^x\cos x+\int e^x\sin x\,dx=e^x\cos x+I$. Quindi $I=e^x\sin x-e^x\cos x-I$, cioè $$\int e^x\sin x\,dx=\frac12e^x(\sin x-\cos x)+c.$$
+<strong>Controllo:</strong> $D\left[\frac12e^x(\sin x-\cos x)\right]=\frac12e^x(\sin x-\cos x+\cos x+\sin x)=e^x\sin x$.<br>
+<strong>Attenzione:</strong> se al secondo passaggio si scambiano i ruoli, si torna indietro e si ottiene $I=I$.` },
+
+{ id: 'E6.6', sez: 6, tema: 'Per parti', d: 2,
+  t: r`Calcolare $\displaystyle\int\operatorname{arctg}x\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Lo stesso trucco di $\int\log x\,dx$: scrivi $\operatorname{arctg}x=1\cdot\operatorname{arctg}x$.`,
+           r`Derivando l'arcotangente resta $\int\frac x{1+x^2}dx$, quasi immediato.` ],
+  sol: r`Con $f=\operatorname{arctg}x$, $g'=1$: $\displaystyle\int\operatorname{arctg}x\,dx=x\operatorname{arctg}x-\int\frac x{1+x^2}dx=x\operatorname{arctg}x-\frac12\log(1+x^2)+c$.<br>
+<strong>Controllo:</strong> $D\left[x\operatorname{arctg}x-\frac12\log(1+x^2)\right]=\operatorname{arctg}x+\frac x{1+x^2}-\frac x{1+x^2}=\operatorname{arctg}x$.` },
+
+{ id: 'E6.7', sez: 6, tema: 'Funzioni razionali', d: 2,
+  t: r`Calcolare $\displaystyle\int\frac{x+5}{x^2+x-2}\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Il denominatore ha $\Delta=9>0$: $x^2+x-2=(x-1)(x+2)$.`,
+           r`Cerca $A$, $B$ con $\frac{x+5}{(x-1)(x+2)}=\frac A{x-1}+\frac B{x+2}$: prova $x=1$ e $x=-2$.` ],
+  sol: r`$A(x+2)+B(x-1)=x+5$: con $x=1$, $3A=6$, $A=2$; con $x=-2$, $-3B=3$, $B=-1$. Quindi $$\int\frac{x+5}{x^2+x-2}dx=\int\left(\frac2{x-1}-\frac1{x+2}\right)dx=2\log|x-1|-\log|x+2|+c.$$
+<strong>Controllo:</strong> $\frac2{x-1}-\frac1{x+2}=\frac{2x+4-x+1}{(x-1)(x+2)}=\frac{x+5}{x^2+x-2}$.` },
+
+{ id: 'E6.8', sez: 6, tema: 'Funzioni razionali', d: 2,
+  t: r`Calcolare $\displaystyle\int\frac{3x+1}{(x+1)^2}\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`$\Delta=0$: cerca $\frac A{x+1}+\frac B{(x+1)^2}$.`,
+           r`$A(x+1)+B=3x+1$: $A=3$, $B=-2$.` ],
+  sol: r`$\frac{3x+1}{(x+1)^2}=\frac3{x+1}-\frac2{(x+1)^2}$, quindi $$\int\frac{3x+1}{(x+1)^2}dx=3\log|x+1|+\frac2{x+1}+c.$$
+<strong>Controllo:</strong> $D\left[3\log|x+1|+\frac2{x+1}\right]=\frac3{x+1}-\frac2{(x+1)^2}=\frac{3x+3-2}{(x+1)^2}$.` },
+
+{ id: 'E6.9', sez: 6, tema: 'Funzioni razionali', d: 2,
+  t: r`Calcolare $\displaystyle\int\frac{2x+5}{x^2+2x+5}\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`$\Delta=-16\lt0$: separa al numeratore la derivata del denominatore, $2x+2$.`,
+           r`$2x+5=(2x+2)+3$. Il primo pezzo dà un logaritmo.`,
+           r`$x^2+2x+5=(x+1)^2+4$: il secondo pezzo dà un'arcotangente.` ],
+  sol: r`$$\int\frac{2x+5}{x^2+2x+5}dx=\int\frac{2x+2}{x^2+2x+5}dx+3\int\frac{dx}{(x+1)^2+4}=\log(x^2+2x+5)+\frac32\operatorname{arctg}\frac{x+1}2+c.$$ Per il secondo: $\frac1{(x+1)^2+4}=\frac14\cdot\frac1{1+\left(\frac{x+1}2\right)^2}$ e con $u=\frac{x+1}2$, $dx=2\,du$.<br>
+<strong>Controllo:</strong> $D\left[\frac32\operatorname{arctg}\frac{x+1}2\right]=\frac32\cdot\frac{1/2}{1+(x+1)^2/4}=\frac3{x^2+2x+5}$, e con $\frac{2x+2}{x^2+2x+5}$ si ritrova $\frac{2x+5}{x^2+2x+5}$.` },
+
+{ id: 'E6.10', sez: 6, tema: 'Funzioni razionali', d: 2,
+  t: r`Calcolare $\displaystyle\int\frac{x^3}{x+1}\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Il grado del numeratore supera quello del denominatore: prima la divisione.`,
+           r`$x^3=(x+1)(x^2-x+1)-1$.` ],
+  sol: r`$\frac{x^3}{x+1}=x^2-x+1-\frac1{x+1}$, quindi $$\int\frac{x^3}{x+1}dx=\frac{x^3}3-\frac{x^2}2+x-\log|x+1|+c.$$
+<strong>Controllo:</strong> $(x+1)(x^2-x+1)=x^3+1$, quindi $x^3=(x+1)(x^2-x+1)-1$; derivando la primitiva si ritrova $x^2-x+1-\frac1{x+1}$.` },
+
+{ id: 'E6.11', sez: 6, tema: 'Sostituzione', d: 3,
+  t: r`Calcolare $\displaystyle\int\frac{\sqrt x}{1+x}\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Togli la radice con una sostituzione inversa, come per $\frac1{1+\sqrt{1+x}}$ nella Lezione 21.`,
+           r`$x=t^2$ con $t=\sqrt x>0$, $dx=2t\,dt$.`,
+           r`Resta $\int\frac{2t^2}{1+t^2}dt$: $\frac{t^2}{1+t^2}=1-\frac1{1+t^2}$.` ],
+  sol: r`Con $x=t^2$, $t=\sqrt x$, $dx=2t\,dt$: $$\int\frac{\sqrt x}{1+x}dx=\int\frac{t}{1+t^2}\,2t\,dt=\int\left(2-\frac2{1+t^2}\right)dt=2t-2\operatorname{arctg}t+c=2\sqrt x-2\operatorname{arctg}\sqrt x+c.$$
+<strong>Controllo:</strong> $D\left[2\sqrt x-2\operatorname{arctg}\sqrt x\right]=\frac1{\sqrt x}-\frac{1}{\sqrt x(1+x)}=\frac{x}{\sqrt x(1+x)}=\frac{\sqrt x}{1+x}$.` },
+
+{ id: 'E6.12', sez: 6, tema: 'Somme integrali', d: 2,
+  t: r`Sia $f(x)=x$ su $[0,1]$ e $\mathcal P_m$ la partizione in $m$ parti uguali. Calcolare $s(\mathcal P_m)$ e $S(\mathcal P_m)$, e dedurre che $f$ è integrabile con $\int_0^1x\,dx=\frac12$, senza usare primitive. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`$x_k=\frac km$; $f$ è crescente, quindi $m_k=f(x_{k-1})$ e $M_k=f(x_k)$.`,
+           r`Serve $1+2+\dots+m=\frac{m(m+1)}2$.`,
+           r`$s(f)\ge s(\mathcal P_m)$ e $S(f)\le S(\mathcal P_m)$ per ogni $m$: passa al limite.` ],
+  sol: r`Con $x_k=\frac km$: $m_k=\frac{k-1}m$, $M_k=\frac km$, ogni intervallino è lungo $\frac1m$. Quindi $$s(\mathcal P_m)=\frac1{m^2}\sum_{k=1}^m(k-1)=\frac{m-1}{2m},\qquad S(\mathcal P_m)=\frac1{m^2}\sum_{k=1}^mk=\frac{m+1}{2m}.$$
+Per ogni $m$: $\frac{m-1}{2m}\le s(f)\le S(f)\le\frac{m+1}{2m}$. Per $m\to+\infty$ entrambi gli estremi tendono a $\frac12$, quindi $s(f)=S(f)=\frac12$: $f$ è integrabile e $\int_0^1x\,dx=\frac12$.<br>
+<strong>Controllo:</strong> per $m=4$, $s=\frac38$ e $S=\frac58$; $S-s=\frac1m$, come nel quiz sulle monotòne. E $\left[\frac{x^2}2\right]_0^1=\frac12$ con il teorema fondamentale.` }
   ];
 
   const AM = (window.AM = window.AM || {});

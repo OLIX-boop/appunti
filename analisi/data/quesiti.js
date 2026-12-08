@@ -658,7 +658,144 @@ Se $f:(a,b)\to\R$ e $x_0\in(a,b)$ è <strong>interno</strong>, $x_0$ è un <stro
 <li><strong>flesso a tangente verticale:</strong> il rapporto incrementale tende a $+\infty$ (o a $-\infty$). Esempio $\sqrt[3]x$ in $0$: $\frac{\sqrt[3]h}h=\frac1{h^{2/3}}\to+\infty$.</li>
 <li><strong>cuspide:</strong> $f'_+(x_0)=\pm\infty$ e $f'_-(x_0)=\mp\infty$. Esempio $\sqrt[3]{|x|}$ in $0$.</li></ul>
 <strong>Altri casi (Lezione 17):</strong> $\sqrt[3]x$ per $x\ge0$ e $-x$ per $x\lt0$ ha derivate laterali $+\infty$ e $-1$; $x\sin\frac1x$ ha rapporto incrementale $\sin\frac1h$, senza limite.<br>
-<strong>Da non confondere:</strong> $x^2\sin\frac1x$ è derivabile in $0$ ($f'(0)=0$), anche se $f'(x)$ non ha limite per $x\to0$.` }
+<strong>Da non confondere:</strong> $x^2\sin\frac1x$ è derivabile in $0$ ($f'(0)=0$), anche se $f'(x)$ non ha limite per $x\to0$.` },
+
+{ id: '2.35', sez: 5, t: r`Come si definiscono le derivate successive? Come si può utilizzare la derivata seconda per determinare la natura di punti critici?`,
+  a: r`Sia $f:(a,b)\to\R$ derivabile in $(a,b)$ (Lezione 19). Se la funzione derivata $f'$ è a sua volta derivabile, la sua derivata è la <strong>derivata seconda</strong> $f''(x)=D^2f(x)=\frac{d^2f}{dx^2}(x)$. Iterando si definisce la <strong>derivata $m$-esima</strong> $f^{(m)}(x)=D^mf(x)=\frac{d^mf}{dx^m}(x)$; $m$ è l'ordine di derivazione.<br><br>
+<strong>Teorema.</strong> Sia $f$ derivabile due volte in $(a,b)$ e $x_0\in(a,b)$ con $f'(x_0)=0$. Se $f''(x_0)>0$, $x_0$ è punto di <strong>minimo relativo</strong>; se $f''(x_0)\lt0$, di <strong>massimo relativo</strong>.<br>
+<strong>Perché:</strong> $\frac{f'(x)}{x-x_0}\to f''(x_0)>0$, quindi per la permanenza del segno $f'\lt0$ a sinistra e $f'>0$ a destra di $x_0$.<br>
+<strong>Attenzione:</strong> se $f''(x_0)=0$ non si conclude nulla: $x^4$, $-x^4$, $x^3$ in $0$ danno minimo, massimo e nessuno dei due.` },
+
+{ id: '2.36', sez: 5, t: r`Dare le definizioni di funzioni convesse e concave.`,
+  a: r`Sia $f:(a,b)\to\R$ continua (Lezione 19). $f$ è <strong>convessa</strong> in $(a,b)$ se per ogni $x_1,x_2\in(a,b)$ il grafico di $f$ fra $P_1=(x_1,f(x_1))$ e $P_2=(x_2,f(x_2))$ sta al di sotto del segmento $\overline{P_1P_2}$: $$f(x)\le f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)\qquad\forall x_1,x_2\in(a,b),\ \forall x\in(x_1,x_2).$$ Equivalentemente $f(\lambda x_1+(1-\lambda)x_2)\le\lambda f(x_1)+(1-\lambda)f(x_2)$ per ogni $\lambda\in[0,1]$.<br><br>
+$f$ è <strong>concava</strong> se vale la disuguaglianza opposta ($\ge$): il grafico sta sopra il segmento. $f$ è concava se e solo se $-f$ è convessa.<br>
+<strong>Esempi:</strong> $x^2$ e $|x|$ sono convesse su $\R$; $\log x$ è concava su $(0,+\infty)$.` },
+
+{ id: '2.37', sez: 5, t: r`Enunciare il test del primo ordine per la convessità e la concavità.`,
+  a: r`<strong>Teorema (Lezione 19).</strong> Sia $f:(a,b)\to\R$ derivabile in $(a,b)$. Allora $$f\text{ convessa in }(a,b)\iff f(x_2)\ge f(x_1)+f'(x_1)(x_2-x_1)\quad\forall x_1,x_2\in(a,b),$$ e $f$ è concava se e solo se vale la disuguaglianza con $\le$.<br><br>
+<strong>Significato:</strong> a destra c'è la retta tangente al grafico in $x_1$ calcolata in $x_2$. Una funzione derivabile è convessa se e solo se il grafico sta sopra tutte le sue tangenti.<br>
+<strong>Uso tipico (Esercitazione 10):</strong> $\log(1+x)$ è concava, quindi sta sotto la tangente in $0$: $\log(1+x)\le x$ per $x>-1$.` },
+
+{ id: '2.38', sez: 5, t: r`Enunciare il test del secondo ordine per la convessità e la concavità.`,
+  a: r`<strong>Teorema (Lezione 19).</strong> Sia $f:(a,b)\to\R$ derivabile due volte in $(a,b)$. Allora $$f\text{ convessa in }(a,b)\iff f''(x)\ge0\quad\forall x\in(a,b),$$ e $f$ è concava se e solo se $f''(x)\le0$ per ogni $x\in(a,b)$.<br><br>
+<strong>Perché:</strong> $f''\ge0$ vuol dire, per il test di monotonia applicato a $f'$, che $f'$ è crescente: le pendenze delle tangenti aumentano.<br>
+<strong>Limiti del test:</strong> serve la derivabilità. $|x|$ è convessa su $\R$, ma non è derivabile in $0$, e nessuno dei due test si applica.<br>
+<strong>Esempio:</strong> $x^2e^x$ ha $f''(x)=e^x(x^2+4x+2)$: convessa fuori da $[-2-\sqrt2,-2+\sqrt2]$, concava dentro.` },
+
+{ id: '2.39', sez: 5, t: r`Cosa si intende per punto di flesso?`,
+  a: r`Un <strong>punto di flesso</strong> è un punto in cui $f$ <strong>cambia concavità</strong> (Lezione 19): in un intorno di $x_0$, $f$ è convessa da una parte e concava dall'altra.<br><br>
+<strong>Come si trovano:</strong> se $f$ è derivabile due volte, si studia il segno di $f''$; i flessi sono dove $f''$ cambia segno. Esempio: $x^2e^x$ ha flessi in $x=-2\pm\sqrt2$.<br>
+<strong>Tipi:</strong> a tangente orizzontale ($x^3$ in $0$, oppure $(2x-1)e^{2/x}$ in $1$, dove $f'=0$ con lo stesso segno dalle due parti); a tangente verticale ($\sqrt[3]x$ in $0$); a tangente obliqua ($x^2e^x$).<br>
+<strong>Attenzione:</strong> $f''(x_0)=0$ non basta: $x^4$ ha $f''(0)=0$ ed è convessa su tutto $\R$.` },
+
+{ id: '2.40', sez: 5, t: r`Illustrare il procedimento generale per lo studio del grafico di una funzione.`,
+  a: r`Lo schema della prof (Lezioni 19–20):<ol>
+<li><strong>insieme di definizione</strong> e <strong>limiti</strong> agli estremi del dominio; continuità;</li>
+<li><strong>segno</strong> di $f$ e zeri;</li>
+<li><strong>asintoti</strong>: verticali (limiti infiniti in un punto), orizzontali, obliqui ($m=\lim\frac{f(x)}x$, $q=\lim[f(x)-mx]$);</li>
+<li><strong>monotonia</strong> e massimi e minimi relativi: segno di $f'$;</li>
+<li><strong>convessità, concavità e flessi</strong>: segno di $f''$;</li>
+<li><strong>grafico</strong> qualitativo, coerente con i punti precedenti.</li></ol>
+Si aggiungono le simmetrie (se $f$ è pari o dispari basta studiarla per $x\ge0$) e i punti di non derivabilità.<br>
+<strong>Esempio (Lezione 19):</strong> $f(x)=(2x-1)e^{2/x}$: $D=\R\setminus\{0\}$, $x=0$ asintoto verticale destro, $y=2x+3$ asintoto obliquo a $\pm\infty$, $f'=\frac{2e^{2/x}}{x^2}(x-1)^2\ge0$, $f''=\frac{4e^{2/x}}{x^4}(x-1)$, flesso a tangente orizzontale in $(1,e^2)$.` },
+
+{ id: '2.41', sez: 5, t: r`Enunciare il teorema di de l'Hôpital.`,
+  a: r`<strong>Teorema (Lezione 20).</strong> Siano $f$ e $g$ derivabili in $(a,b)\setminus\{x_0\}$ con $\lim_{x\to x_0}f(x)=\lim_{x\to x_0}g(x)=0$. Se $g'(x)\ne0$ per ogni $x\in(a,b)\setminus\{x_0\}$ e se esiste $\lim_{x\to x_0}\frac{f'(x)}{g'(x)}$, allora esiste anche $\lim_{x\to x_0}\frac{f(x)}{g(x)}$ e i due limiti coincidono.<br><br>
+<strong>Vale anche</strong> se $f,g\to\pm\infty$ (forma $\frac\infty\infty$), per i limiti destro e sinistro, e per $x\to\pm\infty$.<br>
+<strong>Esempio:</strong> $\lim_{x\to0}\frac{x-\sin x}{x^3}=\lim\frac{1-\cos x}{3x^2}=\lim\frac{\sin x}{6x}=\lim\frac{\cos x}6=\frac16$; le uguaglianze valgono perché l'ultimo limite esiste.<br>
+<strong>È solo sufficiente:</strong> $\frac{x+\sin(x^2)}{1+x^2}\to0$ per $x\to+\infty$, ma $\frac{f'}{g'}=\frac1{2x}+\cos(x^2)$ non ha limite.` },
+
+{ id: '2.42', sez: 5, t: r`Dare le definizioni di polinomio di Taylor e di resto.`,
+  a: r`Siano $f:(a,b)\to\R$, $x_0\in(a,b)$ e $f$ derivabile $m$ volte in $x_0$ (Lezione 20). Il <strong>polinomio di Taylor di ordine $m$ e centro $x_0$</strong> è $$P_m(x;x_0)=\sum_{k=0}^m\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k=f(x_0)+f'(x_0)(x-x_0)+\dots+\frac{f^{(m)}(x_0)}{m!}(x-x_0)^m.$$ Il <strong>resto $m$-esimo</strong> è l'errore $R_m(x;x_0)=f(x)-P_m(x;x_0)$.<br><br>
+<strong>Proprietà:</strong> $P_m$ è il polinomio di grado $\le m$ con le stesse derivate di $f$ in $x_0$ fino all'ordine $m$. $P_1$ è la retta tangente, l'unica retta con $f(x)-r(x)=o(x-x_0)$. Con $x_0=0$ si parla di polinomio di Mac-Laurin.` },
+
+{ id: '2.43', sez: 5, mark: '*', teo: 'T24', t: r`Scrivere e dimostrare la formula di Taylor con resto di Peano.`,
+  a: r`<strong>Teorema (Lezione 20).</strong> Se $f$ è derivabile $m$ volte in $x_0$, allora $f(x)=P_m(x;x_0)+o\big((x-x_0)^m\big)$ per $x\to x_0$.<br><br>
+<strong>Dimostrazione ($m=3$).</strong> La tesi è $\lim_{x\to x_0}\frac{f(x)-P_3(x)}{(x-x_0)^3}=0$, forma $\frac00$. Con de l'Hôpital due volte si arriva a $$\lim_{x\to x_0}\frac{f''(x)-f''(x_0)-f'''(x_0)(x-x_0)}{6(x-x_0)}=\frac16\left\{\lim_{x\to x_0}\frac{f''(x)-f''(x_0)}{x-x_0}-f'''(x_0)\right\}=0,$$ per la definizione di $f'''(x_0)$. Un terzo de l'Hôpital non si può usare: di $f'''$ vicino a $x_0$ non si sa nulla. L'ultimo limite esiste, quindi le uguaglianze valgono a ritroso. Per $m$ generico: $m-1$ volte de l'Hôpital, poi la definizione di $f^{(m)}(x_0)$.` },
+
+{ id: '2.44', sez: 5, t: r`Scrivere la formula di Taylor con resto di Lagrange.`,
+  a: r`Sia $f:(a,b)\to\R$ derivabile $m+1$ volte in $(a,b)$ e $x_0\in(a,b)$ (Lezione 20). Per ogni $x\in(a,b)$ $$f(x)=P_m(x;x_0)+\frac{f^{(m+1)}(\xi)}{(m+1)!}(x-x_0)^{m+1},\qquad\xi\text{ compreso fra }x\text{ e }x_0.$$
+<strong>Caso $m=0$:</strong> $f(x)=f(x_0)+f'(\xi)(x-x_0)$, il teorema di Lagrange.<br>
+<strong>Differenza con Peano:</strong> chiede più ipotesi ($f^{(m+1)}$ in tutto l'intervallo) ma dà una formula per l'errore in un punto fissato, utile per stimarlo. Esempio: $|\sin x-x|\le\frac{|x|^3}6$ per ogni $x$.` },
+
+{ id: '2.45', sez: 5, t: r`Scrivere le formule di Mac-Laurin delle principali funzioni elementari.`,
+  a: r`Per $x\to0$ (formulario del corso, Lezione 20):<br>
+$e^x=1+x+\frac{x^2}{2!}+\dots+\frac{x^n}{n!}+o(x^n)$<br>
+$\log(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots+(-1)^{n+1}\frac{x^n}n+o(x^n)$<br>
+$\frac1{1-x}=1+x+x^2+\dots+x^n+o(x^n)$<br>
+$\sin x=x-\frac{x^3}{3!}+\dots+(-1)^n\frac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})$<br>
+$\cos x=1-\frac{x^2}{2!}+\dots+(-1)^n\frac{x^{2n}}{(2n)!}+o(x^{2n+1})$<br>
+$\operatorname{arctg}x=x-\frac{x^3}3+\dots+(-1)^n\frac{x^{2n+1}}{2n+1}+o(x^{2n+2})$<br>
+$\sinh x=x+\frac{x^3}{3!}+\dots+\frac{x^{2n+1}}{(2n+1)!}+o(x^{2n+2})$, $\cosh x=1+\frac{x^2}{2!}+\dots+\frac{x^{2n}}{(2n)!}+o(x^{2n+1})$<br>
+$\operatorname{tg}x=x+\frac{x^3}3+\frac2{15}x^5+o(x^6)$, $(1+x)^\alpha=1+\alpha x+\frac{\alpha(\alpha-1)}2x^2+o(x^2)$<br><br>
+<strong>Da dove vengono:</strong> $D^me^x=e^x$ vale $1$ in $0$; le derivate di $\sin x$ in $0$ sono $0,1,0,-1,\dots$, quindi restano solo le potenze dispari. Il resto di $\sin x$ è $o(x^{2n+2})$ perché il termine di grado $2n+2$ è nullo.` },
+
+{ id: '2.46', sez: 6, t: r`Dare le definizioni di primitiva e di integrale indefinito.`,
+  a: r`Sia $f$ definita in $(a,b)$ (Lezione 21). Una funzione $F$ derivabile in $(a,b)$ è una <strong>primitiva</strong> (o antiderivata) di $f$ se $F'(x)=f(x)$ per ogni $x\in(a,b)$.<br><br>
+L'<strong>integrale indefinito</strong> $\int f(x)\,dx$ è l'insieme di tutte le primitive di $f$. Se $F$ è una primitiva, $\int f(x)\,dx=F(x)+c$, $c\in\R$ (struttura dell'integrale indefinito).<br>
+<strong>Esempio:</strong> $\int x^2\,dx=\frac{x^3}3+c$; il controllo è sempre derivare: $D\frac{x^3}3=x^2$.` },
+
+{ id: '2.47', sez: 6, t: r`Illustrare le proprietà dell'integrale indefinito.`,
+  a: r`<strong>Linearità (Lezione 21):</strong> poiché $D[\alpha F+\beta G]=\alpha F'+\beta G'$, $$\int[\alpha f(x)+\beta g(x)]\,dx=\alpha\int f(x)\,dx+\beta\int g(x)\,dx.$$ Esempio: $\int(5x^3+2x-1)\,dx=\frac54x^4+x^2-x+c$.<br><br>
+<strong>Struttura:</strong> su un intervallo, due primitive differiscono per una costante, quindi $\int f\,dx=F+c$.<br>
+<strong>Legame con la derivata:</strong> $\frac{d}{dx}\int f(x)\,dx=f(x)$ e $\int F'(x)\,dx=F(x)+c$.<br>
+<strong>Regole di calcolo:</strong> dalla derivata della composta viene l'integrazione per sostituzione, da quella del prodotto l'integrazione per parti. Non c'è una regola per il prodotto: $\int fg\ne\int f\cdot\int g$.` },
+
+{ id: '2.48', sez: 6, mark: '*', teo: 'T25', t: r`Enunciare il teorema sulla struttura dell'integrale indefinito.`,
+  a: r`<strong>Teorema (Lezione 21).</strong> Sia $F$ una primitiva di $f$ nell'intervallo $(a,b)$. Allora $\int f(x)\,dx=F(x)+c$ al variare di $c\in\R$: tutte le primitive di $f$ differiscono al più per una costante.<br><br>
+<strong>Dimostrazione.</strong> $F+c$ è una primitiva perché $(F+c)'=F'=f$. Se $G$ è un'altra primitiva, $(G-F)'=f-f=0$ in $(a,b)$; per il corollario del teorema di Lagrange $G-F$ è costante: $G=F+c$.<br>
+<strong>L'intervallo serve:</strong> su $\R\setminus\{0\}$ la funzione uguale a $\log|x|+1$ per $x>0$ e a $\log|x|+5$ per $x\lt0$ è una primitiva di $\frac1x$, ma non differisce da $\log|x|$ per una costante.` },
+
+{ id: '2.49', sez: 6, mark: '**', teo: 'T-parti', t: r`Scrivere e dimostrare la formula di integrazione per parti (per integrali indefiniti).`,
+  a: r`$$\int f(x)g'(x)\,dx=f(x)g(x)-\int f'(x)g(x)\,dx.$$
+<strong>Dimostrazione (Lezione 22).</strong> $D[f(x)g(x)]=f'(x)g(x)+f(x)g'(x)$, quindi $fg$ è una primitiva di $f'g+fg'$ e, per la linearità, $f(x)g(x)=\int f'(x)g(x)\,dx+\int f(x)g'(x)\,dx$. Si isola l'integrale di $fg'$.<br><br>
+<strong>Esempi:</strong> $\int(x+1)e^x\,dx=(x+1)e^x-\int e^x\,dx=xe^x+c$; $\int\log x\,dx=x\log x-\int1\,dx=x(\log x-1)+c$; $\int\sin^2x\,dx=-\frac12\sin x\cos x+\frac x2+c$ (l'integrale ricompare e si risolve un'equazione).` },
+
+{ id: '2.50', sez: 6, mark: '**', teo: 'T-sost', t: r`Scrivere e dimostrare la formula di integrazione per sostituzione (per integrali indefiniti).`,
+  a: r`$$\int f[g(x)]\,g'(x)\,dx=\int f(u)\,du\quad\text{con }u=g(x):$$ se $F$ è una primitiva di $f$, $\int f[g(x)]g'(x)\,dx=F[g(x)]+c$.<br>
+<strong>Dimostrazione (Lezione 21).</strong> Per la derivata della composta $D\big[F[g(x)]\big]=F'[g(x)]\,g'(x)=f[g(x)]\,g'(x)$. Formalmente $du=g'(x)\,dx$.<br><br>
+<strong>Forma inversa:</strong> con $x=g(u)$, $g$ invertibile, $\int f(x)\,dx=\int f[g(u)]g'(u)\,du$, e alla fine $u=g^{-1}(x)$.<br>
+<strong>Esempi:</strong> $\int\frac{e^x}{1+e^{2x}}dx=\operatorname{arctg}(e^x)+c$ ($u=e^x$); $\int\frac{dx}{1+\sqrt{1+x}}=2\sqrt{1+x}-2\log(\sqrt{1+x}+1)+c$ ($1+x=u^2$).` },
+
+{ id: '2.51', sez: 6, t: r`Dare le definizioni di partizione di un intervallo, di somme integrali inferiori e superiori.`,
+  a: r`Sia $f:[a,b]\to\R$ limitata (Lezione 22). Una <strong>partizione</strong> $\mathcal P$ di $[a,b]$ è un insieme ordinato di punti $a=x_0\lt x_1\lt\dots\lt x_m=b$. Posto $M_k=\sup_{[x_{k-1},x_k]}f$ e $m_k=\inf_{[x_{k-1},x_k]}f$ per $k=1,\dots,m$:<br>
+<strong>somma integrale superiore</strong> $S(\mathcal P)=\sum_{k=1}^mM_k(x_k-x_{k-1})$;<br>
+<strong>somma integrale inferiore</strong> $s(\mathcal P)=\sum_{k=1}^mm_k(x_k-x_{k-1})$.<br><br>
+Poiché $M_k\ge m_k$, $S(\mathcal P)\ge s(\mathcal P)$. Geometricamente $S(\mathcal P)$ è l'area di rettangoli che ricoprono la regione sotto il grafico, $s(\mathcal P)$ quella di rettangoli contenuti nella regione.` },
+
+{ id: '2.52', sez: 6, t: r`Dare la definizione di funzione integrabile secondo Riemann e di integrale di Riemann.`,
+  a: r`Sia $f:[a,b]\to\R$ limitata (Lezione 22). Si pongono $S(f)=\inf\{S(\mathcal P)\}$ e $s(f)=\sup\{s(\mathcal P)\}$, al variare delle partizioni $\mathcal P$ di $[a,b]$; in generale $s(f)\le S(f)$.<br><br>
+$f$ è <strong>integrabile secondo Riemann</strong> in $[a,b]$ se $s(f)=S(f)$, e allora l'<strong>integrale definito</strong> è $$\int_a^bf(x)\,dx=s(f)=S(f).$$
+<strong>Significato:</strong> le aree dei rettangoli esterni e interni si avvicinano quanto si vuole raffinando la partizione, e il loro valore comune è l'area con segno sotto il grafico.` },
+
+{ id: '2.53', sez: 6, t: r`Illustrare le proprietà dell'integrale definito.`,
+  a: r`Per $f,g$ integrabili in $[a,b]$ (Lezione 22):<ul>
+<li><strong>linearità:</strong> $\int_a^b(f+g)=\int_a^bf+\int_a^bg$ e $\int_a^b\alpha f=\alpha\int_a^bf$;</li>
+<li><strong>monotonia:</strong> se $f\le g$, $\int_a^bf\le\int_a^bg$;</li>
+<li><strong>additività:</strong> se $f$ è integrabile in $[a,b]$ e in $[b,c]$, lo è in $[a,c]$ e $\int_a^cf=\int_a^bf+\int_b^cf$;</li>
+<li><strong>verso:</strong> $\int_a^bf=-\int_b^af$;</li>
+<li><strong>valore assoluto:</strong> $\left|\int_a^bf\right|\le\int_a^b|f|$.</li></ul>
+<strong>Dimostrazione dell'ultima:</strong> da $-|f|\le f\le|f|$ e dalla monotonia, $-\int_a^b|f|\le\int_a^bf\le\int_a^b|f|$, cioè la tesi.<br>
+<strong>Conseguenza:</strong> la media integrale, $m(b-a)\le\int_a^bf\le M(b-a)$.` },
+
+{ id: '2.54', sez: 6, t: r`Esibire delle classi di funzioni che sono integrabili secondo Riemann. Esibire una funzione che non è integrabile secondo Riemann.`,
+  a: r`<strong>Classi di funzioni integrabili (Lezione 22):</strong><ul>
+<li>le funzioni <strong>continue</strong> in un intervallo chiuso e limitato $[a,b]$;</li>
+<li>le funzioni <strong>monotòne</strong> (e limitate) in $[a,b]$, anche se discontinue: per esempio una funzione a gradino.</li></ul>
+<strong>Idea per le monotòne:</strong> con $m$ parti uguali e $f$ crescente, $S(\mathcal P)-s(\mathcal P)=\frac{b-a}m[f(b)-f(a)]\to0$.<br><br>
+<strong>Una funzione non integrabile:</strong> la funzione di Dirichlet su $[0,1]$, $f(x)=1$ se $x\in\Q$, $f(x)=0$ altrimenti. Ogni intervallino contiene razionali e irrazionali, quindi $S(\mathcal P)=1$ e $s(\mathcal P)=0$ per ogni partizione: $S(f)=1\ne0=s(f)$. (Esempio standard, non ancora negli appunti.)` },
+
+{ id: '2.55', sez: 6, mark: '*', teo: 'T26', t: r`Enunciare e dimostrare il teorema della media integrale.`,
+  a: r`<strong>Teorema (Lezione 22).</strong> Sia $f$ integrabile in $[a,b]$, $m=\inf_{[a,b]}f$, $M=\sup_{[a,b]}f$. Allora $m(b-a)\le\int_a^bf(x)\,dx\le M(b-a)$. Se $f$ è continua in $[a,b]$, esiste $\xi\in[a,b]$ con $\int_a^bf(x)\,dx=f(\xi)(b-a)$.<br><br>
+<strong>Dimostrazione.</strong> Da $m\le f(x)\le M$ e dalla monotonia dell'integrale: $\int_a^bm\,dx\le\int_a^bf\le\int_a^bM\,dx$, cioè la prima parte. Dividendo per $b-a$, $\eta=\frac1{b-a}\int_a^bf\in[m,M]$. Se $f$ è continua, per Weierstrass e per il teorema dei valori intermedi esiste $\xi\in[a,b]$ con $f(\xi)=\eta$.<br>
+<strong>Significato:</strong> il rettangolo di base $b-a$ e altezza $f(\xi)$ ha la stessa area della regione sotto il grafico.` },
+
+{ id: '2.56', sez: 6, mark: '*', t: r`Dare la definizione di funzione integrale. Enunciare e dimostrare il teorema e la formula fondamentale del calcolo integrale.`,
+  a: r`<strong>Definizione (Lezione 22).</strong> Sia $f$ integrabile in $[a,b]$. La <strong>funzione integrale</strong> di $f$ è $F(x)=\int_a^xf(t)\,dt$ per ogni $x\in[a,b]$.<br><br>
+<strong>Teorema fondamentale.</strong> Se $f$ è continua in $[a,b]$, $F$ è derivabile e $F'(x)=f(x)$ per ogni $x\in[a,b]$: $F$ è una primitiva di $f$.<br>
+<strong>Formula fondamentale.</strong> Se $G$ è una primitiva di $f$ in $[a,b]$, $F(x)=G(x)-G(a)$; in particolare $\int_a^bf(x)\,dx=G(b)-G(a)$.<br><br>
+<strong>Perché conta:</strong> l'integrale indefinito sa calcolare le primitive ma non garantisce che esistano; quello definito garantisce l'area ma non la calcola. Il teorema unisce le due forze. Esempio: $\int_0^2x^2\,dx=\left[\frac{x^3}3\right]_0^2=\frac83$.<br>
+<span class="small muted">La dimostrazione (n° 27 dello scritto) non è ancora negli appunti: la Lezione 22 si ferma all'enunciato. Si aggiunge qui quando arriva la lezione.</span>` }
   ];
 
   const AM = (window.AM = window.AM || {});

@@ -474,6 +474,59 @@
         r`«I limiti destro e sinistro del rapporto incrementale valgono $L$: $f$ è derivabile e $f'(x_0)=L$.»`
       ],
       chiudi: r`Precisa che se il limite di $f'$ non esiste non si conclude niente: $x^2\sin\frac1x$ è derivabile in zero.`
+    },
+
+    'T24': {
+      apri: r`«Sia $f$ derivabile $m$ volte in $x_0$. Dimostro che $f(x)-P_m(x)$ è un $o\big((x-x_0)^m\big)$; lo faccio per $m=3$, come a lezione.» Scrivi subito la tesi come limite uguale a zero.`,
+      passi: [
+        r`«La tesi è che il rapporto fra $f-P_3$ e $(x-x_0)^3$ tenda a zero: è una forma zero su zero.»`,
+        r`«Applico de l'Hôpital: il denominatore diventa $3(x-x_0)^2$, e il numeratore è la stessa differenza per $f'$.»`,
+        r`«Lo applico ancora: resta $f''(x)-f''(x_0)-f'''(x_0)(x-x_0)$ diviso $6(x-x_0)$.»`,
+        r`«Qui mi fermo, perché di $f'''$ vicino a $x_0$ non so niente. Spezzo la frazione e trovo il rapporto incrementale di $f''$, che tende a $f'''(x_0)$: il limite è zero.»`,
+        r`«Siccome l'ultimo limite esiste, valgono a ritroso tutte le uguaglianze di de l'Hôpital. Per $m$ qualsiasi lo si applica $m-1$ volte.»`
+      ],
+      chiudi: r`Se ti chiedono la differenza con il resto di Lagrange: Peano dice come va l'errore per $x\to x_0$, Lagrange ne dà una formula in un punto fissato, ma chiede $f$ derivabile $m+1$ volte nell'intervallo.`
+    },
+
+    'T25': {
+      apri: r`«Sia $F$ una primitiva di $f$ nell'intervallo $(a,b)$. Dimostro che le primitive di $f$ sono esattamente le funzioni $F+c$.» Sottolinea la parola «intervallo».`,
+      passi: [
+        r`«Ogni $F+c$ è una primitiva, perché la derivata della costante è zero.»`,
+        r`«Se $G$ è un'altra primitiva, $G-F$ ha derivata $f-f=0$ in tutto l'intervallo.»`,
+        r`«Per il corollario di Lagrange una funzione con derivata nulla in un intervallo è costante: $G=F+c$.»`
+      ],
+      chiudi: r`Tieni pronto il controesempio senza intervallo: $\frac1x$ su $\R\setminus\{0\}$, con costanti diverse a destra e a sinistra dello zero.`
+    },
+
+    'T-sost': {
+      apri: r`«La formula di sostituzione è la regola della funzione composta letta al contrario.» Scrivi la formula con $u=g(x)$.`,
+      passi: [
+        r`«Devo verificare che $F(g(x))$, con $F$ primitiva di $f$, sia una primitiva di $f(g(x))\,g'(x)$.»`,
+        r`«La derivo con la regola della composta: viene $F'(g(x))\,g'(x)$, cioè $f(g(x))\,g'(x)$.»`,
+        r`«Negli esercizi si scrive $du=g'(x)\,dx$ e alla fine si torna alla variabile $x$.»`
+      ],
+      chiudi: r`Fai l'esempio della prof: $\frac{e^x}{1+e^{2x}}$ con $u=e^x$ dà $\operatorname{arctg}(e^x)+c$.`
+    },
+
+    'T-parti': {
+      apri: r`«La formula di integrazione per parti viene dalla regola di derivazione del prodotto.»`,
+      passi: [
+        r`«La derivata di $fg$ è $f'g+fg'$.»`,
+        r`«Quindi $fg$ è una primitiva di $f'g+fg'$, e per la linearità $fg$ è la somma degli integrali di $f'g$ e di $fg'$.»`,
+        r`«Porto dall'altra parte l'integrale di $f'g$ e ottengo la formula.»`
+      ],
+      chiudi: r`Fai un esempio: $\int\log x\,dx$, scritto come $\int\log x\cdot1\,dx$, dà $x(\log x-1)+c$.`
+    },
+
+    'T26': {
+      apri: r`«Sia $f$ integrabile in $[a,b]$ con inf $m$ e sup $M$. Dimostro che l'integrale sta fra $m(b-a)$ e $M(b-a)$, e che se $f$ è continua è uguale a $f(\xi)(b-a)$ per qualche $\xi$.» Fai il disegno dei due rettangoli.`,
+      passi: [
+        r`«Parto da $m\le f(x)\le M$ per ogni $x$, che è la definizione di inf e sup.»`,
+        r`«Integro e uso la monotonia dell'integrale: gli integrali delle costanti sono le aree dei rettangoli.»`,
+        r`«Divido per $b-a$: il valor medio $\eta$ sta fra $m$ e $M$.»`,
+        r`«Se $f$ è continua, per Weierstrass e il teorema dei valori intermedi assume ogni valore fra $m$ e $M$, quindi esiste $\xi$ con $f(\xi)=\eta$.»`
+      ],
+      chiudi: r`Di' dove serve la continuità: per una funzione a gradino il valor medio può non essere un valore della funzione.`
     }
   };
 

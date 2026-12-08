@@ -27,6 +27,7 @@
       <a href="sezioni/3-serie.html">3 · Serie</a>
       <a href="sezioni/4-limiti.html">4 · Limiti</a>
       <a href="sezioni/5-derivate.html">5 · Derivate</a>
+      <a href="sezioni/6-integrali.html">6 · Integrali</a>
       <a href="formulario.html">Formulario</a>
       <a href="teoremi.html">Teoremi</a>
       <a href="quesiti.html">Quesiti</a>
@@ -44,7 +45,7 @@
     <div class="page-head">
       <div class="eyebrow">I quesiti colorati · prima e seconda parte</div>
       <h1>Domande teoriche</h1>
-      <p class="lead">Una domanda a caso fra i quesiti con dimostrazione: i <strong style="color:var(--danger)">14 rossi</strong>, che allo scritto si chiedono con la dimostrazione, e i <strong style="color:var(--accent)">blu</strong>, la cui dimostrazione si chiede solo all'orale. Rispondi a voce, un passo alla volta, e controlla ogni passo prima di andare avanti.</p>
+      <p class="lead">Una domanda a caso fra i quesiti con dimostrazione: i <strong style="color:var(--danger)"><span id="nRossi">27</span> rossi</strong>, che allo scritto si chiedono con la dimostrazione, e i <strong style="color:var(--accent)">blu</strong>, la cui dimostrazione si chiede solo all'orale. Rispondi a voce, un passo alla volta, e controlla ogni passo prima di andare avanti.</p>
     </div>
 
     <div class="box tip">
@@ -76,9 +77,9 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../assets/js/materie.js?v=20261123a"></script>
 <script src="data/topics.js?v=20261123a"></script>
-<script src="data/quesiti.js?v=20261123a"></script>
-<script src="data/teoremi.js?v=20261123a"></script>
-<script src="data/voce.js?v=20261123a"></script>
+<script src="data/quesiti.js?v=20261208"></script>
+<script src="data/teoremi.js?v=20261208"></script>
+<script src="data/voce.js?v=20261208"></script>
 <script src="../assets/js/plot.js?v=20261123a"></script>
 <script src="../assets/js/app.js?v=20261204"></script>
 <script>
@@ -88,6 +89,7 @@ document.addEventListener('am:ready', function () {
   AM.TEOREMI.forEach(function (t) { TEO[t.id] = t; });
   var VOCE = AM.VOCE || {};
   var TUTTE = AM.QUESITI.filter(function (q) { return q.mark; });
+  document.getElementById('nRossi').textContent = TUTTE.filter(function (q) { return q.mark === '*'; }).length;
   var filtro = 'all', bag = [], cur = null, fase = 0, rivelato = false;
 
   function pool() {
