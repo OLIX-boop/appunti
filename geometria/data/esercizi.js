@@ -416,7 +416,9 @@ una retta: i tre piani appartengono a un fascio e hanno una retta in comune.<br>
 
 { id: 'G2.15', sez: 2, tema: 'Struttura delle soluzioni', d: 1,
   t: r`(Esercitazione del 23 settembre.) Siano $S_1:\ A\vx=\vb_1$, $S_2:\ A\vx=\vb_2$ e $S_3:\ A\vx=\vb_1+\vb_2$. Dimostrare che se $\vv_1$ risolve $S_1$ e $\vv_2$ risolve $S_2$, allora $\vv_1+\vv_2$ risolve $S_3$.`,
-  hints: [ r`Quale proprietà del prodotto di matrici lega $A(\vv_1+\vv_2)$ ad $A\vv_1$ e $A\vv_2$?` ],
+  hints: [ r`Traduci le ipotesi in formule: che cosa vuol dire che $\vv_1$ risolve $S_1$?`,
+           r`Quale proprietà del prodotto di matrici lega $A(\vv_1+\vv_2)$ ad $A\vv_1$ e $A\vv_2$?`,
+           r`Con $A\vv_1=\vb_1$ e $A\vv_2=\vb_2$, la distributività dà $A(\vv_1+\vv_2)=A\vv_1+A\vv_2$: resta da sostituire.` ],
   sol: r`Per ipotesi $A\vv_1=\vb_1$ e $A\vv_2=\vb_2$. Per la <strong>distributività</strong> del prodotto rispetto alla somma:
 $$A(\vv_1+\vv_2)=A\vv_1+A\vv_2=\vb_1+\vb_2,$$
 quindi $\vv_1+\vv_2$ è soluzione di $S_3$. $\blacksquare$<br><br>
@@ -672,7 +674,9 @@ $W$ <strong>non</strong> è un sottospazio (è un semispazio). In generale ogni 
 
 { id: 'G3.12', sez: 3, tema: 'Sottospazi', d: 1,
   t: r`(Esercitazione del 7 ottobre.) Verificare che $V=\left\{\begin{bmatrix}a&b\\b&a\end{bmatrix}:\ a,b\in\R\right\}$ è un sottospazio di $\M_{\R}(2,2)$.`,
-  hints: [ r`Prendi due elementi generici di $V$ e controlla che somma e multipli abbiano ancora la forma $\begin{bmatrix}\bar a&\bar b\\\bar b&\bar a\end{bmatrix}$.` ],
+  hints: [ r`Servono tre controlli: $V$ non è vuoto (contiene la matrice nulla?), è chiuso rispetto alla somma e rispetto ai multipli.`,
+           r`Prendi due elementi generici di $V$ e controlla che somma e multipli abbiano ancora la forma $\begin{bmatrix}\bar a&\bar b\\\bar b&\bar a\end{bmatrix}$.`,
+           r`Scorciatoia: ogni elemento di $V$ si scrive $aI_2+b\begin{bmatrix}0&1\\1&0\end{bmatrix}$, quindi $V$ è uno span, e uno span è sempre un sottospazio.` ],
   sol: r`<strong>Non vuoto:</strong> con $a=b=0$ si ha la matrice nulla, quindi $O\in V$.<br>
 <strong>Multipli:</strong> per $\lambda\in\R$,
 $$\lambda\begin{bmatrix}a&b\\b&a\end{bmatrix}=\begin{bmatrix}\lambda a&\lambda b\\\lambda b&\lambda a\end{bmatrix}\in V,\quad\text{con } a'=\lambda a,\ b'=\lambda b.$$
@@ -1362,7 +1366,9 @@ Un'altra base viene dall'equazione $x_3=0$ di $V+W$: $\{\mathbf e_1,\mathbf e_2,
 
 { id: 'G8.2', sez: 8, tema: 'Calcolo del determinante', d: 1,
   t: r`Calcolare con la regola di Sarrus $\begin{vmatrix}0&2&0\\1&3&4\\5&0&1\end{vmatrix}$.`,
-  hints: [ r`Con molti zeri, solo pochi dei sei prodotti sopravvivono.` ],
+  hints: [ r`Sarrus: ricopia le prime due colonne a destra della matrice; le tre diagonali che scendono vanno col $+$, le tre che salgono col $-$.`,
+           r`Con molti zeri, solo pochi dei sei prodotti sopravvivono.`,
+           r`Restano solo $2\cdot4\cdot5$ col $+$ e $2\cdot1\cdot1$ col $-$.` ],
   sol: r`I tre prodotti col $+$ sono $0\cdot3\cdot1$, $2\cdot4\cdot5$, $0\cdot1\cdot0$; quelli col $-$ sono $0\cdot3\cdot5$, $0\cdot4\cdot0$, $2\cdot1\cdot1$. Quindi $\det=40-2=38$.<br><br>
 <strong>Controllo</strong> lungo la prima riga: $-2\begin{vmatrix}1&4\\5&1\end{vmatrix}=-2(1-20)=38$ ✓. $\blacksquare$` },
 
@@ -2362,7 +2368,9 @@ Due autovalori uguali: è anche di rotazione, attorno alla retta $x=y=0$ (l'asse
 
 { id: 'G12.6', sez: 12, tema: 'Quadriche', d: 1,
   t: r`Classificare $z=x^2+y^2+2x$ e trovarne vertice e asse.`,
-  hints: [ r`$z=(x+1)^2+y^2-1$.` ],
+  hints: [ r`Al quadrato compaiono solo $x$ e $y$, mentre $z$ compare al primo grado: niente centro. Che famiglia di quadriche è?`,
+           r`Completa il quadrato in $x$: $z=(x+1)^2+y^2-1$.`,
+           r`Con $X=x+1$ e $Z=z+1$ diventa $Z=X^2+y^2$: il vertice è il punto con $X=y=Z=0$.` ],
   sol: r`$z+1=(x+1)^2+y^2$: autovalori $1,1,0$ e nessun centro ($z$ compare al primo grado). È un <strong>paraboloide ellittico</strong>, anzi di rotazione. Vertice $(-1,0,-1)$, asse la retta $x=-1$, $y=0$, parallela all'asse $z$.<br>
 <strong>Controllo:</strong> il vertice soddisfa l'equazione: $-1=1+0-2$ ✓. $\blacksquare$` },
 
