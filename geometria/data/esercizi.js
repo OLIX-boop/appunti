@@ -2332,9 +2332,12 @@ Siccome $Q(1,0,0)=3>0$ e $Q(1,-1,1)=-2\lt0$, la forma è <strong>indefinita</str
   hints: [ r`È già centrata. $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$: traccia $6$, determinante $8$.`,
            r`Autovalori $4$ con $(1,1)$ e $2$ con $(1,-1)$.`,
            r`$2z_1^2+4z_2^2=8$: semiasse $2$ lungo $(1,-1)$ e $\sqrt2$ lungo $(1,1)$.` ],
-  sol: r`Non c'è parte lineare. $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$ ha autovalori $2$ e $4$ (somma $6$, prodotto $8$), con $W_2=\operatorname{span}\{(1,-1)\}$ e $W_4=\operatorname{span}\{(1,1)\}$, ortogonali. Con $\vu_1=\frac1{\sqrt2}(1,-1)$, $\vu_2=\frac1{\sqrt2}(1,1)$:
+  sol: r`Non c'è parte lineare, quindi il centro è l'origine. $A=\begin{bmatrix}3&1\\1&3\end{bmatrix}$ ha autovalori $2$ e $4$ (somma $6$, prodotto $8$), con $W_2=\operatorname{span}\{(1,-1)\}$ e $W_4=\operatorname{span}\{(1,1)\}$, ortogonali. Con i versori $\vu_1=\frac1{\sqrt2}(1,-1)$, $\vu_2=\frac1{\sqrt2}(1,1)$:
 $$2z_1^2+4z_2^2=8\iff\frac{z_1^2}{4}+\frac{z_2^2}{2}=1.$$
-Semiassi $2$ e $\sqrt2$. Estremi: $\pm2\vu_1=\pm(\sqrt2,-\sqrt2)$ e $\pm\sqrt2\,\vu_2=\pm(1,1)$.<br>
+<strong>Assi.</strong> Sono le rette per il centro lungo gli autovettori: $y=-x$ (direzione $\vu_1$) e $y=x$ (direzione $\vu_2$). Non serve nessun conto.<br>
+<strong>Semiassi.</strong> Il semiasse è quanto si cammina lungo un asse prima di toccare l'ellisse. Sull'asse di $z_1$ si ha $z_2=0$: $2z_1^2=8$, quindi $z_1=\pm2$. Sull'asse di $z_2$ si ha $z_1=0$: $4z_2^2=8$, quindi $z_2=\pm\sqrt2$. Semiasse $2$ lungo $\vu_1$ e $\sqrt2$ lungo $\vu_2$: l'autovalore più piccolo dà il semiasse più lungo, perché $\lambda z^2=8$.<br>
+<strong>Estremi.</strong> Dal centro, semiasse per versore: $\pm2\vu_1=\pm(\sqrt2,-\sqrt2)$ e $\pm\sqrt2\,\vu_2=\pm(1,1)$.<br>
+<strong>Attenzione:</strong> il vettore va normalizzato. Con $(1,-1)$ al posto di $\vu_1$ verrebbe $(2,-2)$, che non sta sull'ellisse: $12-8+12=16\ne8$.<br>
 <strong>Controllo:</strong> $3+2+3=8$ in $(1,1)$ ✓ e $6-4+6=8$ in $(\sqrt2,-\sqrt2)$ ✓. $\blacksquare$` },
 
 { id: 'G12.3', sez: 12, tema: 'Coniche', d: 2,
@@ -2342,10 +2345,15 @@ Semiassi $2$ e $\sqrt2$. Estremi: $\pm2\vu_1=\pm(\sqrt2,-\sqrt2)$ e $\pm\sqrt2\,
   hints: [ r`La forma $(x+y)^2$ si annulla sulla retta $y=-x$: lì c'è l'autospazio di $0$.`,
            r`Base ortonormale: $\vu_1=\frac1{\sqrt2}(1,1)$ (autovalore $2$), $\vu_2=\frac1{\sqrt2}(1,-1)$ (autovalore $0$).`,
            r`$x+y=\sqrt2z_1$ e $x-y=\sqrt2z_2$.` ],
-  sol: r`$A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$, autovalori $2$ e $0$. Con $x=\frac{z_1+z_2}{\sqrt2}$, $y=\frac{z_1-z_2}{\sqrt2}$ si ha $x+y=\sqrt2z_1$ e $-4x+4y=-4\sqrt2z_2$, quindi
+  sol: r`$A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$ e $2\langle\vx,\vb\rangle=-4x+4y$, cioè $\vb=(-2,2)$. Autovalori $2$, con $\vu_1=\frac1{\sqrt2}(1,1)$, e $0$, con $\vu_2=\frac1{\sqrt2}(1,-1)$.<br>
+<strong>Nessun centro.</strong> $A\vx_0=-\vb$ chiede $x+y=2$ e $x+y=-2$ insieme: impossibile. La parte lineare non si toglie con una traslazione, ed è il caso della parabola.<br>
+<strong>Cambio di coordinate.</strong> Il punto si scrive nella base nuova, $\vx=z_1\vu_1+z_2\vu_2$:
+$$\begin{bmatrix}x\\y\end{bmatrix}=\frac{z_1}{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix}+\frac{z_2}{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix},$$
+cioè, componente per componente, $x=\frac{z_1+z_2}{\sqrt2}$ e $y=\frac{z_1-z_2}{\sqrt2}$. Il verso opposto è più comodo: $z_1=\langle\vx,\vu_1\rangle=\frac{x+y}{\sqrt2}$ e $z_2=\langle\vx,\vu_2\rangle=\frac{x-y}{\sqrt2}$. Quindi $x+y=\sqrt2z_1$ e $-4x+4y=-4(x-y)=-4\sqrt2z_2$, e l'equazione diventa
 $$2z_1^2-4\sqrt2\,z_2=0\iff z_2=\frac{z_1^2}{2\sqrt2}.$$
-Vertice in $(z_1,z_2)=(0,0)$, cioè $(x,y)=(0,0)$. Asse $z_1=0$, cioè $x+y=0$; la parabola si apre verso le $z_2$ crescenti, nella direzione $(1,-1)$.<br>
-<strong>Controllo:</strong> con $z_1=2$, $z_2=\sqrt2$: $(x,y)=(\sqrt2+1,\sqrt2-1)$, e $(2\sqrt2)^2-4\cdot2=0$ ✓. Anche il simmetrico rispetto all'asse, $(1-\sqrt2,-1-\sqrt2)$, sta sulla parabola ✓. $\blacksquare$` },
+<strong>Perché $z_2$ è di primo grado.</strong> $z_2$ è la direzione dell'autovalore $0$: il suo quadrato ha coefficiente $0$ e sparisce, ma la parte lineare punta proprio lungo $\vu_2$ e resta. È la parabola $y=ax^2$ del liceo, con $z_1$ al posto di $x$ e $z_2$ al posto di $y$.<br>
+<strong>Vertice e asse.</strong> Come in $y=ax^2$: vertice in $(z_1,z_2)=(0,0)$, cioè $(x,y)=(0,0)$, e asse $z_1=0$. Siccome $z_1=\frac{x+y}{\sqrt2}$, l'asse è la retta $x+y=0$. Ha la direzione $(1,-1)$ dell'autovettore di $0$, come l'asse di ogni parabola. La parabola si apre verso le $z_2$ crescenti, cioè nella direzione $(1,-1)$.<br>
+<strong>Controllo:</strong> con $z_1=2$, $z_2=\sqrt2$: $(x,y)=(\sqrt2+1,\sqrt2-1)$, e $(2\sqrt2)^2-4\cdot2=0$ ✓. Anche il simmetrico rispetto all'asse, $(1-\sqrt2,-1-\sqrt2)$, sta sulla parabola ✓. Con il metodo della tabella: $\vb=(-2,2)$ sta tutto in $W_0$, quindi $\vb'=\vzero$ e l'asse è $A\vx=\vzero$, cioè di nuovo $x+y=0$ ✓. $\blacksquare$` },
 
 { id: 'G12.4', sez: 12, tema: 'Quadriche', d: 2,
   t: r`Classificare la quadrica $x^2+y^2-z^2+2z=0$ di $\R^3$.`,
