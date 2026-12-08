@@ -53,7 +53,7 @@
     return '<li class="compito' + (ok ? ' fatto' : '') + '">' +
       '<label><input type="checkbox" data-id="' + esc(c.id) + '"' + (ok ? ' checked' : '') + '>' +
       '<span class="c-testo"><span class="badge c-' + mat.colore + '">' + mat.nome + '</span> ' + esc(c.t) +
-      (c.min ? ' <span class="c-min">' + (c.min >= 60 ? (c.min / 60).toFixed(c.min % 60 ? 1 : 0).replace('.', ',') + ' h' : c.min + ' min') + '</span>' : '') +
+      (c.min ? ' <span class="c-min">' + (c.min >= 60 ? Math.floor(c.min / 60) + ' h' + (c.min % 60 ? ' ' + (c.min % 60) + ' min' : '') : c.min + ' min') + '</span>' : '') +
       '</span></label>' + (azioni ? '<span class="c-azioni">' + azioni + '</span>' : '') + '</li>';
   }
 
