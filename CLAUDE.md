@@ -37,7 +37,10 @@ aggiungere una materia sono nel `README.md`.
   in parallelo (`gemini-3.5-flash-lite`, `gemini-3.1-flash-lite`, `gemini-flash-lite-latest`,
   `gemini-3.1-flash-lite-preview`) davano solo 429/503: Lezioni 17–18 ed Esercitazioni 8–9 sono state
   lette dalle immagini. Gemini può anche andare in loop su una pagina (Esercitazione 7, p. 2: 196 KB di
-  spazi): se un `.md` è enorme, quella pagina si legge dall'immagine. Sulle pagine quasi vuote Gemini può inventare testo leggendo l'inchiostro
+  spazi): se un `.md` è enorme, quella pagina si legge dall'immagine. L'08/12/2026 reggevano
+  `gemini-3-flash-preview`, `gemini-3.5-flash-lite` e `gemini-3.5-flash`; `gemini-3.1-flash-lite`
+  andava in loop (Lezioni 19–20) e `gemini-3.8-flash` e `gemini-3.6-flash` si bloccavano senza
+  rispondere. Sulle pagine quasi vuote Gemini può inventare testo leggendo l'inchiostro
   dell'altra facciata: un esercizio senza enunciato si controlla sull'immagine (è successo con
   l'esercitazione del 14 ottobre, p. 14). Le **lavagne** (`lavagna_*.pdf`: una pagina sola con
   un'immagine alta 5000 px, inchiostro sbiadito) Gemini le inventa in parte: il 07/12/2026 ne erano
@@ -68,6 +71,12 @@ aggiungere una materia sono nel `README.md`.
     $f'_+(x_0)$, $f'_-(x_0)$; punto angoloso, cuspide, «flesso a tangente verticale»; un punto
     critico con $f'$ dello stesso segno dalle due parti è per lei un «punto di flesso»; «crescente»
     è in senso largo ($f'\ge0$). Il tutor chiama «tappabuchi» il teorema sul limite della derivata.
+    Lezioni 19–22: convessa = il grafico sta **sotto la corda** (anche nella forma con $\lambda$),
+    concava $\iff -f$ convessa; flesso = punto in cui $f$ **cambia concavità**, e il tutor lo dice
+    «ascendente» se passa da concava a convessa, «discendente» al contrario; Taylor con
+    $P_m(x;x_0)$ e resto $R_m(x;x_0)$, Mac-Laurin con i resti del formulario ($o(x^{2n+2})$ per
+    $\sin$, $o(x^{2n+1})$ per $\cos$). La Lezione 22 si ferma all'**enunciato** del teorema
+    fondamentale: la dimostrazione n° 27 va aggiunta in `6-integrali.html` §11 e nel quesito 2.56.
   - Geometria: $\K$ per il campo, $\M_{\K}(m,n)$ per le matrici, $\tau_{\vv}$ per le traslazioni,
     gli assiomi di spazio vettoriale numerati (i)–(viii) nel suo ordine, «matrice
     **totalmente ridotta**» (non «forma a scala ridotta»), MEG-J in tre parti (MEG,
