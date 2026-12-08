@@ -42,10 +42,10 @@
         inf: 'la diagnosi del giorno zero e le linee guida',
         controllo: 'martedì 8, giorno zero; venerdì sera mi scrivi com\'è andata' },
       { dal: '2026-12-14', al: '2026-12-20', titolo: 'Settimana 2 · Sezioni 9-8-5',
-        geo: 'Sezioni 9 e 8 (autovalori, determinanti), poi la 5 (applicazioni lineari): i tipi d\'esame più frequenti',
+        geo: 'Sezioni 9 e 8 (autovalori, determinanti), poi la 5 (applicazioni lineari): i tipi d\'esame più frequenti, con più tempo per basi e dimensione di un sottospazio e per gli autospazi di un endomorfismo',
         an: 'dimostrazioni 18–23, studio di funzione, Taylor con il suo foglio',
-        inf: 'complemento a due e i primi esercizi su carta',
-        controllo: 'giovedì 17' },
+        inf: 'poco: un esercizio su carta e un quesito sul complemento a due, con il controllo in decimale; il tempo che avanza va a Geometria',
+        controllo: 'giovedì 17: rifai i punti 2.3 e 2.4 dell\'esercizio del giorno zero' },
       { dal: '2026-12-21', al: '2026-12-23', titolo: 'Settimana 3 · fine del primo giro',
         geo: 'Sezioni 6 e 7; le 0-4 restano nel ripasso quotidiano',
         an: 'integrali e dimostrazioni 24–28 man mano che la prof le spiega',
@@ -94,6 +94,7 @@
         compiti: [
           { id: '1210-g11', m: 'geo', t: 'Sezione 11, forme quadratiche: prima lettura dei paragrafi 1–5 (il 5, segnatura e forma di Sylvester, è nuovo)', min: 60, link: 'geometria/sezioni/11-forme.html' },
           { id: '1210-g11e', m: 'geo', t: 'Esercizi G11.1–G11.5', min: 60, link: 'geometria/esercizi.html#G11.1' },
+          { id: '1210-rifai', m: 'geo', t: 'Rifai i quiz 1 e 3 del giorno zero senza guardare la soluzione: segnatura con determinante e traccia, trasposta di un prodotto', min: 10, pdf: 'piano/pdf/giorno-zero.pdf' },
           { id: '1210-gsegno', m: 'geo', t: 'Teorema del segno dagli autovalori (fascia 1): a passi coperti, poi a foglio bianco', min: 20, link: 'geometria/teoremi.html#G-segno-autovalori' },
           { id: '1210-t1516', m: 'an', t: 'Dimostrazioni n° 15 e 16 (zeri, valori intermedi) a passi coperti, poi la 15 a foglio bianco', min: 60, link: 'analisi/teoremi.html#T15' },
           { id: '1210-lim', m: 'an', t: 'Limiti con il foglio degli asintotici: esercizi E4.23–E4.27', min: 45, link: 'analisi/esercizi.html#E4.23' },
@@ -106,8 +107,8 @@
         compiti: [
           { id: '1211-g10', m: 'geo', t: 'Sezione 10, spazi euclidei: prima lettura dei paragrafi 1–11, fino al teorema spettrale (i 12–15 vanno nella settimana del 14)', min: 60, link: 'geometria/sezioni/10-euclidei.html' },
           { id: '1211-g10e', m: 'geo', t: 'Esercizi G10.1–G10.3', min: 30, link: 'geometria/esercizi.html#G10.1' },
+          { id: '1211-gteo', m: 'geo', t: 'Teorema spettrale e Cauchy-Schwarz (fascia 1) a passi coperti, poi rifai i quiz 8 e 10 del giorno zero', min: 25, link: 'geometria/teoremi.html#G-spettrale' },
           { id: '1211-chat', m: 'tutte', t: 'Stasera scrivimi in chat com\'è andata la settimana: cosa hai fatto e cosa hai saltato', min: 5 },
-          { id: '1211-gteo', m: 'geo', t: 'Teorema spettrale e Cauchy-Schwarz (fascia 1) a passi coperti', min: 25, link: 'geometria/teoremi.html#G-spettrale', extra: true },
           { id: '1211-t17', m: 'an', t: 'Dimostrazione n° 17, teorema di Weierstrass', min: 20, link: 'analisi/teoremi.html#T17', extra: true },
           { id: '1211-lg', m: 'inf', t: 'Linee guida del corso (PDF su WeBeep): impara le regole che tolgono punti', min: 20, extra: true }
         ]
