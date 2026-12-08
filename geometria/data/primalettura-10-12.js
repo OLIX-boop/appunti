@@ -251,11 +251,11 @@
           frase: r`Con tre autovalori non nulli: tutti concordi danno un ellissoide (o un punto, o il vuoto); di segni diversi un cono o un iperboloide.`,
           punti: [
             r`$\tilde c=0$ con segni diversi: un cono.`,
-            r`Una falda o due secondo il segno di $\tilde c$.`,
+            r`Una falda o due: si scrive con due quadrati $+$, uno $-$ e il numero a destra, come $x^2+y^2-z^2=d$. Con $d>0$ una falda, con $d\lt0$ due.`,
             r`I semiassi dell'ellissoide sono $\sqrt{|\tilde c/\lambda_i|}$, lungo gli autovettori.`
           ],
-          domanda: r`$x^2+y^2-z^2=1$: quante falde?`,
-          risposta: r`Una: $z^2=x^2+y^2-1$ ha soluzioni per ogni $z$, quindi la superficie è un pezzo solo.` },
+          domanda: r`$z^2-x^2-y^2=-4$: quante falde?`,
+          risposta: r`Una, anche se a destra c'è $-4$. Ha un $+$ e due $-$: moltiplicando per $-1$ diventa $x^2+y^2-z^2=4$, con $d=4>0$. Infatti a ogni altezza $z$ c'è la circonferenza $x^2+y^2=z^2+4$: un pezzo solo, più stretto a $z=0$.` },
         { h2: 'cilindri', titolo: 'Cilindri',
           frase: r`Se un autovalore è zero ma c'è un centro, la sua variabile sparisce: la quadrica è una conica che scorre lungo una retta.`,
           punti: [
@@ -310,7 +310,7 @@
             r`Semiassi $\sqrt{|\tilde c|/|\lambda_i|}$, lungo gli autovettori.`
           ],
           domanda: r`Autovalori $2$, $2$, $-1$ e $\tilde c=-3$: che quadrica è?`,
-          risposta: r`$2z_1^2+2z_2^2=3+z_3^2$: per ogni $z_3$ una circonferenza, quindi un pezzo solo. $\tilde c$ è concorde con l'autovalore isolato $-1$: <strong>iperboloide a una falda</strong>, e di rotazione, perché $2$ è doppio.` }
+          risposta: r`$2z_1^2+2z_2^2-z_3^2=3$: due $+$, un $-$ e $d=3>0$. Per ogni $z_3$ c'è la circonferenza $2z_1^2+2z_2^2=3+z_3^2$, quindi un pezzo solo: <strong>iperboloide a una falda</strong>, e di rotazione, perché $2$ è doppio.` }
       ]
     }
   });

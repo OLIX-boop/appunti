@@ -395,10 +395,10 @@
 
   function s12r3() {
     return tre(222, 'Ellissoide, iperboloide a una falda e a due falde', [
-      { t: 'Ellissoide', c: 's-blu', d: cx => E(cx, 96, 50, 66, 's-blu', .08) + '<ellipse cx="' + cx + '" cy="96" rx="50" ry="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" class="s-blu"/>', s: ['+, +, +', 'c̃ di segno opposto'] },
-      { t: 'Una falda', c: 's-ver', d: cx => { const q = pan(cx, 96, 20), sx = s => curva(q, t => [s * Math.cosh(t), 1.5 * Math.sinh(t)], -1.25, 1.25, 30); return linea(sx(1), 's-ver', 2) + linea(sx(-1), 's-ver', 2) + E(cx, 96 - 1.5 * Math.sinh(1.25) * 20, Math.cosh(1.25) * 20, 7, 's-ver', .06) + E(cx, 96 + 1.5 * Math.sinh(1.25) * 20, Math.cosh(1.25) * 20, 7, 's-ver', .06) + '<ellipse cx="' + cx + '" cy="96" rx="20" ry="5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" class="s-ver"/>'; }, s: ['un pezzo solo', 'c̃ con il segno isolato'] },
-      { t: 'Due falde', c: 's-ara', d: cx => { const u = 18, T0 = 1.7, q = pan(cx, 96, u), sy = s => curva(q, t => [.9 * Math.sinh(t), s * Math.cosh(t)], -T0, T0, 30), dy = Math.cosh(T0) * u, rx = .9 * Math.sinh(T0) * u; return linea(sy(1), 's-ara', 2) + linea(sy(-1), 's-ara', 2) + E(cx, 96 - dy, rx, 6, 's-ara', .06) + E(cx, 96 + dy, rx, 6, 's-ara', .06); }, s: ['due pezzi', 'c̃ con i due concordi'] }
-    ]).replace('</svg>', T(220, 176, 'segni diversi e c̃ = 0: cono', 's-p s-mut') + '</svg>');
+      { t: 'Ellissoide', c: 's-blu', d: cx => E(cx, 96, 50, 66, 's-blu', .08) + '<ellipse cx="' + cx + '" cy="96" rx="50" ry="14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 4" class="s-blu"/>', s: ['x² + y² + z² = 1', 'tre +, d > 0'] },
+      { t: 'Una falda', c: 's-ver', d: cx => { const q = pan(cx, 96, 20), sx = s => curva(q, t => [s * Math.cosh(t), 1.5 * Math.sinh(t)], -1.25, 1.25, 30); return linea(sx(1), 's-ver', 2) + linea(sx(-1), 's-ver', 2) + E(cx, 96 - 1.5 * Math.sinh(1.25) * 20, Math.cosh(1.25) * 20, 7, 's-ver', .06) + E(cx, 96 + 1.5 * Math.sinh(1.25) * 20, Math.cosh(1.25) * 20, 7, 's-ver', .06) + '<ellipse cx="' + cx + '" cy="96" rx="20" ry="5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" class="s-ver"/>'; }, s: ['x² + y² − z² = 1', 'd > 0: un pezzo'] },
+      { t: 'Due falde', c: 's-ara', d: cx => { const u = 18, T0 = 1.7, q = pan(cx, 96, u), sy = s => curva(q, t => [.9 * Math.sinh(t), s * Math.cosh(t)], -T0, T0, 30), dy = Math.cosh(T0) * u, rx = .9 * Math.sinh(T0) * u; return linea(sy(1), 's-ara', 2) + linea(sy(-1), 's-ara', 2) + E(cx, 96 - dy, rx, 6, 's-ara', .06) + E(cx, 96 + dy, rx, 6, 's-ara', .06); }, s: ['x² + y² − z² = −1', 'd &lt; 0: due pezzi'] }
+    ]).replace('</svg>', T(294, 176, 'fra le due, d = 0: il cono', 's-p s-mut') + '</svg>');
   }
 
   function s12cilindri() {

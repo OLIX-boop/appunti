@@ -1111,7 +1111,7 @@
   q: r`In $\R^3$ la quadrica $x^2-y^2-z^2=1$ è:`,
   opts: [ r`un iperboloide a due falde`, r`un iperboloide a una falda`, r`un cono`, r`un ellissoide` ],
   a: 0,
-  why: r`$x^2=1+y^2+z^2\ge1$, quindi $|x|\ge1$: due pezzi separati, uno con $x\ge1$ e uno con $x\le-1$. Autovalori $1,-1,-1$: il termine noto ($-1$ portato a sinistra) è concorde con i due autovalori negativi.` },
+  why: r`Un quadrato con il $+$ e due con il $-$: moltiplicando per $-1$ diventa $y^2+z^2-x^2=-1$, con il numero a destra negativo, quindi due falde. Infatti $x^2=1+y^2+z^2\ge1$, quindi $|x|\ge1$: due pezzi separati, uno con $x\ge1$ e uno con $x\le-1$. «Una falda» è l'errore di guardare il $+1$ senza sistemare i segni; il cono vorrebbe $0$ a destra; l'ellissoide tre quadrati concordi.` },
 
 { id: 'GQ142', sez: 12, tag: 'paraboloidi',
   q: r`In $\R^3$ la quadrica $z=x^2+3y^2$ è:`,

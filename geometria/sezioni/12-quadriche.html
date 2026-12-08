@@ -326,9 +326,16 @@
       <p class="mb0"><strong>I.2, autovalori di segni diversi.</strong> La quadrica non è mai vuota. A meno di scambiare le variabili e moltiplicare per $-1$, $\lambda_1>0$ e $\lambda_2,\lambda_3\lt0$. Con $\tilde z_j:=\sqrt{|\lambda_j|}\,z_j$ (lineare, ma non un'isometria) si arriva a $\tilde z_1^2-(\tilde z_2^2+\tilde z_3^2)+C=0$: la superficie che si ottiene ruotando la conica $\tilde z_1^2-\tilde z_2^2+C=0$ attorno all'asse $\tilde z_1$. Quindi $C=0$ dà un <strong>cono</strong>, $C>0$ un <strong>iperboloide a una falda</strong>, $C\lt0$ un <strong>iperboloide a due falde</strong>.</p>
     </div>
     <p class="small muted">Negli appunti $\tilde z_2^2+\tilde z_3^2$ è detta «la distanza» dall'asse $\tilde z_1$: è il suo quadrato. Il prof aggiunge che è una distanza nello spazio delle $\tilde z$, diversa da quella vera, perché la mappa $\vz\mapsto\tilde\vz$ non è isometrica (lo è solo se $|\lambda_1|=|\lambda_2|=|\lambda_3|=1$).</p>
-    <div class="box tip">
-      <div class="box-title">✓ Una falda o due?</div>
-      <p class="mb0">Con un autovalore positivo e due negativi: $\tilde z_1^2=\tilde z_2^2+\tilde z_3^2-C$. Se $C>0$ il secondo membro può annullarsi lontano dall'asse ma $\tilde z_1$ prende tutti i valori: la superficie è un unico pezzo, una falda. Se $C\lt0$, $\tilde z_1^2\ge-C>0$: c'è un buco intorno a $\tilde z_1=0$ e due pezzi separati. Il prof mostra i tre casi con $x^2-y^2-z^2+\frac32yz+c=0$, che ha autovalori $1$, $-\frac74$, $-\frac14$.</p>
+    <div class="box tip" id="una-o-due-falde">
+      <div class="box-title">✓ Una falda o due? La regola pratica</div>
+      <p>Si sistema l'equazione così: <strong>due quadrati con il segno $+$ e uno con il $-$</strong> (se è al contrario, si moltiplica tutto per $-1$), e il <strong>numero a destra</strong>: $$\lambda_1z_1^2+\lambda_2z_2^2-\mu z_3^2=d,\qquad\lambda_1,\lambda_2,\mu>0.$$</p>
+      <ul>
+        <li>$d>0$: <strong>iperboloide a una falda</strong>, come $x^2+y^2-z^2=1$;</li>
+        <li>$d=0$: <strong>cono</strong>, come $x^2+y^2-z^2=0$;</li>
+        <li>$d\lt0$: <strong>iperboloide a due falde</strong>, come $x^2+y^2-z^2=-1$.</li>
+      </ul>
+      <p><strong>Perché.</strong> Si taglia la superficie all'altezza $z_3$: resta $\lambda_1z_1^2+\lambda_2z_2^2=\mu z_3^2+d$. Se $d>0$ il secondo membro è sempre positivo: a ogni altezza c'è un'ellisse, la più stretta a $z_3=0$, e la superficie è un pezzo solo, come una clessidra. Se $d\lt0$ il secondo membro è negativo finché $\mu z_3^2\lt-d$: intorno a $z_3=0$ non c'è niente, e restano un pezzo sopra e uno sotto. Con $d=0$ la vita della clessidra si stringe fino a un punto: la punta del cono.</p>
+      <p class="mb0"><strong>Esempio.</strong> $x^2-y^2-z^2=1$ ha un $+$ e due $-$: moltiplicando per $-1$ diventa $y^2+z^2-x^2=-1$, con $d\lt0$, quindi due falde. Infatti $x^2=1+y^2+z^2\ge1$: un pezzo con $x\ge1$ e uno con $x\le-1$. Il prof mostra i tre casi con $x^2-y^2-z^2+\frac32yz+c=0$, che ha autovalori $1$, $-\frac74$, $-\frac14$: lì $d=c$, quindi una falda per $c>0$, il cono per $c=0$, due falde per $c\lt0$.</p>
     </div>
     <div class="box ex">
       <div class="box-title">Esempio 5 (Lezione 15)</div>
@@ -418,8 +425,8 @@
         <tr><td>$\tilde c=0$</td><td>un punto</td></tr>
         <tr><td>$\tilde c$ dello stesso segno</td><td>vuota</td></tr>
         <tr><td rowspan="3">due di un segno, uno dell'altro</td><td>$\tilde c=0$</td><td><strong>cono</strong></td></tr>
-        <tr><td>$\tilde c$ concorde con i due</td><td><strong>iperboloide a due falde</strong></td></tr>
-        <tr><td>$\tilde c$ concorde con quello isolato</td><td><strong>iperboloide a una falda</strong></td></tr>
+        <tr><td>scritta come $x^2+y^2-z^2=d$, con $d>0$</td><td><strong>iperboloide a una falda</strong></td></tr>
+        <tr><td>scritta come $x^2+y^2-z^2=d$, con $d\lt0$</td><td><strong>iperboloide a due falde</strong></td></tr>
         <tr><td rowspan="2">$\pm,\pm,0$ a centro</td><td>gli altri due concordi</td><td>cilindro ellittico (o retta, o vuota)</td></tr>
         <tr><td>gli altri due discordi</td><td>cilindro iperbolico (o due piani incidenti)</td></tr>
         <tr><td rowspan="2">$\pm,\pm,0$ non a centro</td><td>gli altri due concordi</td><td><strong>paraboloide ellittico</strong></td></tr>
@@ -428,7 +435,7 @@
         <tr><td>non a centro</td><td><strong>cilindro parabolico</strong></td></tr>
       </tbody>
     </table></div>
-    <p class="small muted">La riga degli iperboloidi è la regola del caso I.2 detta senza normalizzare: con $\lambda_1>0$, $\lambda_2,\lambda_3\lt0$, una falda per $C>0$ e due falde per $C\lt0$. La tabella è nostra, riassume il «summary» del prof.</p>
+    <p class="small muted">Righe degli iperboloidi: si moltiplica per $-1$, se serve, in modo da avere due quadrati con il $+$ e uno con il $-$, e si porta il numero a destra (<a href="#una-o-due-falde">perché funziona</a>). È la regola del caso I.2: il prof normalizza al contrario, un autovalore positivo e due negativi con $C$ a sinistra, e lì $d=C$. La tabella è nostra, riassume il «summary» del prof.</p>
 
     <!-- ============================================================ -->
     <h2 id="simmetria">10 · Piani di simmetria</h2>
@@ -532,7 +539,7 @@
             <div class="ramo"><p class="ramo-se">Tre autovalori concordi</p>
               <p class="ramo-allora">Con $\tilde c$ di segno opposto: <strong>ellissoide</strong>, affine $w_1^2+w_2^2+w_3^2-1=0$, semiassi $\sqrt{|\tilde c|/|\lambda_i|}$ lungo $\vu_i$ (<a href="#ellissoide">Esempio 3</a>); di rotazione se due autovalori sono uguali, una sfera se lo sono tutti e tre. Con $\tilde c=0$: un <strong>punto</strong>. Con $\tilde c$ dello stesso segno: <strong>vuota</strong>.</p></div>
             <div class="ramo"><p class="ramo-se">Due di un segno, uno dell'altro (l'«isolato»)</p>
-              <p class="ramo-allora">Mai vuota. Con $\tilde c=0$: <strong>cono</strong>, affine $w_1^2+w_2^2-w_3^2=0$, con l'asse lungo l'autovettore isolato. Con $\tilde c$ concorde con l'isolato: <strong>iperboloide a una falda</strong>, $w_1^2+w_2^2-w_3^2-1=0$. Con $\tilde c$ concorde con i due: <strong>iperboloide a due falde</strong>, $w_1^2-w_2^2-w_3^2-1=0$. <a href="#quadriche-r3">Esempio 5</a></p></div>
+              <p class="ramo-allora">Mai vuota. Si scrive con due quadrati $+$, uno $-$ e il numero a destra: $\lambda_1z_1^2+\lambda_2z_2^2-\mu z_3^2=d$. Con $d=0$: <strong>cono</strong>, affine $w_1^2+w_2^2-w_3^2=0$, con l'asse lungo l'autovettore del $-$. Con $d>0$: <strong>iperboloide a una falda</strong>, $w_1^2+w_2^2-w_3^2=1$. Con $d\lt0$: <strong>iperboloide a due falde</strong>, $w_1^2+w_2^2-w_3^2=-1$, cioè $w_1^2-w_2^2-w_3^2-1=0$ degli appunti a meno di scambiare i nomi. <a href="#una-o-due-falde">Perché</a> · <a href="#quadriche-r3">Esempio 5</a></p></div>
           </div></div>
         <div class="ramo"><p class="ramo-se">Uno ($\lambda_3=0$, $W_0$ è una retta)</p>
           <p class="ramo-allora">C'è un centro se e solo se $\vb\perp W_0$.</p>
@@ -612,7 +619,7 @@
         <li><strong>Cercare il centro di una parabola o di un paraboloide.</strong> Non ce l'hanno: $A\vx=-\vb$ è impossibile. Per l'asse si usa $\vb'$, la proiezione di $\vb$ su $W_0^\perp$.</li>
         <li><strong>Tornare alle coordinate vecchie con $Q^T$ invece che con $Q$.</strong> Dalle nuove alle vecchie: $\vx=Q\vz$; dalle vecchie alle nuove: $\vz=Q^T\vx$.</li>
         <li><strong>Usare gli zeri di una forma indefinita come autospazio.</strong> Il trucco dell'Esempio 4 vale solo per le forme semidefinite.</li>
-        <li><strong>Scambiare una falda e due falde.</strong> Con un autovalore positivo e due negativi: termine noto positivo, una falda; negativo, due falde.</li>
+        <li><strong>Scambiare una falda e due falde.</strong> Prima si sistema l'equazione: due quadrati con il $+$, uno con il $-$, numero a destra. Poi $x^2+y^2-z^2=1$ è una falda, $x^2+y^2-z^2=-1$ sono due. Guardare il segno del numero senza averla sistemata porta all'errore opposto la metà delle volte.</li>
       </ul>
     </div>
 
@@ -630,14 +637,14 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../../assets/js/materie.js?v=20261104"></script>
 <script src="../data/topics.js?v=20261207"></script>
-<script src="../data/quiz.js?v=20261207"></script>
+<script src="../data/quiz.js?v=20261208b"></script>
 <script src="../data/mappe.js?v=20261207"></script>
 <script src="../data/primalettura.js?v=20261105c"></script>
 <script src="../data/primalettura-altre.js?v=20261111"></script>
-<script src="../data/primalettura-10-12.js?v=20261207"></script>
+<script src="../data/primalettura-10-12.js?v=20261208b"></script>
 <script src="../data/schemi.js?v=20261105c"></script>
 <script src="../data/schemi-altre.js?v=20261111"></script>
-<script src="../data/schemi-10-12.js?v=20261207"></script>
+<script src="../data/schemi-10-12.js?v=20261208c"></script>
 <script src="../../assets/js/app.js?v=20261204"></script>
 <script src="../../assets/js/capitolo.js?v=20261117b"></script>
 <script>

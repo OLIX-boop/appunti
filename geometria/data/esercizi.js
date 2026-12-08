@@ -2351,7 +2351,7 @@ Vertice in $(z_1,z_2)=(0,0)$, cioè $(x,y)=(0,0)$. Asse $z_1=0$, cioè $x+y=0$; 
   t: r`Classificare la quadrica $x^2+y^2-z^2+2z=0$ di $\R^3$.`,
   hints: [ r`Completa il quadrato in $z$.`,
            r`$x^2+y^2-(z-1)^2+1=0$.` ],
-  sol: r`$x^2+y^2-(z-1)^2+1=0$, cioè $(z-1)^2=x^2+y^2+1$. Centro $(0,0,1)$, autovalori $1,1,-1$ e termine noto $1$, concorde con i due autovalori positivi: <strong>iperboloide a due falde</strong>. Infatti $|z-1|\ge1$: una falda con $z\ge2$, una con $z\le0$.<br>
+  sol: r`$x^2+y^2-(z-1)^2+1=0$, cioè $x^2+y^2-(z-1)^2=-1$. Centro $(0,0,1)$, autovalori $1,1,-1$: due quadrati con il $+$, uno con il $-$, e il numero a destra è $-1\lt0$: <strong>iperboloide a due falde</strong>. Infatti $(z-1)^2=x^2+y^2+1\ge1$, quindi $|z-1|\ge1$: una falda con $z\ge2$, una con $z\le0$.<br>
 Due autovalori uguali: è anche di rotazione, attorno alla retta $x=y=0$ (l'asse $z$).<br>
 <strong>Controllo:</strong> i vertici $(0,0,0)$ e $(0,0,2)$ stanno sulla quadrica ✓. $\blacksquare$` },
 
