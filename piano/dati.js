@@ -41,11 +41,11 @@
         an: 'dimostrazioni 15–17 (zeri, valori intermedi, Weierstrass) e limiti con il foglio degli asintotici',
         inf: 'la diagnosi del giorno zero e le linee guida',
         controllo: 'martedì 8, giorno zero; venerdì sera mi scrivi com\'è andata' },
-      { dal: '2026-12-14', al: '2026-12-20', titolo: 'Settimana 2 · Sezioni 9-8-5',
-        geo: 'Sezioni 9 e 8 (autovalori, determinanti), poi la 5 (applicazioni lineari): i tipi d\'esame più frequenti, con più tempo per basi e dimensione di un sottospazio e per gli autospazi di un endomorfismo',
-        an: 'dimostrazioni 18–23, studio di funzione, Taylor con il suo foglio',
-        inf: 'poco: un esercizio su carta e un quesito sul complemento a due, con il controllo in decimale; il tempo che avanza va a Geometria',
-        controllo: 'giovedì 17: rifai i punti 2.3 e 2.4 dell\'esercizio del giorno zero' },
+      { dal: '2026-12-14', al: '2026-12-20', titolo: 'Settimana 2 · Sezioni 9-8-5 e le quadriche',
+        geo: 'ogni giorno la griglia delle quadriche a memoria; Sezione 12 fino in fondo, poi le Sezioni 9, 5 e 8 (autospazi, basi e dimensione, determinanti) e la fine della 10',
+        an: 'dimostrazioni 17–23, Taylor con il suo foglio, uno studio di funzione completo, i limiti sbagliati per distrazione',
+        inf: 'poco: le linee guida, un quesito sul complemento a due e un sottoprogramma su carta',
+        controllo: 'giovedì 17: punti 2.3 e 2.4 del giorno zero, quadriche senza schema; la sera mi scrivi com\'è andata' },
       { dal: '2026-12-21', al: '2026-12-23', titolo: 'Settimana 3 · fine del primo giro',
         geo: 'Sezioni 6 e 7; le 0-4 restano nel ripasso quotidiano',
         an: 'integrali e dimostrazioni 24–28 man mano che la prof le spiega',
@@ -113,10 +113,53 @@
           { id: '1211-lg', m: 'inf', t: 'Linee guida del corso (PDF su WeBeep): impara le regole che tolgono punti', min: 20, extra: true }
         ]
       },
-      '2026-12-14': { tipo: 'lezione', orario: 'lezione 8:30–10, poi studio' },
-      '2026-12-15': { tipo: 'pieno' },
-      '2026-12-16': { tipo: 'pieno' },
-      '2026-12-17': { tipo: 'controllo', titolo: 'Controllo della settimana 2' },
+      '2026-12-14': {
+        tipo: 'lezione', titolo: 'Fine della Sezione 12 e Weierstrass', orario: 'lezione 8:30–10, poi circa 3 ore e mezza', ripasso: true,
+        compiti: [
+          { id: '1214-griglia', m: 'geo', t: 'Prima di tutto: scrivi a memoria la griglia delle quadriche (lo zero dà il nome, i segni l\'aggettivo), poi controllala', min: 5, link: 'geometria/come-si-risolve.html#coniche' },
+          { id: '1214-g12', m: 'geo', t: 'Sezione 12, prima lettura dei paragrafi 10–12: piani di simmetria, quadriche di rotazione, lo schema completo', min: 45, link: 'geometria/sezioni/12-quadriche.html#simmetria' },
+          { id: '1214-g12e', m: 'geo', t: 'Esercizi G12.4–G12.7', min: 60, link: 'geometria/esercizi.html#G12.4' },
+          { id: '1214-t1718', m: 'an', t: 'Dimostrazioni n° 17 (Weierstrass) e 18 (derivabile, quindi continua) a passi coperti, poi la 17 a foglio bianco', min: 45, link: 'analisi/teoremi.html#T17' },
+          { id: '1214-lim', m: 'an', t: 'Rifai senza guardare i limiti sbagliati fra E4.23 ed E4.27, poi scrivi su un foglio la lista delle tue «fregature»', min: 20, link: 'analisi/esercizi.html#E4.23' },
+          { id: '1214-gal8', m: 'geo', t: 'Quadriche: esercizio S1 del foglio di esercizi raccomandati del prof (EserciziGAL8), con la sua soluzione', min: 30, extra: true }
+        ]
+      },
+      '2026-12-15': {
+        tipo: 'pieno', titolo: 'Autospazi e la prima conica d\'esame', orario: 'circa 5 ore', ripasso: true,
+        compiti: [
+          { id: '1215-griglia', m: 'geo', t: 'La griglia delle quadriche a memoria, poi controllala', min: 5, link: 'geometria/come-si-risolve.html#coniche' },
+          { id: '1215-g9', m: 'geo', t: 'Sezione 9, paragrafi 4–7: autospazi, molteplicità, criterio di diagonalizzabilità (è il punto 2.4 del giorno zero)', min: 50, link: 'geometria/sezioni/9-diagonalizzazione.html#polinomio' },
+          { id: '1215-g9e', m: 'geo', t: 'Esercizi G9.1, G9.3 e G9.15: autospazi e diagonalizzabilità con parametro', min: 50, link: 'geometria/esercizi.html#G9.1' },
+          { id: '1215-coniche', m: 'geo', t: 'Come si risolve, scheda «Coniche e quadriche»: il tema di gennaio 2026 a passi coperti, provando ogni passo prima di girarlo', min: 45, link: 'geometria/come-si-risolve.html#coniche' },
+          { id: '1215-t1920', m: 'an', t: 'Dimostrazioni n° 19 e 20 (differenziabilità, Fermat) a passi coperti', min: 45, link: 'analisi/teoremi.html#T19' },
+          { id: '1215-taylor', m: 'an', t: 'Limiti con Taylor e il suo foglio: E5.37, E5.38 ed E5.39', min: 45, link: 'analisi/esercizi.html#E5.37' },
+          { id: '1215-g128', m: 'geo', t: 'Il primo «Allenati» della scheda delle coniche: G12.8, tema di settembre 2025', min: 30, link: 'geometria/esercizi.html#G12.8', extra: true }
+        ]
+      },
+      '2026-12-16': {
+        tipo: 'pieno', titolo: 'Basi, dimensione e Rolle', orario: 'circa 5 ore', ripasso: true,
+        compiti: [
+          { id: '1216-griglia', m: 'geo', t: 'La griglia delle quadriche a memoria, poi controllala', min: 5, link: 'geometria/come-si-risolve.html#coniche' },
+          { id: '1216-g5', m: 'geo', t: 'Sezione 5, paragrafi 2, 4 e 10: nucleo e immagine, basi e dimensione, basi di span e nucleo (è il punto 2.3 del giorno zero)', min: 60, link: 'geometria/sezioni/5-lineari.html#nucleo' },
+          { id: '1216-g5e', m: 'geo', t: 'Come si risolve, scheda «Applicazioni lineari»: gli esercizi G5.30 e G5.31, temi veri', min: 60, link: 'geometria/come-si-risolve.html#mappa' },
+          { id: '1216-g8', m: 'geo', t: 'Sezione 8, solo trasposta, colonne e Binet (paragrafi 3 e 6): sono le proprietà che escono nei quiz', min: 30, link: 'geometria/sezioni/8-determinanti.html#trasposta' },
+          { id: '1216-t2122', m: 'an', t: 'Dimostrazioni n° 21 e 22 (Rolle, Lagrange) a passi coperti, poi la 22 a foglio bianco', min: 50, link: 'analisi/teoremi.html#T21' },
+          { id: '1216-lg', m: 'inf', t: 'Linee guida del corso (PDF su WeBeep): impara le regole che tolgono punti', min: 20 },
+          { id: '1216-g9all', m: 'geo', t: 'Come si risolve, scheda «Autovalori»: G9.9 e G9.10', min: 45, link: 'geometria/come-si-risolve.html#autovalori', extra: true }
+        ]
+      },
+      '2026-12-17': {
+        tipo: 'controllo', titolo: 'Controllo della settimana 2', orario: 'circa 5 ore', ripasso: true,
+        compiti: [
+          { id: '1217-rifai', m: 'geo', t: 'Rifai i punti 2.3 e 2.4 dell\'esercizio 2 del giorno zero senza guardare la soluzione', min: 30, pdf: 'piano/pdf/giorno-zero.pdf' },
+          { id: '1217-quadr', m: 'geo', t: 'Controllo: le 8 quadriche senza schema e l\'esercizio d\'esame di gennaio 2025 (blocchi 1 e 2 del PDF)', min: 60, pdf: 'piano/pdf/controllo-17-dicembre.pdf' },
+          { id: '1217-g10', m: 'geo', t: 'Sezione 10, paragrafi 12–15: isometrie, orientazione, completamento ortogonale, prodotto vettoriale; poi G10.7 e G10.8', min: 60, link: 'geometria/sezioni/10-euclidei.html#isometrie' },
+          { id: '1217-t23', m: 'an', t: 'Dimostrazione n° 23 (monotonia e funzioni costanti) a passi coperti', min: 25, link: 'analisi/teoremi.html#T23' },
+          { id: '1217-studio', m: 'an', t: 'Uno studio di funzione completo: E5.30', min: 50, link: 'analisi/esercizi.html#E5.30' },
+          { id: '1217-inf', m: 'inf', t: 'Informatica su carta: complemento a due e un sottoprogramma C, rispettando le linee guida (blocco 3 del PDF)', min: 45, pdf: 'piano/pdf/controllo-17-dicembre.pdf' },
+          { id: '1217-chat', m: 'tutte', t: 'Stasera scrivimi in chat com\'è andata: i risultati dei blocchi del PDF e cosa hai saltato', min: 5 }
+        ]
+      },
       '2026-12-18': { tipo: 'cuscinetto', orario: 'giorno con lezione' },
       '2026-12-21': { tipo: 'lezione', orario: 'lezione al mattino, poi studio' },
       '2026-12-22': { tipo: 'controllo', titolo: 'Controllo di Natale: simulazione di Geometria A/B da 1h45' },

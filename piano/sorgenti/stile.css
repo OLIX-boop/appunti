@@ -9,7 +9,7 @@ h2 { font-size: 14.5pt; margin: 20pt 0 6pt; padding-bottom: 3pt; border-bottom: 
 h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
 p { margin: 0 0 6pt; }
 .sotto { color: #5a6577; font-size: 10pt; margin-bottom: 10pt; }
-.istr { background: #eef4fb; border-left: 3pt solid #1f5fa8; padding: 6pt 9pt; margin: 8pt 0; }
+.istr { background: #eef4fb; border-left: 3pt solid #1f5fa8; padding: 6pt 9pt; margin: 8pt 0; break-inside: avoid; }
 .indice { margin: 6pt 0 0; padding-left: 16pt; }
 .indice li { margin-bottom: 2pt; }
 .tempo { display: inline-block; font-size: 8.8pt; font-weight: 600; color: #1f5fa8; border: 0.8pt solid #9db7d8; border-radius: 8pt; padding: 0 6pt; margin-left: 4pt; }

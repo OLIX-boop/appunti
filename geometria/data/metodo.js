@@ -16,7 +16,8 @@
       { k: 'sottospazi', t: 'Sottospazi: ∩ e +', n: 5 },
       { k: 'rappresentativa', t: 'Matrice rappresentativa', n: 4 },
       { k: 'autovalori', t: 'Autovalori', n: 4 },
-      { k: 'geometria', t: 'Rette e piani', n: 3 }
+      { k: 'geometria', t: 'Rette e piani', n: 3 },
+      { k: 'coniche', t: 'Coniche e quadriche', n: 3 }
     ],
 
     allenatore: [
@@ -189,6 +190,42 @@
           { t: r`Scrivere $\ell_1$ come sistema ($a+c=1$, $b=0$), passare alla parametrica, poi confrontare le direzioni e cercare punti comuni`, poi: r`Direzioni $(1,0,-1)$ e $(1,0,0)$, non parallele, e un punto comune $(-1,0,2)$: incidenti.` },
           { t: r`Concludere «sghembe» perché le direzioni non sono parallele`, poi: r`Non parallele vuol dire incidenti <strong>oppure</strong> sghembe: il punto comune va cercato.` },
           { t: r`Concludere che $\ell_1$ è un piano, perché ha tre incognite`, poi: r`Le equazioni indipendenti sono due, $a+c=1$ e $b=0$: $3-2=1$, è una retta.` }
+        ] },
+
+      { fonte: 'Gennaio 2026 · 1.2', tipo: 'coniche',
+        testo: r`La conica $x^2+6xy+9y^2-60x-20y+100=0$ è a centro? La risposta va giustificata.`,
+        segnale: r`«A centro» e un'equazione di secondo grado.`,
+        mosse: [
+          { t: r`Scrivere $A$ e $\vb$ e risolvere $A\vx_0=-\vb$ con il MEG sulla matrice completa`, poi: r`$\left[\begin{smallmatrix}1&3&30\\3&9&10\end{smallmatrix}\right]$ porta alla riga $[\,0\ \ 0\ |\ -80\,]$: impossibile, niente centro.` },
+          { t: r`Calcolare $\det A=0$ e concludere che non è a centro`, poi: r`Con $\det A=0$ i centri possono anche essere infiniti: $(x+3y)^2=1$ ha la stessa $A$ e un'intera retta di centri, $x+3y=0$. Il sistema va risolto.` },
+          { t: r`Calcolare gli autovalori e guardarne i segni`, poi: r`Dicono che uno è $0$, ma non se c'è un centro: con l'autovalore $0$ può esserci una retta di centri oppure nessuno.` }
+        ] },
+
+      { fonte: 'Gennaio 2026 · 1.4', tipo: 'coniche',
+        testo: r`Sapendo che la conica $x^2+6xy+9y^2-60x-20y+100=0$ è una parabola, trovarne l'asse di simmetria.`,
+        segnale: r`«Asse di simmetria» di una parabola.`,
+        mosse: [
+          { t: r`Trovare il vertice con la forma canonica, poi la retta per il vertice parallela a $W_0=\ker A$`, poi: r`Vertice $\left(\frac95,\frac75\right)$, direzione $(3,-1)$: l'asse è $x+3y=6$.` },
+          { t: r`Prendere la retta per l'origine nella direzione dell'autovettore di $0$`, poi: r`La direzione è giusta, ma l'asse passa per il vertice, non per l'origine: $x+3y=0$ non è l'asse.` },
+          { t: r`Prendere la retta per il vertice nella direzione dell'autovettore di $10$`, poi: r`È la tangente nel vertice, ortogonale all'asse.` }
+        ] },
+
+      { fonte: 'Settembre 2025 · 3.2', tipo: 'coniche',
+        testo: r`Trovare la forma canonica metrica e classificare la conica $(x-y)^2-2(x+y-2)=0$.`,
+        segnale: r`«Forma canonica metrica» e «classificare».`,
+        mosse: [
+          { t: r`Autovalori di $A=\left[\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right]$, poi le coordinate lungo i versori: $X=\frac{x-y}{\sqrt2}$, $Y=\frac{x+y}{\sqrt2}$`, poi: r`Esce $2X^2-2\sqrt2\,Y+4=0$, cioè $X^2-\sqrt2\,\bigl(Y-\sqrt2\bigr)=0$: una parabola.` },
+          { t: r`Porre $u=x-y$, $v=x+y-2$ e scrivere $u^2=2v$`, poi: r`Dice il tipo, una parabola, ma la forma non è metrica: $u$ e $v$ non sono coordinate ortonormali e le misure escono moltiplicate per $\sqrt2$.` },
+          { t: r`Cercare il centro e calcolare $\tilde c$`, poi: r`Funziona, ma qui dice solo che il centro non c'è: la forma canonica va comunque cercata con gli autovettori, completando il quadrato.` }
+        ] },
+
+      { fonte: 'Gennaio 2025 · 3.2', tipo: 'coniche',
+        testo: r`La quadrica $3x^2+2y^2+z^2+2\sqrt3\,xz-2x+2\sqrt3\,z+2=0$ è un paraboloide ellittico, con autovalori $4$, $2$, $0$. Trovare le equazioni cartesiane dei suoi piani di simmetria.`,
+        segnale: r`«Piani di simmetria» di una quadrica.`,
+        mosse: [
+          { t: r`I piani ortogonali agli autovettori di $4$ e di $2$ che contengono l'asse del paraboloide`, poi: r`L'asse passa per l'origine, perché $\vb$ sta in $W_0$: i piani sono $\sqrt3\,x+z=0$ e $y=0$.` },
+          { t: r`Tre piani per il centro, ortogonali ai tre autovettori`, poi: r`Un paraboloide non ha centro, e il piano ortogonale all'asse non è di simmetria: la superficie si apre da una parte sola.` },
+          { t: r`Infiniti piani, perché c'è un autovalore nullo`, poi: r`Gli infiniti piani vengono da un autovalore non nullo doppio, cioè da una rotazione; qui $4\ne2$.` }
         ] }
     ]
   };

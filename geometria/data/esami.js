@@ -122,7 +122,7 @@
       sottospazi: { t: 'Sottospazi: basi, U ∩ W, U + W', fare: 'basi, equazioni, Grassmann', sez: 7 },
       rappresentativa: { t: 'Matrice rappresentativa e cambio di base', fare: 'colonne = coordinate delle immagini', sez: 5 },
       autovalori: { t: 'Autovalori, autovettori, diagonalizzazione', fare: 'polinomio caratteristico, autospazi, molteplicità', sez: 9 },
-      coniche: { t: 'Coniche e quadriche', fare: 'forma canonica metrica, classificazione, assi', sez: 12, scheda: false },
+      coniche: { t: 'Coniche e quadriche', fare: 'forma canonica metrica, classificazione, assi', sez: 12 },
       scalare: { t: 'Prodotto scalare, Gram-Schmidt, proiezioni', fare: 'basi ortonormali, proiezioni, U⊥', sez: 10, scheda: false },
       geometria: { t: 'Rette, piani e sottospazi affini', fare: 'equazioni, parallele, perpendicolari, intersezioni', sez: 6 },
       simmetriche: { t: 'Matrici simmetriche e forme quadratiche', fare: 'autovalori reali, definitezza', sez: 11, scheda: false }

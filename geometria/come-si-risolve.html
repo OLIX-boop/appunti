@@ -64,7 +64,10 @@
     <a href="#autovalori-tema" class="sub">Tema svolto: gennaio 2025</a>
     <a href="#geometria">5 · Rette e piani</a>
     <a href="#geometria-tema" class="sub">Tema svolto: febbraio 2025</a>
-    <a href="#prossime">Gli ultimi tre tipi</a>
+    <a href="#coniche">6 · Coniche e quadriche</a>
+    <a href="#coniche-griglia" class="sub">La griglia a memoria</a>
+    <a href="#coniche-tema" class="sub">Tema svolto: gennaio 2026</a>
+    <a href="#prossime">Gli ultimi due tipi</a>
   </aside>
 
   <main>
@@ -93,14 +96,14 @@
       <li><span class="n">3</span><a href="#rappresentativa">Matrice rappresentativa e cambio di base</a><span class="quante">4 esercizi</span></li>
       <li><span class="n">4</span><a href="#autovalori">Autovalori e diagonalizzazione</a><span class="quante">4 esercizi</span></li>
       <li><span class="n">5</span><a href="#geometria">Rette, piani, sottospazi affini</a><span class="quante">3 esercizi</span></li>
+      <li><span class="n">6</span><a href="#coniche">Coniche e quadriche</a><span class="quante">3 esercizi</span></li>
       <li class="futuro"><span class="n">·</span><a href="sezioni/10-euclidei.html">Prodotto scalare, Gram-Schmidt, proiezioni</a><span class="quante">3 · scheda da fare</span></li>
-      <li class="futuro"><span class="n">·</span><a href="sezioni/12-quadriche.html">Coniche e quadriche</a><span class="quante">3 · scheda da fare</span></li>
       <li class="futuro"><span class="n">·</span><a href="sezioni/11-forme.html">Matrici simmetriche e forme quadratiche</a><span class="quante">2 · scheda da fare</span></li>
     </ul>
 
     <!-- ============================================================ -->
     <h2 id="allenatore">Allenatore: che tipo è?</h2>
-    <p>Diciannove punti presi dai temi d'esame, in ordine casuale. Per ognuno scegli prima il <strong>tipo</strong>, poi la <strong>prima mossa</strong>: è proprio il momento in cui all'esame si perde tempo. Il punteggio non viene salvato.</p>
+    <p>Ventitré punti presi dai temi d'esame, in ordine casuale. Per ognuno scegli prima il <strong>tipo</strong>, poi la <strong>prima mossa</strong>: è proprio il momento in cui all'esame si perde tempo. Il punteggio non viene salvato.</p>
     <div id="allenatoreBox"></div>
 
     <!-- ============================================================ -->
@@ -479,8 +482,107 @@
     <div data-ids="G6.13, G6.14"></div>
 
     <!-- ============================================================ -->
-    <h2 id="prossime">Gli ultimi tre tipi</h2>
-    <p>Tre tipi che nei temi tornano spesso: <strong>prodotto scalare</strong> e Gram-Schmidt (3 esercizi), <strong>coniche e quadriche</strong> (3), <strong>matrici simmetriche e forme quadratiche</strong> (2). Il prof li ha spiegati nelle Lezioni 11-15: la teoria, con esempi ed esercizi verificati, è nelle Sezioni <a href="sezioni/10-euclidei.html">10</a>, <a href="sezioni/11-forme.html">11</a> e <a href="sezioni/12-quadriche.html">12</a>. Le loro schede, con un tema svolto del prof e lo stesso schema delle altre, sono ancora da fare.</p>
+    <h2 id="coniche">6 · Coniche e quadriche</h2>
+    <p>3 esercizi su 20, più 3 domande nei quiz delle prove raccolte. Due esercizi sono coniche date come luogo di punti (settembre 2025, gennaio 2026), uno è una quadrica (gennaio 2025). Copre la <a href="sezioni/12-quadriche.html">Sezione 12</a>.</p>
+    <h3 id="coniche-segnali">Come lo riconosci</h3>
+    <ul class="segnali">
+      <li>«conica», «quadrica»</li><li>«forma canonica metrica»</li><li>«classificare»</li><li>«è a centro?»</li>
+      <li>«asse di simmetria», «vertice»</li><li>«piani di simmetria»</li><li>«cambio di coordinate»</li>
+      <li>$\{\vx:\ d(\vx,P)=d(\vx,\ell)\}$</li><li>un'equazione di secondo grado in $x,y$ o in $x,y,z$</li>
+    </ul>
+    <h3 id="coniche-griglia">La griglia da sapere a memoria</h3>
+    <p>Per dare il nome bastano tre domande: <strong>quanti autovalori sono $0$?</strong> Se almeno uno, <strong>c'è un centro?</strong> <strong>Che segni hanno gli autovalori non nulli?</strong></p>
+    <div class="tablewrap"><table>
+      <thead><tr><th></th><th>segni uguali</th><th>segni misti</th></tr></thead>
+      <tbody>
+        <tr><td>nessun autovalore $0$</td><td><strong>ellissoide</strong> (o un punto, o vuota)</td><td><strong>iperboloide</strong> o <strong>cono</strong>: <a href="sezioni/12-quadriche.html#una-o-due-falde">regola del $d$</a></td></tr>
+        <tr><td>un autovalore $0$, con centro</td><td><strong>cilindro ellittico</strong> (o una retta, o vuota)</td><td><strong>cilindro iperbolico</strong> (o due piani incidenti)</td></tr>
+        <tr><td>un autovalore $0$, senza centro</td><td><strong>paraboloide ellittico</strong></td><td><strong>paraboloide iperbolico</strong></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box tip">
+      <div class="box-title">✓ Nome e aggettivo</div>
+      <p class="mb0"><strong>Lo zero dà il nome:</strong> nessuno, «‑oide»; uno con centro, cilindro; uno senza centro, paraboloide. <strong>I segni danno l'aggettivo:</strong> uguali, ellittico; misti, iperbolico (anche nella prima riga: ellissoide, iperboloide). Con due autovalori $0$: piani se c'è un centro, cilindro parabolico se non c'è. Nel piano è la stessa griglia con una riga in meno: ellisse, iperbole, e parabola quando c'è lo zero e manca il centro. Ogni giorno, prima di cominciare, riscrivila su un foglio senza guardare.</p>
+    </div>
+    <h3 id="coniche-albero">La procedura</h3>
+    <div class="albero">
+      <span class="albero-radice">Che cosa ti chiede?</span>
+      <div class="rami">
+        <div class="ramo"><p class="ramo-se">Verificare che un luogo di punti è una conica</p>
+          <p class="ramo-allora">Scrivi le due distanze al quadrato. La distanza da una retta è la lunghezza della proiezione sul suo vettore normale (per una retta $\operatorname{span}\{\vv\}$, sul vettore ortogonale a $\vv$). Uguaglia e sviluppa: deve uscire l'equazione del testo.</p></div>
+        <div class="ramo"><p class="ramo-se">È a centro?</p>
+          <p class="ramo-allora">Risolvi $A\vx_0=-\vb$ con il MEG sulla matrice completa. Una soluzione: un centro. Infinite: una retta o un piano di centri (cilindri, piani). Nessuna: niente centro (parabola, paraboloide, cilindro parabolico).</p></div>
+        <div class="ramo"><p class="ramo-se">Forma canonica metrica, classificare</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">Con un centro $\vx_0$</p>
+              <p class="ramo-allora">Autovalori $\lambda_i$ e $\tilde c=p(\vx_0)$: $\lambda_1z_1^2+\lambda_2z_2^2(+\lambda_3z_3^2)+\tilde c=0$. Il nome dalla griglia.</p></div>
+            <div class="ramo"><p class="ramo-se">Senza centro</p>
+              <p class="ramo-allora">Versori degli autovettori ($W_0=\ker A$, l'altro ortogonale). Sostituisci, oppure usa $z_i=\langle\vx,\vu_i\rangle$; completa il quadrato e trasla: resta $\lambda z_1^2+2\beta z_2=0$ (nello spazio $\lambda_1z_1^2+\lambda_2z_2^2+2\beta z_3=0$).</p></div>
+          </div></div>
+        <div class="ramo"><p class="ramo-se">Assi, semiassi, vertice</p>
+          <p class="ramo-allora">Ellisse e iperbole: assi = rette per il centro lungo gli autovettori; semiasse lungo $\vu_i$ = $\sqrt{|\tilde c|/|\lambda_i|}$. Parabola: vertice dove la forma canonica ha l'origine; asse parallelo a $W_0$ per il vertice.</p></div>
+        <div class="ramo"><p class="ramo-se">Piani di simmetria</p>
+          <p class="ramo-allora">Per il centro (o contenenti l'asse del paraboloide), ortogonali agli autovettori degli autovalori non nulli. Con un autovalore doppio sono infiniti: è di rotazione.</p></div>
+        <div class="ramo"><p class="ramo-se">Il cambio di coordinate</p>
+          <p class="ramo-allora">Dalle nuove alle vecchie $\vx=\vx_0+Q\vz$, con i versori nelle colonne di $Q$ e $\vx_0$ il centro o il vertice; dalle vecchie alle nuove $\vz=Q^{T}(\vx-\vx_0)$.</p></div>
+      </div>
+    </div>
+
+    <h3 id="coniche-tema">Tema svolto: gennaio 2026, esercizio 1</h3>
+    <div class="box ex">
+      <div class="box-title">Il testo</div>
+      <p>Si considerino la retta $\ell:=\operatorname{span}\{(1,3)\}$ e il punto $P=(3,1)$.</p>
+      <p class="mb0">1.1 Verificare che l'insieme $\mathcal C:=\{\vx\in\R^{2}:\ \operatorname{dist}(\vx,P)=\operatorname{dist}(\vx,\ell)\}$ è la conica di equazione $x^2+6xy+9y^2-60x-20y+100=0$. &nbsp;1.2 La conica $\mathcal C$ è a centro? &nbsp;1.3 Classificare metricamente $\mathcal C$ (forma canonica metrica e tipo). &nbsp;1.4 Trovare l'asse di simmetria di $\mathcal C$.</p>
+    </div>
+    <details class="reveal proof">
+      <summary>Prova da solo, poi apri un passo alla volta</summary>
+      <div class="reveal-body">
+        <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+        <div class="steps">
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">1.1 · Come si misura la distanza da una retta per l'origine?</div>
+            <div class="step-content">Si scompone $\vx$ in un pezzo lungo $\ell$ e uno ortogonale: la distanza è la lunghezza del pezzo ortogonale, cioè della proiezione su $\ell^{\perp}=\operatorname{span}\{(-3,1)\}$. Quindi $\operatorname{dist}(\vx,\ell)^2=\frac{(-3x+y)^2}{10}$, e l'equazione diventa
+            $$10\bigl[(x-3)^2+(y-1)^2\bigr]=(-3x+y)^2\iff x^2+6xy+9y^2-60x-20y+100=0.$$</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">1.2 · Quale sistema decide se c'è un centro?</div>
+            <div class="step-content">$A=\begin{bmatrix}1&3\\3&9\end{bmatrix}$ e $\vb=(-30,-10)$. Il sistema $A\vx_0=-\vb$ ha matrice completa $\left[\begin{smallmatrix}1&3&30\\3&9&10\end{smallmatrix}\right]$; con $R_2\to R_2-3R_1$ l'ultima riga è $[\,0\ \ 0\ \,|\,-80\,]$: <strong>impossibile</strong>, la conica non è a centro.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">1.3 · Si possono trovare gli autovalori senza il polinomio caratteristico?</div>
+            <div class="step-content">Sì. $\det A=0$, quindi uno è $0$; la traccia è $10$, quindi l'altro è $10$. $W_0=\ker A=\operatorname{span}\{(3,-1)\}$ e l'altro autospazio è il suo ortogonale, lo spazio delle righe: $\operatorname{span}\{(1,3)\}$. Versori: $\vu_1=\frac1{\sqrt{10}}(3,-1)$ per $0$ e $\vu_2=\frac1{\sqrt{10}}(1,3)$ per $10$.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">1.3 · Che cosa si sostituisce, e che cosa resta?</div>
+            <div class="step-content">$\vx=\tilde x\vu_1+\tilde y\vu_2$, cioè $x=\frac{3\tilde x+\tilde y}{\sqrt{10}}$ e $y=\frac{-\tilde x+3\tilde y}{\sqrt{10}}$. La parte quadratica diventa $10\tilde y^2$ (gli autovalori); la parte lineare $-60x-20y=-16\sqrt{10}\,\tilde x-12\sqrt{10}\,\tilde y$:
+            $$10\tilde y^2-16\sqrt{10}\,\tilde x-12\sqrt{10}\,\tilde y+100=0.$$
+            $\tilde x$ è di primo grado: è la direzione dell'autovalore $0$, come nella parabola $y=ax^2$.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">1.3 · Come si toglie il termine in $\tilde y$?</div>
+            <div class="step-content">Completando il quadrato: $10\tilde y^2-12\sqrt{10}\,\tilde y=10\bigl(\tilde y-\frac6{\sqrt{10}}\bigr)^2-36$. L'equazione diventa $10\bigl(\tilde y-\frac6{\sqrt{10}}\bigr)^2-16\sqrt{10}\bigl(\tilde x-\frac4{\sqrt{10}}\bigr)=0$. Con $X=\tilde x-\frac4{\sqrt{10}}$ e $Y=\tilde y-\frac6{\sqrt{10}}$:
+            $$10Y^2-16\sqrt{10}\,X=0\iff X=\frac{\sqrt{10}}{16}\,Y^2:$$
+            una <strong>parabola</strong>.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">1.4 · Dove sta l'asse?</div>
+            <div class="step-content">Passa per il vertice ed è parallelo a $W_0$. Il vertice è $X=Y=0$, cioè $\tilde x=\frac4{\sqrt{10}}$, $\tilde y=\frac6{\sqrt{10}}$: $x=\frac{12+6}{10}=\frac95$, $y=\frac{-4+18}{10}=\frac75$. L'asse è $x=\frac95+3t$, $y=\frac75-t$; in forma cartesiana, ortogonale a $(1,3)$: $\bigl(x-\frac95\bigr)+3\bigl(y-\frac75\bigr)=0\iff x+3y=6$.
+            Controllo: il vertice sta sulla conica, $\frac{81+378+441}{25}-108-28+100=36-36=0$ ✓.</div></div></div>
+        </div>
+      </div>
+    </details>
+    <div class="box trap">
+      <div class="box-title">✗ Trappole</div>
+      <ul class="mb0">
+        <li><strong>«$\det A=0$, quindi non ha centro.»</strong> Con $\det A=0$ i centri possono essere infiniti (cilindri, rette parallele) oppure nessuno: il sistema va risolto.</li>
+        <li><strong>Autovettori non normalizzati.</strong> Con $(3,-1)$ al posto di $\frac1{\sqrt{10}}(3,-1)$ la forma non è più metrica: semiassi e distanze escono sbagliati.</li>
+        <li><strong>Leggere il numero a destra prima di sistemare i segni.</strong> $z^2-x^2-y^2=-1$ è a una falda: <a href="sezioni/12-quadriche.html#una-o-due-falde">perché</a>.</li>
+        <li><strong>Due autovalori positivi, quindi ellissoide.</strong> Se il terzo è $0$ decide lo zero: cilindro o paraboloide.</li>
+        <li><strong>Tornare indietro con la matrice sbagliata.</strong> Dalle nuove alle vecchie $Q$, dalle vecchie alle nuove $Q^{T}$.</li>
+      </ul>
+    </div>
+    <h3 id="coniche-esercizi">Allenati</h3>
+    <div data-ids="G12.8, G12.9"></div>
+    <p class="small muted">Altri sullo stesso tipo nella Palestra: <a href="esercizi.html?sez=12">G12.2 e G12.3</a> (assi, semiassi, parabola) e G12.4–G12.7 (quadriche).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="prossime">Gli ultimi due tipi</h2>
+    <p>Due tipi che nei temi tornano spesso: <strong>prodotto scalare</strong> e Gram-Schmidt (3 esercizi) e <strong>matrici simmetriche e forme quadratiche</strong> (2). Il prof li ha già spiegati: la teoria, con esempi ed esercizi verificati, è nelle Sezioni <a href="sezioni/10-euclidei.html">10</a> e <a href="sezioni/11-forme.html">11</a>. Le loro schede, con un tema svolto del prof e lo stesso schema delle altre, sono ancora da fare.</p>
 
     <div class="btnrow" style="margin-top:36px">
       <a class="btn primary" href="esercizi.html">Palestra esercizi →</a>
@@ -496,8 +598,8 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../assets/js/materie.js?v=20261104"></script>
 <script src="data/topics.js?v=20261207"></script>
-<script src="data/esercizi.js?v=20261208e"></script>
-<script src="data/metodo.js?v=20261111"></script>
+<script src="data/esercizi.js?v=20261211"></script>
+<script src="data/metodo.js?v=20261211"></script>
 <script src="../assets/js/app.js?v=20261204"></script>
 <script src="../assets/js/metodo.js?v=20261111"></script>
 <script>

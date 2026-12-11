@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Controllo della settimana 2 · 17 dicembre</title>
+<link rel="stylesheet" href="stile.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$']], displayMath: [['$$', '$$']],
+    macros: { R: '\\mathbb{R}', x: '\\mathbf{x}', b: '\\mathbf{b}', u: '\\mathbf{u}' }
+  },
+  svg: { fontCache: 'none' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<h1>Controllo della settimana 2</h1>
+<p class="sotto">Giovedì 17 dicembre · quadriche senza schema, un tema d'esame, Informatica su carta · circa 1 h 45 min con le correzioni</p>
+
+<div class="istr">Ogni blocco si fa su carta, senza appunti e senza lo schema delle quadriche. Finito un blocco, scorri alla sua
+soluzione, correggi e segna i punti nella griglia in fondo. I punti 2.3 e 2.4 del giorno zero stanno nel PDF del giorno zero.</div>
+
+<ol class="indice">
+  <li>Quadriche senza schema: otto equazioni da classificare <span class="tempo">25 min</span></li>
+  <li>Un esercizio d'esame: la quadrica del 15 gennaio 2025 <span class="tempo">35 min</span></li>
+  <li>Informatica: complemento a due e un sottoprogramma C (tema del 13 luglio 2026) <span class="tempo">40 min</span></li>
+  <li>Griglia dei punti</li>
+</ol>
+
+<!-- ============================ Blocco 1 ============================ -->
+<h2>1 · Quadriche senza schema <span class="tempo">25 min</span></h2>
+<div class="istr"><b>Promemoria.</b> Prima di cominciare scrivi la griglia a memoria in un angolo del foglio. Poi, per ogni quadrica,
+tre domande nell'ordine: <b>quanti autovalori sono 0?</b> Se almeno uno, <b>c'è un centro</b>, cioè $A\x_0=-\b$ ha soluzione?
+<b>Che segni hanno gli autovalori non nulli?</b> Lo zero dà il nome, i segni l'aggettivo. Con tre autovalori di segni misti si
+scrivono due quadrati con il $+$, uno con il $-$ e il numero a destra: $d>0$ una falda, $d=0$ cono, $d\lt0$ due falde.</div>
+
+<div class="es">
+<p>In $\R^3$, dire che quadrica è ciascuna delle seguenti, con il motivo in una riga.</p>
+<p class="punto"><b>1)</b> $2x^2+y^2+3z^2=6$</p>
+<p class="punto"><b>2)</b> $x^2-y^2-z^2=4$</p>
+<p class="punto"><b>3)</b> $z^2-x^2-y^2=-1$</p>
+<p class="punto"><b>4)</b> $x^2+2y^2-3z^2=0$</p>
+<p class="punto"><b>5)</b> $x^2+y^2-2x-3=0$</p>
+<p class="punto"><b>6)</b> $x^2-y^2+2z=0$</p>
+<p class="punto"><b>7)</b> $2x^2+2xy+2y^2-z=0$</p>
+<p class="punto"><b>8)</b> $x^2+2xy+y^2-2z=0$</p>
+</div>
+
+<div class="spazio" style="height:120mm"><span>le soluzioni del blocco 1 sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni del blocco 1</h3>
+<p><b>1) Ellissoide.</b> Autovalori $2,1,3$: nessuno zero, tutti positivi, e il numero a destra è positivo. Semiassi $\sqrt3$,
+$\sqrt6$, $\sqrt2$ lungo gli assi $x$, $y$, $z$. Controllo: $(\sqrt3,0,0)$ dà $2\cdot3=6$.</p>
+<p><b>2) Iperboloide a due falde.</b> Un $+$ e due $-$: moltiplicando per $-1$ diventa $y^2+z^2-x^2=-4$, con $d=-4\lt0$.
+Infatti $x^2=4+y^2+z^2\ge4$: un pezzo con $x\ge2$ e uno con $x\le-2$.</p>
+<p><b>3) Iperboloide a una falda</b>, di rotazione attorno all'asse $z$. Un $+$ e due $-$: moltiplicando per $-1$ diventa
+$x^2+y^2-z^2=1$, con $d=1>0$. A ogni altezza $z$ c'è la circonferenza $x^2+y^2=z^2+1$.</p>
+<p><b>4) Cono</b> con asse l'asse $z$: segni misti e numero a destra $0$.</p>
+<p><b>5) Cilindro ellittico</b>, anzi circolare. Autovalori $1,1,0$. Con $\b=(-1,0,0)$ il sistema $A\x_0=-\b$ dà $x_0=1$,
+$y_0=0$ e $z_0$ qualsiasi: una retta di centri, quindi un cilindro. Completando il quadrato, $(x-1)^2+y^2=4$: raggio $2$, asse
+la retta $x=1,\ y=0$, parallela all'asse $z$.</p>
+<p><b>6) Paraboloide iperbolico</b>, la sella. Autovalori $1,-1,0$. Con $\b=(0,0,1)$ la terza equazione di $A\x_0=-\b$ è
+$0=-1$: nessun centro, quindi un paraboloide; segni misti, quindi iperbolico. È il grafico $z=\frac{y^2-x^2}2$.</p>
+<p><b>7) Paraboloide ellittico.</b> $A=\begin{bmatrix}2&1&0\\1&2&0\\0&0&0\end{bmatrix}$ ha autovalori $3$ su $(1,1,0)$, $1$ su
+$(1,-1,0)$ e $0$ su $(0,0,1)$. Con $\b=(0,0,-\frac12)$ la terza equazione di $A\x_0=-\b$ è $0=\frac12$: nessun centro. $3$ e $1$
+sono concordi: ellittico. Con $z_1=\frac{x+y}{\sqrt2}$, $z_2=\frac{x-y}{\sqrt2}$ è il grafico $z=3z_1^2+z_2^2$.</p>
+<p><b>8) Cilindro parabolico.</b> È $(x+y)^2=2z$: autovalori $2,0,0$. Con $\b=(0,0,-1)$ la terza equazione di $A\x_0=-\b$ è
+$0=1$: nessun centro. Due zeri senza centro: la parabola $z=\frac{(x+y)^2}2$ scorre lungo la direzione $(1,-1,0)$, che non cambia
+né $x+y$ né $z$.</p>
+<div class="trappola"><b>Trappola.</b> Il numero a destra si guarda solo dopo aver sistemato i segni. Nel 3) c'è $-1$, eppure è
+una falda; nel 2) c'è $+4$, eppure sono due.</div>
+<div class="ferma"><b>Fermati e rifletti.</b> Nel 5) la $z$ non compare: perché questo basta a dire che è un cilindro, prima di
+ogni conto? (Ogni punto della circonferenza nel piano $xy$ scorre su tutta la retta verticale che passa per lui.)</div>
+</div>
+
+<!-- ============================ Blocco 2 ============================ -->
+<h2>2 · Un esercizio d'esame <span class="tempo">35 min</span></h2>
+<div class="istr"><b>Promemoria.</b> Si scrive $\langle\x,A\x\rangle+2\langle\x,\b\rangle+c=0$; si trovano autovalori e versori; il
+centro risolve $A\x_0=-\b$. Senza centro, l'asse del paraboloide è parallelo all'autospazio $W_0$. I piani di simmetria sono
+ortogonali agli autovettori degli autovalori non nulli e contengono l'asse.</div>
+
+<div class="es">
+<p class="nota">Esercizio 3 della Parte B del 15 gennaio 2025, prof. Gumenyuk. Ogni risposta va giustificata.</p>
+<p>Si consideri la quadrica $Q\subset\R^3$ di equazione
+$$3x^2+2y^2+z^2+2\sqrt3\,xz-2x+2\sqrt3\,z+2=0.$$</p>
+<p class="punto"><b>3.1</b> Trovare una forma canonica metrica di $Q$.</p>
+<p class="punto"><b>3.2</b> Trovare le equazioni cartesiane dei piani di simmetria di $Q$ (nel sistema di coordinate $x,y,z$).</p>
+<p class="punto"><b>3.3</b> Scrivere il cambio di coordinate che porta l'equazione di $Q$ nella forma canonica metrica.</p>
+</div>
+
+<div class="spazio" style="height:150mm"><span>la soluzione del blocco 2 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del blocco 2</h3>
+<p><b>I dati.</b> $A=\begin{bmatrix}3&0&\sqrt3\\0&2&0\\\sqrt3&0&1\end{bmatrix}$, $\b=(-1,0,\sqrt3)$, $c=2$.</p>
+<p><b>Autovalori.</b> La $y$ è separata: autovalore $2$ con $\u_2=(0,1,0)$. Il blocco $\begin{bmatrix}3&\sqrt3\\\sqrt3&1\end{bmatrix}$
+ha traccia $4$ e determinante $0$: autovalori $4$ e $0$, con versori
+$$\u_1=\left(\tfrac{\sqrt3}2,\,0,\,\tfrac12\right)\ (\lambda=4),\qquad \u_3=\left(-\tfrac12,\,0,\,\tfrac{\sqrt3}2\right)\ (\lambda=0).$$</p>
+<p><b>3.1</b> C'è uno zero: serve il centro. $A\x_0=-\b$ chiede $3x+\sqrt3z=1$ e $\sqrt3x+z=-\sqrt3$; moltiplicando la seconda
+per $\sqrt3$ si ottiene $3x+\sqrt3z=-3$: impossibile. Nessun centro e gli altri due autovalori, $4$ e $2$, sono positivi:
+<b>paraboloide ellittico</b>. Inoltre $\b=2\u_3$ sta tutto in $W_0$. Nelle coordinate $\tilde x,\tilde y,\tilde z$ della base
+$\u_1,\u_2,\u_3$ (l'origine non si sposta) la parte quadratica diventa $4\tilde x^2+2\tilde y^2$ e
+$2\langle\x,\b\rangle=4\langle\x,\u_3\rangle=4\tilde z$:
+$$4\tilde x^2+2\tilde y^2+4\tilde z+2=0.$$
+Con la traslazione $\tilde z=Z-\frac12$ il termine noto sparisce: la forma canonica metrica è
+$$4X^2+2Y^2+4Z=0.$$
+Va bene anche $4X^2+2Y^2-4Z=0$: il segno dipende da quale dei due versori di $W_0$ si sceglie.</p>
+<p><b>3.2</b> Gli autovalori non nulli $4$ e $2$ sono diversi: il paraboloide non è di rotazione e ha esattamente due piani di
+simmetria, ortogonali a $\u_1$ e a $\u_2$ e contenenti l'asse. L'asse è $\tilde x=\tilde y=0$, che passa per l'origine. Quindi
+$$\pi_1:\ \sqrt3\,x+z=0,\qquad \pi_2:\ y=0.$$</p>
+<p><b>3.3</b> Da $\x=\tilde x\,\u_1+\tilde y\,\u_2+\tilde z\,\u_3$ e $\tilde x=X$, $\tilde y=Y$, $\tilde z=Z-\frac12$:
+$$x=\tfrac{\sqrt3}2X-\tfrac12Z+\tfrac14,\qquad y=Y,\qquad z=\tfrac12X+\tfrac{\sqrt3}2Z-\tfrac{\sqrt3}4.$$</p>
+<p><b>Controllo.</b> Il vertice $X=Y=Z=0$ è il punto $\left(\frac14,0,-\frac{\sqrt3}4\right)$:
+$\frac3{16}+\frac3{16}-\frac6{16}-\frac12-\frac32+2=0$. Abbiamo anche verificato al computer che i punti di $4X^2+2Y^2+4Z=0$,
+riportati in $x,y,z$, soddisfano l'equazione di partenza, e che le riflessioni rispetto a $\pi_1$ e $\pi_2$ la conservano.</p>
+<div class="trappola"><b>Trappola.</b> Cercare il centro con due autovalori positivi e scrivere «ellissoide». Lo zero cambia
+tutto: senza centro è un paraboloide, e l'aggettivo «ellittico» viene dai due autovalori non nulli.</div>
+</div>
+
+<!-- ============================ Blocco 3 ============================ -->
+<h2>3 · Informatica su carta <span class="tempo">40 min</span></h2>
+<div class="istr"><b>Promemoria.</b> Con $k$ bit in complemento a due si rappresentano gli interi da $-2^{k-1}$ a $2^{k-1}-1$; la
+differenza si fa come $N+(-M)$. Riporto e overflow sono due cose diverse. Nel codice valgono le linee guida del corso: niente
+<code>break</code> e <code>continue</code>, prima tutte le dichiarazioni e poi le istruzioni, niente assegnamenti dentro le condizioni.</div>
+
+<div class="es">
+<p class="nota">Quesito 1 del tema del prof. Caglioti, 13 luglio 2026 (3 punti). Mostra tutti i passaggi.</p>
+<p>Sono dati i due valori $N=-\mathrm{AC}_{16}$ e $M=121_{10}$. Si indichi il minimo numero $k$ di bit sufficiente a rappresentare
+in complemento a due entrambi i numeri. Si convertano $N$ e $M$ in complemento a due sul numero di bit individuato. Si effettuino
+le operazioni $(N+M)$ e $(N-M)$ indicando se si genera riporto dalla colonna dei bit più significativi (sì o no) e se si verifica
+overflow (sì o no).</p>
+</div>
+
+<div class="spazio" style="height:80mm"><span>la soluzione del quesito 1 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del quesito 1</h3>
+<p><b>Valori.</b> $N=-(10\cdot16+12)=-172$, $M=121$. Con 8 bit si arriva a $[-128,127]$ e $-172$ resta fuori; con 9 bit
+$[-256,255]$ ci stanno entrambi. Quindi $k=9$.</p>
+<p><b>Conversioni.</b> $M=121=64+32+16+8+1$, quindi $M=\mathtt{001111001}$. $172=128+32+8+4=\mathtt{010101100}$; si invertono i
+bit, $\mathtt{101010011}$, e si somma 1: $N=\mathtt{101010100}$. Per $-M$: $\mathtt{001111001}$ invertito dà $\mathtt{110000110}$,
+più 1 fa $\mathtt{110000111}$.</p>
+<pre>
+  N    101010100          N     101010100
++ M    001111001        + (-M)  110000111
+       ---------               ----------
+N+M    111001101        N-M   1 011011011
+</pre>
+<p><b>$N+M$</b> $=\mathtt{111001101}=-51$ (controllo: $-172+121=-51$). Riporto: <b>no</b>. Overflow: <b>no</b>, perché due
+addendi di segno opposto non lo producono mai.</p>
+<p><b>$N-M$</b> $=N+(-M)$. Riporto: <b>sì</b>. Overflow: <b>sì</b>: due negativi danno un risultato che comincia con 0, cioè
+$\mathtt{011011011}=219$. Infatti $-172-121=-293\lt-256$ non si rappresenta su 9 bit.</p>
+</div>
+
+<div class="es">
+<p class="nota">Quesito 2 dello stesso tema (8 punti). Scrivi solo la funzione.</p>
+<p>Si scriva una funzione <code>int ScambioCondizionato(int n)</code>, preferibilmente ricorsiva, che riceve un intero positivo
+$n$ e restituisce un nuovo numero $m$ così ottenuto: si considerino le coppie di cifre decimali di $n$ a partire dalle due cifre
+meno significative; si scambino tra loro le due cifre di ciascuna coppia se la più significativa delle due è minore dell'altra.
+Il nuovo numero $m$ così ottenuto va restituito al chiamante. Se, dopo la suddivisione in coppie a partire dalle cifre meno
+significative, avanza una singola cifra più significativa, questa viene riportata senza modifiche.</p>
+<p>Ad esempio, se $n=5690738$, $m=5967083$, mentre se $n=560973$, $m=659073$.</p>
+</div>
+
+<div class="spazio" style="height:90mm"><span>la soluzione del quesito 2 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del quesito 2</h3>
+<pre>int ScambioCondizionato(int n)
+{
+    int unita, decine, coppia, ris;
+
+    if (n &lt; 10) {
+        ris = n;
+    } else {
+        unita = n % 10;
+        decine = (n / 10) % 10;
+        if (decine &lt; unita) {
+            coppia = unita * 10 + decine;
+        } else {
+            coppia = decine * 10 + unita;
+        }
+        ris = ScambioCondizionato(n / 100) * 100 + coppia;
+    }
+    return ris;
+}</pre>
+<p><b>Perché funziona.</b> <code>n % 10</code> e <code>(n / 10) % 10</code> sono le due cifre della coppia più a destra;
+<code>n / 100</code> è il numero che resta togliendole. La chiamata ricorsiva sistema il resto, e il risultato si sposta di due
+cifre (<code>* 100</code>) per fare posto alla coppia. Il caso base $n\lt10$ copre sia la cifra che avanza sia lo $0$ che arriva
+quando le cifre sono pari.</p>
+<p><b>Controllo</b> (compilato con <code>gcc -ansi -pedantic -Wall</code>, nessun avviso): 5690738 dà 5967083, 560973 dà 659073,
+1203 dà 2130, 7 dà 7.</p>
+<div class="trappola"><b>Errori tipici.</b> Partire dalle cifre più significative: con un numero di cifre dispari le coppie
+vengono sbagliate. Scambiare quando la cifra più significativa è maggiore: la condizione è il contrario. Dimenticare il
+<code>* 100</code>: le coppie si sovrappongono.</div>
+</div>
+
+<!-- ============================ Griglia ============================ -->
+<h2>Griglia dei punti</h2>
+<table>
+<tr><th>Blocco</th><th>Punti</th><th>Se è andata male, riparti da</th></tr>
+<tr><td>1 · quadriche senza schema</td><td>___ / 8</td><td>la griglia in <a href="https://olix-boop.github.io/appunti/geometria/come-si-risolve.html#coniche">Come si risolve</a>,
+poi <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#riassunto">il riassunto della Sezione 12</a> e
+<a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#una-o-due-falde">una falda o due</a></td></tr>
+<tr><td>2 · tema di gennaio 2025</td><td>___ / 3<br><span class="nota">un punto per 3.1–3.3</span></td><td>3.1 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#paraboloidi">paraboloidi</a>;
+3.2 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#simmetria">piani di simmetria</a>; 3.3 → l'esercizio G12.3 del sito</td></tr>
+<tr><td>3 · complemento a due</td><td>___ / 3</td><td>la soluzione qui sopra e quella del giorno zero, una accanto all'altra</td></tr>
+<tr><td>3 · sottoprogramma</td><td>___ / 8</td><td>gli esercizi di ricorsione sui numeri delle lezioni, poi le linee guida</td></tr>
+</table>
+<div class="ferma"><b>Poi scrivimi in chat i punteggi</b>, quali quadriche hai sbagliato e com'è andata con i punti 2.3 e 2.4 del
+giorno zero: servono a preparare la settimana del 21.</div>
+
+</body>
+</html>

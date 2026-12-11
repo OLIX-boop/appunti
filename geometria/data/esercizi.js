@@ -2390,7 +2390,38 @@ Due autovalori uguali: è anche di rotazione, attorno alla retta $x=y=0$ (l'asse
   sol: r`<strong>(i)</strong> È centrata nell'origine. Autovalori: $3$ con $(1,1,0)$ e $(0,0,1)$, $1$ con $(1,-1,0)$. Forma canonica: $z_1^2+3z_2^2+3z_3^2=6$, un <strong>ellissoide</strong> di semiassi $\sqrt6$, $\sqrt2$, $\sqrt2$.<br>
 <strong>(ii)</strong> Sì: c'è un autovalore doppio non nullo. L'asse di rotazione è la retta per il centro nella direzione dell'autovalore semplice: $\operatorname{span}\{(1,-1,0)\}$, cioè $x+y=0$, $z=0$.<br>
 <strong>(iii)</strong> Sono piani di simmetria il piano per l'origine ortogonale all'asse, $x-y=0$, e <strong>tutti</strong> i piani che contengono l'asse: infiniti, come per ogni superficie di rotazione.<br>
-<strong>Controllo:</strong> $\sqrt3(1,-1,0)$, a distanza $\sqrt6$ dal centro lungo l'asse, soddisfa $2\cdot3+2\cdot3+0-2\cdot3=6$ ✓. $\blacksquare$` }
+<strong>Controllo:</strong> $\sqrt3(1,-1,0)$, a distanza $\sqrt6$ dal centro lungo l'asse, soddisfa $2\cdot3+2\cdot3+0-2\cdot3=6$ ✓. $\blacksquare$` },
+
+{ id: 'G12.8', sez: 12, tema: 'Tema d\'esame', d: 2,
+  t: r`<em>(Appello di settembre 2025, esercizio 3.)</em> In $\R^2$ siano $F:=\left(\frac54,\frac54\right)$ e la retta $\ell:=\{(x,y):\ x+y-\frac32=0\}$, e sia $C:=\{\vx\in\R^2:\ d(\vx,F)=d(\vx,\ell)\}$.<br>(a) Dimostrare che $C$ è la conica $(x-y)^2-2(x+y-2)=0$. (b) Trovare la forma canonica metrica e classificare $C$. (c) Trovare l'asse di simmetria e il vertice di $C$.`,
+  hints: [ r`(a) Fissa un punto $P_0$ di $\ell$, per esempio $\left(\frac32,0\right)$: la distanza da $\ell$ è la lunghezza della proiezione di $\vx-P_0$ sul vettore normale $(1,1)$.`,
+           r`(b) $A=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$ ha autovalori $2$ e $0$. Le parentesi dell'equazione suggeriscono già le coordinate nuove.`,
+           r`(b) Con $X=\frac{x-y}{\sqrt2}$ e $Y=\frac{x+y}{\sqrt2}$ si ha $x-y=\sqrt2X$ e $x+y=\sqrt2Y$.`,
+           r`(c) Nella forma canonica il vertice ha entrambe le coordinate nulle; poi si torna a $x,y$.` ],
+  sol: r`<strong>(a)</strong> $d(\vx,F)^2=\left(x-\frac54\right)^2+\left(y-\frac54\right)^2$. Con $P_0=\left(\frac32,0\right)\in\ell$, la distanza da $\ell$ è la lunghezza della proiezione di $\vx-P_0=\left(x-\frac32,y\right)$ su $(1,1)$, cioè $\frac{|x+y-3/2|}{\sqrt2}$. Uguagliando i quadrati e moltiplicando per $2$:
+$$\left(x+y-\tfrac32\right)^2=2\left(x-\tfrac54\right)^2+2\left(y-\tfrac54\right)^2.$$
+Il primo membro è $x^2+2xy+y^2-3x-3y+\frac94$, il secondo $2x^2+2y^2-5x-5y+\frac{25}4$; la differenza è $x^2-2xy+y^2-2x-2y+4=(x-y)^2-2(x+y-2)$ ✓.<br>
+<strong>(b)</strong> $A=\begin{bmatrix}1&-1\\-1&1\end{bmatrix}$: autovalori $2$, con $\vu_1=\frac1{\sqrt2}(1,-1)$, e $0$, con $\vu_2=\frac1{\sqrt2}(1,1)$. Nelle coordinate $X=\langle\vx,\vu_1\rangle=\frac{x-y}{\sqrt2}$ e $Y=\langle\vx,\vu_2\rangle=\frac{x+y}{\sqrt2}$ si ha $(x-y)^2=2X^2$ e $x+y=\sqrt2Y$:
+$$2X^2-2\sqrt2\,Y+4=0\iff X^2-\sqrt2\,\bigl(Y-\sqrt2\bigr)=0.$$
+Con $Y'=Y-\sqrt2$ la forma canonica metrica è $X^2-\sqrt2\,Y'=0$: una <strong>parabola</strong>.<br>
+<strong>(c)</strong> Il vertice ha $X=0$ e $Y'=0$, cioè $x-y=0$ e $x+y=2$: è $(1,1)$. L'asse è $X=0$, cioè la retta $x=y$, parallela a $\vu_2$, l'autovettore di $0$, come per ogni parabola.<br>
+<strong>Controllo:</strong> $(1,1)$ sta su $C$: $0-2(1+1-2)=0$ ✓. Le sue distanze da $F$ e da $\ell$ sono uguali: $\sqrt{\frac1{16}+\frac1{16}}=\frac{\sqrt2}4$ e $\frac{|2-3/2|}{\sqrt2}=\frac{\sqrt2}4$ ✓. Il fuoco $F$ sta sull'asse $x=y$ ✓.<br>
+<strong>Morale:</strong> le parentesi del testo, $(x-y)$ e $(x+y-2)$, sono già le coordinate nuove a meno del fattore $\sqrt2$: lo nota anche il prof alla fine della sua soluzione. $\blacksquare$` },
+
+{ id: 'G12.9', sez: 12, tema: 'Tema d\'esame', d: 3,
+  t: r`<em>(Appello di gennaio 2025, esercizio 3.)</em> Si consideri la quadrica $Q\subset\R^3$ di equazione $3x^2+2y^2+z^2+2\sqrt3\,xz-2x+2\sqrt3\,z+2=0$.<br>(a) Trovare una forma canonica metrica di $Q$. (b) Trovare le equazioni cartesiane dei piani di simmetria di $Q$, nelle coordinate $x,y,z$. (c) Scrivere il cambio di coordinate che porta l'equazione di $Q$ nella forma canonica metrica.`,
+  hints: [ r`$A=\begin{bmatrix}3&0&\sqrt3\\0&2&0\\\sqrt3&0&1\end{bmatrix}$ e $\vb=(-1,0,\sqrt3)$: la $y$ è separata, il blocco in $x,z$ ha determinante $0$.`,
+           r`Autovalori $4$, $2$, $0$. Il sistema $A\vx_0=-\vb$ è impossibile: niente centro.`,
+           r`$\vb=2\vu_3$, con $\vu_3=\left(-\frac12,0,\frac{\sqrt3}2\right)$ versore di $W_0$: nella base degli autovettori la parte lineare diventa $4\tilde z$.` ],
+  sol: r`<strong>(a)</strong> $A=\begin{bmatrix}3&0&\sqrt3\\0&2&0\\\sqrt3&0&1\end{bmatrix}$, $\vb=(-1,0,\sqrt3)$, $c=2$. La $y$ è separata: autovalore $2$ con $\vu_2=(0,1,0)$. Il blocco $\begin{bmatrix}3&\sqrt3\\\sqrt3&1\end{bmatrix}$ ha traccia $4$ e determinante $0$: autovalori $4$, con $\vu_1=\left(\frac{\sqrt3}2,0,\frac12\right)$, e $0$, con $\vu_3=\left(-\frac12,0,\frac{\sqrt3}2\right)$.
+Il centro: $A\vx_0=-\vb$ chiede $3x+\sqrt3z=1$ e $\sqrt3x+z=-\sqrt3$, ma la seconda per $\sqrt3$ dà $3x+\sqrt3z=-3$: impossibile. Senza centro e con $4,2$ concordi è un <strong>paraboloide ellittico</strong>. Inoltre $\vb=2\vu_3$: nelle coordinate $\tilde x,\tilde y,\tilde z$ della base $\vu_1,\vu_2,\vu_3$ (l'origine resta dov'è) l'equazione diventa
+$$4\tilde x^2+2\tilde y^2+4\tilde z+2=0,$$
+e con $\tilde z=Z-\frac12$ si arriva alla forma canonica metrica $4X^2+2Y^2+4Z=0$ (oppure $-4Z$, scegliendo $-\vu_3$).<br>
+<strong>(b)</strong> $4\ne2$: non è di rotazione, i piani di simmetria sono due, ortogonali a $\vu_1$ e $\vu_2$ e contenenti l'asse $\tilde x=\tilde y=0$, che passa per l'origine: $\sqrt3\,x+z=0$ e $y=0$.<br>
+<strong>(c)</strong> Da $\vx=\tilde x\vu_1+\tilde y\vu_2+\tilde z\vu_3$ con $\tilde x=X$, $\tilde y=Y$, $\tilde z=Z-\frac12$:
+$$x=\tfrac{\sqrt3}2X-\tfrac12Z+\tfrac14,\qquad y=Y,\qquad z=\tfrac12X+\tfrac{\sqrt3}2Z-\tfrac{\sqrt3}4.$$
+<strong>Controllo:</strong> il vertice $\left(\frac14,0,-\frac{\sqrt3}4\right)$ soddisfa l'equazione: $\frac3{16}+\frac3{16}-\frac6{16}-\frac12-\frac32+2=0$ ✓. Verificato anche con Node che i punti di $4X^2+2Y^2+4Z=0$, riportati in $x,y,z$, stanno su $Q$ e che le riflessioni nei due piani la conservano.<br>
+<strong>Attenzione:</strong> due autovalori positivi non fanno un ellissoide se il terzo è $0$: è lo zero a decidere il nome. $\blacksquare$` }
 
   ];
 
