@@ -45,15 +45,16 @@
       { dal: '2026-12-14', al: '2026-12-20', titolo: 'Settimana 2 · Sezioni 9-8-5, quadriche e forme quadratiche',
         geo: 'ogni giorno le griglie delle quadriche e delle forme quadratiche a memoria; Sezione 12 fino in fondo, poi le Sezioni 9, 5 e 8 (autospazi, basi e dimensione, determinanti), le forme quadratiche della 11 e la fine della 10',
         an: 'dimostrazioni 17–23, Taylor con il suo foglio, uno studio di funzione completo, i limiti sbagliati per distrazione',
-        inf: 'poco: le linee guida, un quesito sul complemento a due e un sottoprogramma su carta',
+        inf: 'poco: mercoledì 16 le linee guida e la scheda del complemento a due, giovedì 17 il quesito 1 e un sottoprogramma su carta',
         controllo: 'giovedì 17: punti 2.3 e 2.4 del giorno zero, quadriche e forme quadratiche senza schema; la sera mi scrivi com\'è andata' },
       { dal: '2026-12-21', al: '2026-12-23', titolo: 'Settimana 3 · fine del primo giro',
         geo: 'Sezioni 6 e 7; le 0-4 restano nel ripasso quotidiano',
         an: 'integrali e dimostrazioni 24–28 man mano che la prof le spiega',
-        inf: 'un tema intero su carta, a tempo',
+        inf: 'lunedì 21 il PDF di file e riga di comando (il quesito 4, che nelle lezioni non c\'è), poi il tema del 13/06/2026 intero, su carta e a tempo',
         controllo: 'martedì 22, simulazione di Geometria A/B da 1h45' },
       { dal: '2026-12-24', al: '2027-01-03', titolo: 'Vacanze',
-        geo: 'dal 28 al 30 solo i 15 minuti di ripasso, se ti va', an: '—', inf: '—',
+        geo: 'dal 28 al 30 solo i 15 minuti di ripasso, se ti va', an: '—',
+        inf: 'se ti va, solo esercizi: i blocchi 2 e 3 del PDF del complemento a due e 2–3 sessioni da 60 minuti su liste e ricorsione (eserciziario, capitoli 4 e 5)',
         controllo: '—' },
       { dal: '2027-01-04', al: '2027-01-13', titolo: 'Settimana di Analisi',
         geo: 'un blocco al giorno da 60–75 minuti: schede, un esercizio d\'esame, due domande di Parte C',
@@ -66,7 +67,7 @@
         controllo: 'venerdì 15, simulazione completa' },
       { dal: '2027-01-21', al: '2027-01-29', titolo: 'Settimana di Informatica',
         geo: '—', an: '—',
-        inf: 'un tema vecchio al giorno, su carta e a tempo, poi corretto',
+        inf: 'un tema al giorno nei giorni pieni, su carta e a tempo, poi corretto: prima quelli del 2022, poi quelli del 2026; il 10/09/2026 per la simulazione di lunedì 25',
         controllo: 'lunedì 25, simulazione' }
     ],
 
@@ -147,6 +148,7 @@
           { id: '1216-forme', m: 'geo', t: 'Forme quadratiche: rileggi la Sezione 11, paragrafi 3–5 (segno dagli autovalori, Sylvester, segnatura e Cartesio), poi la scheda 7 di Come si risolve: i quattro quiz veri a passi coperti, provando ogni passo prima di girarlo', min: 45, link: 'geometria/come-si-risolve.html#simmetriche' },
           { id: '1216-t2122', m: 'an', t: 'Dimostrazioni n° 21 e 22 (Rolle, Lagrange) a passi coperti, poi la 22 a foglio bianco', min: 50, link: 'analisi/teoremi.html#T21' },
           { id: '1216-lg', m: 'inf', t: 'Linee guida del corso (PDF su WeBeep): impara le regole che tolgono punti', min: 20 },
+          { id: '1216-c2', m: 'inf', t: 'Complemento a due, la teoria che nelle lezioni non c\'è: Parte A e blocco 1 del PDF, il quesito tipo a passi', min: 20, pdf: 'piano/pdf/complemento-a-due.pdf' },
           { id: '1216-g9all', m: 'geo', t: 'Come si risolve, scheda «Autovalori»: G9.9 e G9.10', min: 45, link: 'geometria/come-si-risolve.html#autovalori', extra: true }
         ]
       },
@@ -163,7 +165,12 @@
         ]
       },
       '2026-12-18': { tipo: 'cuscinetto', orario: 'giorno con lezione' },
-      '2026-12-21': { tipo: 'lezione', orario: 'lezione al mattino, poi studio' },
+      '2026-12-21': { tipo: 'lezione', orario: 'lezione al mattino, poi studio', parziale: true,
+        compiti: [
+          { id: '1221-file', m: 'inf', t: 'File e riga di comando, il quesito 4 da 12 punti: Parte A e blocchi 1–3 del PDF su carta, poi le correzioni', min: 75, pdf: 'piano/pdf/file-e-riga-di-comando.pdf' },
+          { id: '1221-ric', m: 'inf', t: 'Ricorsione sulle liste: rileggi le «parti» del progetto ricorsivo (Lezione 10) e funzioni e procedure sulle liste (Lezione 11), PDF su WeBeep', min: 45, extra: true }
+        ]
+      },
       '2026-12-22': { tipo: 'controllo', titolo: 'Controllo di Natale: simulazione di Geometria A/B da 1h45' },
       '2026-12-23': { tipo: 'cuscinetto', titolo: 'Ultimo giorno di lezione', orario: 'giorno con lezione' },
       '2026-12-24': { tipo: 'pausa', titolo: 'Vigilia di Natale' },

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>File e riga di comando · il quesito 4 di Informatica</title>
+<link rel="stylesheet" href="stile.css">
+<!-- il codice delle soluzioni può andare a capo pagina: sennò salta intero e lascia mezza pagina vuota -->
+<style>.sol pre { break-inside: auto; }</style>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'none' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<h1>File e riga di comando</h1>
+<p class="sotto">Il quesito 4 dello scritto di Informatica (12 punti su 30) · lunedì 21 dicembre · circa 75 minuti con le correzioni</p>
+
+<div class="istr">A lezione file e riga di comando non sono ancora stati spiegati. Qui c'è quello che serve, preso dai laboratori
+su WeBeep (Laboratorio 3, pp. 6 e 9; Laboratorio 4 dell'anno scorso, pp. 2–5; Laboratorio 04, pp. 3–4) e dai programmi «esteso»
+del materiale per esercitarsi. Si scrive su carta, rispettando le linee guida; finito un blocco, scorri alla soluzione. Gli
+esercizi sono sul modello dei temi del 2026 ma non sono i temi, che restano per il tema intero e per gennaio. Le soluzioni sono
+compilate con <code>gcc -ansi -pedantic -Wall -Wextra</code>, senza avvisi, e provate anche nei casi d'errore.</div>
+
+<ol class="indice">
+  <li>Parte A · vero o falso, con il motivo <span class="tempo">10 min</span></li>
+  <li>Blocco 1 · la riga di comando <span class="tempo">15 min</span></li>
+  <li>Blocco 2 · i file di testo <span class="tempo">25 min</span></li>
+  <li>Blocco 3 · i file binari <span class="tempo">25 min</span></li>
+  <li>Griglia dei punti</li>
+</ol>
+
+<!-- ============================ Parte A ============================ -->
+<h2>Parte A · Vero o falso <span class="tempo">10 min</span></h2>
+<div class="es">
+<p>Per ogni affermazione scrivi V o F e il motivo in una riga.</p>
+<p class="punto"><b>1)</b> Lanciando <code>prog dati.txt 5</code>, nel <code>main</code> di <code>prog</code> vale <code>argc == 2</code>.</p>
+<p class="punto"><b>2)</b> <code>argv[2]</code> è la stringa <code>"5"</code>, non l'intero 5: per farci dei conti va convertita.</p>
+<p class="punto"><b>3)</b> <code>if(argv[3] == "NOCAPS")</code> controlla se il terzo parametro è NOCAPS.</p>
+<p class="punto"><b>4)</b> <code>fopen(nome, "w")</code> su un file che esiste già scrive i dati nuovi in coda a quelli vecchi.</p>
+<p class="punto"><b>5)</b> Se il file non esiste, <code>fopen(nome, "r")</code> restituisce <code>NULL</code>.</p>
+<p class="punto"><b>6)</b> <code>while(fscanf(fp, "%d", &amp;x) == 1)</code> legge tutti gli interi del file e si ferma alla fine.</p>
+<p class="punto"><b>7)</b> Dopo <code>fgets(riga, L + 2, fp)</code> la stringa <code>riga</code> non contiene mai il carattere <code>'\n'</code>.</p>
+<p class="punto"><b>8)</b> <code>fwrite(&amp;c, sizeof(cliente_t), 1, fp)</code> scrive la struct come testo, leggibile con il Blocco note.</p>
+</div>
+
+<div class="spazio" style="height:75mm"><span>le soluzioni della Parte A sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni della Parte A</h3>
+<p><b>1) F.</b> <code>argc</code> conta anche il nome del programma: le parole sono tre, <code>argc == 3</code>.
+<code>argv[0]</code> è il nome, <code>argv[1]</code> è <code>"dati.txt"</code>, <code>argv[2]</code> è <code>"5"</code>.</p>
+<p><b>2) V.</b> Gli argomenti arrivano sempre come stringhe. Si converte con <code>sscanf(argv[2], "%d", &amp;n)</code>, che
+restituisce 1 se ha letto un intero (oppure con <code>atoi</code> di <code>stdlib.h</code>, che però non segnala gli errori).</p>
+<p><b>3) F.</b> <code>==</code> fra stringhe confronta due <b>indirizzi</b>, che sono diversi. Si scrive
+<code>strcmp(argv[3], "NOCAPS") == 0</code>, e solo dopo aver controllato che <code>argc == 4</code>, sennò <code>argv[3]</code>
+non esiste.</p>
+<p><b>4) F.</b> <code>"w"</code> crea il file se non c'è e lo <b>svuota</b> se c'è. In coda si scrive con <code>"a"</code>
+(o <code>"ab"</code> per i file binari).</p>
+<p><b>5) V.</b> Per questo dopo ogni <code>fopen</code> si controlla <code>fp != NULL</code>, e l'anomalia va nel ramo
+<code>else</code>, come dicono le linee guida.</p>
+<p><b>6) V.</b> <code>fscanf</code> restituisce quanti valori ha letto: 1 finché trova un intero, poi <code>EOF</code> (o 0 se
+trova qualcosa che non è un intero), e il ciclo si ferma.</p>
+<p><b>7) F.</b> <code>fgets</code> tiene il <code>'\n'</code> se c'è posto: per questo l'array è lungo <code>L + 2</code>
+(i caratteri, il <code>'\n'</code> e il <code>'\0'</code>). Se serve toglierlo: <code>riga[strcspn(riga, "\n")] = '\0';</code></p>
+<p><b>8) F.</b> Scrive i byte della struct così come stanno in memoria: è un file <b>binario</b>. Si apre con
+<code>"wb"</code>, <code>"ab"</code> o <code>"rb"</code> e si rilegge solo con <code>fread</code>.</p>
+</div>
+
+<!-- ============================ Blocco 1 ============================ -->
+<h2>1 · La riga di comando <span class="tempo">15 min</span></h2>
+<div class="istr"><b>Promemoria.</b> Il <code>main</code> diventa <code>int main(int argc, char *argv[])</code>. <code>argc</code>
+è il numero di parole scritte per lanciare il programma, <b>nome compreso</b>; <code>argv[0]</code> è il nome,
+<code>argv[1]</code> il primo parametro, e così via. Prima si controlla <code>argc</code>, poi si usano gli <code>argv[i]</code>:
+leggere un parametro che non c'è è un errore. I parametri sono stringhe: si confrontano con <code>strcmp(…) == 0</code>
+(<code>string.h</code>) e si convertono in numeri con <code>sscanf(argv[i], "%d", &amp;n) == 1</code>. Un parametro
+<b>facoltativo</b> ha un valore predefinito, scritto in un <code>#define</code>: se <code>argc</code> dice che il parametro c'è si
+usa quello, altrimenti il predefinito (lo vedi nel blocco 3).
+All'esame 3 dei 12 punti vanno alla parte dichiarativa e alla <b>struttura del <code>main</code></b>: controllo dei parametri e
+scelta dell'operazione con <code>if</code> / <code>else if</code>, con l'errore nell'ultimo <code>else</code>.</div>
+
+<div class="es">
+<p>Scrivi il programma <code>calcola</code>, che si lancia così:</p>
+<pre>calcola &lt;operazione&gt; &lt;a&gt; &lt;b&gt;</pre>
+<p><code>&lt;operazione&gt;</code> è <code>somma</code>, <code>differenza</code> o <code>prodotto</code>; <code>&lt;a&gt;</code> e
+<code>&lt;b&gt;</code> sono interi. Il programma stampa il risultato. Se il numero di parametri non è giusto stampa come si usa;
+se l'operazione non esiste, o <code>a</code> e <code>b</code> non sono interi, stampa un messaggio d'errore. Restituisce 0 se va
+tutto bene, 1 altrimenti.</p>
+<p class="punto"><b>a)</b> Quali controlli servono, e in che ordine?</p>
+<p class="punto"><b>b)</b> Scrivi il programma.</p>
+</div>
+
+<div class="spazio" style="height:110mm"><span>la soluzione del blocco 1 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del blocco 1</h3>
+<p><b>a)</b> Prima <code>argc == 4</code> (il nome e tre parametri), perché solo allora esistono <code>argv[1]</code>,
+<code>argv[2]</code> e <code>argv[3]</code>. Poi che <code>a</code> e <code>b</code> siano interi. Infine quale operazione è:
+l'ultimo <code>else</code> raccoglie quelle che non esistono.</p>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main(int argc, char *argv[]){
+  int a, b, esito;
+
+  if(argc == 4){
+    if(sscanf(argv[2], "%d", &amp;a) == 1 &amp;&amp; sscanf(argv[3], "%d", &amp;b) == 1){
+      esito = 0;
+      if(strcmp(argv[1], "somma") == 0){
+        printf("%d\n", a + b);
+      } else if(strcmp(argv[1], "differenza") == 0){
+        printf("%d\n", a - b);
+      } else if(strcmp(argv[1], "prodotto") == 0){
+        printf("%d\n", a * b);
+      } else {
+        printf("Operazione sconosciuta: %s\n", argv[1]);
+        esito = 1;
+      }
+    } else {
+      printf("Gli operandi devono essere numeri interi\n");
+      esito = 1;
+    }
+  } else {
+    printf("Uso: %s somma|differenza|prodotto &lt;a&gt; &lt;b&gt;\n", argv[0]);
+    esito = 1;
+  }
+  return esito;
+}</pre>
+<p><b>Controllo.</b> <code>calcola somma 3 5</code> stampa 8; <code>calcola prodotto -4 7</code> stampa -28;
+<code>calcola differenza 10 x</code> dà l'errore sugli operandi; <code>calcola radice 1 2</code> dà «Operazione sconosciuta»;
+<code>calcola somma 1</code> stampa come si usa.</p>
+<div class="trappola"><b>Trappola.</b> Scrivere <code>if(argv[1] == "somma")</code>: confronta indirizzi ed è sempre falso.
+E leggere <code>argv[2]</code> prima di aver controllato <code>argc</code>: con <code>calcola somma</code> quel parametro non
+esiste.</div>
+<div class="ferma"><b>Fermati e rifletti.</b> Perché il risultato del <code>main</code> è in una variabile <code>esito</code> e non
+ci sono <code>return</code> in mezzo? (Le linee guida vogliono le anomalie nei rami <code>else</code> e un'uscita sola: si legge
+dall'alto in basso e si vede subito che cosa succede in ogni caso.)</div>
+</div>
+
+<!-- ============================ Blocco 2 ============================ -->
+<h2>2 · I file di testo <span class="tempo">25 min</span></h2>
+<div class="istr"><b>Promemoria.</b> <code>FILE *fp;</code> e <code>fp = fopen(nome, modo);</code> con <code>"r"</code> (lettura:
+<code>NULL</code> se il file non c'è), <code>"w"</code> (scrittura: crea il file o lo <b>svuota</b>), <code>"a"</code> (scrittura
+in coda: crea il file se non c'è). Si controlla sempre: <code>if(fp != NULL){ … } else { messaggio }</code>.
+<b>Scrivere:</b> <code>fprintf(fp, …)</code> come <code>printf</code>; <code>fputs(s, fp)</code> per una stringa.
+<b>Leggere:</b> <code>fscanf(fp, …)</code> restituisce quanti valori ha letto, quindi
+<code>while(fscanf(fp, "%d", &amp;x) == 1)</code>; <code>fgets(riga, L + 2, fp)</code> legge una riga, <code>'\n'</code>
+compreso, e restituisce <code>NULL</code> alla fine, quindi <code>while(fgets(riga, L + 2, fp) != NULL)</code>. Per righe di al
+massimo <code>L</code> caratteri si dichiara <code>char riga[L + 2]</code>. Numeri separati da virgole (CSV, come nel tema del
+10/09/2026): <code>fscanf(fp, "%d,", &amp;x)</code> legge un numero e la virgola che lo segue, se c'è.
+<b>Chiudere:</b> <code>fclose(fp)</code> restituisce 0 se va bene. Con due file, se il secondo non si apre, prima di finire si
+chiude il primo.</div>
+
+<div class="es">
+<p>Scrivi il programma <code>maiuscolo</code>, che si lancia così:</p>
+<pre>maiuscolo &lt;sorgente&gt; &lt;destinazione&gt; [TUTTO]</pre>
+<p>Copia il file di testo <code>&lt;sorgente&gt;</code>, riga per riga, nel file <code>&lt;destinazione&gt;</code>. Le righe hanno al
+massimo 100 caratteri, ciascuna terminata da <code>'\n'</code>. Se il terzo parametro c'è ed è esattamente <code>TUTTO</code>,
+nel copiare trasforma in maiuscola ogni lettera minuscola; altrimenti solo la prima lettera di ogni riga, se è minuscola. Alla fine
+stampa quante righe ha copiato. Il programma controlla che:</p>
+<p class="punto">– i parametri dopo il nome siano 2 o 3, altrimenti stampa un messaggio e termina;</p>
+<p class="punto">– se c'è un terzo parametro diverso da <code>TUTTO</code>, stampa un avviso e va avanti come se non ci fosse;</p>
+<p class="punto">– i due file si aprano, altrimenti stampa un messaggio e termina, dopo aver chiuso il file già aperto;</p>
+<p class="punto">– i due file si chiudano bene, altrimenti stampa un messaggio.</p>
+<p>Si possono usare le funzioni di <code>string.h</code>. Scrivilo in quattro passi:</p>
+<p class="punto"><b>a)</b> la parte dichiarativa e il controllo dei parametri;</p>
+<p class="punto"><b>b)</b> le due aperture, con i loro controlli;</p>
+<p class="punto"><b>c)</b> il ciclo di copia, con un sottoprogramma che trasforma una riga;</p>
+<p class="punto"><b>d)</b> le due chiusure.</p>
+</div>
+
+<div class="spazio" style="height:150mm"><span>la soluzione del blocco 2 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del blocco 2</h3>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#define L 100               /* lunghezza massima di una riga */
+#define OPZIONE "TUTTO"
+
+void rendiMaiuscola(char riga[], int tutte);
+
+int main(int argc, char *argv[]){
+  FILE *in, *out;
+  char riga[L + 2];         /* L caratteri, il '\n' e il '\0' */
+  int tutte, righe, esito;
+
+  if(argc == 3 || argc == 4){
+    tutte = 0;
+    if(argc == 4){
+      if(strcmp(argv[3], OPZIONE) == 0){
+        tutte = 1;
+      } else {
+        printf("Avviso: il terzo parametro non e' %s, lo ignoro\n", OPZIONE);
+      }
+    }
+    in = fopen(argv[1], "r");
+    if(in != NULL){
+      out = fopen(argv[2], "w");
+      if(out != NULL){
+        righe = 0;
+        while(fgets(riga, L + 2, in) != NULL){
+          rendiMaiuscola(riga, tutte);
+          fputs(riga, out);
+          righe++;
+        }
+        printf("Righe copiate: %d\n", righe);
+        if(fclose(out) != 0){
+          printf("Errore nella chiusura di %s\n", argv[2]);
+        }
+        esito = 0;
+      } else {
+        printf("Impossibile aprire %s\n", argv[2]);
+        esito = 1;
+      }
+      if(fclose(in) != 0){
+        printf("Errore nella chiusura di %s\n", argv[1]);
+      }
+    } else {
+      printf("Impossibile aprire %s\n", argv[1]);
+      esito = 1;
+    }
+  } else {
+    printf("Uso: %s &lt;sorgente&gt; &lt;destinazione&gt; [%s]\n", argv[0], OPZIONE);
+    esito = 1;
+  }
+  return esito;
+}
+
+void rendiMaiuscola(char riga[], int tutte){
+  int i;
+
+  if(tutte){
+    i = 0;
+    while(riga[i] != '\0'){
+      if(riga[i] &gt;= 'a' &amp;&amp; riga[i] &lt;= 'z'){
+        riga[i] = riga[i] - 'a' + 'A';
+      }
+      i++;
+    }
+  } else if(riga[0] &gt;= 'a' &amp;&amp; riga[0] &lt;= 'z'){
+    riga[0] = riga[0] - 'a' + 'A';
+  }
+}</pre>
+<p><b>Perché <code>fputs</code>.</b> La riga letta da <code>fgets</code> ha già il suo <code>'\n'</code>: basta riscriverla così
+com'è, e anche un'ultima riga senza <code>'\n'</code> viene copiata uguale.</p>
+<p><b>Controllo.</b> Con un file di cinque righe («ciao mondo», «buongiorno a tutti», una riga vuota, «7 nani», un'ultima riga
+senza a capo): senza terzo parametro le righe diventano «Ciao mondo», «Buongiorno a tutti», vuota, «7 nani» (non comincia con una
+lettera), «Ultima riga senza a capo»; con <code>TUTTO</code> diventano tutte maiuscole; con <code>tutto</code> compare l'avviso e
+il risultato è quello senza parametro. Sorgente inesistente: messaggio ed esito 1.</p>
+<div class="trappola"><b>Trappola.</b> Aprire la destinazione con <code>"a"</code>: lanciando due volte il programma le copie si
+accodano. Dimenticare <code>fclose(in)</code> quando non si apre <code>out</code>: il testo chiede di chiudere i file già aperti.
+Dichiarare <code>char riga[100]</code>: una riga di 100 caratteri, più <code>'\n'</code> e <code>'\0'</code>, non ci sta.</div>
+<div class="ferma"><b>Fermati e rifletti.</b> La lettera si trasforma con <code>riga[i] - 'a' + 'A'</code>. Perché funziona?
+(In ASCII le minuscole e le maiuscole sono in ordine e consecutive: la distanza da <code>'a'</code> è la stessa che da
+<code>'A'</code>.)</div>
+</div>
+
+<!-- ============================ Blocco 3 ============================ -->
+<h2>3 · I file binari <span class="tempo">25 min</span></h2>
+<div class="istr"><b>Promemoria.</b> In un file binario i dati si scrivono come stanno in memoria, una struct intera alla volta,
+non come testo. Si apre con <code>"rb"</code>, <code>"wb"</code>, <code>"ab"</code>, con le stesse regole di <code>r</code>,
+<code>w</code>, <code>a</code>. <code>fwrite(&amp;x, sizeof(tipo_t), 1, fp);</code> scrive la variabile <code>x</code>;
+<code>fread(&amp;x, sizeof(tipo_t), 1, fp)</code> legge la prossima e restituisce quanti elementi ha letto, 1 oppure 0 alla fine:
+<code>while(fread(&amp;x, sizeof(tipo_t), 1, fp) == 1)</code>. Per contare i dati si leggono tutti con un contatore. Nei temi:
+«in coda ai dati già presenti» vuol dire <code>"ab"</code>; «eliminando il contenuto preesistente» vuol dire <code>"wb"</code>;
+«se il file non esiste, errore» vuol dire aprire con <code>"rb"</code> e controllare <code>NULL</code>. Lo trovi usato in
+<code>4.3 Inverti lista dinamica - esteso.c</code>, fra i programmi «esteso».</div>
+
+<div class="es">
+<p>Il tipo <code>libro_t</code> è una struct con tre campi: <code>titolo</code>, una C-string di al massimo 40 caratteri;
+<code>anno</code>, un intero; <code>prezzo</code>, un float. Scrivi il programma <code>libri</code>, che si lancia così:</p>
+<pre>libri &lt;operazione&gt; [file]</pre>
+<p>Se <code>[file]</code> manca, si usa il file <code>Libreria</code> nella cartella del programma. Le operazioni sono:</p>
+<p class="punto">– <code>aggiungi</code>: legge da tastiera titolo (una parola), anno e prezzo di un libro e lo scrive in coda al
+file, che si crea se non c'è; poi chiede «Un altro? (s/n)» e ripete finché la risposta è <code>s</code>;</p>
+<p class="punto">– <code>elenca</code>: stampa i libri del file, uno per riga, nel formato <code>[ titolo, anno, prezzo euro ]</code>;</p>
+<p class="punto">– <code>conta</code>: stampa quanti libri contiene il file (0 se è vuoto).</p>
+<p>Se l'operazione manca o non è una delle tre, stampa un messaggio d'errore e termina. Se per <code>elenca</code> o
+<code>conta</code> il file non esiste, stampa un messaggio d'errore e termina. Non servono altri controlli sui file.</p>
+<p class="punto"><b>a)</b> La parte dichiarativa e il <code>main</code> con la scelta dell'operazione (all'esame vale 3 punti).</p>
+<p class="punto"><b>b)</b> Il sottoprogramma di <code>aggiungi</code>.</p>
+<p class="punto"><b>c)</b> I sottoprogrammi di <code>elenca</code> e <code>conta</code>.</p>
+</div>
+
+<div class="spazio" style="height:150mm"><span>la soluzione del blocco 3 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del blocco 3</h3>
+<pre>#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#define LT 40                    /* lunghezza massima del titolo */
+#define NOME_DEFAULT "Libreria"
+
+typedef struct {
+  char titolo[LT + 1];
+  int anno;
+  float prezzo;
+} libro_t;
+
+int aggiungiLibri(char *nomeFile);
+int elencaLibri(char *nomeFile);
+int contaLibri(char *nomeFile, int *n);
+
+int main(int argc, char *argv[]){
+  char *nomeFile;
+  int n, esito;
+
+  if(argc == 2 || argc == 3){
+    if(argc == 3){
+      nomeFile = argv[2];
+    } else {
+      nomeFile = NOME_DEFAULT;
+    }
+    if(strcmp(argv[1], "aggiungi") == 0){
+      esito = aggiungiLibri(nomeFile);
+    } else if(strcmp(argv[1], "elenca") == 0){
+      esito = elencaLibri(nomeFile);
+    } else if(strcmp(argv[1], "conta") == 0){
+      esito = contaLibri(nomeFile, &amp;n);
+      if(esito == 0){
+        printf("%d\n", n);
+      }
+    } else {
+      printf("Operazione sconosciuta: %s\n", argv[1]);
+      esito = 1;
+    }
+  } else {
+    printf("Uso: %s aggiungi|elenca|conta [file]\n", argv[0]);
+    esito = 1;
+  }
+  return esito;
+}
+
+int aggiungiLibri(char *nomeFile){
+  FILE *fp;
+  libro_t libro;
+  char risposta;
+  int esito;
+
+  fp = fopen(nomeFile, "ab");
+  if(fp != NULL){
+    do {
+      printf("Titolo (una parola), anno e prezzo: ");
+      scanf("%s %d %f", libro.titolo, &amp;libro.anno, &amp;libro.prezzo);
+      fwrite(&amp;libro, sizeof(libro_t), 1, fp);
+      printf("Un altro? (s/n) ");
+      scanf(" %c", &amp;risposta);
+    } while(risposta == 's');
+    fclose(fp);
+    esito = 0;
+  } else {
+    printf("Impossibile aprire %s\n", nomeFile);
+    esito = 1;
+  }
+  return esito;
+}
+
+int elencaLibri(char *nomeFile){
+  FILE *fp;
+  libro_t libro;
+  int esito;
+
+  fp = fopen(nomeFile, "rb");
+  if(fp != NULL){
+    while(fread(&amp;libro, sizeof(libro_t), 1, fp) == 1){
+      printf("[ %s, %d, %.2f euro ]\n", libro.titolo, libro.anno, libro.prezzo);
+    }
+    fclose(fp);
+    esito = 0;
+  } else {
+    printf("Il file %s non esiste\n", nomeFile);
+    esito = 1;
+  }
+  return esito;
+}
+
+int contaLibri(char *nomeFile, int *n){
+  FILE *fp;
+  libro_t libro;
+  int esito;
+
+  fp = fopen(nomeFile, "rb");
+  if(fp != NULL){
+    *n = 0;
+    while(fread(&amp;libro, sizeof(libro_t), 1, fp) == 1){
+      (*n)++;
+    }
+    fclose(fp);
+    esito = 0;
+  } else {
+    printf("Il file %s non esiste\n", nomeFile);
+    esito = 1;
+  }
+  return esito;
+}</pre>
+<p><b>Le scelte.</b> Ogni operazione è un sottoprogramma che restituisce l'esito; <code>conta</code> dà il numero tramite il
+puntatore <code>n</code>, come chiedono le linee guida per i risultati in più. In <code>aggiungi</code> c'è un
+<code>do-while</code> perché almeno un libro si inserisce sempre.</p>
+<p><b>Controllo.</b> Partendo senza file: <code>conta</code> dice che <code>Libreria</code> non esiste; <code>aggiungi</code>
+con due libri, poi <code>elenca</code> li stampa e <code>conta</code> dà 2; un altro <code>aggiungi</code> li accoda e
+<code>conta</code> dà 3; <code>libri conta altri.bin</code> lavora sull'altro file; un file vuoto dà 0; <code>libri cancella</code>
+dà «Operazione sconosciuta».</p>
+<div class="trappola"><b>Trappola.</b> Aprire con <code>"wb"</code> in <code>aggiungi</code>: si perdono i libri già salvati.
+Scrivere <code>fwrite(libro, …)</code> senza <code>&amp;</code>: serve l'indirizzo della struct. Leggere con <code>fscanf</code> un
+file scritto con <code>fwrite</code>: i dati non sono testo.</div>
+<div class="ferma"><b>Fermati e rifletti.</b> Su questo computer, con tre libri, <code>Libreria</code> pesa 156 byte, cioè
+3 × 52. Perché 52 e non 41 + 4 + 4 = 49? E perché aprendolo con il Blocco note non si legge 12.50? (Il compilatore aggiunge 3 byte
+di riempimento dopo il titolo, e il prezzo è scritto come i 4 byte del float, non come i caratteri «12.50». Per questo si
+scrive sempre <code>sizeof(libro_t)</code> e non un numero.)</div>
+</div>
+
+<!-- ============================ Griglia ============================ -->
+<h2>Griglia dei punti</h2>
+<table>
+<tr><th>Parte</th><th>Punti</th><th>Se è andata male, riparti da</th></tr>
+<tr><td>A · vero o falso</td><td>___ / 8</td><td>i promemoria dei tre blocchi</td></tr>
+<tr><td>1 · riga di comando</td><td>___ / 3<br><span class="nota">un punto per i controlli, due per il programma</span></td>
+<td>Laboratorio 3 su WeBeep, pp. 6 e 9</td></tr>
+<tr><td>2 · file di testo</td><td>___ / 4<br><span class="nota">un punto per a), b), c), d)</span></td><td>Laboratorio 4
+dell'anno scorso, pp. 2–5; Laboratorio 04, pp. 3–4 per <code>fgets</code> e <code>string.h</code></td></tr>
+<tr><td>3 · file binari</td><td>___ / 3<br><span class="nota">un punto per a), b), c)</span></td><td>il promemoria del blocco 3
+e <code>4.3 Inverti lista dinamica - esteso.c</code></td></tr>
+</table>
+<div class="ferma"><b>Dopo questo PDF</b> viene il tema del 13 giugno 2026, intero, su carta e a tempo: il suo quesito 4 usa i
+blocchi 1 e 2.</div>
+
+</body>
+</html>
