@@ -938,7 +938,46 @@
   q: r`$F(x)=\int_0^x\sin(t^2)\,dt$. Per il teorema fondamentale, $F'(x)=\;?$`,
   opts: [ r`$\sin(x^2)$`, r`$2x\cos(x^2)$`, r`$2x\sin(x^2)$`, r`$-\cos(x^2)$` ],
   a: 0,
-  why: r`$\sin(t^2)$ è continua, quindi la sua funzione integrale è derivabile con $F'(x)=f(x)=\sin(x^2)$: si sostituisce $x$ al posto di $t$. Non si deriva l'integranda ($2x\cos(x^2)$), e la regola della catena servirebbe solo con un estremo come $x^2$. Una primitiva elementare di $\sin(t^2)$ non esiste: il teorema garantisce comunque che $F$ lo è.` }
+  why: r`$\sin(t^2)$ è continua, quindi la sua funzione integrale è derivabile con $F'(x)=f(x)=\sin(x^2)$: si sostituisce $x$ al posto di $t$. Non si deriva l'integranda ($2x\cos(x^2)$), e la regola della catena servirebbe solo con un estremo come $x^2$. Una primitiva elementare di $\sin(t^2)$ non esiste: il teorema garantisce comunque che $F$ lo è.` },
+
+{ id: 'Q142', sez: 6, tag: 'teorema fondamentale',
+  q: r`Nella dimostrazione di $F'(x)=f(x)$ (teorema fondamentale), dove si usa che $f$ è continua?`,
+  opts: [ r`Due volte: per scrivere $\int_x^{x+h}f=h\,f(\xi_h)$ con la media integrale, e per dire che $f(\xi_h)\to f(x)$`,
+          r`Solo per sapere che $f$ è integrabile in $[a,b]$`,
+          r`Solo nella seconda parte, per applicare il corollario di Lagrange a $G-F$`,
+          r`Da nessuna parte: basta che $f$ sia integrabile` ],
+  a: 0,
+  why: r`La continuità serve per la seconda parte della media integrale (esiste $\xi_h$ con $f(\xi_h)$ uguale al valor medio) e per il passaggio al limite $f(\xi_h)\to f(x)$ quando $\xi_h\to x$. L'integrabilità da sola non basta: per una funzione a gradino $F$ ha un punto angoloso nel salto e lì non è derivabile. Il corollario di Lagrange nella seconda parte usa che $(G-F)'=0$, non la continuità di $f$ direttamente.` },
+
+{ id: 'Q143', sez: 6, tag: 'integrali definiti',
+  q: r`Con la sostituzione $u=1+x^2$, l'integrale $\displaystyle\int_0^2\frac{x}{1+x^2}\,dx$ diventa`,
+  opts: [ r`$\displaystyle\frac12\int_1^5\frac{du}u$`, r`$\displaystyle\frac12\int_0^2\frac{du}u$`, r`$\displaystyle\int_1^5\frac{du}u$`, r`$\displaystyle\frac12\int_0^4\frac{du}u$` ],
+  a: 0,
+  why: r`$du=2x\,dx$, quindi $x\,dx=\frac12du$; e gli estremi cambiano: $x=0\mapsto u=1$, $x=2\mapsto u=5$. Il valore è $\frac12\log5$. Tenere gli estremi $0$ e $2$ mescola le due variabili (e $\int_0^2\frac{du}u$ non converge nemmeno); dimenticare $\frac12$ raddoppia il risultato; $0$ e $4$ sono i valori di $x^2$, non di $1+x^2$.` },
+
+{ id: 'Q144', sez: 6, tag: 'aree',
+  q: r`Quanto vale l'area della regione compresa fra il grafico di $y=\sin x$ e l'asse $x$, per $x\in[0,2\pi]$?`,
+  opts: [ r`$4$`, r`$0$`, r`$2$`, r`$2\pi$` ],
+  a: 0,
+  why: r`In $[\pi,2\pi]$ il seno è negativo: l'area è $\int_0^{2\pi}|\sin x|\,dx=2\int_0^\pi\sin x\,dx=2\cdot2=4$. $\int_0^{2\pi}\sin x\,dx=0$ perché le due parti si compensano, ma l'area non è un integrale con segno. $2$ è solo la parte sopra l'asse; $2\pi$ è la lunghezza dell'intervallo.` },
+
+{ id: 'Q145', sez: 6, tag: 'integrali impropri',
+  q: r`Quale di questi integrali impropri converge?`,
+  opts: [ r`$\displaystyle\int_0^1\frac{dx}{\sqrt x}$`, r`$\displaystyle\int_1^{+\infty}\frac{dx}{\sqrt x}$`, r`$\displaystyle\int_0^1\frac{dx}{x^2}$`, r`$\displaystyle\int_1^{+\infty}\frac{dx}x$` ],
+  a: 0,
+  why: r`Vicino a $0$, $\frac1{x^\beta}$ ha integrale finito per $\beta\lt1$: con $\beta=\frac12$ vale $\bigl[2\sqrt x\bigr]_0^1=2$. Verso $+\infty$ serve invece $\beta>1$: $\frac1{\sqrt x}$ va a zero troppo piano ($2\sqrt\alpha\to+\infty$). $\frac1{x^2}$ vicino a $0$ esplode troppo in fretta ($\beta=2\ge1$), e $\frac1x$ diverge in tutti e due i casi.` },
+
+{ id: 'Q146', sez: 6, tag: 'confronto',
+  q: r`$f$ è continua in $[1,+\infty)$ e $0\le f(x)\le\frac1x$. Che cosa si può dire di $\int_1^{+\infty}f(x)\,dx$?`,
+  opts: [ r`Niente: può convergere o divergere`, r`Converge, per il teorema del confronto`, r`Diverge, per il teorema del confronto`, r`Converge, perché $f(x)\to0$` ],
+  a: 0,
+  why: r`Il confronto per la convergenza vuole una maggiorante con integrale <em>finito</em>, e $\int_1^{+\infty}\frac{dx}x=+\infty$: non dà informazioni. Infatti $f=\frac1{x^2}$ rispetta le ipotesi e converge, $f=\frac1{2x}$ le rispetta e diverge. Per la divergenza servirebbe una minorante con integrale $+\infty$. E $f\to0$ non basta: anche $\frac1x\to0$.` },
+
+{ id: 'Q147', sez: 6, tag: 'integrali impropri',
+  q: r`Per definizione, $\displaystyle\int_0^1\frac{dx}{x^\beta}$ (con $\beta>0$) converge se`,
+  opts: [ r`esiste finito $\displaystyle\lim_{\alpha\to0^+}\int_\alpha^1\frac{dx}{x^\beta}$`, r`$\displaystyle\lim_{x\to0^+}\frac1{x^\beta}$ è finito`, r`esiste finito $\displaystyle\lim_{\alpha\to+\infty}\int_1^\alpha\frac{dx}{x^\beta}$`, r`$\frac1{x^\beta}$ è integrabile secondo Riemann in $[0,1]$` ],
+  a: 0,
+  why: r`La funzione è illimitata vicino a $0$: si integra in $[\alpha,1]$, dove è continua, e si fa $\alpha\to0^+$ (Lezione 23). Il limite di $\frac1{x^\beta}$ è $+\infty$ per ogni $\beta>0$, eppure per $\beta\lt1$ l'integrale converge. Il limite per $\alpha\to+\infty$ riguarda $\int_1^{+\infty}$, un altro integrale. Secondo Riemann non è integrabile, perché non è limitata: è per questo che serve l'integrale improprio.` }
 
 
   ];

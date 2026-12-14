@@ -2062,7 +2062,88 @@ Però per $x\in(0,\pi)$ si ha $\sin x>0$, quindi $0\le\left|\frac{2x^2\sin(1/x)}
            r`$s(f)\ge s(\mathcal P_m)$ e $S(f)\le S(\mathcal P_m)$ per ogni $m$: passa al limite.` ],
   sol: r`Con $x_k=\frac km$: $m_k=\frac{k-1}m$, $M_k=\frac km$, ogni intervallino è lungo $\frac1m$. Quindi $$s(\mathcal P_m)=\frac1{m^2}\sum_{k=1}^m(k-1)=\frac{m-1}{2m},\qquad S(\mathcal P_m)=\frac1{m^2}\sum_{k=1}^mk=\frac{m+1}{2m}.$$
 Per ogni $m$: $\frac{m-1}{2m}\le s(f)\le S(f)\le\frac{m+1}{2m}$. Per $m\to+\infty$ entrambi gli estremi tendono a $\frac12$, quindi $s(f)=S(f)=\frac12$: $f$ è integrabile e $\int_0^1x\,dx=\frac12$.<br>
-<strong>Controllo:</strong> per $m=4$, $s=\frac38$ e $S=\frac58$; $S-s=\frac1m$, come nel quiz sulle monotòne. E $\left[\frac{x^2}2\right]_0^1=\frac12$ con il teorema fondamentale.` }
+<strong>Controllo:</strong> per $m=4$, $s=\frac38$ e $S=\frac58$; $S-s=\frac1m$, come nel quiz sulle monotòne. E $\left[\frac{x^2}2\right]_0^1=\frac12$ con il teorema fondamentale.` },
+
+{ id: 'E6.13', sez: 6, tema: 'Integrali definiti', d: 1,
+  t: r`Calcolare, cambiando anche gli estremi: a) $\displaystyle\int_0^1x\,e^{x^2}dx$; b) $\displaystyle\int_0^{\pi/2}\sin x\cos^2x\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`In tutti e due c'è una funzione insieme alla sua derivata: $x^2$ e $2x$, $\cos x$ e $-\sin x$.`,
+           r`a) $u=x^2$, $du=2x\,dx$: per $x=0$ è $u=0$, per $x=1$ è $u=1$.`,
+           r`b) $u=\cos x$, $du=-\sin x\,dx$: per $x=0$ è $u=1$, per $x=\frac\pi2$ è $u=0$. Gli estremi escono «al contrario».` ],
+  sol: r`a) Con $u=x^2$, $du=2x\,dx$, estremi $0$ e $1$: $$\int_0^1x\,e^{x^2}dx=\frac12\int_0^1e^u\,du=\frac12\bigl[e^u\bigr]_0^1=\frac{e-1}2.$$
+b) Con $u=\cos x$, $du=-\sin x\,dx$, estremi $1$ e $0$: $$\int_0^{\pi/2}\sin x\cos^2x\,dx=-\int_1^0u^2\,du=\int_0^1u^2\,du=\frac13.$$
+<strong>Controllo:</strong> a) $D\left[\frac12e^{x^2}\right]=x\,e^{x^2}$ e $\frac12(e-1)$; b) $D\left[-\frac{\cos^3x}3\right]=\sin x\cos^2x$ e $-\frac{0-1}3=\frac13$.<br>
+<strong>Attenzione:</strong> in b) gli estremi nuovi sono $1$ e $0$ in quest'ordine; il segno meno di $du$ li rimette a posto. Dimenticarne uno dei due dà $-\frac13$, che è impossibile: l'integranda è $\ge0$.` },
+
+{ id: 'E6.14', sez: 6, tema: 'Integrali definiti', d: 2,
+  t: r`Calcolare per parti: a) $\displaystyle\int_1^ex\log x\,dx$; b) $\displaystyle\int_0^1x\,e^x\,dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Formula: $\int_a^bf\,g'=\bigl[fg\bigr]_a^b-\int_a^bf'g$. Il termine fra parentesi quadre si calcola subito fra gli estremi.`,
+           r`a) Deriva il logaritmo: $f=\log x$, $g'=x$, $g=\frac{x^2}2$.`,
+           r`b) Deriva il polinomio: $f=x$, $g'=e^x$.` ],
+  sol: r`a) $f=\log x$, $g=\frac{x^2}2$: $$\int_1^ex\log x\,dx=\left[\frac{x^2}2\log x\right]_1^e-\int_1^e\frac x2\,dx=\frac{e^2}2-\left[\frac{x^2}4\right]_1^e=\frac{e^2}2-\frac{e^2-1}4=\frac{e^2+1}4.$$
+b) $f=x$, $g=e^x$: $$\int_0^1x\,e^x\,dx=\bigl[x\,e^x\bigr]_0^1-\int_0^1e^x\,dx=e-(e-1)=1.$$
+<strong>Controllo:</strong> a) $D\left[\frac{x^2}2\log x-\frac{x^2}4\right]=x\log x+\frac x2-\frac x2=x\log x$, e in $1$ vale $-\frac14$, in $e$ vale $\frac{e^2}4$: differenza $\frac{e^2+1}4\approx2{,}10$. b) $D\left[(x-1)e^x\right]=x\,e^x$, e $0-(-1)=1$.` },
+
+{ id: 'E6.15', sez: 6, tema: 'Aree', d: 2,
+  t: r`Calcolare l'area della regione limitata compresa fra i grafici di $y=x^3$ e $y=x$. Perché $\int_{-1}^1(x-x^3)\,dx$ non è la risposta? <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Trova dove i grafici si incontrano: $x^3=x$.`,
+           r`Si incontrano in $-1$, $0$, $1$. In ognuno dei due intervalli, quale sta sopra? Prova con $x=\pm\frac12$.`,
+           r`In $[-1,0]$ sta sopra $x^3$, in $[0,1]$ sta sopra $x$: si spezza l'integrale.` ],
+  sol: r`$x^3=x\iff x(x-1)(x+1)=0$: i grafici si incontrano in $-1$, $0$, $1$. In $[-1,0]$ è $x^3\ge x$ (per $x=-\frac12$: $-\frac18\ge-\frac12$), in $[0,1]$ è $x\ge x^3$. Quindi $$\text{area}=\int_{-1}^0(x^3-x)\,dx+\int_0^1(x-x^3)\,dx=\left[\frac{x^4}4-\frac{x^2}2\right]_{-1}^0+\left[\frac{x^2}2-\frac{x^4}4\right]_0^1=\frac14+\frac14=\frac12.$$
+$\int_{-1}^1(x-x^3)\,dx=0$: la funzione è dispari e le due parti si compensano, ma l'area è positiva.<br>
+<strong>Controllo:</strong> la figura è simmetrica rispetto all'origine, quindi le due parti devono essere uguali: $\frac14$ e $\frac14$.<br>
+<strong>Morale:</strong> l'area vuole sempre «quella sopra meno quella sotto», che cambia dove i grafici si incrociano.` },
+
+{ id: 'E6.16', sez: 6, tema: 'Integrali impropri', d: 1,
+  t: r`Dire se convergono e, se sì, calcolare: a) $\displaystyle\int_1^{+\infty}\frac{dx}{x^3}$; b) $\displaystyle\int_0^1\frac{dx}{\sqrt[3]x}$; c) $\displaystyle\int_0^{+\infty}e^{-2x}dx$; d) $\displaystyle\int_0^1\frac{dx}{x^2}$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`a), b) e d) sono gli esempi notevoli della Lezione 23: che cosa conta è $\beta$.`,
+           r`Verso $+\infty$ converge per $\beta>1$; vicino a $0$ per $\beta\lt1$.`,
+           r`c) Integra in $[0,\alpha]$ e fai $\alpha\to+\infty$.` ],
+  sol: r`a) $\beta=3>1$: converge. $\int_1^\alpha x^{-3}dx=\left[-\frac1{2x^2}\right]_1^\alpha=\frac12-\frac1{2\alpha^2}\to\frac12$.<br>
+b) $\beta=\frac13\lt1$: converge. $\int_\alpha^1x^{-1/3}dx=\left[\frac32x^{2/3}\right]_\alpha^1=\frac32-\frac32\alpha^{2/3}\to\frac32$.<br>
+c) $\int_0^\alpha e^{-2x}dx=\left[-\frac{e^{-2x}}2\right]_0^\alpha=\frac12-\frac{e^{-2\alpha}}2\to\frac12$: converge.<br>
+d) $\beta=2\ge1$: diverge. $\int_\alpha^1x^{-2}dx=\left[-\frac1x\right]_\alpha^1=\frac1\alpha-1\to+\infty$.<br>
+<strong>Controllo:</strong> con le formule della lezione, $\frac1{\beta-1}=\frac12$ in a) e $\frac1{1-\beta}=\frac32$ in b).` },
+
+{ id: 'E6.17', sez: 6, tema: 'Integrali impropri', d: 2,
+  t: r`Calcolare $\displaystyle\int_1^{+\infty}\frac{dx}{x(x+1)}$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Prima l'integrale su $[1,\alpha]$, poi il limite per $\alpha\to+\infty$.`,
+           r`Fratti semplici: $\frac1{x(x+1)}=\frac1x-\frac1{x+1}$.`,
+           r`$\log\alpha-\log(\alpha+1)=\log\frac\alpha{\alpha+1}$: a che cosa tende?` ],
+  sol: r`$\frac1{x(x+1)}=\frac1x-\frac1{x+1}$, quindi per $\alpha>1$ $$\int_1^\alpha\frac{dx}{x(x+1)}=\Bigl[\log x-\log(x+1)\Bigr]_1^\alpha=\log\frac\alpha{\alpha+1}-\log\frac12\xrightarrow[\alpha\to+\infty]{}0+\log2=\log2.$$ L'integrale converge e vale $\log 2$.<br>
+<strong>Controllo:</strong> $D\log\frac x{x+1}=\frac1x-\frac1{x+1}=\frac1{x(x+1)}$; e $0\le\frac1{x(x+1)}\le\frac1{x^2}$, il cui integrale su $[1,+\infty)$ vale $1$: infatti $\log2\approx0{,}69\le1$, come vuole il confronto.<br>
+<strong>Attenzione:</strong> separare $\int_1^{+\infty}\frac{dx}x-\int_1^{+\infty}\frac{dx}{x+1}$ dà $+\infty-\infty$. Si fa il limite <em>dopo</em> aver messo insieme i logaritmi.` },
+
+{ id: 'E6.18', sez: 6, tema: 'Confronto', d: 2,
+  t: r`Con il teorema del confronto, dire se convergono: a) $\displaystyle\int_1^{+\infty}\frac{dx}{x^2+\sqrt x}$; b) $\displaystyle\int_2^{+\infty}\frac{dx}{\sqrt x-1}$; c) $\displaystyle\int_1^{+\infty}e^{-x^2}dx$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Per la convergenza serve una maggiorante con integrale finito; per la divergenza una minorante $\ge0$ con integrale $+\infty$.`,
+           r`a) Togliere $\sqrt x$ dal denominatore fa crescere la frazione. b) Togliere $-1$ la fa diminuire.`,
+           r`c) Per $x\ge1$ è $x^2\ge x$, quindi $e^{-x^2}\le e^{-x}$.` ],
+  sol: r`a) $0\le\frac1{x^2+\sqrt x}\le\frac1{x^2}$ e $\int_1^{+\infty}\frac{dx}{x^2}$ converge ($\beta=2>1$): <strong>converge</strong>.<br>
+b) Per $x\ge2$ è $\sqrt x-1>0$ e $\sqrt x-1\lt\sqrt x$, quindi $\frac1{\sqrt x-1}\ge\frac1{\sqrt x}\ge0$, e $\int_2^{+\infty}\frac{dx}{\sqrt x}$ diverge ($\beta=\frac12\le1$): <strong>diverge</strong>.<br>
+c) Per $x\ge1$, $0\le e^{-x^2}\le e^{-x}$, e $\int_1^{+\infty}e^{-x}dx=\lim_{\alpha\to+\infty}\bigl(e^{-1}-e^{-\alpha}\bigr)=\frac1e$: <strong>converge</strong>, con integrale $\le\frac1e$.<br>
+<strong>Controllo:</strong> in tutti e tre i casi le funzioni confrontate sono continue e $\ge0$ nell'intervallo, come vuole il teorema.<br>
+<strong>Morale:</strong> una primitiva di $e^{-x^2}$ non si scrive con le funzioni elementari, eppure si sa che l'integrale converge: è a questo che serve il confronto.` },
+
+{ id: 'E6.19', sez: 6, tema: 'Confronto', d: 3,
+  t: r`Per quali $\beta>0$ converge $\displaystyle\int_1^{+\infty}\frac{dx}{x^\beta+x}$? Usare solo il teorema del confronto. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Distingui $\beta>1$ e $\beta\le1$: quale dei due addendi del denominatore «comanda» per $x$ grande?`,
+           r`Per $\beta>1$: $x^\beta+x\ge x^\beta$.`,
+           r`Per $\beta\le1$ e $x\ge1$: $x^\beta\le x$, quindi $x^\beta+x\le2x$.` ],
+  sol: r`La funzione è continua e positiva in $[1,+\infty)$.<br>
+<strong>$\beta>1$.</strong> $x^\beta+x\ge x^\beta$, quindi $\frac1{x^\beta+x}\le\frac1{x^\beta}$, il cui integrale converge: <strong>converge</strong>.<br>
+<strong>$0\lt\beta\le1$.</strong> Per $x\ge1$ è $x^\beta\le x$, quindi $x^\beta+x\le2x$ e $\frac1{x^\beta+x}\ge\frac1{2x}\ge0$; $\int_1^{+\infty}\frac{dx}{2x}=+\infty$: <strong>diverge</strong>.<br>
+Converge se e solo se $\beta>1$.<br>
+<strong>Controllo:</strong> per $\beta=1$ l'integranda è $\frac1{2x}$, che diverge davvero; per $\beta=2$, $\frac1{x^2+x}\le\frac1{x^2}$, e infatti l'integrale vale $\log2$ (esercizio E6.17).` },
+
+{ id: 'E6.20', sez: 6, tema: 'Funzione integrale', d: 2,
+  t: r`Sia $F(x)=\displaystyle\int_0^xt\,e^{-t}dt$ per $x\ge0$. a) Calcolare $F'(x)$ senza calcolare l'integrale e dire dove $F$ cresce. b) Calcolare $F(x)$ esplicitamente. c) Dedurre $\displaystyle\int_0^{+\infty}t\,e^{-t}dt$. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`a) $t\,e^{-t}$ è continua: teorema fondamentale.`,
+           r`b) Per parti, derivando $t$.`,
+           r`c) È $\lim_{x\to+\infty}F(x)$: serve $x\,e^{-x}\to0$.` ],
+  sol: r`a) L'integranda è continua, quindi $F'(x)=x\,e^{-x}\ge0$: $F$ è crescente in $[0,+\infty)$ (si aggiunge area positiva).<br>
+b) Per parti con $f=t$, $g=-e^{-t}$: $$F(x)=\bigl[-t\,e^{-t}\bigr]_0^x+\int_0^xe^{-t}dt=-x\,e^{-x}+1-e^{-x}=1-(x+1)e^{-x}.$$
+c) $\int_0^{+\infty}t\,e^{-t}dt=\lim_{x\to+\infty}\bigl[1-(x+1)e^{-x}\bigr]=1$, perché $(x+1)e^{-x}\to0$ (l'esponenziale batte il polinomio): converge e vale $1$.<br>
+<strong>Controllo:</strong> $F(0)=1-1=0$ e $D\bigl[1-(x+1)e^{-x}\bigr]=-e^{-x}+(x+1)e^{-x}=x\,e^{-x}$, come in a).` }
   ];
 
   const AM = (window.AM = window.AM || {});

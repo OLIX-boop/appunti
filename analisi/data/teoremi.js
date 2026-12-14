@@ -645,6 +645,59 @@ Se $\ell=1$ il criterio non decide.`,
       { cue: 'Dove entra la continuità?', body: r`$f$ continua in $[a,b]$ assume minimo $m$ e massimo $M$ (Weierstrass) e tutti i valori intermedi: esiste $\xi\in[a,b]$ con $f(\xi)=\eta$, cioè $\int_a^bf(x)\,dx=f(\xi)(b-a)$. $\blacksquare$` }
     ],
     note: r`Interpretazione: un rettangolo di base $b-a$ e altezza $f(\xi)$ ha la stessa area della regione sotto il grafico; $f(\xi)$ è il valor medio di $f$. Senza continuità la seconda parte è falsa: $f=0$ su $[0,1]$ e $1$ su $(1,2]$ ha valor medio $\frac12$, che non è un valore di $f$.`
+  },
+  {
+    id: 'T27', n: 27, sez: 6, mark: '*', q: '2.56',
+    titolo: 'Teorema e formula fondamentale del calcolo integrale',
+    enunciato: r`Sia $f$ continua in $[a,b]$ e $F(x)=\int_a^xf(t)\,dt$ la sua funzione integrale. Allora $F$ è derivabile e $F'(x)=f(x)$ per ogni $x\in[a,b]$. Se inoltre $G$ è una primitiva di $f$ in $[a,b]$, allora $F(x)=G(x)-G(a)$ per ogni $x\in[a,b]$; in particolare $\int_a^bf(x)\,dx=G(b)-G(a)$.`,
+    idea: r`Il rapporto incrementale di $F$ è $\frac1h\int_x^{x+h}f$, l'altezza media di $f$ su una striscia sottile: per la media integrale vale $f(\xi_h)$, e per la continuità $f(\xi_h)\to f(x)$. Due primitive differiscono per una costante, che si trova in $x=a$.`,
+    steps: [
+      { cue: r`Da dove si parte?`, body: r`Dal rapporto incrementale in $x\in(a,b)$: $\frac{F(x+h)-F(x)}h=\frac1h\left\{\int_a^{x+h}f(t)\,dt-\int_a^xf(t)\,dt\right\}$.` },
+      { cue: r`Per $h>0$, come si semplifica?`, body: r`Per l'additività resta $\frac1h\int_x^{x+h}f(t)\,dt$.` },
+      { cue: r`Quale teorema dà un valore di $f$?`, body: r`La media integrale ($f$ è continua in $[x,x+h]$): esiste $\xi_h\in(x,x+h)$ con $\int_x^{x+h}f=h\,f(\xi_h)$, quindi il rapporto vale $f(\xi_h)$.` },
+      { cue: r`E per $h\lt0$?`, body: r`Si spezza $\int_a^x=\int_a^{x+h}+\int_{x+h}^x$: il rapporto è $-\frac1h\int_{x+h}^xf=-\frac1h\{-h\,f(\xi_h)\}=f(\xi_h)$, con $\xi_h\in(x+h,x)$.` },
+      { cue: r`Che cosa succede per $h\to0$?`, body: r`$|\xi_h-x|\lt|h|$, quindi $\xi_h\to x$, e $f(\xi_h)\to f(x)$ per la continuità: $F'(x)=f(x)$. In $a$ e in $b$ si usano solo $h>0$ e $h\lt0$ (derivate destra e sinistra).` },
+      { cue: r`Seconda parte: che cosa si sa di $G-F$?`, body: r`$(G-F)'=f-f=0$ in $[a,b]$: per il corollario del teorema di Lagrange $G-F$ è costante.` },
+      { cue: r`Quale costante?`, body: r`In $x=a$, con $F(a)=0$: $G(x)-F(x)=G(a)$, cioè $F(x)=G(x)-G(a)$. Per $x=b$, $\int_a^bf=G(b)-G(a)$. $\blacksquare$` }
+    ],
+    note: r`Negli appunti (Lezione 23) c'è $|\xi_h-x|\lt h$: per $h\lt0$ va letto $|h|$. Esempio della prof: per $f(t)=t$ su $[0,2]$, $F(x)=\frac{x^2}2$, $F'(x)=x$ e $F(2)=2=\int_0^2t\,dt$.`
+  },
+  {
+    id: 'T-partidef', sez: 6, mark: '**', q: '2.57',
+    titolo: "Integrazione per parti per l'integrale definito",
+    enunciato: r`Se $f$ e $g$ hanno derivata continua in $[a,b]$: $$\int_a^bf(x)\,g'(x)\,dx=f(x)\,g(x)\Big|_a^b-\int_a^bf'(x)\,g(x)\,dx.$$`,
+    idea: r`La regola del prodotto letta al contrario, più la formula fondamentale per mettere gli estremi.`,
+    steps: [
+      { cue: 'Di che cosa è primitiva $fg$?', body: r`$(fg)'=f'g+fg'$, che è continua: $fg$ è una sua primitiva.` },
+      { cue: 'Quale teorema mette gli estremi?', body: r`La formula fondamentale: $\int_a^b(f'g+fg')\,dx=f(b)g(b)-f(a)g(a)$.` },
+      { cue: 'Conclusione', body: r`Per la linearità si porta $\int_a^bf'g\,dx$ a destra. $\blacksquare$` }
+    ],
+    note: r`Negli appunti (Lezione 23) la formula è scritta senza dimostrazione: questa è quella standard. Esempio: $\int_0^{\pi/2}x\cos x\,dx=\frac\pi2-1$.`
+  },
+  {
+    id: 'T-sostdef', sez: 6, mark: '**', q: '2.58',
+    titolo: "Integrazione per sostituzione per l'integrale definito",
+    enunciato: r`Sia $f$ continua in $[a,b]$ e $x=g(u)$ con $g$ invertibile e con derivata continua. Allora $$\int_a^bf(x)\,dx=\int_{g^{-1}(a)}^{g^{-1}(b)}f\bigl(g(u)\bigr)\,g'(u)\,du.$$`,
+    idea: r`Se $G$ è una primitiva di $f$, $G\circ g$ è una primitiva della nuova integranda: la formula fondamentale dà lo stesso numero ai due membri.`,
+    steps: [
+      { cue: 'Qual è una primitiva della nuova integranda?', body: r`Se $G'=f$, per la derivata della composta $\bigl(G(g(u))\bigr)'=f\bigl(g(u)\bigr)\,g'(u)$.` },
+      { cue: 'Quanto vale il secondo membro?', body: r`Per la formula fondamentale $G\bigl(g(g^{-1}(b))\bigr)-G\bigl(g(g^{-1}(a))\bigr)=G(b)-G(a)$.` },
+      { cue: 'Conclusione', body: r`$G(b)-G(a)=\int_a^bf(x)\,dx$, sempre per la formula fondamentale. $\blacksquare$ Il conto non usa il verso di $g$.` }
+    ],
+    note: r`Se $g$ è decrescente, scambiando gli estremi: $\int_a^bf=\int_{g^{-1}(b)}^{g^{-1}(a)}f(g(u))\,|g'(u)|\,du$. Negli appunti del 9 dicembre gli estremi di questo caso sono scambiati (la formula finale avrebbe il segno sbagliato), e la dimostrazione non c'è: questa è quella standard.`
+  },
+  {
+    id: 'T28', n: 28, sez: 6, mark: '*', q: '2.62',
+    titolo: 'Teorema del confronto per gli integrali impropri',
+    enunciato: r`Sia $f:[a,+\infty)\to\R$ continua, con $f\ge0$. Se esiste $g$ integrabile in senso improprio in $[a,+\infty)$ con $f(x)\le g(x)$ per ogni $x\ge a$, allora $f$ è integrabile in senso improprio in $[a,+\infty)$ e $\int_a^{+\infty}f(x)\,dx\le\int_a^{+\infty}g(x)\,dx$.`,
+    idea: r`Le funzioni integrali $F(t)=\int_a^tf$ e $G(t)=\int_a^tg$ sono crescenti, perché $0\le f\le g$, quindi hanno limite; $F\le G$ e il limite di $G$ è finito, quindi anche quello di $F$.`,
+    steps: [
+      { cue: r`Che cosa si confronta per ogni $t>a$?`, body: r`Per la monotonia dell'integrale, $F(t):=\int_a^tf(x)\,dx\le\int_a^tg(x)\,dx=:G(t)$.` },
+      { cue: r`Perché $F$ e $G$ hanno limite? Dove entra $f\ge0$?`, body: r`$f\ge0$ e $g\ge f\ge0$, quindi $F$ e $G$ sono crescenti; per il teorema di regolarità delle funzioni monotòne hanno limite per $t\to+\infty$.` },
+      { cue: r`Dove entra l'ipotesi su $g$?`, body: r`$\lim_{t\to+\infty}G(t)=\int_a^{+\infty}g(x)\,dx$ esiste finito, perché $g$ è integrabile in senso improprio.` },
+      { cue: r`Come si conclude?`, body: r`Passando al limite, $\lim_{t\to+\infty}F(t)\le\lim_{t\to+\infty}G(t)\in\R$, e il limite di $F$ è $\ge0$: è finito. Quindi $f$ è integrabile in senso improprio e $\int_a^{+\infty}f\le\int_a^{+\infty}g$. $\blacksquare$` }
+    ],
+    note: r`Nella Lezione 23 c'è anche la versione per la divergenza, senza dimostrazione: se $f\ge g\ge0$ e $\int_a^{+\infty}g=+\infty$, allora $\int_a^{+\infty}f=+\infty$. Gli stessi teoremi valgono per $\int_{-\infty}^af$ e per le funzioni continue e illimitate in $(a,b]$ o in $[a,b)$.`
   }
   ];
 

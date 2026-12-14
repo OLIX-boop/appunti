@@ -790,12 +790,43 @@ $f$ è <strong>integrabile secondo Riemann</strong> in $[a,b]$ se $s(f)=S(f)$, e
 <strong>Dimostrazione.</strong> Da $m\le f(x)\le M$ e dalla monotonia dell'integrale: $\int_a^bm\,dx\le\int_a^bf\le\int_a^bM\,dx$, cioè la prima parte. Dividendo per $b-a$, $\eta=\frac1{b-a}\int_a^bf\in[m,M]$. Se $f$ è continua, per Weierstrass e per il teorema dei valori intermedi esiste $\xi\in[a,b]$ con $f(\xi)=\eta$.<br>
 <strong>Significato:</strong> il rettangolo di base $b-a$ e altezza $f(\xi)$ ha la stessa area della regione sotto il grafico.` },
 
-{ id: '2.56', sez: 6, mark: '*', t: r`Dare la definizione di funzione integrale. Enunciare e dimostrare il teorema e la formula fondamentale del calcolo integrale.`,
+{ id: '2.56', sez: 6, mark: '*', teo: 'T27', t: r`Dare la definizione di funzione integrale. Enunciare e dimostrare il teorema e la formula fondamentale del calcolo integrale.`,
   a: r`<strong>Definizione (Lezione 22).</strong> Sia $f$ integrabile in $[a,b]$. La <strong>funzione integrale</strong> di $f$ è $F(x)=\int_a^xf(t)\,dt$ per ogni $x\in[a,b]$.<br><br>
 <strong>Teorema fondamentale.</strong> Se $f$ è continua in $[a,b]$, $F$ è derivabile e $F'(x)=f(x)$ per ogni $x\in[a,b]$: $F$ è una primitiva di $f$.<br>
 <strong>Formula fondamentale.</strong> Se $G$ è una primitiva di $f$ in $[a,b]$, $F(x)=G(x)-G(a)$; in particolare $\int_a^bf(x)\,dx=G(b)-G(a)$.<br><br>
 <strong>Perché conta:</strong> l'integrale indefinito sa calcolare le primitive ma non garantisce che esistano; quello definito garantisce l'area ma non la calcola. Il teorema unisce le due forze. Esempio: $\int_0^2x^2\,dx=\left[\frac{x^3}3\right]_0^2=\frac83$.<br>
-<span class="small muted">La dimostrazione (n° 27 dello scritto) non è ancora negli appunti: la Lezione 22 si ferma all'enunciato. Si aggiunge qui quando arriva la lezione.</span>` }
+<strong>Dimostrazione (Lezione 23), prima parte.</strong> Sia $x\in(a,b)$. Per $h>0$, con l'additività, $\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f(t)\,dt$, e per la media integrale ($f$ continua) esiste $\xi_h\in(x,x+h)$ con $\int_x^{x+h}f=h\,f(\xi_h)$: il rapporto vale $f(\xi_h)$. Per $h\lt0$ si spezza $\int_a^x=\int_a^{x+h}+\int_{x+h}^x$ e si ottiene $-\frac1h\int_{x+h}^xf=f(\xi_h)$ con $\xi_h\in(x+h,x)$. Per $h\to0$, $|\xi_h-x|\lt|h|$ dà $\xi_h\to x$, e per la continuità $f(\xi_h)\to f(x)$: $F'(x)=f(x)$. In $a$ e in $b$ si usano solo $h>0$ e $h\lt0$.<br>
+<strong>Seconda parte.</strong> $(G-F)'=f-f=0$ in $[a,b]$, quindi per il corollario del teorema di Lagrange $G-F$ è costante; in $x=a$, dove $F(a)=0$, vale $G(a)$. Quindi $F(x)=G(x)-G(a)$, e con $x=b$ si ha la formula.` },
+
+{ id: '2.57', sez: 6, mark: '**', teo: 'T-partidef', t: r`Scrivere e dimostrare la formula di integrazione per parti per l'integrale definito.`,
+  a: r`<strong>Formula (Lezione 23).</strong> Se $f$ e $g$ hanno derivata continua in $[a,b]$: $$\int_a^bf(x)\,g'(x)\,dx=f(x)\,g(x)\Big|_a^b-\int_a^bf'(x)\,g(x)\,dx,\qquad f(x)\,g(x)\Big|_a^b=f(b)g(b)-f(a)g(a).$$
+<strong>Dimostrazione.</strong> $(fg)'=f'g+fg'$, quindi $fg$ è una primitiva della funzione continua $f'g+fg'$. Per la formula fondamentale $\int_a^b(f'g+fg')\,dx=f(b)g(b)-f(a)g(a)$; per la linearità si porta $\int_a^bf'g$ a destra.<br><br>
+<strong>Esempio:</strong> $\int_0^{\pi/2}x\cos x\,dx=\bigl[x\sin x\bigr]_0^{\pi/2}-\int_0^{\pi/2}\sin x\,dx=\frac\pi2-1$.<br>
+<span class="small muted">Negli appunti la formula è scritta senza dimostrazione; questa è quella standard.</span>` },
+
+{ id: '2.58', sez: 6, mark: '**', teo: 'T-sostdef', t: r`Scrivere e dimostrare la formula di integrazione per sostituzione per l'integrale definito.`,
+  a: r`<strong>Formula (Lezione 23).</strong> Sia $f$ continua in $[a,b]$ e $x=g(u)$ con $g$ invertibile e con derivata continua. Allora $$\int_a^bf(x)\,dx=\int_{g^{-1}(a)}^{g^{-1}(b)}f\bigl(g(u)\bigr)\,g'(u)\,du.$$ Se $g$ è decrescente, scambiando gli estremi: $\int_a^bf(x)\,dx=\int_{g^{-1}(b)}^{g^{-1}(a)}f\bigl(g(u)\bigr)\,|g'(u)|\,du$.<br>
+<strong>Dimostrazione.</strong> Sia $G$ una primitiva di $f$. Per la derivata della composta, $G\circ g$ è una primitiva di $f(g(u))\,g'(u)$, quindi il secondo membro vale $G\bigl(g(g^{-1}(b))\bigr)-G\bigl(g(g^{-1}(a))\bigr)=G(b)-G(a)=\int_a^bf$.<br><br>
+<strong>Esempio della prof:</strong> $\int_0^1\frac{dx}{1+\sqrt{1+x}}$ con $u=\sqrt{1+x}$, $dx=2u\,du$, estremi $1$ e $\sqrt2$: $\bigl[2u-2\log(1+u)\bigr]_1^{\sqrt2}=2\sqrt2-2\log(1+\sqrt2)-2+2\log2$.<br>
+<span class="small muted">Negli appunti del 9 dicembre, nel caso decrescente, gli estremi sono scambiati e la formula finale risulta $\int_{g^{-1}(a)}^{g^{-1}(b)}f[g(u)]\,|g'(u)|\,du$, che ha il segno sbagliato (con $f=1$, $g(u)=1-u$ su $[0,1]$ dà $-1$). La dimostrazione non è negli appunti: questa è quella standard.</span>` },
+
+{ id: '2.59', sez: 6, t: r`Descrivere come si determina l'area di alcune regioni piane.`,
+  a: r`<strong>Lezione 23.</strong> Siano $f,g$ integrabili in $[a,b]$ con $f\ge g$, e $\mathcal H=\{(x,y):a\le x\le b,\ g(x)\le y\le f(x)\}$. Allora $$\operatorname{area}\mathcal H=\int_a^b\bigl[f(x)-g(x)\bigr]dx.$$
+Con $g=0$ e $f\ge0$ è l'area sotto il grafico; se $f$ cambia segno, l'area fra il grafico e l'asse $x$ è $\int_a^b|f(x)|\,dx$. In pratica: si trovano i punti in cui i grafici si incontrano e quale sta sopra, e si spezza l'integrale dove cambia.<br><br>
+<strong>Esempio:</strong> fra $y=x$ e $y=x^2$ (che si incontrano in $0$ e $1$) l'area è $\int_0^1(x-x^2)\,dx=\frac16$.` },
+
+{ id: '2.60', sez: 6, t: r`Dare la definizione di integrale improprio su un intervallo illimitato.`,
+  a: r`<strong>Definizione (Lezione 23).</strong> Sia $f:[a,+\infty)\to\R$ continua; per ogni $\alpha>a$ è integrabile in $[a,\alpha]$. $f$ è <strong>integrabile in senso improprio</strong> in $[a,+\infty)$ se esiste finito $$\int_a^{+\infty}f(x)\,dx=\lim_{\alpha\to+\infty}\int_a^\alpha f(x)\,dx,$$ e l'integrale converge. Se il limite non esiste o è infinito non converge (diverge se è $\pm\infty$). Analogamente $\int_{-\infty}^af=\lim_{\alpha\to-\infty}\int_\alpha^af$.<br><br>
+<strong>Esempio notevole:</strong> $\int_1^{+\infty}\frac{dx}{x^\beta}=\frac1{\beta-1}$ per $\beta>1$, $=+\infty$ per $\beta\le1$ (per $\beta=1$: $\log\alpha\to+\infty$).` },
+
+{ id: '2.61', sez: 6, t: r`Dare la definizione di integrale improprio per una funzione non limitata.`,
+  a: r`<strong>Definizione (Lezione 23).</strong> Sia $f:(a,b]\to\R$ continua e non limitata (per esempio $\lim_{x\to a^+}f(x)=\pm\infty$); per ogni $\alpha\in(a,b)$ è integrabile in $[\alpha,b]$. $f$ è <strong>integrabile in senso improprio</strong> (o generalizzato) in $[a,b]$ se esiste finito $$\int_a^bf(x)\,dx=\lim_{\alpha\to a^+}\int_\alpha^bf(x)\,dx.$$ Se il limite non esiste o è infinito, $f$ non è integrabile in senso improprio (diverge se è $\pm\infty$). Per $f$ illimitata vicino a $b$: $\int_a^bf=\lim_{\alpha\to b^-}\int_a^\alpha f$.<br><br>
+<strong>Esempio notevole:</strong> $\int_0^1\frac{dx}{x^\beta}=\frac1{1-\beta}$ per $0\lt\beta\lt1$, $=+\infty$ per $\beta\ge1$ (per $\beta=1$: $-\log\alpha\to+\infty$).` },
+
+{ id: '2.62', sez: 6, mark: '*', teo: 'T28', t: r`Enunciare e dimostrare il teorema del confronto per gli integrali impropri.`,
+  a: r`<strong>Teorema (Lezione 23).</strong> Sia $f:[a,+\infty)\to\R$ continua, $f\ge0$. Se $g$ è integrabile in senso improprio in $[a,+\infty)$ e $f\le g$, allora $f$ è integrabile in senso improprio e $\int_a^{+\infty}f\le\int_a^{+\infty}g$.<br><br>
+<strong>Dimostrazione.</strong> Per la monotonia dell'integrale $F(t)=\int_a^tf\le\int_a^tg=G(t)$ per ogni $t>a$. Siccome $f\ge0$ e $g\ge f\ge0$, $F$ e $G$ sono crescenti: per il teorema di regolarità delle funzioni monotòne hanno limite per $t\to+\infty$, e quello di $G$ è finito per ipotesi. Passando al limite, $0\le\lim F\le\lim G\in\R$: $f$ è integrabile in senso improprio e vale la disuguaglianza.<br><br>
+<strong>Per la divergenza:</strong> se $f\ge g\ge0$ e $\int_a^{+\infty}g=+\infty$, allora $\int_a^{+\infty}f=+\infty$. Gli stessi teoremi valgono su $(-\infty,a]$ e per le funzioni illimitate in $(a,b]$ o $[a,b)$.` }
   ];
 
   const AM = (window.AM = window.AM || {});

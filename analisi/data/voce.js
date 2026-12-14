@@ -527,6 +527,47 @@
         r`«Se $f$ è continua, per Weierstrass e il teorema dei valori intermedi assume ogni valore fra $m$ e $M$, quindi esiste $\xi$ con $f(\xi)=\eta$.»`
       ],
       chiudi: r`Di' dove serve la continuità: per una funzione a gradino il valor medio può non essere un valore della funzione.`
+    },
+    'T27': {
+      apri: r`«Sia $f$ continua in $[a,b]$ e $F(x)=\int_a^xf(t)\,dt$. Dimostro che $F'=f$, e che per ogni primitiva $G$ vale $\int_a^bf=G(b)-G(a)$.» Di' subito che le parti sono due.`,
+      passi: [
+        r`«Scrivo il rapporto incrementale di $F$ in un punto interno $x$.»`,
+        r`«Per $h>0$, con l'additività, resta $\frac1h\int_x^{x+h}f$.»`,
+        r`«Per la media integrale, che posso usare perché $f$ è continua, quell'integrale vale $h\,f(\xi_h)$ con $\xi_h$ fra $x$ e $x+h$.»`,
+        r`«Per $h\lt0$ spezzo l'altro integrale e arrivo allo stesso $f(\xi_h)$.»`,
+        r`«Per $h\to0$, $\xi_h\to x$ e per la continuità $f(\xi_h)\to f(x)$: quindi $F'(x)=f(x)$.» Nomina la continuità due volte: per la media e per il limite.`,
+        r`«$G-F$ ha derivata nulla in un intervallo, quindi per il corollario di Lagrange è costante.»`,
+        r`«In $x=a$ la costante è $G(a)$, perché $F(a)=0$; con $x=b$ ottengo la formula.»`
+      ],
+      chiudi: r`Spesso arriva «a che cosa serve?»: dà l'esistenza delle primitive delle funzioni continue e calcola gli integrali definiti con una primitiva.`
+    },
+    'T-partidef': {
+      apri: r`«Per parti nell'integrale definito: la regola del prodotto più la formula fondamentale.»`,
+      passi: [
+        r`«$(fg)'=f'g+fg'$, quindi $fg$ è una primitiva di $f'g+fg'$, che è continua.»`,
+        r`«Per la formula fondamentale l'integrale fra $a$ e $b$ di $f'g+fg'$ è $f(b)g(b)-f(a)g(a)$.»`,
+        r`«Per la linearità porto l'integrale di $f'g$ dall'altra parte.»`
+      ],
+      chiudi: r`Fai un esempio: $\int_0^1x\,e^x\,dx=\bigl[x\,e^x\bigr]_0^1-\int_0^1e^x\,dx=1$.`
+    },
+    'T-sostdef': {
+      apri: r`«Con $x=g(u)$, $g$ invertibile con derivata continua, l'integrale fra $a$ e $b$ diventa l'integrale fra $g^{-1}(a)$ e $g^{-1}(b)$ di $f(g(u))\,g'(u)$.»`,
+      passi: [
+        r`«Se $G$ è una primitiva di $f$, per la derivata della composta $G\circ g$ è una primitiva di $f(g(u))\,g'(u)$.»`,
+        r`«Per la formula fondamentale il secondo membro vale $G(g(g^{-1}(b)))-G(g(g^{-1}(a)))=G(b)-G(a)$.»`,
+        r`«Che è proprio $\int_a^bf$.»`
+      ],
+      chiudi: r`Di' che il conto non usa il verso di $g$, e che con $g$ decrescente si può scambiare gli estremi e scrivere $|g'|$.`
+    },
+    'T28': {
+      apri: r`«Sia $f$ continua e $\ge0$ in $[a,+\infty)$, maggiorata da una $g$ integrabile in senso improprio. Dimostro che anche $f$ lo è, con integrale minore o uguale.»`,
+      passi: [
+        r`«Per ogni $t>a$, dalla monotonia dell'integrale, $F(t)=\int_a^tf\le\int_a^tg=G(t)$.»`,
+        r`«$f\ge0$ e $g\ge f\ge0$, quindi $F$ e $G$ sono crescenti e per la regolarità delle funzioni monotòne hanno limite.»`,
+        r`«Il limite di $G$ è finito perché $g$ è integrabile in senso improprio.»`,
+        r`«Passo al limite nella disuguaglianza: il limite di $F$ è finito, quindi $f$ è integrabile e l'integrale di $f$ è al più quello di $g$.»`
+      ],
+      chiudi: r`Di' dove serve $f\ge0$: senza, la funzione integrale può non essere monotòna e non avere limite. Poi cita la versione per la divergenza.`
     }
   };
 

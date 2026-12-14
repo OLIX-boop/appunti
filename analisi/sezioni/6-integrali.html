@@ -51,7 +51,12 @@
     <a href="#riemann">8 · Integrale di Riemann</a>
     <a href="#proprieta">9 · Proprietà dell'integrale</a>
     <a href="#media">10 · Media integrale</a>
-    <a href="#funzione-integrale">11 · Funzione integrale</a>
+    <a href="#funzione-integrale">11 · Teorema fondamentale</a>
+    <a href="#definiti">12 · Sostituzione e per parti nei definiti</a>
+    <a href="#aree">13 · Aree di regioni piane</a>
+    <a href="#impropri">14 · Integrali impropri</a>
+    <a href="#notevoli" class="sub">I due esempi notevoli</a>
+    <a href="#confronto">15 · Teorema del confronto</a>
     <a href="#test">Mettiti alla prova</a>
     <a href="#errori">Errori tipici</a>
   </aside>
@@ -65,15 +70,16 @@
 
     <div class="box tip">
       <div class="box-title">↳ Dove stiamo andando</div>
-      <p class="mb0">Prima l'<strong>integrale indefinito</strong>: le primitive, perché differiscono solo per una costante (n° 25), e le tecniche per trovarle, cioè tabella, <strong>sostituzione</strong>, <strong>per parti</strong> e funzioni razionali. Poi l'<strong>integrale definito</strong> di Riemann, costruito con rettangoli sempre più fini, le sue proprietà e il <strong>teorema della media</strong> (n° 26). La <strong>funzione integrale</strong> fa da ponte fra i due mondi: è il teorema fondamentale (n° 27), che con le prossime lezioni porterà anche le aree e gli integrali impropri.</p>
+      <p class="mb0">Prima l'<strong>integrale indefinito</strong>: le primitive, perché differiscono solo per una costante (n° 25), e le tecniche per trovarle, cioè tabella, <strong>sostituzione</strong>, <strong>per parti</strong> e funzioni razionali. Poi l'<strong>integrale definito</strong> di Riemann, costruito con rettangoli sempre più fini, le sue proprietà e il <strong>teorema della media</strong> (n° 26). La <strong>funzione integrale</strong> fa da ponte fra i due mondi: è il teorema fondamentale (n° 27), che porta il calcolo degli integrali definiti, le aree e gli <strong>integrali impropri</strong> con il loro teorema del confronto (n° 28).</p>
     </div>
 
     <div class="box warnb">
-      <div class="box-title">★ Novità delle Lezioni 21 e 22 (30 novembre e 2 dicembre)</div>
+      <div class="box-title">★ Novità delle Lezioni 21–23 (30 novembre – 9 dicembre)</div>
       <ul class="mb0">
+        <li><strong>Lezione 23 (nuova):</strong> la <a href="#funzione-integrale">dimostrazione del teorema fondamentale</a> (n° 27), <a href="#definiti">sostituzione e per parti negli integrali definiti</a> (c'è un refuso negli estremi per $g$ decrescente), <a href="#aree">aree di regioni piane</a>, <a href="#impropri">integrali impropri</a> con i <a href="#notevoli">due esempi notevoli</a>, <a href="#confronto">teorema del confronto</a> (n° 28)</li>
         <li><strong>Lezione 21:</strong> <a href="#primitive">primitive e integrale indefinito</a>, <a href="#struttura">struttura dell'integrale indefinito</a> (n° 25), <a href="#immediati">integrali immediati e linearità</a>, <a href="#sostituzione">integrazione per sostituzione</a></li>
         <li><strong>Lezione 22:</strong> <a href="#parti">integrazione per parti</a>, <a href="#razionali">funzioni razionali</a>, <a href="#somme">partizioni e somme integrali</a> con il widget delle somme, <a href="#riemann">integrale di Riemann</a>, <a href="#proprieta">proprietà</a>, <a href="#media">teorema della media integrale</a> (n° 26), <a href="#funzione-integrale">funzione integrale</a> e l'enunciato del teorema fondamentale</li>
-        <li>Gli esercizi sono nella <a href="../esercizi.html?sez=6">palestra</a> (E6.1–E6.12), i quesiti 2.46–2.56 in <a href="../quesiti.html">Quesiti</a>, le dimostrazioni in <a href="../teoremi.html">Teoremi</a></li>
+        <li>Gli esercizi sono nella <a href="../esercizi.html?sez=6">palestra</a> (E6.1–E6.20), i quesiti 2.46–2.62 in <a href="../quesiti.html">Quesiti</a>, le dimostrazioni in <a href="../teoremi.html">Teoremi</a></li>
       </ul>
     </div>
 
@@ -86,7 +92,7 @@
       <div class="pbar" data-progress-for="s6"><span style="width:0"></span></div>
     </div>
     <div id="checklistBox"></div>
-    <p class="small muted">La checklist contiene tutto il programma della sezione. Le Lezioni 21 e 22 arrivano fino alla funzione integrale; teorema fondamentale con dimostrazione, aree, integrali impropri e criterio integrale arrivano con le prossime lezioni.</p>
+    <p class="small muted">La checklist contiene tutto il programma della sezione. Le Lezioni 21–23 arrivano fino al teorema del confronto per gli integrali impropri; confronto asintotico, convergenza assoluta e criterio integrale arrivano con le prossime lezioni.</p>
 
     <!-- ============================================================ -->
     <h2 id="primitive">1 · Primitive e integrale indefinito</h2>
@@ -377,7 +383,7 @@
     </div>
 
     <!-- ============================================================ -->
-    <h2 id="funzione-integrale">11 · Funzione integrale e teorema fondamentale</h2>
+    <h2 id="funzione-integrale">11 · Funzione integrale e teorema fondamentale <span class="badge star">dim. scritto · n° 27</span></h2>
     <p>Alla fine della Lezione 22 la prof mette a confronto i due integrali.</p>
     <div class="tablewrap">
       <table>
@@ -394,14 +400,145 @@
       <p class="mb0">Sia $f$ integrabile in $[a,b]$. La <strong>funzione integrale</strong> di $f$ è $$F(x)=\int_a^xf(t)\,dt\qquad\forall x\in[a,b]:$$ per ogni $x$ è un integrale definito, con l'estremo destro che varia.</p>
     </div>
     <div class="box teo">
-      <div class="box-title">Teorema fondamentale del calcolo integrale (Lezione 22, enunciato)</div>
+      <div class="box-title">Teorema fondamentale del calcolo integrale (Lezioni 22 e 23)</div>
       <p><strong>Prima parte.</strong> Sia $f$ continua in $[a,b]$. La sua funzione integrale $F(x)=\int_a^xf(t)\,dt$ è derivabile e $F'(x)=f(x)$ per ogni $x\in[a,b]$, cioè $F$ è una primitiva di $f$.</p>
       <p class="mb0"><strong>Seconda parte.</strong> Se inoltre $G$ è una primitiva di $f$ in $[a,b]$, allora $F(x)=G(x)-G(a)$ per ogni $x\in[a,b]$. In particolare $$\int_a^bf(x)\,dx=F(b)=G(b)-G(a).$$</p>
     </div>
-    <p class="small muted">Il teorema fondamentale è la dimostrazione n° 27 dello scritto: negli appunti del 2 dicembre c'è solo l'enunciato, la dimostrazione si aggiunge qui quando arriva la lezione.</p>
+    <p>L'idea della prima parte: il rapporto incrementale di $F$ è l'area di una striscia sottile divisa per la sua base, cioè l'altezza media di $f$ sulla striscia. La media integrale la scrive come $f(\xi_h)$, e quando la striscia si stringe la continuità porta $f(\xi_h)$ a $f(x)$.</p>
+    <details class="reveal proof"><summary>Dimostrazione a passi coperti (Lezione 23)</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Prima parte: che cosa si scrive per calcolare $F'(x)$?</div>
+          <div class="step-content">Il rapporto incrementale, con $x\in(a,b)$ e $x+h\in(a,b)$: $$\frac{F(x+h)-F(x)}h=\frac1h\left\{\int_a^{x+h}f(t)\,dt-\int_a^xf(t)\,dt\right\}.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Per $h>0$: come si semplifica la differenza dei due integrali?</div>
+          <div class="step-content">Con l'additività, $\int_a^{x+h}=\int_a^x+\int_x^{x+h}$: i due $\int_a^x$ si cancellano e resta $$\frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f(t)\,dt.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quale teorema trasforma $\int_x^{x+h}f$ in un valore di $f$, e perché si può usare?</div>
+          <div class="step-content">La <a href="#media">media integrale</a>, perché $f$ è continua su $[x,x+h]$: esiste $\xi_h\in(x,x+h)$ con $\int_x^{x+h}f(t)\,dt=f(\xi_h)\,(x+h-x)=h\,f(\xi_h)$. Quindi il rapporto incrementale vale $f(\xi_h)$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">E per $h\lt0$?</div>
+          <div class="step-content">Ora è $x+h\lt x$, e si spezza l'altro integrale: $\int_a^x=\int_a^{x+h}+\int_{x+h}^x$. Resta $$\frac{F(x+h)-F(x)}h=-\frac1h\int_{x+h}^xf(t)\,dt=-\frac1h\bigl\{-h\,f(\xi_h)\bigr\}=f(\xi_h),$$ con $\xi_h\in(x+h,x)$ dato dalla media integrale, perché la base della striscia è $x-(x+h)=-h$. In tutti e due i casi $\xi_h$ sta fra $\min\{x,x+h\}$ e $\max\{x,x+h\}$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che cosa succede per $h\to0$, e dove entra la continuità?</div>
+          <div class="step-content">$\xi_h\to x$, perché $|\xi_h-x|\lt|h|$; e $f(\xi_h)\to f(x)$ perché $f$ è continua in $x$. Quindi $$F'(x)=\lim_{h\to0}\frac{F(x+h)-F(x)}h=\lim_{h\to0}f(\xi_h)=f(x)\qquad\forall x\in(a,b).$$ <span class="small muted">Negli appunti c'è $|\xi_h-x|\lt h$: per $h\lt0$ va letto $|h|$.</span></div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">E negli estremi $a$ e $b$?</div>
+          <div class="step-content">In $x=a$ si prende solo $h>0$, in $x=b$ solo $h\lt0$, e lo stesso argomento dà la derivata destra in $a$ e quella sinistra in $b$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Seconda parte: che cosa si sa della differenza $G-F$?</div>
+          <div class="step-content">$G$ e $F$ sono due primitive di $f$: $[G(x)-F(x)]'=f(x)-f(x)=0$ per ogni $x\in[a,b]$. Per il corollario del teorema di Lagrange (funzioni con derivata nulla in un intervallo) $G-F$ è costante in $[a,b]$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quanto vale la costante, e come si arriva alla formula?</div>
+          <div class="step-content">Si calcola in $x=a$, dove $F(a)=\int_a^af=0$: $G(x)-F(x)=G(a)-F(a)=G(a)$, cioè $F(x)=G(x)-G(a)$. Con $x=b$: $$\int_a^bf(t)\,dt=G(b)-G(a).\qquad\blacksquare$$</div></div></div>
+      </div>
+    </div></details>
     <div class="box ex">
-      <div class="box-title">Esempio · un integrale definito con una primitiva</div>
-      <p class="mb0">$\int_0^2x^2\,dx=\left[\frac{x^3}3\right]_0^2=\frac83$: è il valore a cui tendono le somme del widget del paragrafo 7. E $\int_0^\pi\sin x\,dx=[-\cos x]_0^\pi=1+1=2$. <span class="small muted">(Esempi nostri, per vedere il teorema in azione.)</span></p>
+      <div class="box-title">Esempio (Lezione 23) · la funzione integrale di $f(t)=t$</div>
+      <p class="mb0">Su $[0,2]$, $F(x)=\int_0^xt\,dt$ è l'area di un triangolo di base $x$ e altezza $x$: $F(x)=\frac{x^2}2$. Infatti $F'(x)=x=f(x)$, quindi $F$ è una primitiva di $f$, e $F(2)=2=\int_0^2t\,dt$.</p>
+    </div>
+    <div class="box prop">
+      <div class="box-title">Come si calcola $\int_a^bf(x)\,dx$ (Lezione 23)</div>
+      <p class="mb0">1) Si trova una primitiva $G$ di $f$. 2) Si calcola $G(b)-G(a)$, che si scrive anche $$\int_a^bf(x)\,dx=G(x)\Big|_a^b=\bigl[G(x)\bigr]_a^b=G(b)-G(a).$$ Per esempio $\int_0^2x^2\,dx=\left[\frac{x^3}3\right]_0^2=\frac83$, il valore a cui tendono le somme del widget del paragrafo 7, e $\int_0^\pi\sin x\,dx=[-\cos x]_0^\pi=1+1=2$. <span class="small muted">(Questi due esempi sono nostri.)</span></p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="definiti">12 · Sostituzione e per parti negli integrali definiti <span class="badge star2">dim. orale</span></h2>
+    <p>Con la formula fondamentale le due tecniche dell'integrale indefinito passano all'integrale definito. L'unica novità sono gli <strong>estremi</strong>: si possono cambiare insieme alla variabile, e allora non serve tornare alla variabile di partenza.</p>
+    <div class="box prop">
+      <div class="box-title">Integrazione per sostituzione (Lezione 23)</div>
+      <p>Con $x=g(u)$, cioè $u=g^{-1}(x)$, e $g$ invertibile e derivabile: quando $x$ va da $a$ a $b$, $u$ va da $g^{-1}(a)$ a $g^{-1}(b)$, e $$\int_a^bf(x)\,dx=\int_{g^{-1}(a)}^{g^{-1}(b)}f\bigl(g(u)\bigr)\,g'(u)\,du.$$</p>
+      <p class="mb0">La formula vale sia per $g$ crescente sia per $g$ decrescente. Se $g$ è decrescente, $g^{-1}(b)\lt g^{-1}(a)$ e $g'=-|g'|$; scambiando gli estremi, l'integrale va dal più piccolo al più grande: $$\int_a^bf(x)\,dx=\int_{g^{-1}(b)}^{g^{-1}(a)}f\bigl(g(u)\bigr)\,|g'(u)|\,du.$$</p>
+    </div>
+    <p class="small muted">Negli appunti del 9 dicembre il caso di $g$ decrescente parte da $\int_{g^{-1}(b)}^{g^{-1}(a)}f[g(u)]\,g'(u)\,du$, con gli estremi scambiati, e lo scambio arriva fino alla formula del riquadro verde, $\int_{g^{-1}(a)}^{g^{-1}(b)}f[g(u)]\,|g'(u)|\,du$. Con $f=1$ su $[0,1]$ e $g(u)=1-u$ quella formula dà $\int_1^0du=-1$ invece di $1$: qui c'è la versione con gli estremi giusti. Anche nel riquadro arancione, che la riscrive con $u=g(x)$, la forma giusta è $\int_a^bf[g(x)]\,g'(x)\,dx=\int_{g(a)}^{g(b)}f(u)\,du$. Il caso crescente degli appunti è corretto.</p>
+    <div class="box ex">
+      <div class="box-title">Esercizio (Lezione 23) · $\displaystyle\int_0^1\frac{dx}{1+\sqrt{1+x}}$ in due modi</div>
+      <p><strong>Primo modo: la primitiva, poi gli estremi.</strong> Nel paragrafo 4 (Lezione 21) abbiamo trovato $G(x)=2\sqrt{1+x}-2\log\bigl(\sqrt{1+x}+1\bigr)$. Quindi $$\int_0^1\frac{dx}{1+\sqrt{1+x}}=G(1)-G(0)=\bigl[2\sqrt2-2\log(1+\sqrt2)\bigr]-\bigl[2-2\log2\bigr].$$</p>
+      <p class="mb0"><strong>Secondo modo: si cambiano anche gli estremi.</strong> Con $u=\sqrt{1+x}$, cioè $x=u^2-1$, $dx=2u\,du$: per $x=0$ è $u=1$, per $x=1$ è $u=\sqrt2$. $$\int_0^1\frac{dx}{1+\sqrt{1+x}}=2\int_1^{\sqrt2}\Bigl(1-\frac1{1+u}\Bigr)du=\bigl[2u-2\log(1+u)\bigr]_1^{\sqrt2}=2\sqrt2-2\log(1+\sqrt2)-2+2\log2.$$ Stesso risultato, circa $0{,}452$, e senza tornare a $x$.</p>
+    </div>
+    <div class="box prop">
+      <div class="box-title">Integrazione per parti (Lezione 23)</div>
+      <p class="mb0">$$\int_a^bf(x)\,g'(x)\,dx=f(x)\,g(x)\Big|_a^b-\int_a^bf'(x)\,g(x)\,dx,$$ dove $f(x)\,g(x)\Big|_a^b=f(b)g(b)-f(a)g(a)$: il termine «già integrato» si calcola subito fra gli estremi. Per esempio $\int_0^{\pi/2}x\cos x\,dx=\bigl[x\sin x\bigr]_0^{\pi/2}-\int_0^{\pi/2}\sin x\,dx=\frac\pi2-1$. <span class="small muted">(Esempio nostro.)</span></p>
+    </div>
+    <details class="reveal"><summary>Perché valgono le due formule (dimostrazioni dei quesiti 2.57 e 2.58)</summary><div class="reveal-body">
+      <p>Negli appunti le formule sono scritte senza dimostrazione; questa è quella standard, che usa solo la <a href="#funzione-integrale">formula fondamentale</a>. Servono funzioni con derivata continua, così che le funzioni integrate siano continue.</p>
+      <p><strong>Per parti.</strong> $(fg)'=f'g+fg'$, quindi $fg$ è una primitiva di $f'g+fg'$. Per la formula fondamentale $\int_a^b\bigl[f'(x)g(x)+f(x)g'(x)\bigr]dx=f(b)g(b)-f(a)g(a)$, e per la linearità si porta $\int_a^bf'g$ dall'altra parte.</p>
+      <p class="mb0"><strong>Per sostituzione.</strong> Sia $G$ una primitiva di $f$. Per la derivata della composta $\bigl(G(g(u))\bigr)'=f\bigl(g(u)\bigr)g'(u)$, quindi $$\int_{g^{-1}(a)}^{g^{-1}(b)}f\bigl(g(u)\bigr)g'(u)\,du=G\bigl(g(g^{-1}(b))\bigr)-G\bigl(g(g^{-1}(a))\bigr)=G(b)-G(a)=\int_a^bf(x)\,dx.$$ Il conto non usa il verso di $g$: per questo la formula vale anche per $g$ decrescente.</p>
+    </div></details>
+
+    <!-- ============================================================ -->
+    <h2 id="aree">13 · Aree di regioni piane</h2>
+    <div class="box prop">
+      <div class="box-title">Area fra due grafici (Lezione 23)</div>
+      <p class="mb0">Siano $f,g:[a,b]\to\R$ integrabili, con $f\ge g$ in $[a,b]$, e $\mathcal H=\{(x,y)\in\R^2:\ a\le x\le b,\ g(x)\le y\le f(x)\}$. Allora $$\operatorname{area}\mathcal H=\int_a^bf(x)\,dx-\int_a^bg(x)\,dx=\int_a^b\bigl[f(x)-g(x)\bigr]dx.$$</p>
+    </div>
+    <p>Si sottrae «quello che sta sotto» da «quello che sta sopra», e non importa se i grafici scendono sotto l'asse $x$: $f-g\ge0$ comunque. Prima di integrare si cerca quale funzione sta sopra e dove i grafici si incontrano: lì cambiano gli estremi.</p>
+    <div class="box ex">
+      <div class="box-title">Esempio · fra $y=x$ e $y=x^2$</div>
+      <p class="mb0">I grafici si incontrano in $x=0$ e $x=1$, e in $[0,1]$ è $x\ge x^2$. Area $=\int_0^1(x-x^2)\,dx=\frac12-\frac13=\frac16$. Con $g=0$ si ritrova l'area sotto il grafico di $f\ge0$; se $f$ cambia segno, l'area della regione fra il grafico e l'asse $x$ è $\int_a^b|f(x)|\,dx$. <span class="small muted">(Esempio nostro.)</span></p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="impropri">14 · Integrali impropri</h2>
+    <p>L'integrale di Riemann vuole un intervallo <strong>chiuso e limitato</strong> e una funzione <strong>limitata</strong>. Gli integrali impropri tolgono una delle due ipotesi con un limite: si integra dove tutto va bene e poi si allarga.</p>
+    <div class="box def">
+      <div class="box-title">Funzione non limitata (Lezione 23)</div>
+      <p>Sia $f:(a,b]\to\R$ continua in $(a,b]$ e non limitata, per esempio $\lim_{x\to a^+}f(x)=\pm\infty$. Per ogni $\alpha\in(a,b)$, $f$ è integrabile in $[\alpha,b]$. Si dice che $f$ è <strong>integrabile in senso improprio</strong> (o generalizzato) in $[a,b]$ se esiste finito il limite, e si pone $$\int_a^bf(x)\,dx=\lim_{\alpha\to a^+}\int_\alpha^bf(x)\,dx:$$ l'integrale improprio <strong>converge</strong>. Se il limite non esiste oppure è infinito, $f$ non è integrabile in senso improprio: l'integrale non converge, e se il limite è $\pm\infty$ <strong>diverge</strong>.</p>
+      <p class="mb0">Allo stesso modo per $f:[a,b)\to\R$ continua e illimitata vicino a $b$: $\displaystyle\int_a^bf(x)\,dx=\lim_{\alpha\to b^-}\int_a^\alpha f(x)\,dx$.</p>
+    </div>
+    <div class="box def">
+      <div class="box-title">Intervallo illimitato (Lezione 23)</div>
+      <p class="mb0">Sia $f:[a,+\infty)\to\R$ continua. Per ogni $\alpha>a$, $f$ è integrabile in $[a,\alpha]$. Si dice che $f$ è integrabile in senso improprio in $[a,+\infty)$ se esiste finito $$\int_a^{+\infty}f(x)\,dx=\lim_{\alpha\to+\infty}\int_a^\alpha f(x)\,dx.$$ Se il limite non esiste o è infinito l'integrale non converge (diverge se è $\pm\infty$). Allo stesso modo, per $f$ continua in $(-\infty,a]$: $\displaystyle\int_{-\infty}^af(x)\,dx=\lim_{\alpha\to-\infty}\int_\alpha^af(x)\,dx$.</p>
+    </div>
+    <h3 id="notevoli">I due esempi notevoli</h3>
+    <div class="box ex">
+      <div class="box-title">Esempio notevole (Lezione 23) · $\displaystyle\int_0^1\frac{dx}{x^\beta}$, $\beta>0$</div>
+      <p>Per $\beta\ne1$ e $\alpha\in(0,1)$, $f$ è continua in $[\alpha,1]$ e $$\int_\alpha^1x^{-\beta}\,dx=\frac{x^{1-\beta}}{1-\beta}\Big|_\alpha^1=\frac{1-\alpha^{1-\beta}}{1-\beta},$$ e per $\alpha\to0^+$ $$\lim_{\alpha\to0^+}\frac{1-\alpha^{1-\beta}}{1-\beta}=\begin{cases}\dfrac1{1-\beta}&\beta\lt1,\\[4pt]+\infty&\beta>1,\end{cases}$$ perché $\alpha^{1-\beta}\to0$ se l'esponente è positivo e $\to+\infty$ se è negativo. Per $\beta=1$: $\int_\alpha^1\frac{dx}x=-\log\alpha\to+\infty$.</p>
+      <p class="mb0"><strong>Converge per $\beta\lt1$, diverge per $\beta\ge1$.</strong></p>
+    </div>
+    <div class="box ex">
+      <div class="box-title">Esempio notevole (Lezione 23) · $\displaystyle\int_1^{+\infty}\frac{dx}{x^\beta}$, $\beta\in\R$</div>
+      <p>Per $\beta\ne1$ e $\alpha>1$: $$\int_1^\alpha x^{-\beta}\,dx=\frac{\alpha^{1-\beta}-1}{1-\beta},$$ e per $\alpha\to+\infty$ $$\lim_{\alpha\to+\infty}\frac{\alpha^{1-\beta}-1}{1-\beta}=\begin{cases}\dfrac1{\beta-1}&\beta>1,\\[4pt]+\infty&\beta\lt1.\end{cases}$$ Per $\beta=1$: $\int_1^\alpha\frac{dx}x=\log\alpha\to+\infty$.</p>
+      <p class="mb0"><strong>Converge per $\beta>1$, diverge per $\beta\le1$.</strong></p>
+    </div>
+    <div class="box tip">
+      <div class="box-title">↳ Come ricordarli</div>
+      <p class="mb0">Vicino a $0$ serve una funzione che esploda <strong>piano</strong> ($\beta\lt1$); verso $+\infty$ una che vada a zero <strong>in fretta</strong> ($\beta>1$). $\beta=1$, cioè $\frac1x$, diverge in tutti e due i casi: è la frontiera. Sono gli stessi esponenti della serie armonica generalizzata, ed è lo stesso confronto che si usa con le serie.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="confronto">15 · Teorema del confronto per gli integrali impropri <span class="badge star">dim. scritto · n° 28</span></h2>
+    <div class="box teo">
+      <div class="box-title">Teorema del confronto (Lezione 23)</div>
+      <p class="mb0">Sia $f:[a,+\infty)\to\R$ continua, con $f\ge0$ in $[a,+\infty)$. Se esiste $g$ integrabile in senso improprio in $[a,+\infty)$ con $f(x)\le g(x)$ per ogni $x\in[a,+\infty)$, allora anche $f$ è integrabile in senso improprio in $[a,+\infty)$ e $$\int_a^{+\infty}f(x)\,dx\le\int_a^{+\infty}g(x)\,dx.$$</p>
+    </div>
+    <p>Se l'area sotto $g$ è finita, quella sotto $f$, che sta sotto $g$, non può essere infinita. Il punto delicato è che il limite di $\int_a^tf$ esista: lo garantisce $f\ge0$, che rende la funzione integrale crescente.</p>
+    <details class="reveal proof"><summary>Dimostrazione a passi coperti (Lezione 23)</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che cosa si confronta per ogni $t>a$?</div>
+          <div class="step-content">Per ogni $t>a$, da $f(x)\le g(x)$ e dalla monotonia dell'integrale: $$F(t)=\int_a^tf(x)\,dx\le\int_a^tg(x)\,dx=G(t).$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Perché $F$ e $G$ hanno limite per $t\to+\infty$? Dove entra $f\ge0$?</div>
+          <div class="step-content">$f\ge0$, quindi $F$ è crescente: allargando l'intervallo si aggiunge area non negativa. Anche $g\ge f\ge0$, quindi anche $G$ è crescente. Per il <strong>teorema di regolarità delle funzioni monotòne</strong> $F$ e $G$ ammettono limite per $t\to+\infty$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Dove entra l'ipotesi su $g$?</div>
+          <div class="step-content">$\lim_{t\to+\infty}G(t)=\int_a^{+\infty}g(x)\,dx$ esiste <strong>finito</strong>, perché $g$ è integrabile in senso improprio.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Come si conclude?</div>
+          <div class="step-content">Passando al limite in $F(t)\le G(t)$: $$\lim_{t\to+\infty}\int_a^tf(x)\,dx\le\lim_{t\to+\infty}\int_a^tg(x)\,dx\in\R.$$ Il limite di $F$ esiste ed è $\ge F(a)=0$, quindi è finito: $f$ è integrabile in senso improprio e $\int_a^{+\infty}f\le\int_a^{+\infty}g$. $\blacksquare$</div></div></div>
+      </div>
+    </div></details>
+    <div class="box teo">
+      <div class="box-title">Teorema del confronto, per la divergenza (Lezione 23)</div>
+      <p class="mb0">Sia $f:[a,+\infty)\to\R$ continua. Se esiste $g$ con $f(x)\ge g(x)\ge0$ per ogni $x\in[a,+\infty)$ e $\int_a^{+\infty}g(x)\,dx=+\infty$, allora $\int_a^{+\infty}f(x)\,dx=+\infty$.</p>
+    </div>
+    <p>Gli stessi teoremi valgono per $\int_{-\infty}^af(x)\,dx$ e per gli integrali impropri su $(a,b]$ e su $[a,b)$ di funzioni continue e illimitate vicino a un estremo (Lezione 23).</p>
+    <div class="box ex">
+      <div class="box-title">Esempio · come si usa</div>
+      <p class="mb0">$\int_1^{+\infty}\frac{\cos^2x}{x^2}\,dx$ converge: $0\le\frac{\cos^2x}{x^2}\le\frac1{x^2}$, e $\int_1^{+\infty}\frac{dx}{x^2}$ converge ($\beta=2>1$). Invece $\int_1^{+\infty}\frac{2+\sin x}x\,dx$ diverge: $\frac{2+\sin x}x\ge\frac1x\ge0$, e $\int_1^{+\infty}\frac{dx}x=+\infty$. <span class="small muted">(Esempi nostri.)</span></p>
     </div>
 
     <!-- ============================================================ -->
@@ -420,6 +557,10 @@
         <li><strong>Confondere $S(\mathcal P)$ con $S(f)$</strong>: la prima è la somma di una partizione, la seconda l'inf su tutte le partizioni.</li>
         <li><strong>Credere che ogni funzione limitata sia integrabile</strong>: la funzione di Dirichlet non lo è.</li>
         <li><strong>Applicare la seconda parte della media integrale senza continuità</strong>: per una funzione a gradino il valor medio può non essere un valore di $f$.</li>
+        <li><strong>Cambiare variabile in un integrale definito senza cambiare gli estremi</strong>: o si cambiano anche gli estremi, o si torna alla variabile di partenza prima di sostituirli.</li>
+        <li><strong>Calcolare un'area fra due grafici senza cercare quale sta sopra</strong>: si integra sempre $f-g$ con $f\ge g$, spezzando dove i grafici si incrociano.</li>
+        <li><strong>Scambiare le soglie degli esempi notevoli</strong>: $\int_0^1x^{-\beta}dx$ converge per $\beta\lt1$, $\int_1^{+\infty}x^{-\beta}dx$ per $\beta>1$; con $\beta=1$ divergono tutti e due.</li>
+        <li><strong>Usare il confronto con una funzione che cambia segno</strong>: il teorema vuole $0\le f\le g$; senza $f\ge0$ la funzione integrale può non avere limite.</li>
         <li><strong>Non controllare il risultato</strong>: una primitiva si verifica sempre derivandola.</li>
       </ul>
     </div>
@@ -438,7 +579,7 @@
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <script src="../../assets/js/materie.js?v=20261123a"></script>
 <script src="../data/topics2.js?v=20261208"></script>
-<script src="../data/quiz.js?v=20261208"></script>
+<script src="../data/quiz.js?v=20261214"></script>
 <script src="../../assets/js/plot.js?v=20261123a"></script>
 <script src="../../assets/js/app.js?v=20261204"></script>
 <script>

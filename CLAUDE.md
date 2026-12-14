@@ -40,7 +40,9 @@ aggiungere una materia sono nel `README.md`.
   spazi): se un `.md` è enorme, quella pagina si legge dall'immagine. L'08/12/2026 reggevano
   `gemini-3-flash-preview`, `gemini-3.5-flash-lite` e `gemini-3.5-flash`; `gemini-3.1-flash-lite`
   andava in loop (Lezioni 19–20) e `gemini-3.8-flash` e `gemini-3.6-flash` si bloccavano senza
-  rispondere. Sulle pagine quasi vuote Gemini può inventare testo leggendo l'inchiostro
+  rispondere. Il 14/12/2026 hanno retto `gemini-3.5-flash-lite` e `gemini-flash-lite-latest`;
+  `gemini-3-flash-preview` si è bloccato per più di dieci minuti su una pagina e `gemini-3.5-flash`
+  dava solo 429 (Lezione 23). Sulle pagine quasi vuote Gemini può inventare testo leggendo l'inchiostro
   dell'altra facciata: un esercizio senza enunciato si controlla sull'immagine (è successo con
   l'esercitazione del 14 ottobre, p. 14). Le **lavagne** (`lavagna_*.pdf`: una pagina sola con
   un'immagine alta 5000 px, inchiostro sbiadito) Gemini le inventa in parte: il 07/12/2026 ne erano
@@ -75,8 +77,12 @@ aggiungere una materia sono nel `README.md`.
     concava $\iff -f$ convessa; flesso = punto in cui $f$ **cambia concavità**, e il tutor lo dice
     «ascendente» se passa da concava a convessa, «discendente» al contrario; Taylor con
     $P_m(x;x_0)$ e resto $R_m(x;x_0)$, Mac-Laurin con i resti del formulario ($o(x^{2n+2})$ per
-    $\sin$, $o(x^{2n+1})$ per $\cos$). La Lezione 22 si ferma all'**enunciato** del teorema
-    fondamentale: la dimostrazione n° 27 va aggiunta in `6-integrali.html` §11 e nel quesito 2.56.
+    $\sin$, $o(x^{2n+1})$ per $\cos$). Lezione 23: integrale improprio «integrabile in senso
+    improprio (o generalizzato)», che **converge** se il limite è finito e **diverge** se è
+    $\pm\infty$; nella sostituzione con $g$ decrescente gli appunti scambiano gli estremi (la formula
+    col modulo $|g'|$ ha il segno sbagliato): sul sito c'è la versione giusta, con la nota. Per
+    parti e per sostituzione negli integrali definiti la prof non dà dimostrazione: sul sito
+    (`T-partidef`, `T-sostdef`) c'è quella standard, dichiarata.
   - Geometria: $\K$ per il campo, $\M_{\K}(m,n)$ per le matrici, $\tau_{\vv}$ per le traslazioni,
     gli assiomi di spazio vettoriale numerati (i)–(viii) nel suo ordine, «matrice
     **totalmente ridotta**» (non «forma a scala ridotta»), MEG-J in tre parti (MEG,
