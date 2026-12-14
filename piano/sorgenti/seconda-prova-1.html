@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Seconda prova di Analisi · prova 1</title>
+<link rel="stylesheet" href="stile.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$']], displayMath: [['$$', '$$']],
+    macros: { R: '\\mathbb{R}', arctg: '\\operatorname{arctg}' }
+  },
+  svg: { fontCache: 'none' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<h1>Seconda prova di Analisi · prova 1</h1>
+<p class="sotto">Sul modello del facsimile del 10 dicembre · 60 minuti · 32 punti · nel piano giovedì 7 gennaio</p>
+
+<div class="istr">Un'ora di fila, su carta, senza appunti; puoi tenere i due fogli (asintotici e Taylor), come all'esame.
+Nella prima parte conta solo la risposta, nella teoria e nell'esercizio ogni passaggio va spiegato. Quando arrivi a una
+soluzione, scorri oltre senza leggerla: si corregge tutto alla fine, parte per parte, e i punti vanno nella griglia in fondo.
+Per superare la prova servono prima parte $\ge7$, teoria $\ge5$ e totale $\ge15$.</div>
+
+<ol class="indice">
+  <li>Prima parte: studio di funzione, un integrale improprio, un integrale definito · 14 punti <span class="tempo">25 min</span></li>
+  <li>Teoria: Lagrange e la convessità · 10 punti <span class="tempo">20 min</span></li>
+  <li>Terza parte: un integrale definito · 8 punti <span class="tempo">15 min</span></li>
+  <li>Griglia dei punti</li>
+</ol>
+
+<!-- ============================ Prima parte ============================ -->
+<h2>1 · Prima parte · 14 punti <span class="tempo">25 min</span></h2>
+
+<div class="es">
+<p><b>1.</b> Si consideri la funzione $f:\R\to\R$, $\;f(x)=x\,e^{-|x-1|}$.</p>
+<p class="punto"><b>1.1</b> [1 punto] Per quali valori di $x\in\R$ si ha $f(x)\ge0$? &nbsp;. . . . . . . . . . . . . . . . . . . . .</p>
+</div>
+<div class="quiz"><p class="q punto"><b>1.2</b> [2 punti] Quale delle seguenti affermazioni è vera?</p>
+<div class="opz"><div data-l="(a)">$y=0$ è asintoto orizzontale solo per $x\to+\infty$</div><div data-l="(b)">$y=0$ è asintoto orizzontale per $x\to+\infty$ e per $x\to-\infty$</div><div data-l="(c)">$y=x$ è asintoto obliquo per $x\to-\infty$</div><div data-l="(d)">$x=1$ è asintoto verticale</div><div data-l="(e)">nessuna delle altre risposte è corretta</div></div></div>
+<p class="punto"><b>1.3</b> [3 punti] Calcolare la derivata prima di $f(x)$, dove esiste. &nbsp;. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .</p>
+<div class="quiz"><p class="q punto"><b>1.4</b> [2 punti] Quale delle seguenti affermazioni è vera?</p>
+<div class="opz"><div data-l="(a)">$f$ è crescente in $(-\infty,1)$</div><div data-l="(b)">$x=-1$ è un punto di massimo relativo</div><div data-l="(c)">$f$ è derivabile in $\R$</div><div data-l="(d)">$x=1$ è un punto di massimo assoluto</div><div data-l="(e)">nessuna delle altre risposte è corretta</div></div></div>
+
+<div class="quiz"><p class="q"><b>2.</b> [3 punti] L'integrale improprio $\displaystyle\int_0^1\frac{\sin x}{x^\alpha}\,dx$</p>
+<div class="opz"><div data-l="(a)">converge per ogni $\alpha>0$</div><div data-l="(b)">converge se e solo se $\alpha\lt1$</div><div data-l="(c)">converge se e solo se $\alpha\lt2$</div><div data-l="(d)">diverge per ogni $\alpha\ge1$</div><div data-l="(e)">nessuna delle altre risposte è corretta</div></div></div>
+
+<div class="quiz"><p class="q"><b>3.</b> [3 punti] $\displaystyle\int_0^1\frac{x}{x^2+3x+2}\,dx=$</p>
+<div class="opz"><div data-l="(a)">$\log\frac32$</div><div data-l="(b)">$\frac12\log3$</div><div data-l="(c)">nessuna delle altre risposte è corretta</div><div data-l="(d)">$\log\frac98$</div><div data-l="(e)">$2\log3-\log2$</div></div></div>
+
+<div class="spazio" style="height:110mm"><span>le soluzioni della prima parte sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni della prima parte</h3>
+<p><b>1.1</b> L'esponenziale è positivo, quindi il segno è quello di $x$: $f(x)\ge0\iff x\ge0$.</p>
+<p><b>1.2 · Risposta (b).</b> Per $x\to+\infty$, $x\,e^{1-x}\to0$; per $x\to-\infty$, $x\,e^{x-1}\to0$: l'esponenziale batte il
+polinomio da tutte e due le parti. Quindi $y=0$ è asintoto orizzontale a $\pm\infty$, la (a) è falsa, non ci sono obliqui, e
+$f$ è continua in $\R$: niente asintoti verticali.</p>
+<p><b>1.3</b> Si toglie il modulo: $f(x)=x\,e^{1-x}$ per $x\ge1$ e $f(x)=x\,e^{x-1}$ per $x\lt1$. Quindi
+$$f'(x)=\begin{cases}e^{x-1}(1+x)&x\lt1,\\ e^{1-x}(1-x)&x>1.\end{cases}$$
+In $x=1$: $f'_-(1)=2$ e $f'_+(1)=0$, diverse: <b>$f$ non è derivabile in $1$</b> (punto angoloso). Va detto nella risposta.</p>
+<p><b>1.4 · Risposta (d).</b> $f'\lt0$ per $x\lt-1$, $f'>0$ per $-1\lt x\lt1$, $f'\lt0$ per $x>1$: $f$ decresce in $(-\infty,-1]$,
+cresce in $[-1,1]$, decresce in $[1,+\infty)$. Quindi $x=-1$ è un minimo relativo, $f(-1)=-e^{-2}$, e $x=1$ un massimo
+relativo, $f(1)=1$. Siccome $f\to0$ a $\pm\infty$, $f(1)=1$ è il massimo assoluto (e $-e^{-2}$ il minimo assoluto). La (a) è
+falsa (in $(-\infty,-1)$ decresce), la (b) anche ($-1$ è di minimo), la (c) per il punto angoloso.</p>
+<p><b>2 · Risposta (c).</b> Su $(0,1]$ l'integranda è positiva. Il seno è concavo in $[0,\pi]$, quindi in $[0,1]$ il suo grafico
+sta sopra la corda da $(0,0)$ a $(1,\sin1)$, e sotto la tangente in $0$: $x\sin1\le\sin x\le x$. Allora
+$$\frac{\sin1}{x^{\alpha-1}}\le\frac{\sin x}{x^\alpha}\le\frac1{x^{\alpha-1}},$$
+e $\int_0^1\frac{dx}{x^{\alpha-1}}$ converge se e solo se $\alpha-1\lt1$. Per il confronto (con la maggiorante e con la
+minorante) l'integrale converge se e solo se $\alpha\lt2$. Per $\alpha\le0$ non è nemmeno improprio: l'integranda è continua
+in $[0,1]$. <span class="nota">Con il confronto asintotico, quando arriva a lezione, basta $\sin x\sim x$ per $x\to0$.</span></p>
+<p><b>3 · Risposta (d).</b> $x^2+3x+2=(x+1)(x+2)$ e $\frac{x}{(x+1)(x+2)}=-\frac1{x+1}+\frac2{x+2}$ (in $x=-1$ e in $x=-2$). Quindi
+$$\int_0^1\frac{x\,dx}{x^2+3x+2}=\bigl[-\log(x+1)+2\log(x+2)\bigr]_0^1=-\log2+2\log3-2\log2=\log\frac98\approx0{,}118.$$
+Controllo: in $[0,1]$ l'integranda sta fra $0$ e $\frac16$, e le altre opzioni valgono $0{,}41$, $0{,}55$ e $1{,}50$.</p>
+</div>
+
+<!-- ============================ Teoria ============================ -->
+<h2>2 · Teoria · 10 punti <span class="tempo">20 min</span></h2>
+<div class="es">
+<p><b>Domanda 1</b> [6 punti] Enunciare e dimostrare il teorema di Lagrange. Fornire l'interpretazione geometrica del teorema
+e un esempio che mostri che l'ipotesi di derivabilità non si può togliere.</p>
+<p><b>Domanda 2</b> [4 punti] Dare la definizione di funzione convessa in un intervallo. Fornire un esempio di funzione
+convessa ma non derivabile, e un esempio di funzione con $f''(x_0)=0$ in cui $x_0$ non è un punto di flesso.</p>
+</div>
+
+<div class="spazio" style="height:140mm"><span>le soluzioni della teoria sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni della teoria</h3>
+<p><b>Domanda 1.</b> <i>Enunciato.</i> Sia $f:[a,b]\to\R$ continua in $[a,b]$ e derivabile in $(a,b)$. Allora esiste
+$\xi\in(a,b)$ con $f(b)-f(a)=f'(\xi)(b-a)$.<br>
+<i>Dimostrazione (n° 22).</i> Si toglie a $f$ la retta secante: $g(x)=f(x)-\left[f(a)+\frac{f(b)-f(a)}{b-a}(x-a)\right]$. $g$ è
+continua in $[a,b]$, derivabile in $(a,b)$, e $g(a)=g(b)=0$: per <b>Rolle</b> esiste $\xi\in(a,b)$ con
+$0=g'(\xi)=f'(\xi)-\frac{f(b)-f(a)}{b-a}$.<br>
+<i>Interpretazione geometrica.</i> C'è un punto in cui la tangente è parallela alla corda che unisce $(a,f(a))$ e $(b,f(b))$.<br>
+<i>Esempio.</i> $f(x)=|x|$ su $[-1,2]$ è continua, ma non è derivabile in $0$: la pendenza della corda è
+$\frac{f(2)-f(-1)}{3}=\frac13$, mentre $f'(x)=\pm1$ dove esiste. Nessun $\xi$ va bene.</p>
+<p class="nota">Punti: enunciato completo 1, dimostrazione 3, interpretazione 1, esempio con l'ipotesi che manca 1.</p>
+<p><b>Domanda 2.</b> <i>Definizione (Lezione 19).</i> $f$ è convessa in $(a,b)$ se per ogni $x_1,x_2\in(a,b)$ il grafico fra
+$P_1=(x_1,f(x_1))$ e $P_2=(x_2,f(x_2))$ sta sotto il segmento $\overline{P_1P_2}$:
+$f(x)\le f(x_1)+\frac{f(x_2)-f(x_1)}{x_2-x_1}(x-x_1)$ per ogni $x\in(x_1,x_2)$.<br>
+<i>Convessa non derivabile:</i> $f(x)=|x|$ in $\R$: ogni corda sta sopra il grafico, ma in $0$ non è derivabile.<br>
+<i>$f''(x_0)=0$ senza flesso:</i> $f(x)=x^4$ in $x_0=0$. $f''(x)=12x^2$ vale $0$ in $0$ ma è $\ge0$ da tutte e due le parti:
+$f$ è convessa in tutto $\R$ e non cambia concavità, quindi $0$ non è un flesso (per la prof il flesso è un punto in cui $f$
+cambia concavità).</p>
+</div>
+
+<!-- ============================ Terza parte ============================ -->
+<h2>3 · Terza parte · 8 punti <span class="tempo">15 min</span></h2>
+<div class="es">
+<p><b>Esercizio 1</b> [8 punti] Calcolare l'integrale seguente:
+$$\int_0^1\left[\frac{e^x}{e^{2x}+3e^x+2}+x\arctg x\right]dx.$$</p>
+</div>
+
+<div class="spazio" style="height:130mm"><span>la soluzione della terza parte è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione della terza parte</h3>
+<p>L'integranda è continua in $[0,1]$. Per la linearità si spezza in due integrali.</p>
+<p><b>Primo pezzo: sostituzione.</b> $u=e^x$, $du=e^x\,dx$; per $x=0$ è $u=1$, per $x=1$ è $u=e$:
+$$\int_0^1\frac{e^x\,dx}{e^{2x}+3e^x+2}=\int_1^e\frac{du}{u^2+3u+2}=\int_1^e\left(\frac1{u+1}-\frac1{u+2}\right)du=\Bigl[\log\frac{u+1}{u+2}\Bigr]_1^e=\log\frac{e+1}{e+2}-\log\frac23=\log\frac{3(e+1)}{2(e+2)}.$$</p>
+<p><b>Secondo pezzo: per parti</b>, derivando l'arcotangente e integrando $x$:
+$$\int_0^1x\arctg x\,dx=\Bigl[\frac{x^2}2\arctg x\Bigr]_0^1-\frac12\int_0^1\frac{x^2}{1+x^2}\,dx=\frac\pi8-\frac12\int_0^1\left(1-\frac1{1+x^2}\right)dx=\frac\pi8-\frac12\left(1-\frac\pi4\right)=\frac\pi4-\frac12.$$</p>
+<p><b>Risultato:</b> $\displaystyle\log\frac{3(e+1)}{2(e+2)}+\frac\pi4-\frac12\approx0{,}167+0{,}285=0{,}453$.</p>
+<p><b>Controllo:</b> tutte e due le integrande sono positive in $(0,1]$, e infatti i due pezzi sono positivi. Il primo deve
+stare fra $0{,}15$ e $0{,}18$, perché in $[0,1]$ la sua integranda resta fra $\frac{e}{e^2+3e+2}\approx0{,}155$ e
+$\frac1{2\sqrt2+3}\approx0{,}172$; il secondo fra $0$ e $\frac\pi8\approx0{,}39$, perché $x\arctg x\le\frac\pi4x$ in $[0,1]$.</p>
+<div class="trappola"><b>Errori tipici.</b> Dimenticare di cambiare gli estremi con $u=e^x$ (o tenerli e poi tornare a $x$).
+Nel secondo pezzo, derivare $x$ invece dell'arcotangente: si ottiene un integrale più difficile di quello di partenza.</div>
+</div>
+
+<!-- ============================ Griglia ============================ -->
+<h2>Griglia dei punti</h2>
+<table>
+<tr><th>Parte</th><th>Punti</th><th>Se è andata male, riparti da</th></tr>
+<tr><td>Prima · 1.1–1.4</td><td>___ / 8</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/5-derivate.html#nonderivabili">punti di non derivabilità</a> e <a href="https://olix-boop.github.io/appunti/analisi/sezioni/5-derivate.html#studio">studio del grafico</a> nella Sezione 5</td></tr>
+<tr><td>Prima · 2</td><td>___ / 3</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#notevoli">gli esempi notevoli</a> e <a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#confronto">il confronto</a></td></tr>
+<tr><td>Prima · 3</td><td>___ / 3</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#razionali">funzioni razionali</a></td></tr>
+<tr><td><b>Prima parte</b></td><td><b>___ / 14</b></td><td>soglia 7</td></tr>
+<tr><td>Teoria · 1</td><td>___ / 6</td><td><a href="https://olix-boop.github.io/appunti/analisi/teoremi.html#T22">la scheda di Lagrange</a>, a voce</td></tr>
+<tr><td>Teoria · 2</td><td>___ / 4</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/5-derivate.html#convesse">convessità</a> e <a href="https://olix-boop.github.io/appunti/analisi/sezioni/5-derivate.html#flessi">flessi</a></td></tr>
+<tr><td><b>Teoria</b></td><td><b>___ / 10</b></td><td>soglia 5</td></tr>
+<tr><td>Terza parte</td><td>___ / 8</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#definiti">sostituzione e per parti nei definiti</a></td></tr>
+<tr><td><b>Totale</b></td><td><b>___ / 32</b></td><td>serve 15, con le due soglie</td></tr>
+</table>
+<div class="ferma"><b>Poi scrivimi in chat i punteggi delle tre parti</b> e le domande sbagliate: servono a preparare la prova
+del giorno dopo.</div>
+
+</body>
+</html>

@@ -2,7 +2,8 @@
    Piano di studio per gli esami di gennaio 2027 (pagina piano.html).
    Concordato il 07/12/2026: entro il 23/12 si studia tutto, dal 4/01 solo
    consolidamento nell'ordine degli esami. Le settimane si rifiniscono a ogni
-   controllo: i giorni senza `compiti` mostrano solo la sintesi della settimana.
+   controllo: i giorni senza `compiti` mostrano solo la sintesi della settimana, e quelli
+   con `parziale: true` mostrano i loro compiti e poi la sintesi.
    Gli id dei compiti sono le chiavi delle spunte (AM.store 'piano:<id>'): non cambiarli.
    ============================================================ */
 (function () {
@@ -56,9 +57,9 @@
         controllo: '—' },
       { dal: '2027-01-04', al: '2027-01-13', titolo: 'Settimana di Analisi',
         geo: 'un blocco al giorno da 60–75 minuti: schede, un esercizio d\'esame, due domande di Parte C',
-        an: 'in testa: dimostrazioni a foglio bianco, seconde prove vecchie a tempo',
+        an: 'in testa: dimostrazioni a foglio bianco, il facsimile della seconda prova e tre prove sul suo modello, a tempo',
         inf: '—',
-        controllo: 'venerdì 8 e lunedì 11, simulazioni da 60 minuti' },
+        controllo: 'il facsimile lunedì 4, poi le prove da 60 minuti giovedì 7, venerdì 8 e lunedì 11' },
       { dal: '2027-01-14', al: '2027-01-20', titolo: 'Settimana di Geometria',
         geo: 'simulazioni complete (A/B e Parte C) e punti deboli',
         an: '—', inf: '—',
@@ -172,12 +173,28 @@
       '2026-12-30': { tipo: 'libero', titolo: 'Libero', ripasso: true },
       '2026-12-31': { tipo: 'pausa', titolo: 'Via per Capodanno' },
       '2027-01-01': { tipo: 'pausa', titolo: 'Capodanno' },
-      '2027-01-04': { tipo: 'pieno' },
+      '2027-01-04': { tipo: 'pieno', parziale: true,
+        compiti: [
+          { id: '0104-facsimile', m: 'an', t: 'Il facsimile della seconda prova a tempo: 60 minuti su carta, con i due fogli del formulario; poi la correzione a passi coperti e il conto dei punti sulla pagina', min: 90, link: 'analisi/seconda-prova.html' }
+        ]
+      },
       '2027-01-05': { tipo: 'pieno' },
       '2027-01-06': { tipo: 'cuscinetto', titolo: 'Epifania' },
-      '2027-01-07': { tipo: 'pieno' },
-      '2027-01-08': { tipo: 'controllo', titolo: 'Simulazione di Analisi da 60 minuti' },
-      '2027-01-11': { tipo: 'controllo', titolo: 'Seconda simulazione di Analisi' },
+      '2027-01-07': { tipo: 'pieno', parziale: true,
+        compiti: [
+          { id: '0107-prova1', m: 'an', t: 'Prova 1 sul modello del facsimile: 60 minuti a tempo, poi la correzione parte per parte e la griglia dei punti', min: 90, pdf: 'piano/pdf/seconda-prova-1.pdf' }
+        ]
+      },
+      '2027-01-08': { tipo: 'controllo', titolo: 'Prova 2 di Analisi sul modello del facsimile', parziale: true,
+        compiti: [
+          { id: '0108-prova2', m: 'an', t: 'Prova 2: 60 minuti a tempo, poi la correzione e la griglia dei punti; la sera mi scrivi i punteggi delle prove 1 e 2', min: 95, pdf: 'piano/pdf/seconda-prova-2.pdf' }
+        ]
+      },
+      '2027-01-11': { tipo: 'controllo', titolo: 'Prova 3 di Analisi sul modello del facsimile', parziale: true,
+        compiti: [
+          { id: '0111-prova3', m: 'an', t: 'Prova 3: 60 minuti a tempo, poi la correzione e la griglia dei punti; la sera mi scrivi i punteggi, per scegliere che cosa ripassare il 12', min: 95, pdf: 'piano/pdf/seconda-prova-3.pdf' }
+        ]
+      },
       '2027-01-12': { tipo: 'vigilia', titolo: 'Vigilia di Analisi: dimostrazioni a voce, un\'occhiata ai fogli, poi riposo' },
       '2027-01-13': { tipo: 'esame', titolo: 'Esame di Analisi 1' },
       '2027-01-14': { tipo: 'pieno' },

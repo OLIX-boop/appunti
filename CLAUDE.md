@@ -295,7 +295,8 @@ coperti** (ogni passo: `.step-cue` = la domanda, `.step-content` = la risposta, 
   ogni collaudo).
 - Gli id dei compiti (`1208-g0`, `1210-lim`…) **non si cambiano e non si riusano**: sono le spunte
   dello studente. Le settimane si dettagliano una alla volta, al controllo della settimana prima;
-  un giorno senza `compiti` mostra il riassunto della sua settimana.
+  un giorno senza `compiti` mostra il riassunto della sua settimana (con `parziale: true`, dopo
+  i suoi compiti).
 - La pagina è pubblica: niente dati personali (lavoro, voti, matricola).
 - Gli esercizi del manuale (Zanichelli) si citano solo per numero, mai trascritti.
 

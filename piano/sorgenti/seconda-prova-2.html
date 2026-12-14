@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Seconda prova di Analisi · prova 2</title>
+<link rel="stylesheet" href="stile.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$']], displayMath: [['$$', '$$']],
+    macros: { R: '\\mathbb{R}', arctg: '\\operatorname{arctg}' }
+  },
+  svg: { fontCache: 'none' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<h1>Seconda prova di Analisi · prova 2</h1>
+<p class="sotto">Sul modello del facsimile del 10 dicembre · 60 minuti · 32 punti · nel piano venerdì 8 gennaio</p>
+
+<div class="istr">Un'ora di fila, su carta, senza appunti; puoi tenere i due fogli (asintotici e Taylor), come all'esame.
+Nella prima parte conta solo la risposta, nella teoria e nell'esercizio ogni passaggio va spiegato. Quando arrivi a una
+soluzione, scorri oltre senza leggerla: si corregge tutto alla fine, parte per parte, e i punti vanno nella griglia in fondo.
+Per superare la prova servono prima parte $\ge7$, teoria $\ge5$ e totale $\ge15$.</div>
+
+<ol class="indice">
+  <li>Prima parte: studio di funzione, un integrale improprio, un integrale definito · 14 punti <span class="tempo">25 min</span></li>
+  <li>Teoria: la media integrale e la derivabilità · 10 punti <span class="tempo">20 min</span></li>
+  <li>Terza parte: un integrale definito · 8 punti <span class="tempo">15 min</span></li>
+  <li>Griglia dei punti</li>
+</ol>
+
+<!-- ============================ Prima parte ============================ -->
+<h2>1 · Prima parte · 14 punti <span class="tempo">25 min</span></h2>
+
+<div class="es">
+<p><b>1.</b> Si consideri la funzione $f:\R\setminus\{2\}\to\R$, $\;f(x)=\dfrac{x^2-1}{x-2}$.</p>
+<p class="punto"><b>1.1</b> [1 punto] Per quali valori di $x$ la funzione è strettamente positiva? &nbsp;. . . . . . . . . . . . . . . . . . . . .</p>
+</div>
+<div class="quiz"><p class="q punto"><b>1.2</b> [2 punti] Quale delle seguenti affermazioni è vera?</p>
+<div class="opz"><div data-l="(a)">$y=0$ è asintoto orizzontale</div><div data-l="(b)">$y=x$ è asintoto obliquo e $x=2$ è asintoto verticale</div><div data-l="(c)">$y=x+2$ è asintoto obliquo per $x\to\pm\infty$ e $x=2$ è asintoto verticale</div><div data-l="(d)">$f$ non ha asintoti verticali</div><div data-l="(e)">nessuna delle altre risposte è corretta</div></div></div>
+<p class="punto"><b>1.3</b> [3 punti] Calcolare la derivata prima di $f(x)$. &nbsp;. . . . . . . . . . . . . . . . . . . . . . . . . . . . . .</p>
+<div class="quiz"><p class="q punto"><b>1.4</b> [2 punti] Quale delle seguenti affermazioni è vera?</p>
+<div class="opz"><div data-l="(a)">$f$ è decrescente in $(2-\sqrt3,2)\cup(2,2+\sqrt3)$</div><div data-l="(b)">$x=2-\sqrt3$ è un punto di massimo assoluto</div><div data-l="(c)">$f$ non ha punti di estremo relativo</div><div data-l="(d)">$x=2-\sqrt3$ è di massimo relativo e $x=2+\sqrt3$ di minimo relativo</div><div data-l="(e)">nessuna delle altre risposte è corretta</div></div></div>
+
+<div class="quiz"><p class="q"><b>2.</b> [3 punti] L'integrale improprio $\displaystyle\int_1^{+\infty}\frac{\arctg x}{x^\alpha}\,dx$</p>
+<div class="opz"><div data-l="(a)">converge per ogni $\alpha>0$</div><div data-l="(b)">converge se e solo se $\alpha>2$</div><div data-l="(c)">diverge per ogni $\alpha\in\R$</div><div data-l="(d)">nessuna delle altre risposte è corretta</div><div data-l="(e)">converge se e solo se $\alpha>1$</div></div></div>
+
+<div class="quiz"><p class="q"><b>3.</b> [3 punti] $\displaystyle\int_0^{\pi/2}\frac{\sin x\cos x}{1+\sin^2x}\,dx=$</p>
+<div class="opz"><div data-l="(a)">$\log2$</div><div data-l="(b)">$\frac\pi4$</div><div data-l="(c)">$\frac12$</div><div data-l="(d)">$\frac14\log2$</div><div data-l="(e)">nessuna delle altre risposte è corretta</div></div></div>
+
+<div class="spazio" style="height:110mm"><span>le soluzioni della prima parte sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni della prima parte</h3>
+<p><b>1.1</b> Segno del numeratore e del denominatore: $x^2-1>0$ per $|x|>1$, $x-2>0$ per $x>2$. Il quoziente è positivo dove
+hanno lo stesso segno: $f(x)>0\iff x\in(-1,1)\cup(2,+\infty)$.</p>
+<p><b>1.2 · Risposta (c).</b> Con la divisione, $\frac{x^2-1}{x-2}=x+2+\frac3{x-2}$: quindi $f(x)-(x+2)\to0$ per
+$x\to\pm\infty$ e $y=x+2$ è asintoto obliquo da tutte e due le parti. In $2$ il numeratore vale $3$: $f\to-\infty$ da sinistra
+e $+\infty$ da destra, asintoto verticale. La (b) sbaglia la $q$: $q=\lim[f(x)-x]=\lim\frac{2x-1}{x-2}=2$.</p>
+<p><b>1.3</b> Con la derivata del quoziente:
+$$f'(x)=\frac{2x(x-2)-(x^2-1)}{(x-2)^2}=\frac{x^2-4x+1}{(x-2)^2},\qquad x\ne2.$$</p>
+<p><b>1.4 · Risposta (d).</b> $x^2-4x+1=0$ per $x=2\pm\sqrt3$; il numeratore è positivo fuori dalle radici. $f$ cresce in
+$(-\infty,2-\sqrt3]$, decresce in $[2-\sqrt3,2)$ e in $(2,2+\sqrt3]$, cresce in $[2+\sqrt3,+\infty)$: massimo relativo in
+$2-\sqrt3$, con $f=4-2\sqrt3\approx0{,}54$, minimo relativo in $2+\sqrt3$, con $f=4+2\sqrt3\approx7{,}46$. Il massimo relativo
+è <b>più basso</b> del minimo relativo: succede, perché in mezzo c'è l'asintoto. La (a) è la trappola: $f$ decresce in ciascuno
+dei due intervalli, ma non nella loro unione ($f(1{,}9)\lt0\lt f(2{,}1)$). La (b) è falsa perché $f\to+\infty$.</p>
+<p><b>2 · Risposta (e).</b> Per $x\ge1$, $\frac\pi4\le\arctg x\lt\frac\pi2$, quindi
+$$\frac{\pi/4}{x^\alpha}\le\frac{\arctg x}{x^\alpha}\le\frac{\pi/2}{x^\alpha},$$
+e $\int_1^{+\infty}\frac{dx}{x^\alpha}$ converge se e solo se $\alpha>1$. Per il confronto, con la maggiorante per
+$\alpha>1$ e con la minorante per $\alpha\le1$: converge se e solo se $\alpha>1$.</p>
+<p><b>3 · Risposta (e).</b> Con $u=\sin x$, $du=\cos x\,dx$, estremi $0$ e $1$:
+$$\int_0^{\pi/2}\frac{\sin x\cos x}{1+\sin^2x}\,dx=\int_0^1\frac{u\,du}{1+u^2}=\Bigl[\frac12\log(1+u^2)\Bigr]_0^1=\frac12\log2\approx0{,}347,$$
+che non è fra le opzioni. Il $\frac14\log2$ della (d) viene da un $\frac12$ messo due volte, il $\log2$ della (a) da un
+$\frac12$ dimenticato. Qui «nessuna delle altre» era giusta: si sceglie solo dopo aver calcolato il valore.</p>
+</div>
+
+<!-- ============================ Teoria ============================ -->
+<h2>2 · Teoria · 10 punti <span class="tempo">20 min</span></h2>
+<div class="es">
+<p><b>Domanda 1</b> [6 punti] Enunciare e dimostrare il teorema della media integrale. Fornire l'interpretazione geometrica
+e un esempio che mostri che senza la continuità di $f$ la seconda parte del teorema può essere falsa.</p>
+<p><b>Domanda 2</b> [4 punti] Fornire un esempio di funzione continua in un punto $x_0$ ma non derivabile in $x_0$, e un esempio
+di funzione derivabile in tutto $\R$ la cui derivata non è continua.</p>
+</div>
+
+<div class="spazio" style="height:140mm"><span>le soluzioni della teoria sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni della teoria</h3>
+<p><b>Domanda 1.</b> <i>Enunciato.</i> Sia $f$ integrabile in $[a,b]$, $m=\inf_{[a,b]}f$, $M=\sup_{[a,b]}f$. Allora
+$m(b-a)\le\int_a^bf(x)\,dx\le M(b-a)$. Se inoltre $f$ è continua in $[a,b]$, esiste $\xi\in[a,b]$ con
+$\int_a^bf(x)\,dx=f(\xi)(b-a)$.<br>
+<i>Dimostrazione (n° 26).</i> Da $m\le f(x)\le M$ e dalla monotonia dell'integrale: $\int_a^bm\le\int_a^bf\le\int_a^bM$, che è
+la prima parte. Dividendo per $b-a$, il valor medio $\eta=\frac1{b-a}\int_a^bf$ sta in $[m,M]$. Se $f$ è continua, per
+<b>Weierstrass</b> $m$ e $M$ sono il minimo e il massimo di $f$, e per il <b>teorema dei valori intermedi</b> $f$ assume ogni
+valore fra $m$ e $M$: esiste $\xi$ con $f(\xi)=\eta$.<br>
+<i>Interpretazione geometrica.</i> Il rettangolo di base $[a,b]$ e altezza $f(\xi)$ ha la stessa area della regione sotto il
+grafico (se $f\ge0$).<br>
+<i>Esempio.</i> $f=0$ in $[0,1]$ e $f=1$ in $(1,2]$: $\frac12\int_0^2f=\frac12$, che non è un valore di $f$.</p>
+<p class="nota">Punti: enunciato delle due parti 1, dimostrazione 3 (dire dove entrano Weierstrass e i valori intermedi),
+interpretazione 1, esempio 1.</p>
+<p><b>Domanda 2.</b> <i>Continua ma non derivabile:</i> $f(x)=|x|$ in $x_0=0$. È continua, e le derivate laterali sono
+$f'_-(0)=-1$ e $f'_+(0)=1$: punto angoloso.<br>
+<i>Derivabile con derivata non continua (Esercitazione 8):</i> $f(x)=x^2\sin\frac1x$ per $x\ne0$, $f(0)=0$. In $0$ il rapporto
+incrementale è $h\sin\frac1h\to0$, quindi $f'(0)=0$; per $x\ne0$, $f'(x)=2x\sin\frac1x-\cos\frac1x$, che per $x\to0$ non ha
+limite perché $\cos\frac1x$ oscilla fra $-1$ e $1$. Quindi $f'$ esiste ovunque ma non è continua in $0$.</p>
+</div>
+
+<!-- ============================ Terza parte ============================ -->
+<h2>3 · Terza parte · 8 punti <span class="tempo">15 min</span></h2>
+<div class="es">
+<p><b>Esercizio 1</b> [8 punti] Calcolare l'integrale seguente:
+$$\int_1^e\left[\frac1{x\,(1+\log x)(2+\log x)}+x^2\log x\right]dx.$$</p>
+</div>
+
+<div class="spazio" style="height:130mm"><span>la soluzione della terza parte è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione della terza parte</h3>
+<p>In $[1,e]$ è $\log x\ge0$, quindi i denominatori non si annullano e l'integranda è continua. Si spezza in due integrali.</p>
+<p><b>Primo pezzo: sostituzione.</b> C'è $\frac1x$, la derivata di $\log x$: $u=\log x$, $du=\frac{dx}x$; per $x=1$ è $u=0$,
+per $x=e$ è $u=1$. Con i fratti semplici $\frac1{(1+u)(2+u)}=\frac1{1+u}-\frac1{2+u}$:
+$$\int_1^e\frac{dx}{x(1+\log x)(2+\log x)}=\int_0^1\left(\frac1{1+u}-\frac1{2+u}\right)du=\Bigl[\log\frac{1+u}{2+u}\Bigr]_0^1=\log\frac23-\log\frac12=\log\frac43.$$</p>
+<p><b>Secondo pezzo: per parti</b>, derivando il logaritmo e integrando $x^2$:
+$$\int_1^ex^2\log x\,dx=\Bigl[\frac{x^3}3\log x\Bigr]_1^e-\int_1^e\frac{x^2}3\,dx=\frac{e^3}3-\frac{e^3-1}9=\frac{2e^3+1}9.$$</p>
+<p><b>Risultato:</b> $\displaystyle\log\frac43+\frac{2e^3+1}9\approx0{,}288+4{,}575=4{,}862$.</p>
+<p><b>Controllo:</b> $D\left[\frac{x^3}3\log x-\frac{x^3}9\right]=x^2\log x+\frac{x^2}3-\frac{x^2}3=x^2\log x$. E il secondo pezzo
+deve stare fra $0$ e $e^2(e-1)\approx12{,}7$, perché in $[1,e]$ è $0\le x^2\log x\le e^2$.</p>
+<div class="trappola"><b>Errori tipici.</b> Nel secondo pezzo derivare $x^2$ invece del logaritmo: non si riesce più a
+integrare $\log x$ per $x^3$. Nel primo, dimenticare che con $u=\log x$ il $\frac{dx}x$ sparisce tutto nel $du$.</div>
+</div>
+
+<!-- ============================ Griglia ============================ -->
+<h2>Griglia dei punti</h2>
+<table>
+<tr><th>Parte</th><th>Punti</th><th>Se è andata male, riparti da</th></tr>
+<tr><td>Prima · 1.1–1.4</td><td>___ / 8</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/4-limiti.html#asintoti">asintoti</a> nella Sezione 4 e <a href="https://olix-boop.github.io/appunti/analisi/sezioni/5-derivate.html#studio">studio del grafico</a> nella Sezione 5</td></tr>
+<tr><td>Prima · 2</td><td>___ / 3</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#notevoli">gli esempi notevoli</a> e <a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#confronto">il confronto</a></td></tr>
+<tr><td>Prima · 3</td><td>___ / 3</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#definiti">sostituzione nei definiti</a></td></tr>
+<tr><td><b>Prima parte</b></td><td><b>___ / 14</b></td><td>soglia 7</td></tr>
+<tr><td>Teoria · 1</td><td>___ / 6</td><td><a href="https://olix-boop.github.io/appunti/analisi/teoremi.html#T26">la scheda della media integrale</a>, a voce</td></tr>
+<tr><td>Teoria · 2</td><td>___ / 4</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/5-derivate.html#funzione-derivata">la funzione derivata</a> e <a href="https://olix-boop.github.io/appunti/analisi/sezioni/5-derivate.html#nonderivabili">i punti di non derivabilità</a></td></tr>
+<tr><td><b>Teoria</b></td><td><b>___ / 10</b></td><td>soglia 5</td></tr>
+<tr><td>Terza parte</td><td>___ / 8</td><td><a href="https://olix-boop.github.io/appunti/analisi/sezioni/6-integrali.html#definiti">sostituzione e per parti nei definiti</a></td></tr>
+<tr><td><b>Totale</b></td><td><b>___ / 32</b></td><td>serve 15, con le due soglie</td></tr>
+</table>
+<div class="ferma"><b>Poi scrivimi in chat i punteggi delle tre parti</b> e le domande sbagliate: servono a scegliere che cosa
+ripassare prima della prova di lunedì.</div>
+
+</body>
+</html>

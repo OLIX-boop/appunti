@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seconda prova · il facsimile svolto — Analisi 1</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/analisi-32.png">
+<link rel="apple-touch-icon" href="../assets/icons/analisi-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f5fa8">
+<meta name="apple-mobile-web-app-title" content="Analisi 1">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=20261123a">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <a class="brand" href="../index.html"><span class="brand-mark">∫</span> Analisi 1</a>
+    <nav class="topnav">
+      <a href="seconda.html">Piano</a>
+      <a href="sezioni/4-limiti.html">4 · Limiti</a>
+      <a href="sezioni/5-derivate.html">5 · Derivate</a>
+      <a href="sezioni/6-integrali.html">6 · Integrali</a>
+      <a href="seconda-prova.html">Seconda prova</a>
+      <a href="teoremi.html">Teoremi</a>
+      <a href="quesiti.html">Quesiti</a>
+      <a href="domande.html">Domande</a>
+      <a href="esercizi.html?sez=6">Esercizi</a>
+      <a href="index.html">Prima parte</a>
+    </nav>
+    <span class="topbar-spacer"></span>
+    <button class="icon-btn" id="themeBtn" aria-label="Tema chiaro/scuro">◐</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar">
+    <h4>Seconda prova</h4>
+    <a href="#formato">1 · Com'è fatta la prova</a>
+    <a href="#prima">2 · Prima parte</a>
+    <a href="#q1" class="sub">Lo studio di funzione</a>
+    <a href="#q2" class="sub">L'integrale improprio</a>
+    <a href="#q3" class="sub">L'integrale definito</a>
+    <a href="#teoria">3 · Teoria</a>
+    <a href="#terza">4 · Terza parte</a>
+    <a href="#punti">5 · Conta i punti</a>
+    <a href="#prove">6 · Le tre prove nuove</a>
+    <a href="#errori">Errori tipici</a>
+  </aside>
+
+  <main>
+    <div class="page-head">
+      <div class="eyebrow">Seconda prova in itinere · 13 gennaio</div>
+      <h1>Il facsimile della seconda prova</h1>
+      <p class="lead">Il 10 dicembre la prof ha messo su WeBeep un facsimile della seconda prova: un'ora, 32 punti, tre parti. Qui c'è svolto a passi coperti, con i punti di ogni domanda e quello che serve per prenderli tutti.</p>
+    </div>
+
+    <div class="box tip">
+      <div class="box-title">↳ Come usare questa pagina</div>
+      <p class="mb0">Prima fai il facsimile <strong>a tempo</strong>: apri il <a href="materiale/Facsimile-seconda-prova.pdf">PDF originale</a>, metti un timer di 60 minuti e scrivi su carta, senza appunti ma con i due fogli del formulario (asintotici e Taylor), come all'esame. Poi torna qui e correggi una domanda alla volta: ogni passo è coperto, quindi prima di girarlo prova a dire che cosa viene dopo. In fondo c'è il <a href="#punti">conto dei punti</a> con le soglie, e i link alle <a href="#prove">tre prove nuove</a> sullo stesso modello.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="formato">1 · Com'è fatta la prova</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Parte</th><th>Che cosa c'è nel facsimile</th><th class="c">Punti</th><th class="c">Soglia</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Prima</strong></td><td>studio di una funzione in quattro domande (8 punti), un integrale improprio con parametro (3), un integrale definito (3); solo la risposta, senza svolgimento</td><td class="c">14</td><td class="c"><strong>≥ 7</strong></td></tr>
+          <tr><td><strong>Teoria</strong></td><td>una dimostrazione con interpretazione geometrica e controesempio (6), una domanda di esempi (4)</td><td class="c">10</td><td class="c"><strong>≥ 5</strong></td></tr>
+          <tr><td><strong>Terza</strong></td><td>un integrale definito lungo, con svolgimento completo</td><td class="c">8</td><td class="c">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Per superare la prova servono il totale $\ge15$ e le due soglie. Il voto dell'esame è la media fra le due prove in itinere.</p>
+    <div class="box warnb">
+      <div class="box-title">Che cosa dice il facsimile, rispetto alla prima prova</div>
+      <ul class="mb0">
+        <li><strong>La prima parte è fatta di conti</strong>, non di definizioni: studio di funzione, convergenza, un integrale. Si allena con gli esercizi, non con i quiz di teoria.</li>
+        <li><strong>La teoria chiede sempre anche esempi</strong>: l'interpretazione geometrica, una funzione che non soddisfa il teorema, un esempio e un controesempio. Chi scrive solo la dimostrazione perde punti.</li>
+        <li><strong>L'esercizio è un integrale definito</strong> che unisce più tecniche: sostituzione, fratti semplici e per parti nello stesso conto.</li>
+        <li>Le risposte chiuse hanno cinque opzioni, una è «nessuna delle altre risposte è corretta»: prima di sceglierla, le altre quattro vanno escluse tutte.</li>
+      </ul>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="prima">2 · Prima parte · 14 punti</h2>
+    <p>Nella prima parte non serve lo svolgimento: conta solo la risposta. Su un foglio di brutta però i conti vanno fatti per bene, perché un segno sbagliato costa tutti i punti della domanda.</p>
+
+    <h3 id="q1">Domanda 1 · lo studio di funzione (8 punti)</h3>
+    <div class="box ex">
+      <div class="box-title">Il testo</div>
+      <p>Si consideri la funzione $f:\R\to\R$, $$f(x)=(x-1)\,e^{-|x^2-2x|}.$$</p>
+      <ol class="mb0">
+        <li><strong>[1 punto]</strong> Per quali valori di $x\in\R$ la funzione è strettamente positiva?</li>
+        <li><strong>[2 punti]</strong> Quale affermazione è vera? (a) $y=0$ è un asintoto orizzontale per $f$; (b) $y=x-1$ è asintoto obliquo per $f$; (c) $f$ non ammette asintoti; (d) $x=0$ è asintoto verticale; (e) nessuna delle altre risposte è corretta.</li>
+        <li><strong>[3 punti]</strong> Calcolare la derivata prima di $f(x)$.</li>
+        <li><strong>[2 punti]</strong> Quale affermazione è vera? (a) $f$ è monotona crescente in $\R$; (b) $f$ non ha punti di estremo relativo; (c) $f$ è monotona decrescente in $(2,+\infty)$; (d) $x=0$ è un punto di massimo assoluto; (e) nessuna delle altre risposte è corretta.</li>
+      </ol>
+    </div>
+    <details class="reveal proof"><summary>Correzione a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">1.1 · Da che cosa dipende il segno di $f$?</div>
+          <div class="step-content">Solo da $x-1$: l'esponenziale è sempre positivo. Quindi $f(x)>0\iff x>1$, cioè $x\in(1,+\infty)$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">1.2 · Che cosa fa $f$ per $x\to\pm\infty$?</div>
+          <div class="step-content">$|x^2-2x|\to+\infty$ come $x^2$, quindi $e^{-|x^2-2x|}$ va a zero molto più in fretta di quanto $x-1$ cresca: $\lim_{x\to\pm\infty}f(x)=0$. <strong>Risposta (a)</strong>: $y=0$ è asintoto orizzontale da tutte e due le parti. La (b) e la (c) sono quindi false, e la (d) anche: $f$ è continua in tutto $\R$, non ha asintoti verticali.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">1.3 · Prima di derivare: come si toglie il modulo?</div>
+          <div class="step-content">$x^2-2x=x(x-2)$ è $\ge0$ per $x\le0$ o $x\ge2$, ed è negativo per $0\lt x\lt2$. Quindi $$f(x)=\begin{cases}(x-1)\,e^{-x^2+2x}&x\le0\ \text{o}\ x\ge2,\\(x-1)\,e^{x^2-2x}&0\lt x\lt2.\end{cases}$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">1.3 · La derivata nei due pezzi</div>
+          <div class="step-content">Con la derivata del prodotto, e $(x-1)(\mp(2x-2))=\mp2(x-1)^2$: $$f'(x)=\begin{cases}e^{-x^2+2x}\bigl[1-2(x-1)^2\bigr]&x\lt0\ \text{o}\ x>2,\\e^{x^2-2x}\bigl[1+2(x-1)^2\bigr]&0\lt x\lt2.\end{cases}$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">1.3 · E nei punti di raccordo $x=0$ e $x=2$?</div>
+          <div class="step-content">Lì il modulo ha un punto angoloso, e va controllato. In $0$: da sinistra $f'_-(0)=1\cdot(1-2)=-1$, da destra $f'_+(0)=1\cdot(1+2)=3$. In $2$: $f'_-(2)=3$, $f'_+(2)=-1$. Le derivate laterali sono diverse: <strong>$f$ non è derivabile in $0$ e in $2$</strong>, che sono punti angolosi. Per i 3 punti la risposta completa è la derivata nei due pezzi più questa osservazione. <span class="small muted">(Le derivate laterali si possono calcolare come limiti della derivata, col teorema sul limite della derivata: $f$ è continua.)</span></div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">1.4 · Il segno di $f'$ nei tre intervalli</div>
+          <div class="step-content">Per $0\lt x\lt2$: $1+2(x-1)^2>0$, quindi $f$ cresce. Per $x\lt0$ e per $x>2$: $|x-1|>1$, quindi $1-2(x-1)^2\lt-1\lt0$, e $f$ decresce. In sintesi: decresce in $(-\infty,0]$, cresce in $[0,2]$, decresce in $[2,+\infty)$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">1.4 · Quale affermazione è vera?</div>
+          <div class="step-content"><strong>Risposta (c)</strong>: $f$ è decrescente in $(2,+\infty)$. La (a) e la (b) sono false: $x=0$ è un minimo relativo e $x=2$ un massimo relativo. La (d) è falsa: $f(0)=-e^0=-1$ è il <strong>minimo</strong> assoluto (a sinistra di $0$ la funzione scende da $0^-$ a $-1$), e il massimo assoluto è $f(2)=1$.</div></div></div>
+      </div>
+    </div></details>
+
+    <h3 id="q2">Domanda 2 · l'integrale improprio con parametro (3 punti)</h3>
+    <div class="box ex">
+      <div class="box-title">Il testo</div>
+      <p class="mb0">L'integrale improprio $\displaystyle\int_1^{+\infty}\frac{\cos^3(x)+5}{1+e^{\alpha x}}\,dx$: (a) nessuna delle altre risposte è corretta; (b) per $\alpha>0$ converge assolutamente; (c) per $\alpha>0$ converge semplicemente, ma non assolutamente; (d) per $0\lt\alpha\le1$ diverge; (e) non converge né diverge per qualunque $\alpha\in\R$.</p>
+    </div>
+    <details class="reveal proof"><summary>Correzione a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che segno ha l'integranda? Perché è la prima cosa da guardare?</div>
+          <div class="step-content">$\cos^3x\in[-1,1]$, quindi il numeratore sta fra $4$ e $6$: l'integranda è <strong>positiva</strong>. Per una funzione positiva si può usare il <a href="sezioni/6-integrali.html#confronto">teorema del confronto</a>, e convergere o convergere assolutamente è la stessa cosa, perché $|f|=f$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Con $\alpha>0$, quale maggiorante?</div>
+          <div class="step-content">$0\lt\dfrac{\cos^3x+5}{1+e^{\alpha x}}\le\dfrac6{e^{\alpha x}}=6e^{-\alpha x}$, e $\int_1^{+\infty}6e^{-\alpha x}dx=\lim_{t\to+\infty}\frac6\alpha\bigl(e^{-\alpha}-e^{-\alpha t}\bigr)=\frac6\alpha e^{-\alpha}$ è finito. Per il confronto l'integrale converge, e converge assolutamente perché l'integranda è positiva.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">E con $\alpha\le0$?</div>
+          <div class="step-content">Per $x\ge1$ è $e^{\alpha x}\le1$, quindi $\dfrac{\cos^3x+5}{1+e^{\alpha x}}\ge\dfrac42=2$, e $\int_1^t2\,dx=2(t-1)\to+\infty$: diverge.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Quale risposta?</div>
+          <div class="step-content"><strong>Risposta (b)</strong>. La (c) è falsa perché la convergenza è anche assoluta; la (d) perché per $0\lt\alpha\le1$ converge; la (e) perché per ogni $\alpha$ l'integrale converge oppure diverge.</div></div></div>
+      </div>
+    </div></details>
+    <p class="small muted">La convergenza assoluta degli integrali impropri arriva con le lezioni dopo il 9 dicembre; qui basta sapere che per una funzione positiva coincide con la convergenza.</p>
+
+    <h3 id="q3">Domanda 3 · l'integrale definito (3 punti)</h3>
+    <div class="box ex">
+      <div class="box-title">Il testo</div>
+      <p class="mb0">$\displaystyle\int_1^2\frac1{x^2+2x}\,dx=$ (a) $\frac12\log\frac32$; (b) nessuna delle altre risposte è corretta; (c) $\operatorname{arctg}\frac52$; (d) $\frac12(\log3+\log2)$; (e) $1$.</p>
+    </div>
+    <details class="reveal proof"><summary>Correzione a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Che tipo di razionale è? Quale caso del <a href="sezioni/6-integrali.html#razionali">paragrafo 6</a>?</div>
+          <div class="step-content">Il denominatore $x^2+2x=x(x+2)$ ha due radici reali distinte: fratti semplici, $\dfrac1{x(x+2)}=\dfrac Ax+\dfrac B{x+2}$ con $A=\frac12$ (in $x=0$) e $B=-\frac12$ (in $x=-2$).</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Primitiva e valore</div>
+          <div class="step-content">$$\int_1^2\frac{dx}{x(x+2)}=\frac12\Bigl[\log\frac x{x+2}\Bigr]_1^2=\frac12\Bigl(\log\frac12-\log\frac13\Bigr)=\frac12\log\frac32.$$ <strong>Risposta (a)</strong>, circa $0{,}203$. <strong>Controllo veloce:</strong> in $[1,2]$ l'integranda sta fra $\frac18$ e $\frac13$, quindi l'integrale sta fra $0{,}125$ e $0{,}334$. La (d), $\frac12\log6\approx0{,}90$, la (c), $\operatorname{arctg}\frac52\approx1{,}19$, e la (e) sono fuori da questo intervallo.</div></div></div>
+      </div>
+    </div></details>
+
+    <!-- ============================================================ -->
+    <h2 id="teoria">3 · Teoria · 10 punti</h2>
+    <div class="box ex">
+      <div class="box-title">Domanda 1 · 6 punti</div>
+      <p class="mb0">Enunciare e dimostrare il teorema di Rolle. Fornire l'interpretazione geometrica del teorema e un esempio di funzione che non lo soddisfa.</p>
+    </div>
+    <details class="reveal proof"><summary>Che cosa deve esserci nella risposta, a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">L'enunciato, con tutte le ipotesi</div>
+          <div class="step-content">Sia $f:[a,b]\to\R$ continua in $[a,b]$, derivabile in $(a,b)$, con $f(a)=f(b)$. Allora esiste $\xi\in(a,b)$ con $f'(\xi)=0$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">La dimostrazione (n° 21): da dove si parte?</div>
+          <div class="step-content">Da <strong>Weierstrass</strong>: $f$ è continua in un intervallo chiuso e limitato, quindi ha massimo $M$ e minimo $m$. Se sono presi tutti e due agli estremi, $f(a)=f(b)$ dà $m=M$, $f$ è costante e $f'=0$ ovunque. Altrimenti uno dei due è in un punto interno $\xi$, dove $f$ è derivabile, e per <strong>Fermat</strong> $f'(\xi)=0$. La versione completa è nella <a href="teoremi.html#T21">scheda del teorema</a>.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">L'interpretazione geometrica</div>
+          <div class="step-content">Se il grafico parte e arriva alla stessa altezza, da qualche parte in mezzo c'è un punto con la <strong>tangente orizzontale</strong>.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Un esempio di funzione che non lo soddisfa: quale ipotesi manca?</div>
+          <div class="step-content">$f(x)=|x|$ su $[-1,1]$: è continua e $f(-1)=f(1)$, ma non è derivabile in $0$, e $f'(x)=\pm1$ non si annulla mai. Altri esempi buoni: $f(x)=x$ su $[0,1]$ (manca $f(a)=f(b)$); $f(x)=x$ in $[0,1)$ con $f(1)=0$ (manca la continuità in $1$). Per i punti pieni conviene dire <strong>quale ipotesi</strong> manca.</div></div></div>
+      </div>
+    </div></details>
+
+    <div class="box ex">
+      <div class="box-title">Domanda 2 · 4 punti</div>
+      <p class="mb0">Fornire un esempio di funzione discontinua e integrabile secondo Riemann su $[a,b]$ e un esempio di funzione limitata non integrabile secondo Riemann su $[a,b]$, con $a,b\in\R$ e $a\lt b$.</p>
+    </div>
+    <details class="reveal proof"><summary>Che cosa deve esserci nella risposta, a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Una funzione discontinua ma integrabile: perché lo è?</div>
+          <div class="step-content">Una funzione a gradino, per esempio $f(x)=0$ per $x\in[0,1]$ e $f(x)=1$ per $x\in(1,2]$. È discontinua in $1$, ma è <strong>monotòna</strong>, e le funzioni monotòne in $[a,b]$ sono integrabili (Lezione 22): con $m$ parti uguali $S(\mathcal P)-s(\mathcal P)=\frac{b-a}m\bigl[f(b)-f(a)\bigr]\to0$. Qui $\int_0^2f=1$.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Una funzione limitata non integrabile: perché non lo è?</div>
+          <div class="step-content">La funzione di <strong>Dirichlet</strong> su $[0,1]$: $f(x)=1$ se $x\in\Q$, $f(x)=0$ altrimenti. È limitata, ma ogni intervallino di ogni partizione contiene razionali e irrazionali, quindi $S(\mathcal P)=1$ e $s(\mathcal P)=0$ sempre: $S(f)=1\ne0=s(f)$. Tutto questo è nel <a href="quesiti.html">quesito 2.54</a> e nel paragrafo sull'<a href="sezioni/6-integrali.html#riemann">integrale di Riemann</a>.</div></div></div>
+      </div>
+    </div></details>
+
+    <!-- ============================================================ -->
+    <h2 id="terza">4 · Terza parte · 8 punti</h2>
+    <div class="box ex">
+      <div class="box-title">Esercizio 1 · 8 punti</div>
+      <p class="mb0">Calcolare l'integrale seguente: $$\int_{\pi/6}^{\pi/2}\left[\frac{\cos x}{(1+\sin x)\sin x}+x\cos(2x)\right]dx.$$</p>
+    </div>
+    <details class="reveal proof"><summary>Correzione a passi coperti</summary><div class="reveal-body">
+      <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+      <div class="steps">
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Prima mossa: l'integrale è proprio? E come si spezza?</div>
+          <div class="step-content">In $[\frac\pi6,\frac\pi2]$ è $\sin x\ge\frac12$, quindi l'integranda è continua: è un integrale definito normale. Per la linearità si spezza in $I_1=\int_{\pi/6}^{\pi/2}\frac{\cos x}{(1+\sin x)\sin x}dx$ e $I_2=\int_{\pi/6}^{\pi/2}x\cos(2x)\,dx$, che vogliono tecniche diverse.</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">$I_1$: quale sostituzione, e quali estremi nuovi?</div>
+          <div class="step-content">C'è $\cos x$, la derivata di $\sin x$: $u=\sin x$, $du=\cos x\,dx$. Per $x=\frac\pi6$ è $u=\frac12$, per $x=\frac\pi2$ è $u=1$: $$I_1=\int_{1/2}^1\frac{du}{u(1+u)}.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">$I_1$: i fratti semplici</div>
+          <div class="step-content">$\frac1{u(1+u)}=\frac1u-\frac1{1+u}$, quindi $$I_1=\Bigl[\log\frac u{1+u}\Bigr]_{1/2}^1=\log\frac12-\log\frac13=\log\frac32.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">$I_2$: per parti, che cosa si deriva?</div>
+          <div class="step-content">Si deriva $x$ e si integra $\cos(2x)$, che ha primitiva $\frac{\sin(2x)}2$: $$I_2=\Bigl[\frac{x\sin(2x)}2\Bigr]_{\pi/6}^{\pi/2}-\int_{\pi/6}^{\pi/2}\frac{\sin(2x)}2\,dx=\Bigl[\frac{x\sin(2x)}2+\frac{\cos(2x)}4\Bigr]_{\pi/6}^{\pi/2}.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">$I_2$: i valori agli estremi</div>
+          <div class="step-content">In $\frac\pi2$: $\sin\pi=0$, $\cos\pi=-1$, quindi vale $-\frac14$. In $\frac\pi6$: $\sin\frac\pi3=\frac{\sqrt3}2$, $\cos\frac\pi3=\frac12$, quindi vale $\frac\pi6\cdot\frac{\sqrt3}4+\frac18=\frac{\pi\sqrt3}{24}+\frac18$. $$I_2=-\frac14-\frac{\pi\sqrt3}{24}-\frac18=-\frac38-\frac{\pi\sqrt3}{24}.$$</div></div></div>
+        <div class="step"><div class="step-n"></div><div class="step-body">
+          <div class="step-cue">Il risultato e il controllo</div>
+          <div class="step-content">$$\int_{\pi/6}^{\pi/2}\left[\frac{\cos x}{(1+\sin x)\sin x}+x\cos(2x)\right]dx=\log\frac32-\frac38-\frac{\pi\sqrt3}{24}\approx-0{,}196.$$ <strong>Controllo:</strong> $I_1\approx0{,}405>0$ va bene, l'integranda è positiva; $I_2\approx-0{,}602$ è negativo perché nella maggior parte dell'intervallo, per $x>\frac\pi4$, è $\cos(2x)\lt0$. Derivando le due primitive si ritrovano le integrande.</div></div></div>
+      </div>
+    </div></details>
+
+    <!-- ============================================================ -->
+    <h2 id="punti">5 · Conta i punti</h2>
+    <p>Correggi da solo, con onestà: nelle domande chiuse è tutto o niente; nella teoria e nell'esercizio dai i punti che daresti a un compagno. Se nella Domanda 1 di teoria manca l'interpretazione geometrica o l'esempio, togli almeno un punto per ciascuno.</p>
+    <div class="card" id="contaBox">
+      <div class="btnrow" style="margin-top:0;align-items:center">
+        <label>Prima parte <input type="number" id="pt1" min="0" max="14" step="1" value="0" style="width:4.5em"> / 14</label>
+        <label>Teoria <input type="number" id="pt2" min="0" max="10" step="0.5" value="0" style="width:4.5em"> / 10</label>
+        <label>Terza parte <input type="number" id="pt3" min="0" max="8" step="0.5" value="0" style="width:4.5em"> / 8</label>
+      </div>
+      <p class="mb0" id="esitoPunti" style="margin-top:12px">Inserisci i punti delle tre parti.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <h2 id="prove">6 · Le tre prove nuove sullo stesso modello</h2>
+    <p>Tre prove da un'ora con la stessa struttura del facsimile: uno studio di funzione in quattro domande, un improprio con parametro, un integrale definito, una dimostrazione con esempi, una domanda di esempi e un integrale da 8 punti. Ogni domanda è seguita da uno spazio bianco e poi dalla soluzione; tutti i conti sono verificati.</p>
+    <div class="grid g3">
+      <a class="card" href="../piano/pdf/seconda-prova-1.pdf"><h3>📝 Prova 1</h3><p>$x\,e^{-|x-1|}$, $\int_0^1\frac{\sin x}{x^\alpha}dx$, Lagrange, convessità senza derivate, un integrale con $e^x$ e $\operatorname{arctg}$.</p></a>
+      <a class="card" href="../piano/pdf/seconda-prova-2.pdf"><h3>📝 Prova 2</h3><p>$\frac{x^2-1}{x-2}$, $\int_1^{+\infty}\frac{\operatorname{arctg}x}{x^\alpha}dx$, media integrale, derivabilità, un integrale con $\log x$.</p></a>
+      <a class="card" href="../piano/pdf/seconda-prova-3.pdf"><h3>📝 Prova 3</h3><p>$\frac{e^x}{|x|+1}$, $\int_0^{+\infty}\frac{dx}{x^\alpha(1+x)}$, teorema fondamentale, integrali impropri, un integrale con $\cos x$.</p></a>
+    </div>
+    <p class="small muted">Nel <a href="../piano.html">piano di studio</a>: il facsimile lunedì 4 gennaio, le prove giovedì 7, venerdì 8 e lunedì 11.</p>
+
+    <!-- ============================================================ -->
+    <h2 id="errori">Errori tipici della seconda prova</h2>
+    <div class="box trap">
+      <div class="box-title">✗ Dove si perdono i punti</div>
+      <ul class="mb0">
+        <li><strong>Derivare un modulo senza spezzarlo</strong>: prima si scrive la funzione a pezzi, poi si deriva ogni pezzo, e nei punti di raccordo si controllano le derivate laterali.</li>
+        <li><strong>Dimenticare i punti di non derivabilità</strong> nella risposta «calcolare la derivata»: la derivata ha un dominio, e va detto.</li>
+        <li><strong>Confondere estremo relativo e assoluto</strong>: per l'assoluto si confrontano i valori negli estremi relativi con i limiti agli estremi del dominio.</li>
+        <li><strong>Usare il confronto senza guardare il segno</strong>: il teorema vale per funzioni positive. Prima il segno, poi la maggiorante o la minorante.</li>
+        <li><strong>Scegliere «nessuna delle altre» per fretta</strong>: va scelta solo dopo aver escluso le altre quattro.</li>
+        <li><strong>Nella teoria, scrivere solo la dimostrazione</strong>: interpretazione geometrica ed esempi valgono punti a parte.</li>
+        <li><strong>Nella sostituzione, dimenticare gli estremi nuovi</strong> oppure tenerli e poi tornare anche a $x$: o si cambiano gli estremi, o si torna alla variabile di partenza.</li>
+      </ul>
+    </div>
+
+    <div class="btnrow" style="margin-top:36px">
+      <a class="btn primary" href="materiale/Facsimile-seconda-prova.pdf">Il facsimile originale (PDF)</a>
+      <a class="btn" href="sezioni/6-integrali.html">Sezione 6 · Integrali</a>
+      <a class="btn" href="seconda.html">Piano della seconda parte</a>
+    </div>
+  </main>
+</div>
+
+<footer>Analisi Matematica 1 · Facsimile della seconda prova · Appunti non ufficiali</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/js/materie.js?v=20261123a"></script>
+<script src="data/topics2.js?v=20261208"></script>
+<script src="../assets/js/app.js?v=20261204"></script>
+<script>
+(function () {
+  var ids = ['pt1', 'pt2', 'pt3'], max = [14, 10, 8];
+  function aggiorna() {
+    var p = ids.map(function (id, i) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isNaN(v) ? 0 : Math.max(0, Math.min(max[i], v));
+    });
+    var tot = p[0] + p[1] + p[2];
+    var ok1 = p[0] >= 7, ok2 = p[1] >= 5, okT = tot >= 15;
+    var el = document.getElementById('esitoPunti');
+    var fmt = function (x) { return String(x).replace('.', ','); };
+    var righe = [];
+    if (!ok1) righe.push('manca la soglia della prima parte (' + fmt(p[0]) + '/14, serve 7)');
+    if (!ok2) righe.push('manca la soglia della teoria (' + fmt(p[1]) + '/10, serve 5)');
+    if (!okT) righe.push('il totale è sotto 15');
+    el.innerHTML = '<strong>Totale: ' + fmt(tot) + '/32.</strong> ' + (righe.length
+      ? '<span style="color:var(--danger)">Non ancora: ' + righe.join('; ') + '.</span>'
+      : '<span style="color:var(--ok)">Prova superata: totale ≥ 15 e tutte e due le soglie.</span>');
+  }
+  ids.forEach(function (id) { document.getElementById(id).addEventListener('input', aggiorna); });
+})();
+</script>
+</body>
+</html>

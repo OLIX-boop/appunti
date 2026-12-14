@@ -87,6 +87,7 @@
         '<div class="muted small">' + n + ' di ' + g.compiti.length + ' fatti</div>' +
         '<h4 class="g-gruppo">Da fare</h4><ul class="compiti">' + base.map(rigaCompito).join('') + '</ul>';
       if (extra.length) html += '<h4 class="g-gruppo">Se resta tempo</h4><ul class="compiti">' + extra.map(rigaCompito).join('') + '</ul>';
+      if (g.parziale && sett) html += '<p class="muted">Il resto del giorno arriva al controllo della settimana prima. Intanto, il programma della settimana:</p>' + sintesi(sett);
     } else if (sett && ['pieno', 'lezione', 'mattina', 'controllo'].includes(g.tipo)) {
       html += '<p class="muted">Il dettaglio di questo giorno arriva al controllo della settimana prima. Intanto, il programma della settimana:</p>' + sintesi(sett);
     }
