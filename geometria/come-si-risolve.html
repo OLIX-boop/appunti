@@ -67,7 +67,10 @@
     <a href="#coniche">6 · Coniche e quadriche</a>
     <a href="#coniche-griglia" class="sub">La griglia a memoria</a>
     <a href="#coniche-tema" class="sub">Tema svolto: gennaio 2026</a>
-    <a href="#prossime">Gli ultimi due tipi</a>
+    <a href="#simmetriche">7 · Forme quadratiche</a>
+    <a href="#simmetriche-griglia" class="sub">La griglia a memoria</a>
+    <a href="#simmetriche-tema" class="sub">I quiz veri, uno per strumento</a>
+    <a href="#prossime">L'ultimo tipo</a>
   </aside>
 
   <main>
@@ -97,13 +100,13 @@
       <li><span class="n">4</span><a href="#autovalori">Autovalori e diagonalizzazione</a><span class="quante">4 esercizi</span></li>
       <li><span class="n">5</span><a href="#geometria">Rette, piani, sottospazi affini</a><span class="quante">3 esercizi</span></li>
       <li><span class="n">6</span><a href="#coniche">Coniche e quadriche</a><span class="quante">3 esercizi</span></li>
+      <li><span class="n">7</span><a href="#simmetriche">Forme quadratiche e matrici simmetriche</a><span class="quante">2 esercizi, 5 quiz</span></li>
       <li class="futuro"><span class="n">·</span><a href="sezioni/10-euclidei.html">Prodotto scalare, Gram-Schmidt, proiezioni</a><span class="quante">3 · scheda da fare</span></li>
-      <li class="futuro"><span class="n">·</span><a href="sezioni/11-forme.html">Matrici simmetriche e forme quadratiche</a><span class="quante">2 · scheda da fare</span></li>
     </ul>
 
     <!-- ============================================================ -->
     <h2 id="allenatore">Allenatore: che tipo è?</h2>
-    <p>Ventitré punti presi dai temi d'esame, in ordine casuale. Per ognuno scegli prima il <strong>tipo</strong>, poi la <strong>prima mossa</strong>: è proprio il momento in cui all'esame si perde tempo. Il punteggio non viene salvato.</p>
+    <p>Ventotto punti presi dai temi d'esame, in ordine casuale. Per ognuno scegli prima il <strong>tipo</strong>, poi la <strong>prima mossa</strong>: è proprio il momento in cui all'esame si perde tempo. Il punteggio non viene salvato.</p>
     <div id="allenatoreBox"></div>
 
     <!-- ============================================================ -->
@@ -504,6 +507,7 @@
       <div class="box-title">✓ Nome e aggettivo</div>
       <p class="mb0"><strong>Lo zero dà il nome:</strong> nessuno, «‑oide»; uno con centro, cilindro; uno senza centro, paraboloide. <strong>I segni danno l'aggettivo:</strong> uguali, ellittico; misti, iperbolico (anche nella prima riga: ellissoide, iperboloide). Con due autovalori $0$: piani se c'è un centro, cilindro parabolico se non c'è. Nel piano è la stessa griglia con una riga in meno: ellisse, iperbole, e parabola quando c'è lo zero e manca il centro. Ogni giorno, prima di cominciare, riscrivila su un foglio senza guardare.</p>
     </div>
+    <p class="small muted">Gli stessi segni danno il nome alle forme quadratiche: la seconda griglia da riscrivere è nella <a href="#simmetriche-griglia">scheda 7</a>.</p>
     <h3 id="coniche-albero">La procedura</h3>
     <div class="albero">
       <span class="albero-radice">Che cosa ti chiede?</span>
@@ -581,8 +585,107 @@
     <p class="small muted">Altri sullo stesso tipo nella Palestra: <a href="esercizi.html?sez=12">G12.2 e G12.3</a> (assi, semiassi, parabola) e G12.4–G12.7 (quadriche).</p>
 
     <!-- ============================================================ -->
-    <h2 id="prossime">Gli ultimi due tipi</h2>
-    <p>Due tipi che nei temi tornano spesso: <strong>prodotto scalare</strong> e Gram-Schmidt (3 esercizi) e <strong>matrici simmetriche e forme quadratiche</strong> (2). Il prof li ha già spiegati: la teoria, con esempi ed esercizi verificati, è nelle Sezioni <a href="sezioni/10-euclidei.html">10</a> e <a href="sezioni/11-forme.html">11</a>. Le loro schede, con un tema svolto del prof e lo stesso schema delle altre, sono ancora da fare.</p>
+    <h2 id="simmetriche">7 · Forme quadratiche e matrici simmetriche</h2>
+    <p>Negli esercizi di Parte B è raro: 2 su 20 (febbraio 2025 e febbraio 2026). Nei quiz invece c'è quasi sempre: una domanda su segnatura o definitezza in 5 prove su 6, più 3 quiz sulle matrici simmetriche. In Parte C sono uscite la definizione di forma definita positiva (gennaio 2026) e un esempio di forma semidefinita positiva non definita (gennaio 2025). Copre la <a href="sezioni/11-forme.html">Sezione 11</a>.</p>
+    <h3 id="simmetriche-segnali">Come lo riconosci</h3>
+    <ul class="segnali">
+      <li>«segnatura», «(pos, neg, null)»</li><li>«definita positiva», «semidefinita», «indefinita»</li>
+      <li>«forma canonica di Sylvester»</li><li>«mediante una trasformazione isometrica … si riduce a $aX^2+bY^2+cZ^2$»</li>
+      <li>«la forma quadratica associata alla matrice»</li><li>«$A$ simmetrica … dimostrare che $A^2$ …»</li>
+    </ul>
+    <h3 id="simmetriche-griglia">La griglia da sapere a memoria</h3>
+    <p>I segni degli autovalori sono gli stessi che danno l'aggettivo alle quadriche (<a href="#coniche-griglia">griglia della scheda 6</a>): qui danno il nome alla forma. La segnatura $(n_+,n_-,n_0)$ conta gli autovalori positivi, negativi e nulli.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Segnatura in $\R^n$</th><th>Nome</th></tr></thead>
+      <tbody>
+        <tr><td>$(n,0,0)$: tutti positivi</td><td><strong>definita positiva</strong></td></tr>
+        <tr><td>$(0,n,0)$: tutti negativi</td><td><strong>definita negativa</strong></td></tr>
+        <tr><td>positivi e zeri, nessun negativo</td><td><strong>semidefinita positiva</strong>, non definita</td></tr>
+        <tr><td>negativi e zeri, nessun positivo</td><td><strong>semidefinita negativa</strong>, non definita</td></tr>
+        <tr><td>almeno un positivo e almeno un negativo</td><td><strong>indefinita</strong></td></tr>
+      </tbody>
+    </table></div>
+    <div class="box tip">
+      <div class="box-title">✓ Le due righe da riscrivere ogni mattina</div>
+      <p><strong>Segnatura → nome:</strong> tutti dello stesso segno, definita; segno e zeri, semidefinita; segni opposti, indefinita.</p>
+      <p class="mb0"><strong>Come è scritta → strumento:</strong> $2\times2$, determinante e traccia; $3\times3$ con numeri puliti, $\det A$, $\tr A$ e la somma $M$ dei minori principali; $3\times3$ con $\pi$, $e$, radici, Cartesio; solo «è definita positiva?», Sylvester; quadrati o prodotti già scritti, due vettori di segno opposto.</p>
+    </div>
+    <h3 id="simmetriche-albero">La procedura</h3>
+    <div class="albero">
+      <span class="albero-radice">Come è scritta la forma?</span>
+      <div class="rami">
+        <div class="ramo"><p class="ramo-se">Come quadrati o prodotti, per esempio $(x_1+x_2)(x_3+x_4)$</p>
+          <p class="ramo-allora">Non serve la matrice. Per «indefinita» bastano due vettori con $q>0$ e $q\lt0$. Una somma di quadrati è $\ge0$: è definita se si annulla solo in $\vzero$, altrimenti semidefinita.</p></div>
+        <div class="ramo"><p class="ramo-se">Con i coefficienti: scrivi $A$, con la metà dei coefficienti misti fuori dalla diagonale</p>
+          <div class="rami">
+            <div class="ramo"><p class="ramo-se">$A$ è $2\times2$</p>
+              <p class="ramo-allora">$\det A\lt0$: segni opposti, $(1,1,0)$. $\det A>0$: stesso segno, quello di $\tr A$. $\det A=0$: uno zero, l'altro autovalore è $\tr A$.</p></div>
+            <div class="ramo"><p class="ramo-se">$A$ è $3\times3$, con numeri puliti</p>
+              <p class="ramo-allora">$\det A$ è il prodotto degli autovalori, $\tr A$ la somma, $M$ (somma dei tre minori principali $2\times2$) la somma dei prodotti a due a due: $P_A(\lambda)=-\lambda^3+\tr A\,\lambda^2-M\lambda+\det A$. Se $\det A=0$, gli altri due risolvono $\lambda^2-\tr A\,\lambda+M=0$.</p></div>
+            <div class="ramo"><p class="ramo-se">$A$ è $3\times3$, con $\pi$, $e$ o radici</p>
+              <p class="ramo-allora">Non cercare gli autovalori. Segni dei coefficienti di $P_A(\lambda)$ e di $P_A(-\lambda)$, poi <a href="sezioni/11-forme.html#segnatura">Cartesio</a>: il conto è esatto perché $A$ è simmetrica.</p></div>
+            <div class="ramo"><p class="ramo-se">Chiede solo se è definita, magari con un parametro</p>
+              <p class="ramo-allora"><a href="sezioni/11-forme.html#sylvester">Sylvester</a>: minori di testa tutti $>0$, definita positiva; segni $-,+,-$, definita negativa. Un minore nullo dice solo «non definita».</p></div>
+          </div></div>
+        <div class="ramo"><p class="ramo-se">Una matrice simmetrica senza numeri («$A$ simmetrica, dimostrare che $A^2$ …»)</p>
+          <p class="ramo-allora">Teorema spettrale: $A$ è diagonalizzabile con autovalori reali, e quelli di $A^2$ sono $\lambda_i^2$. Oppure la definizione: $\langle A^2\vx,\vx\rangle=\langle A\vx,A\vx\rangle=\|A\vx\|^2$.</p></div>
+      </div>
+    </div>
+
+    <h3 id="simmetriche-tema">I quiz veri, uno per strumento</h3>
+    <div class="box ex">
+      <div class="box-title">I testi</div>
+      <p><strong>(a)</strong> <em>Settembre 2025, quiz 11.</em> La segnatura $(\mathrm{pos},\mathrm{neg},\mathrm{nul})$ della forma $q(x,y):=x^2-2xy-2y^2$ è: A $(1,0,1)$; B $(2,0,0)$; C $(0,2,0)$; D $(1,1,0)$.</p>
+      <p><strong>(b)</strong> <em>Gennaio 2025, quiz 8.</em> Mediante una opportuna trasformazione isometrica di $\R^3$, la forma $Q(x,y,z):=2x^2+2y^2+z^2+2xz-2yz$ si riduce alla forma $aX^2+bY^2+cZ^2$ con: (a) $a>0,\ b>0,\ c>0$; (b) $a>0,\ b>0,\ c\lt0$; (c) $a>0,\ b\lt0,\ c=0$; (d) $a>0,\ b>0,\ c=0$.</p>
+      <p><strong>(c)</strong> <em>Giugno 2026, quiz 1.</em> La segnatura della forma associata alla matrice $A=\begin{bmatrix}\pi&e&-\sqrt3\\e&-\pi&0\\-\sqrt3&0&-1\end{bmatrix}$ è: A $(2,1,0)$; B $(1,2,0)$; C $(1,1,1)$; D $(0,3,0)$.</p>
+      <p class="mb0"><strong>(d)</strong> <em>Gennaio 2026, quiz 6.</em> Quale delle seguenti forme quadratiche $q:\R^4\to\R$ è indefinita? A $(x_1+x_2)^2+(x_3+x_4)^2$; B $-(x_1+x_2+x_3)^2$; C $(x_1+x_2)(x_3+x_4)$; D $x_1^2+x_2^2$.</p>
+    </div>
+    <details class="reveal proof">
+      <summary>Prova da solo, poi apri un passo alla volta</summary>
+      <div class="reveal-body">
+        <div class="btnrow" style="margin-top:0"><button class="btn sm ghost" data-reveal-all>Mostra tutto</button></div>
+        <div class="steps">
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">(a) · È $2\times2$: che cosa basta guardare?</div>
+            <div class="step-content">Il determinante. $A=\begin{bmatrix}1&-1\\-1&-2\end{bmatrix}$, con la metà del $-2xy$ fuori dalla diagonale; $\det A=-2-1=-3\lt0$. Il determinante è il prodotto dei due autovalori: se è negativo, hanno segni opposti. Risposta <strong>D</strong>, $(1,1,0)$.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">(b) · Che cosa sono $a$, $b$, $c$?</div>
+            <div class="step-content">Una trasformazione isometrica porta la forma nella sua forma canonica metrica, quindi $a$, $b$, $c$ sono gli autovalori di $A=\begin{bmatrix}2&0&1\\0&2&-1\\1&-1&1\end{bmatrix}$. La domanda chiede i loro segni.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">(b) · Quali conti bastano, senza sviluppare $\det(A-\lambda I)$?</div>
+            <div class="step-content">$\det A=2(2-1)-0+1\,(0-2)=0$: un autovalore è $0$. $\tr A=5$, e la somma dei minori principali è $M=(4-0)+(2-1)+(2-1)=6$. Gli altri due risolvono $\lambda^2-5\lambda+6=0$: sono $2$ e $3$. Risposta <strong>(d)</strong>. Attenzione: la diagonale $2,2,1$ è tutta positiva, ma con i termini misti non dà gli autovalori.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">(c) · Conviene cercare gli autovalori?</div>
+            <div class="step-content">No: con $\pi$, $e$ e $\sqrt3$ non escono numeri leggibili. Servono solo i segni dei coefficienti di $P_A(\lambda)=-\lambda^3+\tr A\,\lambda^2-M\lambda+\det A$.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">(c) · Quanto valgono $\tr A$, $M$ e $\det A$, e che cosa dice Cartesio?</div>
+            <div class="step-content">$\tr A=\pi-\pi-1=-1$. $M=(-\pi^2-e^2)+(-\pi-3)+\pi=-\pi^2-e^2-3$. Lungo la terza colonna, $\det A=-\sqrt3\,(0-\pi\sqrt3)+(-1)(-\pi^2-e^2)=\pi^2+e^2+3\pi$. Segni di $P_A(\lambda)$: $-,-,+,+$, un cambio, quindi $n_+=1$. Segni di $P_A(-\lambda)=\lambda^3+\tr A\,\lambda^2+M\lambda+\det A$: $+,-,-,+$, due cambi, quindi $n_-=2$. $\det A\ne0$, quindi $n_0=0$. Risposta <strong>B</strong>, $(1,2,0)$.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">(d) · Servono le quattro matrici $4\times4$?</div>
+            <div class="step-content">No. Le forme sono già scritte come quadrati o prodotti, e «indefinita» vuol dire che la forma prende valori di entrambi i segni: bastano due vettori.</div></div></div>
+          <div class="step"><div class="step-n"></div><div class="step-body">
+            <div class="step-cue">(d) · Quale vettore lo mostra?</div>
+            <div class="step-content">Con la C: $q(1,0,1,0)=1\cdot1=1>0$ e $q(1,0,-1,0)=1\cdot(-1)=-1\lt0$. Risposta <strong>C</strong>. Le altre non cambiano segno: A e D sono somme di quadrati, quindi $\ge0$; B è meno un quadrato, quindi $\le0$.</div></div></div>
+        </div>
+      </div>
+    </details>
+    <div class="box trap">
+      <div class="box-title">✗ Trappole</div>
+      <ul class="mb0">
+        <li><strong>Il coefficiente misto intero fuori dalla diagonale.</strong> In $x^2-2xy-2y^2$ fuori dalla diagonale va $-1$, non $-2$.</li>
+        <li><strong>Leggere i segni sulla diagonale.</strong> Nel quiz di gennaio 2025 la diagonale è $2,2,1$, ma un autovalore è $0$; $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ ha la diagonale positiva ed è indefinita.</li>
+        <li><strong>Un minore di testa nullo non vuol dire semidefinita.</strong> $(x+y)^2-z^2$ ha $\Delta_2=0$ ed è indefinita.</li>
+        <li><strong>Una somma di quadrati non è per forza definita.</strong> $(x_1+x_2)^2+(x_3+x_4)^2$ si annulla in $(1,-1,0,0)$: è semidefinita.</li>
+        <li><strong>Cartesio a metà.</strong> I cambi di $P_A(\lambda)$ danno solo $n_+$; per $n_-$ serve anche $P_A(-\lambda)$, e $n_0$ si legge dal termine noto.</li>
+      </ul>
+    </div>
+    <h3 id="simmetriche-esercizi">Allenati</h3>
+    <div data-ids="G9.10, G11.4"></div>
+    <p class="small muted">Sono il tema di febbraio 2026 sulle matrici simmetriche, diviso in due. Altri nella Palestra: <a href="esercizi.html?sez=11">G11.1–G11.3</a> (segno con il determinante, Sylvester, un parametro).</p>
+
+    <!-- ============================================================ -->
+    <h2 id="prossime">L'ultimo tipo</h2>
+    <p>Resta il <strong>prodotto scalare</strong> con Gram-Schmidt e le proiezioni (3 esercizi). Il prof l'ha già spiegato: la teoria, con esempi ed esercizi verificati, è nella <a href="sezioni/10-euclidei.html">Sezione 10</a>. La sua scheda, con un tema svolto del prof e lo stesso schema delle altre, è ancora da fare.</p>
 
     <div class="btnrow" style="margin-top:36px">
       <a class="btn primary" href="esercizi.html">Palestra esercizi →</a>
@@ -599,7 +702,7 @@
 <script src="../assets/js/materie.js?v=20261104"></script>
 <script src="data/topics.js?v=20261207"></script>
 <script src="data/esercizi.js?v=20261211"></script>
-<script src="data/metodo.js?v=20261211"></script>
+<script src="data/metodo.js?v=20261214"></script>
 <script src="../assets/js/app.js?v=20261204"></script>
 <script src="../assets/js/metodo.js?v=20261111"></script>
 <script>

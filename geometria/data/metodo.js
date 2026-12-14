@@ -17,7 +17,8 @@
       { k: 'rappresentativa', t: 'Matrice rappresentativa', n: 4 },
       { k: 'autovalori', t: 'Autovalori', n: 4 },
       { k: 'geometria', t: 'Rette e piani', n: 3 },
-      { k: 'coniche', t: 'Coniche e quadriche', n: 3 }
+      { k: 'coniche', t: 'Coniche e quadriche', n: 3 },
+      { k: 'simmetriche', t: 'Forme quadratiche', n: 2 }
     ],
 
     allenatore: [
@@ -226,6 +227,51 @@
           { t: r`I piani ortogonali agli autovettori di $4$ e di $2$ che contengono l'asse del paraboloide`, poi: r`L'asse passa per l'origine, perché $\vb$ sta in $W_0$: i piani sono $\sqrt3\,x+z=0$ e $y=0$.` },
           { t: r`Tre piani per il centro, ortogonali ai tre autovettori`, poi: r`Un paraboloide non ha centro, e il piano ortogonale all'asse non è di simmetria: la superficie si apre da una parte sola.` },
           { t: r`Infiniti piani, perché c'è un autovalore nullo`, poi: r`Gli infiniti piani vengono da un autovalore non nullo doppio, cioè da una rotazione; qui $4\ne2$.` }
+        ] },
+
+      { fonte: 'Settembre 2025 · quiz 11', tipo: 'simmetriche',
+        testo: r`Trovare la segnatura della forma quadratica $q(x,y):=x^2-2xy-2y^2$.`,
+        segnale: r`«Segnatura» e una forma in due variabili.`,
+        mosse: [
+          { t: r`Scrivere $A=\left[\begin{smallmatrix}1&-1\\-1&-2\end{smallmatrix}\right]$ e guardare il segno di $\det A$`, poi: r`$\det A=-3\lt0$: autovalori di segni opposti, $(1,1,0)$.` },
+          { t: r`Calcolare gli autovalori con la formula di secondo grado`, poi: r`Funziona, ma è lunga: escono $\frac{-1\pm\sqrt{13}}2$, e servivano solo i segni, che $\det A$ dà subito.` },
+          { t: r`Leggere i coefficienti: uno positivo e due negativi, quindi $(1,2,0)$`, poi: r`Con il termine misto i coefficienti non sono gli autovalori; e in due variabili la segnatura ha somma $2$.` }
+        ] },
+
+      { fonte: 'Gennaio 2025 · quiz 8', tipo: 'simmetriche',
+        testo: r`Con una trasformazione isometrica di $\R^3$, $Q:=2x^2+2y^2+z^2+2xz-2yz$ si riduce a $aX^2+bY^2+cZ^2$. Che segni hanno $a$, $b$, $c$?`,
+        segnale: r`«Trasformazione isometrica» e «si riduce a»: è la forma canonica metrica, e $a,b,c$ sono gli autovalori.`,
+        mosse: [
+          { t: r`$\det A$, $\tr A$ e la somma $M$ dei minori principali, senza sviluppare $\det(A-\lambda I)$`, poi: r`$\det A=0$, $\tr A=5$, $M=6$: gli autovalori sono $0$ e le radici di $\lambda^2-5\lambda+6$, cioè $2$ e $3$. Quindi $a>0$, $b>0$, $c=0$.` },
+          { t: r`Leggere la diagonale: $2,2,1$, tutti positivi`, poi: r`Con i termini misti la diagonale non dà gli autovalori: qui $\det A=0$, quindi uno è nullo.` },
+          { t: r`Sylvester con i minori di testa`, poi: r`$\Delta_1=2$, $\Delta_2=4$, $\Delta_3=0$: dice solo che non è definita, non quanti autovalori sono positivi.` }
+        ] },
+
+      { fonte: 'Giugno 2026 · quiz 1', tipo: 'simmetriche',
+        testo: r`Trovare la segnatura della forma associata a $A=\left[\begin{smallmatrix}\pi&e&-\sqrt3\\e&-\pi&0\\-\sqrt3&0&-1\end{smallmatrix}\right]$.`,
+        segnale: r`«Segnatura» e una matrice $3\times3$ con $\pi$, $e$ e $\sqrt3$.`,
+        mosse: [
+          { t: r`Cartesio sui coefficienti di $P_A(\lambda)$ e di $P_A(-\lambda)$, calcolati da $\tr A$, $M$ e $\det A$`, poi: r`$\tr A=-1$, $M=-\pi^2-e^2-3$, $\det A=\pi^2+e^2+3\pi$. Segni $-,-,+,+$ e $+,-,-,+$: $n_+=1$, $n_-=2$, e $n_0=0$ perché $\det A\ne0$. Segnatura $(1,2,0)$.` },
+          { t: r`Calcolare gli autovalori`, poi: r`Il polinomio è $-\lambda^3-\lambda^2+(\pi^2+e^2+3)\lambda+\pi^2+e^2+3\pi$: nessuna radice leggibile, e servivano solo i segni.` },
+          { t: r`Sylvester con i minori di testa`, poi: r`$\Delta_1=\pi>0$ e $\Delta_2=-\pi^2-e^2\lt0$: dice che è indefinita, ma non quanti autovalori sono positivi e quanti negativi.` }
+        ] },
+
+      { fonte: 'Gennaio 2026 · quiz 6', tipo: 'simmetriche',
+        testo: r`Quale di queste forme su $\R^4$ è indefinita: $(x_1+x_2)^2+(x_3+x_4)^2$, $-(x_1+x_2+x_3)^2$, $(x_1+x_2)(x_3+x_4)$, $x_1^2+x_2^2$?`,
+        segnale: r`«Indefinita» e forme già scritte come quadrati o prodotti.`,
+        mosse: [
+          { t: r`Per ciascuna, cercare due vettori su cui prende segni opposti`, poi: r`Cambia segno solo il prodotto: $q(1,0,1,0)=1$ e $q(1,0,-1,0)=-1$.` },
+          { t: r`Scrivere le quattro matrici $4\times4$ e calcolarne gli autovalori`, poi: r`Funziona, ma è lunghissimo per un quiz: le somme di quadrati non cambiano segno, si vede a occhio.` },
+          { t: r`Scegliere $x_1^2+x_2^2$, perché mancano $x_3$ e $x_4$`, poi: r`È semidefinita positiva: mai negativa, si annulla su $(0,0,1,0)$. Indefinita vuol dire che prende entrambi i segni.` }
+        ] },
+
+      { fonte: 'Febbraio 2026 · 3.iv', tipo: 'simmetriche',
+        testo: r`Sia $A\in\M_{\R}(3,3)$ simmetrica con $\det A\ne0$. Dimostrare che $A^2$ è definita positiva.`,
+        segnale: r`«Definita positiva» per una matrice simmetrica senza numeri.`,
+        mosse: [
+          { t: r`Autovalori: $A^2$ è simmetrica con autovalori $\lambda_i^2$, tutti positivi perché $\lambda_1\lambda_2\lambda_3=\det A\ne0$`, poi: r`È la soluzione del prof: una simmetrica con autovalori tutti positivi è definita positiva.` },
+          { t: r`Sylvester: calcolare i minori di testa di $A^2$`, poi: r`$A$ non ha numeri: i minori di $A^2$ non si sanno scrivere né segnare.` },
+          { t: r`Dire che la diagonale di $A^2$ è positiva`, poi: r`È vero, $(A^2)_{ii}$ è la somma dei quadrati della riga $i$, ma non basta: $\left[\begin{smallmatrix}1&2\\2&1\end{smallmatrix}\right]$ ha la diagonale positiva ed è indefinita.` }
         ] }
     ]
   };

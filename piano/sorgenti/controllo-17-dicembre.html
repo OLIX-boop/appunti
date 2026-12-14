@@ -18,13 +18,14 @@ window.MathJax = {
 <body>
 
 <h1>Controllo della settimana 2</h1>
-<p class="sotto">Giovedì 17 dicembre · quadriche senza schema, un tema d'esame, Informatica su carta · circa 1 h 45 min con le correzioni</p>
+<p class="sotto">Giovedì 17 dicembre · quadriche e forme quadratiche senza schema, un tema d'esame, Informatica su carta · circa 2 ore con le correzioni</p>
 
-<div class="istr">Ogni blocco si fa su carta, senza appunti e senza lo schema delle quadriche. Finito un blocco, scorri alla sua
+<div class="istr">Ogni blocco si fa su carta, senza appunti e senza gli schemi. Finito un blocco, scorri alla sua
 soluzione, correggi e segna i punti nella griglia in fondo. I punti 2.3 e 2.4 del giorno zero stanno nel PDF del giorno zero.</div>
 
 <ol class="indice">
   <li>Quadriche senza schema: otto equazioni da classificare <span class="tempo">25 min</span></li>
+  <li>Forme quadratiche senza schema: segnatura e nome di sette forme <span class="tempo">15 min</span></li>
   <li>Un esercizio d'esame: la quadrica del 15 gennaio 2025 <span class="tempo">35 min</span></li>
   <li>Informatica: complemento a due e un sottoprogramma C (tema del 13 luglio 2026) <span class="tempo">40 min</span></li>
   <li>Griglia dei punti</li>
@@ -78,7 +79,59 @@ ogni conto? (Ogni punto della circonferenza nel piano $xy$ scorre su tutta la re
 </div>
 
 <!-- ============================ Blocco 2 ============================ -->
-<h2>2 · Un esercizio d'esame <span class="tempo">35 min</span></h2>
+<h2>2 · Forme quadratiche senza schema <span class="tempo">15 min</span></h2>
+<div class="istr"><b>Promemoria.</b> Prima scrivi a memoria le due righe della scheda 7: dalla segnatura al nome, e quale strumento
+usare. La matrice simmetrica di $q$ ha sulla diagonale i coefficienti dei quadrati e fuori dalla diagonale la <b>metà</b> dei
+coefficienti misti. La segnatura $(n_+,n_-,n_0)$ conta gli autovalori positivi, negativi e nulli. Per una $3\times3$ vale
+$\det(A-\lambda I)=-\lambda^3+\operatorname{tr}A\,\lambda^2-M\lambda+\det A$, dove $M$ è la somma dei tre minori principali $2\times2$.</div>
+
+<div class="es">
+<p>Per le forme da 1) a 4) scrivi la segnatura e il nome (definita, semidefinita o indefinita), con il motivo in una riga.</p>
+<p class="punto"><b>1)</b> $q(x,y)=3x^2+4xy+y^2$</p>
+<p class="punto"><b>2)</b> $q(x,y)=-2x^2+2xy-y^2$</p>
+<p class="punto"><b>3)</b> $q(x,y,z)=x^2+2y^2+z^2+2xy+2yz$</p>
+<p class="punto"><b>4)</b> la forma associata alla matrice $A=\begin{bmatrix}\sqrt2&e&0\\e&-\pi&\sqrt3\\0&\sqrt3&1\end{bmatrix}$</p>
+<p class="punto"><b>5)</b> Per quali $k\in\R$ la forma $q(x,y,z)=x^2+2kxy+4y^2+z^2$ è definita positiva? Che cos'è per $k=2$?</p>
+<p class="punto"><b>6)</b> Quale di queste forme su $\R^3$ è semidefinita positiva ma non definita?
+A $x^2+y^2+z^2$; &nbsp;B $(x+y)^2+z^2$; &nbsp;C $x^2-y^2$; &nbsp;D $xy+z^2$.</p>
+<p class="punto"><b>7)</b> <i>(Come nella Parte C di gennaio 2025.)</i> Dai un esempio di forma quadratica su $\R^2$, non nulla,
+semidefinita positiva ma non definita, e giustificalo.</p>
+</div>
+
+<div class="spazio" style="height:110mm"><span>le soluzioni del blocco 2 sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni del blocco 2</h3>
+<p><b>1) $(1,1,0)$, indefinita.</b> $A=\begin{bmatrix}3&2\\2&1\end{bmatrix}$ e $\det A=3-4=-1\lt0$: il prodotto dei due autovalori
+è negativo, quindi hanno segni opposti.</p>
+<p><b>2) $(0,2,0)$, definita negativa.</b> $A=\begin{bmatrix}-2&1\\1&-1\end{bmatrix}$: $\det A=2-1=1>0$, quindi gli autovalori hanno
+lo stesso segno; $\operatorname{tr}A=-3\lt0$, quindi sono tutti e due negativi.</p>
+<p><b>3) $(2,0,1)$, semidefinita positiva.</b> $A=\begin{bmatrix}1&1&0\\1&2&1\\0&1&1\end{bmatrix}$: $\det A=1\cdot(2-1)-1\cdot(1-0)=0$,
+quindi un autovalore è $0$. $\operatorname{tr}A=4$ e $M=(2-1)+(1-0)+(2-1)=3$: gli altri due risolvono $\lambda^2-4\lambda+3=0$,
+cioè $3$ e $1$. Controllo: $q(1,-1,1)=1+2+1-2-2=0$, con $(1,-1,1)\ne\mathbf 0$.</p>
+<p><b>4) $(2,1,0)$, indefinita.</b> Con $\pi$, $e$ e radici si usa Cartesio. $\operatorname{tr}A=\sqrt2+1-\pi\lt0$, perché
+$\sqrt2+1\approx2{,}41$. $M=(-\sqrt2\,\pi-e^2)+\sqrt2+(-\pi-3)=\sqrt2\,(1-\pi)-e^2-\pi-3\lt0$: ogni pezzo è negativo. Lungo la
+prima riga, $\det A=\sqrt2\,(-\pi-3)-e\cdot e=-\sqrt2\,(\pi+3)-e^2\lt0$. I segni di $-\lambda^3+\operatorname{tr}A\,\lambda^2-M\lambda+\det A$
+sono $-,-,+,-$: due cambi, $n_+=2$. Con $-\lambda$ al posto di $\lambda$ diventano $+,-,-,-$: un cambio, $n_-=1$. E $\det A\ne0$,
+quindi $n_0=0$.</p>
+<p><b>5) Definita positiva per $-2\lt k\lt2$.</b> $A=\begin{bmatrix}1&k&0\\k&4&0\\0&0&1\end{bmatrix}$ ha minori di testa $\Delta_1=1$,
+$\Delta_2=4-k^2$, $\Delta_3=4-k^2$: per Sylvester è definita positiva se e solo se $k^2\lt4$. Per $k=2$ si ha $\Delta_2=0$, e
+Sylvester dice solo «non definita». Ma $q=(x+2y)^2+z^2\ge0$, e vale $0$ in $(2,-1,0)$: è <b>semidefinita positiva</b>, con
+segnatura $(2,0,1)$.</p>
+<p><b>6) B.</b> $(x+y)^2+z^2\ge0$, e vale $0$ in $(1,-1,0)$: semidefinita, non definita. A è definita positiva. C è indefinita:
+vale $1$ in $(1,0,0)$ e $-1$ in $(0,1,0)$. D è indefinita: vale $-1$ in $(1,-1,0)$ e $1$ in $(0,0,1)$.</p>
+<p><b>7)</b> Per esempio $q(x,y)=x^2$. Non è nulla; è $\ge0$ per ogni $(x,y)$, quindi semidefinita positiva; e $q(0,1)=0$ con
+$(0,1)\ne\mathbf 0$, quindi non è definita. La sua matrice è $\begin{bmatrix}1&0\\0&0\end{bmatrix}$, con segnatura $(1,0,1)$.
+In Parte C la giustificazione vale quanto l'esempio.</p>
+<div class="trappola"><b>Trappola.</b> Nel 3) la diagonale $1,2,1$ è tutta positiva, eppure c'è un autovalore $0$: con i termini
+misti la diagonale non dice i segni. E nel 1) fuori dalla diagonale va $2$, la metà di $4$.</div>
+<div class="ferma"><b>Fermati e rifletti.</b> Nel 4), se i tre autovalori fossero tutti negativi, che segno avrebbe $M$, la somma
+dei loro prodotti a due a due? (Positivo: il prodotto di due negativi è positivo. Quindi $\det A\lt0$ e $M\lt0$ bastano già a dire
+$(2,1,0)$.)</div>
+</div>
+
+<!-- ============================ Blocco 3 ============================ -->
+<h2>3 · Un esercizio d'esame <span class="tempo">35 min</span></h2>
 <div class="istr"><b>Promemoria.</b> Si scrive $\langle\x,A\x\rangle+2\langle\x,\b\rangle+c=0$; si trovano autovalori e versori; il
 centro risolve $A\x_0=-\b$. Senza centro, l'asse del paraboloide è parallelo all'autospazio $W_0$. I piani di simmetria sono
 ortogonali agli autovettori degli autovalori non nulli e contengono l'asse.</div>
@@ -92,10 +145,10 @@ $$3x^2+2y^2+z^2+2\sqrt3\,xz-2x+2\sqrt3\,z+2=0.$$</p>
 <p class="punto"><b>3.3</b> Scrivere il cambio di coordinate che porta l'equazione di $Q$ nella forma canonica metrica.</p>
 </div>
 
-<div class="spazio" style="height:150mm"><span>la soluzione del blocco 2 è qui sotto</span></div>
+<div class="spazio" style="height:150mm"><span>la soluzione del blocco 3 è qui sotto</span></div>
 
 <div class="sol">
-<h3>Soluzione del blocco 2</h3>
+<h3>Soluzione del blocco 3</h3>
 <p><b>I dati.</b> $A=\begin{bmatrix}3&0&\sqrt3\\0&2&0\\\sqrt3&0&1\end{bmatrix}$, $\b=(-1,0,\sqrt3)$, $c=2$.</p>
 <p><b>Autovalori.</b> La $y$ è separata: autovalore $2$ con $\u_2=(0,1,0)$. Il blocco $\begin{bmatrix}3&\sqrt3\\\sqrt3&1\end{bmatrix}$
 ha traccia $4$ e determinante $0$: autovalori $4$ e $0$, con versori
@@ -121,8 +174,8 @@ riportati in $x,y,z$, soddisfano l'equazione di partenza, e che le riflessioni r
 tutto: senza centro è un paraboloide, e l'aggettivo «ellittico» viene dai due autovalori non nulli.</div>
 </div>
 
-<!-- ============================ Blocco 3 ============================ -->
-<h2>3 · Informatica su carta <span class="tempo">40 min</span></h2>
+<!-- ============================ Blocco 4 ============================ -->
+<h2>4 · Informatica su carta <span class="tempo">40 min</span></h2>
 <div class="istr"><b>Promemoria.</b> Con $k$ bit in complemento a due si rappresentano gli interi da $-2^{k-1}$ a $2^{k-1}-1$; la
 differenza si fa come $N+(-M)$. Riporto e overflow sono due cose diverse. Nel codice valgono le linee guida del corso: niente
 <code>break</code> e <code>continue</code>, prima tutte le dichiarazioni e poi le istruzioni, niente assegnamenti dentro le condizioni.</div>
@@ -206,12 +259,15 @@ vengono sbagliate. Scambiare quando la cifra più significativa è maggiore: la 
 <tr><td>1 · quadriche senza schema</td><td>___ / 8</td><td>la griglia in <a href="https://olix-boop.github.io/appunti/geometria/come-si-risolve.html#coniche">Come si risolve</a>,
 poi <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#riassunto">il riassunto della Sezione 12</a> e
 <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#una-o-due-falde">una falda o due</a></td></tr>
-<tr><td>2 · tema di gennaio 2025</td><td>___ / 3<br><span class="nota">un punto per 3.1–3.3</span></td><td>3.1 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#paraboloidi">paraboloidi</a>;
+<tr><td>2 · forme quadratiche senza schema</td><td>___ / 7</td><td>la scheda 7 in <a href="https://olix-boop.github.io/appunti/geometria/come-si-risolve.html#simmetriche">Come si risolve</a>,
+poi <a href="https://olix-boop.github.io/appunti/geometria/sezioni/11-forme.html#segnatura">segnatura e Cartesio</a> e
+<a href="https://olix-boop.github.io/appunti/geometria/sezioni/11-forme.html#sylvester">Sylvester</a> nella Sezione 11</td></tr>
+<tr><td>3 · tema di gennaio 2025</td><td>___ / 3<br><span class="nota">un punto per 3.1–3.3</span></td><td>3.1 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#paraboloidi">paraboloidi</a>;
 3.2 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html#simmetria">piani di simmetria</a>; 3.3 → l'esercizio G12.3 del sito</td></tr>
-<tr><td>3 · complemento a due</td><td>___ / 3</td><td>la soluzione qui sopra e quella del giorno zero, una accanto all'altra</td></tr>
-<tr><td>3 · sottoprogramma</td><td>___ / 8</td><td>gli esercizi di ricorsione sui numeri delle lezioni, poi le linee guida</td></tr>
+<tr><td>4 · complemento a due</td><td>___ / 3</td><td>la soluzione qui sopra e quella del giorno zero, una accanto all'altra</td></tr>
+<tr><td>4 · sottoprogramma</td><td>___ / 8</td><td>gli esercizi di ricorsione sui numeri delle lezioni, poi le linee guida</td></tr>
 </table>
-<div class="ferma"><b>Poi scrivimi in chat i punteggi</b>, quali quadriche hai sbagliato e com'è andata con i punti 2.3 e 2.4 del
+<div class="ferma"><b>Poi scrivimi in chat i punteggi</b>, quali quadriche e quali forme hai sbagliato e com'è andata con i punti 2.3 e 2.4 del
 giorno zero: servono a preparare la settimana del 21.</div>
 
 </body>

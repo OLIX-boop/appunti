@@ -125,7 +125,7 @@
       coniche: { t: 'Coniche e quadriche', fare: 'forma canonica metrica, classificazione, assi', sez: 12 },
       scalare: { t: 'Prodotto scalare, Gram-Schmidt, proiezioni', fare: 'basi ortonormali, proiezioni, U⊥', sez: 10, scheda: false },
       geometria: { t: 'Rette, piani e sottospazi affini', fare: 'equazioni, parallele, perpendicolari, intersezioni', sez: 6 },
-      simmetriche: { t: 'Matrici simmetriche e forme quadratiche', fare: 'autovalori reali, definitezza', sez: 11, scheda: false }
+      simmetriche: { t: 'Matrici simmetriche e forme quadratiche', fare: 'autovalori reali, definitezza', sez: 11 }
     },
 
     // Parte C: tipo = def (definizione), teo (enunciato e dimostrazione), es (esempio da costruire)
