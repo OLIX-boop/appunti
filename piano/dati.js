@@ -54,7 +54,7 @@
         controllo: 'martedì 22, simulazione di Geometria A/B da 1h45' },
       { dal: '2026-12-24', al: '2027-01-03', titolo: 'Vacanze',
         geo: 'dal 28 al 30 solo i 15 minuti di ripasso, se ti va', an: '—',
-        inf: 'se ti va, solo esercizi: i blocchi 2 e 3 del PDF del complemento a due e 2–3 sessioni da 60 minuti su liste e ricorsione (eserciziario, capitoli 4 e 5)',
+        inf: 'se ti va, solo esercizi: i blocchi 2 e 3 del PDF del complemento a due e 2–3 sessioni da 60 minuti su liste e ricorsione (eserciziario, capitoli 4 e 5); lunedì 28 il PDF su virgola fissa e IEEE 754',
         controllo: '—' },
       { dal: '2027-01-04', al: '2027-01-13', titolo: 'Settimana di Analisi',
         geo: 'un blocco al giorno da 60–75 minuti: schede, un esercizio d\'esame, due domande di Parte C',
@@ -175,7 +175,11 @@
       '2026-12-23': { tipo: 'cuscinetto', titolo: 'Ultimo giorno di lezione', orario: 'giorno con lezione' },
       '2026-12-24': { tipo: 'pausa', titolo: 'Vigilia di Natale' },
       '2026-12-25': { tipo: 'pausa', titolo: 'Natale' },
-      '2026-12-28': { tipo: 'libero', titolo: 'Libero', ripasso: true },
+      '2026-12-28': { tipo: 'libero', titolo: 'Libero', ripasso: true,
+        compiti: [
+          { id: '1228-ieee', m: 'inf', t: 'Virgola fissa e IEEE 754, il quesito 1 di due temi del 2022 (slide delle esercitazioni, pp. 62–103): tutto il PDF, su carta', min: 60, pdf: 'piano/pdf/virgola-fissa-e-ieee754.pdf', extra: true }
+        ]
+      },
       '2026-12-29': { tipo: 'libero', titolo: 'Libero', ripasso: true },
       '2026-12-30': { tipo: 'libero', titolo: 'Libero', ripasso: true },
       '2026-12-31': { tipo: 'pausa', titolo: 'Via per Capodanno' },

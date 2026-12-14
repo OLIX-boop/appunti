@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Virgola fissa e IEEE 754 · il quesito 1 dei temi del 2022</title>
+<link rel="stylesheet" href="stile.css">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+  svg: { fontCache: 'none' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<h1>Virgola fissa e IEEE 754</h1>
+<p class="sotto">Il quesito 1 di due temi del 2022 (4 punti) · nelle vacanze, se ti va · circa un'ora</p>
+
+<div class="istr">Nei tre appelli del 2026 il quesito 1 è sempre stato il complemento a due. Nei temi del 2022, due volte su
+cinque, chiedeva invece di rappresentare un numero reale in IEEE 754 a singola precisione, «individuando l'eventuale periodo».
+La teoria è nelle slide delle esercitazioni «Rappresentazione dell'informazione», pp. 62–103: qui si usano la loro notazione e
+il loro procedimento. Si fa tutto su carta, senza calcolatrice. Finito un blocco, scorri alla soluzione e correggi. I numeri
+sono <b>inventati</b>: i due temi veri del 2022 restano per gennaio. Tutti i conti sono verificati al computer.</div>
+
+<ol class="indice">
+  <li>Parte A · vero o falso, con il motivo <span class="tempo">5 min</span></li>
+  <li>Blocco 1 · la virgola fissa <span class="tempo">15 min</span></li>
+  <li>Blocco 2 · IEEE 754 dal decimale, a passi <span class="tempo">20 min</span></li>
+  <li>Blocco 3 · avanti e indietro <span class="tempo">20 min</span></li>
+  <li>Griglia dei punti</li>
+</ol>
+
+<!-- ============================ Parte A ============================ -->
+<h2>Parte A · Vero o falso <span class="tempo">5 min</span></h2>
+<div class="es">
+<p>Per ogni affermazione scrivi V o F e il motivo in una riga.</p>
+<p class="punto"><b>1)</b> $0.1_{10}$ in binario ha un numero finito di cifre dopo il punto.</p>
+<p class="punto"><b>2)</b> In virgola fissa l'errore di rappresentazione è più grande quando $|X|$ è più grande.</p>
+<p class="punto"><b>3)</b> In IEEE 754 l'esponente $e$ si memorizza in complemento a due.</p>
+<p class="punto"><b>4)</b> In IEEE 754 l'1 prima del punto della mantissa normalizzata non si memorizza.</p>
+<p class="punto"><b>5)</b> Dare più bit all'esponente rende la rappresentazione più precisa.</p>
+<p class="punto"><b>6)</b> La parola con $E=\mathtt{00000000}$ e $M$ fatta di soli zeri rappresenta lo zero, in modo esatto.</p>
+</div>
+
+<div class="spazio" style="height:70mm"><span>le soluzioni della Parte A sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni della Parte A</h3>
+<p><b>1) F.</b> $0.1_{10}=0.0\,0011\,0011\ldots_2$, con il periodo $\mathtt{0011}$: in base 10 è finito, in base 2 no (slide p. 76).
+Un numero ha finite cifre dopo il punto solo se è una somma finita di $\frac12,\frac14,\frac18,\ldots$ (p. 81).</p>
+<p><b>2) F.</b> La parte intera è sempre esatta; l'errore dipende solo dai $k$ bit della parte frazionaria e cala
+quando $k$ cresce (p. 80). È in virgola <b>mobile</b> che l'errore cresce con $|X|$, perché si moltiplica per $2^e$.</p>
+<p><b>3) F.</b> Si memorizza $E=e+127$ come naturale su 8 bit: 127 è il <b>bias</b> (p. 94).</p>
+<p><b>4) V.</b> La mantissa normalizzata $m$ sta in $[1,2)$ e comincia sempre con 1: si memorizza solo $M=m-1$, i bit dopo il
+punto (p. 92).</p>
+<p><b>5) F.</b> Più bit all'esponente allargano il campo dei numeri rappresentabili; la precisione cresce con i bit della
+<b>mantissa</b> (p. 89).</p>
+<p><b>6) V.</b> È uno dei due valori riservati di $E$ (p. 101). Con $E=\mathtt{11111111}$ e $M$ tutta zero si ha invece
+$\pm\infty$, e con $M\neq0$ si ha NaN (p. 103).</p>
+</div>
+
+<!-- ============================ Blocco 1 ============================ -->
+<h2>1 · La virgola fissa <span class="tempo">15 min</span></h2>
+<div class="istr"><b>Promemoria.</b>
+<br><b>Formato:</b> $n$ bit per la parte intera e $k$ per quella frazionaria, fissati una volta per tutte; se avanzano bit si
+mettono zeri a sinistra (parte intera) o a destra (parte frazionaria). Il punto non si memorizza.
+<br><b>Parte intera:</b> divisioni successive per 2, come per i naturali; i resti si leggono dall'ultimo al primo.
+<br><b>Parte frazionaria:</b> moltiplicazioni successive per 2. La parte intera del prodotto (0 o 1) è la cifra successiva, e si
+continua con la parte frazionaria del prodotto. Le cifre si leggono dalla prima all'ultima.
+<br><b>Quando ci si ferma:</b> se resta 0 la rappresentazione è <b>esatta</b>; se finiscono i $k$ bit si tronca, e la
+rappresentazione è approssimata. Se torna una parte frazionaria già vista, da lì le cifre si ripetono: è il <b>periodo</b>.
+<br><b>Dal binario al decimale:</b> i bit dopo il punto pesano $\frac12,\frac14,\frac18,\frac1{16},\ldots$
+<br><b>Negativi:</b> si aggiunge a sinistra un bit di segno, 0 per $+$ e 1 per $-$: è modulo e segno, non complemento a due.</div>
+
+<div class="es">
+<p class="punto"><b>a)</b> Rappresenta $X=13.375_{10}$ in virgola fissa con $n=5$ e $k=4$. La rappresentazione è esatta?</p>
+<p class="punto"><b>b)</b> Rappresenta $X=6.1_{10}$ con $n=4$ e $k=6$. Qual è il periodo? Quale valore è davvero
+rappresentato, e con quale errore?</p>
+<p class="punto"><b>c)</b> Quanto vale in decimale $\mathtt{10110.1101}_2$?</p>
+<p class="punto"><b>d)</b> Come si scrive $-13.375$ nel formato del punto a), con il bit di segno?</p>
+</div>
+
+<div class="spazio" style="height:95mm"><span>la soluzione del blocco 1 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del blocco 1</h3>
+<p><b>a)</b> $13=8+4+1$, su 5 bit $\mathtt{01101}$. Per $0.375$, una riga per moltiplicazione (prodotto | cifra):</p>
+<pre>
+0.375 | 2
+------+---
+0.75  | 0
+1.5   | 1
+1.0   | 1      resta 0: fine
+</pre>
+<p>$0.375=0.011_2$, su 4 bit $\mathtt{0110}$. Quindi <b>$X=\mathtt{01101.0110}$</b>, ed è <b>esatta</b>: la conversione finisce senza
+resto, perché $0.375=\frac14+\frac18$.</p>
+<p><b>b)</b> $6=\mathtt{0110}$. Per $0.1$:</p>
+<pre>
+0.1 | 2
+----+---
+0.2 | 0
+0.4 | 0
+0.8 | 0
+1.6 | 1
+1.2 | 1      parte frazionaria 0.2: già vista alla prima riga
+0.4 | 0
+</pre>
+<p>Dalla seconda cifra in poi si ripete $\mathtt{0011}$: $0.1=0.0\,0011\,0011\ldots_2$, <b>periodo $\mathtt{0011}$</b>. Con 6 bit si
+tronca: <b>$X\approx\mathtt{0110.000110}$</b>. Il valore rappresentato è $6+\frac1{16}+\frac1{32}=6.09375$, l'errore
+$6.1-6.09375=0.00625$. Controllo: troncando a 6 bit l'errore deve stare sotto $\frac1{64}=0.015625$, e ci sta.</p>
+<p><b>c)</b> $\mathtt{10110}=16+4+2=22$ e $\mathtt{.1101}=\frac12+\frac14+\frac1{16}=0.8125$: <b>$22.8125$</b>.</p>
+<p><b>d)</b> Un bit in più a sinistra, che vale 1: <b>$\mathtt{1\;01101.0110}$</b>. Il resto non cambia: niente complementi.</p>
+<div class="trappola"><b>Trappola.</b> Leggere le cifre della parte frazionaria dal basso in alto, come i resti della parte
+intera. Escono nell'ordine giusto: la prima moltiplicazione dà la cifra che pesa $\frac12$.</div>
+</div>
+
+<!-- ============================ Blocco 2 ============================ -->
+<h2>2 · IEEE 754 dal decimale, a passi <span class="tempo">20 min</span></h2>
+<div class="istr"><b>Promemoria.</b>
+<br><b>Formato a 32 bit</b> (il <code>float</code> del C): 1 bit di segno $s$, 8 bit di esponente $E$, 23 bit di mantissa $M$.
+Il valore è $(-1)^s\cdot2^e\cdot m$.
+<br><b>Mantissa normalizzata:</b> $m=1.\ldots$, cioè $m\in[1,2)$. Si memorizza solo $M=m-1$, i bit dopo il punto.
+<br><b>Esponente:</b> $E=e+127$, scritto come naturale su 8 bit. Per i numeri normalizzati $E$ va da 1 a 254, quindi $e$ va da
+$-126$ a $+127$.
+<br><b>I cinque passi delle slide</b> (p. 98): 1) il segno $s$; 2) il modulo in binario, parte intera e frazionaria separate;
+3) normalizzare: spostare il punto fino ad avere $1.\ldots$; se si sposta di $e$ posti a sinistra il fattore è $2^e$, a destra
+$2^{-e}$; 4) $M$ sono i bit dopo il punto, $E=e+127$ in binario; 5) la parola $s\;E\;M$, con zeri a destra fino a 23 bit, o
+troncando se le cifre non finiscono.</div>
+
+<div class="es">
+<p>Rappresenta $X=-53.7_{10}$ in virgola mobile a singola precisione, formato IEEE 754, dopo aver individuato l'eventuale
+periodo. Mostra tutti i passaggi.</p>
+<p class="punto"><b>a)</b> Il segno $s$.</p>
+<p class="punto"><b>b)</b> Il modulo in binario: parte intera, parte frazionaria, periodo.</p>
+<p class="punto"><b>c)</b> La normalizzazione: $m$ ed $e$.</p>
+<p class="punto"><b>d)</b> $M$ ed $E$.</p>
+<p class="punto"><b>e)</b> La parola di 32 bit.</p>
+</div>
+
+<div class="spazio" style="height:100mm"><span>la soluzione del blocco 2 è qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzione del blocco 2</h3>
+<p><b>a)</b> $X$ è negativo: <b>$s=1$</b>.</p>
+<p><b>b)</b> $53=32+16+4+1=\mathtt{110101}$. Per $0.7$:</p>
+<pre>
+0.7 | 2
+----+---
+1.4 | 1
+0.8 | 0
+1.6 | 1
+1.2 | 1
+0.4 | 0      parte frazionaria 0.4: già vista alla prima riga
+</pre>
+<p>Dopo il primo 1 si ripete $\mathtt{0110}$: $0.7=0.1\,0110\,0110\ldots_2$, <b>periodo $\mathtt{0110}$</b>. Quindi
+$|X|=\mathtt{110101.1\,0110\,0110\,0110}\ldots$</p>
+<p><b>c)</b> Il punto si sposta di 5 posti a sinistra: $|X|=\mathtt{1.10101\,1\,0110\,0110}\ldots\cdot2^5$, quindi <b>$e=5$</b> e
+$m=\mathtt{1.10101\,1\,0110\,0110}\ldots$</p>
+<p><b>d)</b> $E=5+127=132=128+4$, cioè <b>$E=\mathtt{10000100}$</b>. $M$ sono i primi 23 bit dopo il punto:
+$\mathtt{10101}$ (il resto della parte intera), $\mathtt{1}$, quattro periodi $\mathtt{0110}$ e uno $\mathtt{0}$:
+<b>$M=\mathtt{10101101100110011001100}$</b>.</p>
+<p><b>e)</b> <b>$\mathtt{1}\;\;\mathtt{10000100}\;\;\mathtt{10101101100110011001100}$</b>.</p>
+<p>Controllo: rileggendo la parola si trova circa $-53.699997$. La differenza da $-53.7$ è l'errore del troncamento.</p>
+<div class="trappola"><b>Trappola.</b> Scrivere $e=5$ come $\mathtt{00000101}$, dimenticando il bias; oppure mettere in $M$
+anche l'1 prima del punto, che non si memorizza.</div>
+<div class="ferma"><b>Fermati e rifletti.</b> Qui si è troncato, come fanno le slide nella virgola fissa (p. 79). Il calcolatore
+invece arrotonda al
+valore più vicino: qui la cifra che viene dopo il 23° bit è un 1, quindi l'ultimo bit di $M$ gli viene 1
+($\ldots\mathtt{1001101}$). All'esame scrivi quale dei due fai.</div>
+</div>
+
+<!-- ============================ Blocco 3 ============================ -->
+<h2>3 · Avanti e indietro <span class="tempo">20 min</span></h2>
+<div class="es">
+<p class="punto"><b>1)</b> Rappresenta $X=12.2_{10}$ in IEEE 754 a singola precisione, individuando il periodo.</p>
+<p class="punto"><b>2)</b> Rappresenta $X=0.15625_{10}$ in IEEE 754 a singola precisione. Qui l'esponente è negativo.</p>
+<p class="punto"><b>3)</b> Che numero rappresentano queste parole IEEE 754 a 32 bit? (Come nella slide p. 97.)
+<br>a) $\mathtt{0}\;\;\mathtt{10000011}\;\;\mathtt{01010000000000000000000}$
+<br>b) $\mathtt{1}\;\;\mathtt{01111110}\;\;\mathtt{10000000000000000000000}$
+<br>c) $\mathtt{0}\;\;\mathtt{10000101}\;\;\mathtt{10100100000000000000000}$</p>
+<p class="punto"><b>4)</b> E queste?
+<br>a) $\mathtt{0}\;\;\mathtt{00000000}\;\;\mathtt{00000000000000000000000}$
+<br>b) $\mathtt{1}\;\;\mathtt{11111111}\;\;\mathtt{00000000000000000000000}$
+<br>c) $\mathtt{0}\;\;\mathtt{11111111}\;\;\mathtt{10000000000000000000000}$</p>
+</div>
+
+<div class="spazio" style="height:90mm"><span>le soluzioni del blocco 3 sono qui sotto</span></div>
+
+<div class="sol">
+<h3>Soluzioni del blocco 3</h3>
+<p><b>1)</b> $s=0$. $12=\mathtt{1100}$. Per $0.2$:</p>
+<pre>
+0.2 | 2
+----+---
+0.4 | 0
+0.8 | 0
+1.6 | 1
+1.2 | 1      parte frazionaria 0.2: è quella di partenza
+</pre>
+<p>$0.2=0.\,0011\,0011\ldots_2$, periodo $\mathtt{0011}$ fin dalla prima cifra. $|X|=\mathtt{1100.0011\,0011}\ldots
+=\mathtt{1.100\,0011\,0011}\ldots\cdot2^3$: $e=3$, $E=130=\mathtt{10000010}$. $M$: $\mathtt{100}$ e cinque periodi.
+<b>$\mathtt{0}\;\;\mathtt{10000010}\;\;\mathtt{10000110011001100110011}$</b>. Qui troncare e arrotondare danno lo stesso: la cifra
+dopo il 23° bit è uno 0.</p>
+<p><b>2)</b> $s=0$, parte intera 0. Per $0.15625$: $0.3125\,|\,0$, $0.625\,|\,0$, $1.25\,|\,1$, $0.5\,|\,0$, $1.0\,|\,1$, e resta 0:
+$0.15625=0.00101_2$, esatto, perché $0.15625=\frac18+\frac1{32}$. Il punto si sposta di 3 posti a <b>destra</b>:
+$\mathtt{1.01}\cdot2^{-3}$, quindi $e=-3$ ed $E=124=\mathtt{01111100}$.
+<b>$\mathtt{0}\;\;\mathtt{01111100}\;\;\mathtt{01000000000000000000000}$</b>.</p>
+<p><b>3a)</b> $s=0$; $E=128+2+1=131$, $e=4$; $m=1+\frac14+\frac1{16}=1.3125$. $X=1.3125\cdot2^4=\mathbf{21}$. Più in fretta:
+$\mathtt{1.0101}\cdot2^4=\mathtt{10101}=21$.</p>
+<p><b>3b)</b> $s=1$; $E=126$, $e=-1$; $m=1+\frac12=1.5$. $X=-1.5\cdot2^{-1}=\mathbf{-0.75}$.</p>
+<p><b>3c)</b> $s=0$; $E=128+4+1=133$, $e=6$; $m=\mathtt{1.101001}$. $X=\mathtt{1101001}=64+32+8+1=\mathbf{105}$.</p>
+<p><b>4)</b> a) <b>zero</b> ($E$ e $M$ tutti zero); b) <b>$-\infty$</b> ($E$ tutto 1, $M$ tutta zero, segno meno);
+c) <b>NaN</b> ($E$ tutto 1 e $M\neq0$). Slide pp. 101–103.</p>
+<div class="ferma"><b>Fermati e rifletti.</b> Nel 2) la conversione finisce e nell'1) no. Il motivo è lo stesso della Parte A:
+$0.15625$ è una somma finita di potenze di $\frac12$, mentre $0.2$ non lo è.</div>
+</div>
+
+<!-- ============================ Griglia ============================ -->
+<h2>Griglia dei punti</h2>
+<table>
+<tr><th>Parte</th><th>Punti</th><th>Se è andata male, riparti da</th></tr>
+<tr><td>A · vero o falso</td><td>___ / 6</td><td>i promemoria dei blocchi 1 e 2</td></tr>
+<tr><td>1 · virgola fissa</td><td>___ / 4<br><span class="nota">un punto per a), b), c), d)</span></td><td>le slide pp. 66–85,
+soprattutto l'esempio di $21.45_{10}$ (pp. 75–76)</td></tr>
+<tr><td>2 · IEEE 754 a passi</td><td>___ / 5<br><span class="nota">un punto per passo</span></td><td>i cinque passi della slide
+p. 98, con il suo esempio $-109.78125$</td></tr>
+<tr><td>3 · avanti e indietro</td><td>___ / 5<br><span class="nota">1) due punti, poi uno per 2), 3), 4)</span></td><td>la slide p. 97
+per tornare al decimale, pp. 100–103 per i casi speciali</td></tr>
+</table>
+<div class="ferma"><b>All'esame</b> (temi del 2022) il quesito valeva 4 punti e chiedeva tutti i passaggi: la tabella delle
+moltiplicazioni con il periodo indicato, la normalizzazione, $e$ ed $E$ con il bias, $M$, e la parola divisa in $s$, $E$, $M$.</div>
+
+</body>
+</html>
