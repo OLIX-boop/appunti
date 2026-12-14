@@ -17,8 +17,9 @@ window.MathJax = {
 <h1>Complemento a due</h1>
 <p class="sotto">Il quesito 1 dello scritto di Informatica (3 punti) · Parte A e blocco 1 mercoledì 16, gli altri due blocchi quando vuoi</p>
 
-<div class="istr">Nelle lezioni del 2026-27 questa teoria non c'è: nella Lezione 05 c'è solo una riga («signed utilizza una codifica
-con il segno (CP2)»). Il promemoria del blocco 1 basta per l'esame. Si fa tutto su carta, senza calcolatrice. Finito un blocco,
+<div class="istr">La teoria è nelle slide delle esercitazioni «Rappresentazione dell'informazione» (Dropbox del laboratorio),
+paragrafi 4 e 5, pp. 32–58: qui si usano la loro notazione e i loro metodi, con $n$ per il numero di bit. Il promemoria del
+blocco 1 basta per l'esame. Si fa tutto su carta, senza calcolatrice. Finito un blocco,
 scorri alla soluzione e correggi. I numeri sono <b>inventati</b> sul modello degli appelli del 2026, che restano per il
 controllo del 17 e per i temi interi. Tutti i conti sono verificati al computer.</div>
 
@@ -39,7 +40,7 @@ controllo del 17 e per i temi interi. Tutti i conti sono verificati al computer.
 <p class="punto"><b>3)</b> Se la somma genera un riporto dalla colonna più significativa, c'è overflow.</p>
 <p class="punto"><b>4)</b> Sommando un numero positivo e uno negativo non si può avere overflow.</p>
 <p class="punto"><b>5)</b> $N=-\mathrm{BA}_{16}$ vuol dire che i bit di $N$ sono quelli di $\mathrm{BA}_{16}$, cioè $\mathtt{10111010}$.</p>
-<p class="punto"><b>6)</b> Se $k$ bit bastano per rappresentare $N$, bastano anche per $-N$.</p>
+<p class="punto"><b>6)</b> Se $n$ bit bastano per rappresentare $N$, bastano anche per $-N$.</p>
 </div>
 
 <div class="spazio" style="height:70mm"><span>le soluzioni della Parte A sono qui sotto</span></div>
@@ -54,28 +55,33 @@ Il riporto c'è, ma il risultato $\mathtt{00000000}=0$ è giusto: niente overflo
 <p><b>4) V.</b> Il risultato sta fra i due addendi, quindi sta nell'intervallo, perché i due addendi ci stanno.</p>
 <p><b>5) F.</b> Il meno sta <b>fuori</b>: $N=-(\mathrm{BA}_{16})=-186$. I bit $\mathtt{10111010}$ letti su 8 bit in complemento a due
 valgono $186-256=-70$, un altro numero.</p>
-<p><b>6) F.</b> Su 8 bit $-128$ ci sta e $+128$ no. È l'unica eccezione: il negativo più piccolo, $-2^{k-1}$.</p>
+<p><b>6) F.</b> Su 8 bit $-128$ ci sta e $+128$ no. È l'unica eccezione: il negativo più piccolo, $-2^{n-1}$.</p>
 </div>
 
 <!-- ============================ Blocco 1 ============================ -->
 <h2>1 · Il quesito tipo, a passi <span class="tempo">15 min</span></h2>
 <div class="istr"><b>Promemoria.</b>
-<b>Intervallo:</b> su $k$ bit il complemento a due va da $-2^{k-1}$ a $2^{k-1}-1$ (8 bit: da $-128$ a $127$; 9 bit: da $-256$ a
-$255$; 10 bit: da $-512$ a $511$). Il <b>$k$ minimo</b> è il più piccolo per cui ci stanno <b>tutti e due</b> i numeri.
-<b>Esadecimale:</b> ogni cifra diventa 4 bit ($\mathrm A=\mathtt{1010}$, $\mathrm B=\mathtt{1011}$, $\mathrm C=\mathtt{1100}$,
-$\mathrm D=\mathtt{1101}$, $\mathrm E=\mathtt{1110}$, $\mathrm F=\mathtt{1111}$), poi si aggiungono zeri a sinistra fino a $k$ bit.
-<b>Negativo:</b> $-x$ si ottiene scrivendo $x$ su $k$ bit, invertendo tutti i bit e aggiungendo 1 (oppure scrivendo $2^k-x$).
-<b>Differenza:</b> $N-M=N+(-M)$.
-<b>Riporto:</b> il bit che esce a sinistra della colonna più significativa; si scarta.
-<b>Overflow:</b> solo con due addendi dello stesso segno, quando il risultato sui $k$ bit ha il segno opposto. È lo stesso che
-dire: il risultato vero non sta nell'intervallo.
-<b>Controllo:</b> riconverti in decimale ogni risultato e confrontalo con il conto fatto in decimale.</div>
+<br><b>Intervallo:</b> su $n$ bit il complemento a due va da $-2^{n-1}$ a $2^{n-1}-1$ (8 bit: da $-128$ a $127$; 9 bit: da $-256$ a
+$255$; 10 bit: da $-512$ a $511$). L'<b>$n$ minimo</b> è il più piccolo per cui ci stanno <b>tutti e due</b> i numeri.
+<br><b>Esadecimale:</b> ogni cifra diventa 4 bit ($\mathrm A=\mathtt{1010}$, $\mathrm B=\mathtt{1011}$, $\mathrm C=\mathtt{1100}$,
+$\mathrm D=\mathtt{1101}$, $\mathrm E=\mathtt{1110}$, $\mathrm F=\mathtt{1111}$), poi si aggiungono zeri a sinistra fino a $n$ bit.
+<br><b>Negativo:</b> per $-x$ si scrive $x$ su $n$ bit, poi si invertono tutti i bit e si aggiunge 1 (il passaggio dal complemento
+a 1). Le slide danno anche il <b>metodo veloce</b>: da destra si lascia tutto com'è fino al primo 1 compreso, e si invertono i bit
+che restano a sinistra ($25=\mathtt{011001}$ dà $-25=\mathtt{100111}$). Per definizione, poi, $-x$ è il naturale $2^n-x$.
+<br><b>Da complemento a due a decimale:</b> il bit più a sinistra pesa $-2^{n-1}$, gli altri come nei naturali:
+$\mathtt{100111}=-32+4+2+1=-25$.
+<br><b>Differenza:</b> $N-M=N+(-M)$: si cambia segno a $M$ e si somma.
+<br><b>Riporto:</b> il bit che esce a sinistra della colonna più significativa, in posizione $n+1$; si ignora.
+<br><b>Overflow:</b> solo con due addendi dello stesso segno, quando il risultato sugli $n$ bit ha il segno opposto: si confrontano i
+bit più a sinistra degli addendi e del risultato. È lo stesso che dire: il risultato vero non sta nell'intervallo.
+<br><b>Controllo:</b> riconverti in decimale ogni risultato e confrontalo con il conto fatto in decimale.
+<br><span class="nota">Le slide scrivono $\mathtt{100111}_{2C2}$ per «in complemento a due» e $13_{10}$ per la base dieci.</span></div>
 
 <div class="es">
 <p>Sono dati i due valori $N=-\mathrm{C5}_{16}$ e $M=83_{10}$. Mostra tutti i passaggi.</p>
-<p class="punto"><b>a)</b> Quanto valgono $N$ e $M$ in decimale? Qual è il minimo numero $k$ di bit che basta a rappresentare entrambi
+<p class="punto"><b>a)</b> Quanto valgono $N$ e $M$ in decimale? Qual è il minimo numero $n$ di bit che basta a rappresentare entrambi
 in complemento a due?</p>
-<p class="punto"><b>b)</b> Scrivi $N$, $M$ e $-M$ in complemento a due su $k$ bit.</p>
+<p class="punto"><b>b)</b> Scrivi $N$, $M$ e $-M$ in complemento a due su $n$ bit.</p>
 <p class="punto"><b>c)</b> Calcola $N+M$: c'è riporto dalla colonna più significativa? C'è overflow?</p>
 <p class="punto"><b>d)</b> Calcola $N-M$: c'è riporto? C'è overflow?</p>
 </div>
@@ -85,7 +91,7 @@ in complemento a due?</p>
 <div class="sol">
 <h3>Soluzione del blocco 1</h3>
 <p><b>a)</b> $\mathrm{C5}_{16}=12\cdot16+5=197$, quindi $N=-197$; $M=83$. Su 8 bit si arriva solo a $-128$ e $-197$ resta fuori;
-su 9 bit, da $-256$ a $255$, ci stanno tutti e due. <b>$k=9$.</b></p>
+su 9 bit, da $-256$ a $255$, ci stanno tutti e due. <b>$n=9$.</b></p>
 <p><b>b)</b> $197=\mathrm{C5}_{16}=\mathtt{1100\,0101}$, su 9 bit $\mathtt{011000101}$. Invertito: $\mathtt{100111010}$; più 1:
 <b>$N=\mathtt{100111011}$</b>. Poi $83=64+16+2+1$, quindi <b>$M=\mathtt{001010011}$</b>. Invertito: $\mathtt{110101100}$; più 1:
 <b>$-M=\mathtt{110101101}$</b>.</p>
@@ -95,21 +101,21 @@ su 9 bit, da $-256$ a $255$, ci stanno tutti e due. <b>$k=9$.</b></p>
          ---------                  ----------
 N+M      110001110          N-M     1 011101000
 </pre>
-<p><b>c)</b> $N+M=\mathtt{110001110}=-114$. Controllo: $-197+83=-114$. Riporto: <b>no</b>. Overflow: <b>no</b>, perché gli
+<p><b>c)</b> $N+M=\mathtt{110001110}=-256+128+8+4+2=-114$. Controllo: $-197+83=-114$. Riporto: <b>no</b>. Overflow: <b>no</b>, perché gli
 addendi hanno segno opposto.</p>
 <p><b>d)</b> $N-M=N+(-M)$ dà $\mathtt{011101000}$ e un 1 che esce a sinistra. Riporto: <b>sì</b>. Overflow: <b>sì</b>: due
 negativi danno un risultato che comincia con 0, cioè $+232$. Infatti $-197-83=-280\lt-256$ non sta su 9 bit.</p>
-<div class="trappola"><b>Trappola.</b> Scegliere $k$ guardando solo $M$: $83$ sta su 8 bit, ma $N$ no. E scrivere $\mathrm{C5}_{16}$
+<div class="trappola"><b>Trappola.</b> Scegliere $n$ guardando solo $M$: $83$ sta su 8 bit, ma $N$ no. E scrivere $\mathrm{C5}_{16}$
 così com'è, $\mathtt{11000101}$, come se fosse già $N$: il meno davanti chiede il complemento.</div>
 <div class="ferma"><b>Fermati e rifletti.</b> Nella d) il risultato sbagliato $+232$ e quello vero $-280$ differiscono di
-$512=2^9$. È un caso? (No: con l'overflow il risultato sui $k$ bit sbaglia sempre di $2^k$, perché il bit che manca vale
-proprio $2^k$.)</div>
+$512=2^9$. È un caso? (No: con l'overflow il risultato sugli $n$ bit sbaglia sempre di $2^n$, perché il bit che manca vale
+proprio $2^n$.)</div>
 </div>
 
 <!-- ============================ Blocco 2 ============================ -->
 <h2>2 · Altri due quesiti sul modello del 2026 <span class="tempo">20 min</span></h2>
 <div class="es">
-<p>Per ciascuna coppia: il minimo $k$; $N$ e $M$ in complemento a due su $k$ bit; $N+M$ e $N-M$, con riporto (sì o no) e
+<p>Per ciascuna coppia: il minimo $n$; $N$ e $M$ in complemento a due su $n$ bit; $N+M$ e $N-M$, con riporto (sì o no) e
 overflow (sì o no). Mostra tutti i passaggi.</p>
 <p class="punto"><b>1)</b> $N=-\mathrm{5C}_{16}$ e $M=140_{10}$.</p>
 <p class="punto"><b>2)</b> $N=-\mathrm{1A3}_{16}$ e $M=300_{10}$.</p>
@@ -119,8 +125,9 @@ overflow (sì o no). Mostra tutti i passaggi.</p>
 
 <div class="sol">
 <h3>Soluzioni del blocco 2</h3>
-<p><b>1)</b> $N=-(5\cdot16+12)=-92$, $M=140$. Stavolta è $M$ a decidere: $140>127$, quindi <b>$k=9$</b>.
-$92=\mathtt{001011100}$, invertito $\mathtt{110100011}$, più 1: $N=\mathtt{110100100}$. $M=128+8+4=\mathtt{010001100}$; invertito
+<p><b>1)</b> $N=-(5\cdot16+12)=-92$, $M=140$. Stavolta è $M$ a decidere: $140>127$, quindi <b>$n=9$</b>.
+$92=\mathtt{001011100}$; col metodo veloce restano com'erano i bit $\mathtt{100}$, fino al primo 1, e si invertono gli altri:
+$N=\mathtt{110100100}$. $M=128+8+4=\mathtt{010001100}$; invertito
 $\mathtt{101110011}$, più 1: $-M=\mathtt{101110100}$.</p>
 <pre>
   N      110100100            N      110100100
@@ -129,10 +136,10 @@ $\mathtt{101110011}$, più 1: $-M=\mathtt{101110100}$.</p>
 N+M     1 000110000         N-M     1 100011000
 </pre>
 <p>$N+M=\mathtt{000110000}=48$ (controllo: $-92+140=48$): riporto <b>sì</b>, overflow <b>no</b> (segni opposti).
-$N-M=\mathtt{100011000}=-232$ (controllo: $-92-140=-232\ge-256$): riporto <b>sì</b>, overflow <b>no</b>: due negativi danno un
+$N-M=\mathtt{100011000}=-256+16+8=-232$ (controllo: $-92-140=-232\ge-256$): riporto <b>sì</b>, overflow <b>no</b>: due negativi danno un
 negativo, e $-232$ sta su 9 bit. Qui il riporto c'è due volte e l'overflow mai.</p>
 <p><b>2)</b> $\mathrm{1A3}_{16}=256+10\cdot16+3=419$, quindi $N=-419$, $M=300$. Su 9 bit non ci stanno né l'uno né l'altro;
-su 10 bit, da $-512$ a $511$, sì: <b>$k=10$</b>. $419=\mathtt{0110100011}$ (le tre cifre esadecimali $\mathtt{1\,1010\,0011}$
+su 10 bit, da $-512$ a $511$, sì: <b>$n=10$</b>. $419=\mathtt{0110100011}$ (le tre cifre esadecimali $\mathtt{1\,1010\,0011}$
 con uno zero davanti), invertito $\mathtt{1001011100}$, più 1: $N=\mathtt{1001011101}$. $M=256+32+8+4=\mathtt{0100101100}$;
 invertito $\mathtt{1011010011}$, più 1: $-M=\mathtt{1011010100}$.</p>
 <pre>
@@ -151,11 +158,12 @@ opposto non danno mai overflow, e due negativi danno overflow solo se il risulta
 <!-- ============================ Blocco 3 ============================ -->
 <h2>3 · Le varianti dei temi vecchi <span class="tempo">15 min</span></h2>
 <div class="istr">Nei temi del 2022 il quesito 1 chiedeva anche di quanto sbaglia il risultato quando c'è overflow, e due volte
-la rappresentazione in virgola mobile IEEE 754. IEEE 754 nel 2026 non è mai uscito e nelle lezioni non c'è: si lascia.</div>
+la rappresentazione in virgola mobile IEEE 754. IEEE 754 è nelle slide delle esercitazioni (pp. 86–103), ma nei tre appelli
+del 2026 non è uscito: questa scheda non lo tratta.</div>
 <div class="es">
 <p class="punto"><b>1)</b> Scrivi $-75$ in complemento a due su 8 bit e somma il numero a se stesso. C'è overflow? Di quanto
 differisce il risultato ottenuto da quello giusto?</p>
-<p class="punto"><b>2)</b> Sono dati $N=41_{10}$ e $M=-\mathrm{2E}_{16}$. Trova il minimo $k$, scrivi $N$ e $M$ su $k$ bit,
+<p class="punto"><b>2)</b> Sono dati $N=41_{10}$ e $M=-\mathrm{2E}_{16}$. Trova il minimo $n$, scrivi $N$ e $M$ su $n$ bit,
 calcola $N+M$ e $N-M$ con riporto e overflow e, se c'è overflow, di quanto sbaglia il risultato.</p>
 </div>
 
@@ -168,7 +176,7 @@ $\mathtt{10110101}+\mathtt{10110101}=\mathtt{1\,01101010}$. Riporto sì; il risu
 due negativi danno un positivo, quindi <b>overflow</b>. Il risultato giusto è $-150$, fuori da $[-128,127]$; quello ottenuto,
 $106$, differisce di $106-(-150)=256=2^8$.</p>
 <p><b>2)</b> $\mathrm{2E}_{16}=32+14=46$, quindi $M=-46$, $N=41$. Su 7 bit si va da $-64$ a $63$ e ci stanno tutti e due; su 6
-bit ($-32\ldots31$) no: <b>$k=7$</b>. $N=\mathtt{0101001}$; $46=\mathtt{0101110}$, invertito $\mathtt{1010001}$, più 1:
+bit ($-32\ldots31$) no: <b>$n=7$</b>. $N=\mathtt{0101001}$; $46=\mathtt{0101110}$, invertito $\mathtt{1010001}$, più 1:
 $M=\mathtt{1010010}$; $-M=46=\mathtt{0101110}$.</p>
 <pre>
   N      0101001              N      0101001
@@ -188,13 +196,15 @@ scrivere $46$. Il complemento serve per i numeri negativi, non per «la sottrazi
 <table>
 <tr><th>Parte</th><th>Punti</th><th>Se è andata male, riparti da</th></tr>
 <tr><td>A · vero o falso</td><td>___ / 6</td><td>il promemoria del blocco 1, una riga alla volta</td></tr>
-<tr><td>1 · quesito tipo</td><td>___ / 4<br><span class="nota">un punto per a), b), c), d)</span></td><td>a) l'intervallo su $k$ bit;
+<tr><td>1 · quesito tipo</td><td>___ / 4<br><span class="nota">un punto per a), b), c), d)</span></td><td>a) l'intervallo su $n$ bit;
 b) inverti e aggiungi 1; c) e d) la regola dell'overflow sul segno</td></tr>
 <tr><td>2 · modello 2026</td><td>___ / 4<br><span class="nota">due punti per coppia</span></td><td>se sbagli i bit, il controllo in
 decimale di ogni risultato; se sbagli riporto e overflow, le soluzioni dell'1) e del 3.2) una accanto all'altra</td></tr>
-<tr><td>3 · temi vecchi</td><td>___ / 2</td><td>il «Fermati e rifletti» del blocco 1: l'errore è sempre $2^k$</td></tr>
+<tr><td>3 · temi vecchi</td><td>___ / 2</td><td>il «Fermati e rifletti» del blocco 1: l'errore è sempre $2^n$</td></tr>
+<tr><td>ancora dubbi</td><td></td><td>le slide «Rappresentazione dell'informazione», pp. 40–58: conversioni, cambio di segno,
+somma, sottrazione e overflow, con gli esempi svolti</td></tr>
 </table>
-<div class="ferma"><b>All'esame</b> il quesito 1 vale 3 punti e chiede «tutti i passaggi»: scrivi i valori decimali, il $k$ con il
+<div class="ferma"><b>All'esame</b> il quesito 1 vale 3 punti e chiede «tutti i passaggi»: scrivi i valori decimali, l'$n$ con il
 suo intervallo, ogni complemento (inverti, più 1), le somme in colonna con il riporto, e alla fine il controllo in decimale.</div>
 
 </body>

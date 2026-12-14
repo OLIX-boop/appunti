@@ -50,7 +50,7 @@
       { dal: '2026-12-21', al: '2026-12-23', titolo: 'Settimana 3 · fine del primo giro',
         geo: 'Sezioni 6 e 7; le 0-4 restano nel ripasso quotidiano',
         an: 'integrali e dimostrazioni 24–28 man mano che la prof le spiega',
-        inf: 'lunedì 21 il PDF di file e riga di comando (il quesito 4, che nelle lezioni non c\'è), poi il tema del 13/06/2026 intero, su carta e a tempo',
+        inf: 'lunedì 21 il PDF di file e riga di comando (il quesito 4, 12 punti), poi il tema del 13/06/2026 intero, su carta e a tempo',
         controllo: 'martedì 22, simulazione di Geometria A/B da 1h45' },
       { dal: '2026-12-24', al: '2027-01-03', titolo: 'Vacanze',
         geo: 'dal 28 al 30 solo i 15 minuti di ripasso, se ti va', an: '—',
@@ -148,7 +148,7 @@
           { id: '1216-forme', m: 'geo', t: 'Forme quadratiche: rileggi la Sezione 11, paragrafi 3–5 (segno dagli autovalori, Sylvester, segnatura e Cartesio), poi la scheda 7 di Come si risolve: i quattro quiz veri a passi coperti, provando ogni passo prima di girarlo', min: 45, link: 'geometria/come-si-risolve.html#simmetriche' },
           { id: '1216-t2122', m: 'an', t: 'Dimostrazioni n° 21 e 22 (Rolle, Lagrange) a passi coperti, poi la 22 a foglio bianco', min: 50, link: 'analisi/teoremi.html#T21' },
           { id: '1216-lg', m: 'inf', t: 'Linee guida del corso (PDF su WeBeep): impara le regole che tolgono punti', min: 20 },
-          { id: '1216-c2', m: 'inf', t: 'Complemento a due, la teoria che nelle lezioni non c\'è: Parte A e blocco 1 del PDF, il quesito tipo a passi', min: 20, pdf: 'piano/pdf/complemento-a-due.pdf' },
+          { id: '1216-c2', m: 'inf', t: 'Complemento a due, dalle slide delle esercitazioni (Dropbox del laboratorio, «Rappresentazione dell\'informazione», pp. 32–58): Parte A e blocco 1 del PDF, il quesito tipo a passi', min: 20, pdf: 'piano/pdf/complemento-a-due.pdf' },
           { id: '1216-g9all', m: 'geo', t: 'Come si risolve, scheda «Autovalori»: G9.9 e G9.10', min: 45, link: 'geometria/come-si-risolve.html#autovalori', extra: true }
         ]
       },
@@ -168,7 +168,7 @@
       '2026-12-21': { tipo: 'lezione', orario: 'lezione al mattino, poi studio', parziale: true,
         compiti: [
           { id: '1221-file', m: 'inf', t: 'File e riga di comando, il quesito 4 da 12 punti: Parte A e blocchi 1–3 del PDF su carta, poi le correzioni', min: 75, pdf: 'piano/pdf/file-e-riga-di-comando.pdf' },
-          { id: '1221-ric', m: 'inf', t: 'Ricorsione sulle liste: rileggi le «parti» del progetto ricorsivo (Lezione 10) e funzioni e procedure sulle liste (Lezione 11), PDF su WeBeep', min: 45, extra: true }
+          { id: '1221-ric', m: 'inf', t: 'Ricorsione sulle liste: rileggi le «parti» del progetto ricorsivo (Lezione 10) e funzioni e procedure sulle liste (Lezione 11), PDF su WeBeep; poi le slide delle esercitazioni «Allocazione della memoria» (variabili automatiche, statiche e dinamiche, spazzatura e riferimenti fluttuanti)', min: 60, extra: true }
         ]
       },
       '2026-12-22': { tipo: 'controllo', titolo: 'Controllo di Natale: simulazione di Geometria A/B da 1h45' },
