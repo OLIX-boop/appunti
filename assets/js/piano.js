@@ -73,7 +73,8 @@
     if (g.tipo === 'weekend') {
       html += '<p class="muted">Sabato e domenica non sono nel piano. Se ti va, bastano i 15 minuti di <a href="geometria/ripasso.html">ripasso</a>.</p>';
     } else if (g.tipo === 'cuscinetto') {
-      html += '<div class="box tip"><div class="box-title">Giorno cuscinetto</div><p class="mb0">Niente compiti nuovi. Se sei in pari: i 15 minuti di ripasso e il resto è libero. Se hai saltato qualcosa, lo recuperi oggi, al massimo 2 ore, partendo dalla materia con l\'esame più vicino.</p></div>';
+      html += '<div class="box tip"><div class="box-title">Giorno cuscinetto</div><p class="mb0">' +
+        (g.nota ? esc(g.nota) : 'Niente compiti nuovi. Se sei in pari: i 15 minuti di ripasso e il resto è libero. Se hai saltato qualcosa, lo recuperi oggi, al massimo 2 ore, partendo dalla materia con l\'esame più vicino.') + '</p></div>';
     } else if (g.tipo === 'pausa') {
       html += '<p class="muted">Pausa: niente studio.</p>';
     } else if (g.tipo === 'esame') {

@@ -49,7 +49,7 @@
         controllo: 'giovedì 17: punti 2.3 e 2.4 del giorno zero, quadriche e forme quadratiche senza schema; la sera mi scrivi com\'è andata' },
       { dal: '2026-12-21', al: '2026-12-23', titolo: 'Settimana 3 · fine del primo giro',
         geo: 'Sezioni 6 e 7; le 0-4 restano nel ripasso quotidiano',
-        an: 'integrali e dimostrazioni 24–28 man mano che la prof le spiega',
+        an: 'integrali, dimostrazioni 24–28 man mano che la prof le spiega, uno studio di funzione con il valore assoluto',
         inf: 'lunedì 21 il PDF di file e riga di comando (il quesito 4, 12 punti), poi il tema del 13/06/2026 intero, su carta e a tempo',
         controllo: 'martedì 22, simulazione di Geometria A/B da 1h45' },
       { dal: '2026-12-24', al: '2027-01-03', titolo: 'Vacanze',
@@ -164,9 +164,17 @@
           { id: '1217-chat', m: 'tutte', t: 'Stasera scrivimi in chat com\'è andata: i risultati dei blocchi del PDF e cosa hai saltato', min: 5 }
         ]
       },
-      '2026-12-18': { tipo: 'cuscinetto', orario: 'giorno con lezione' },
+      '2026-12-18': { tipo: 'cuscinetto', titolo: 'Estremi, flessi e W⊥', orario: 'giorno con lezione · circa 1 ora', ripasso: true,
+        nota: 'Oggi tre compiti brevi, scelti dal controllo di giovedì: circa un\'ora in tutto. Se hai anche qualcosa da recuperare, fermati comunque a 2 ore.',
+        compiti: [
+          { id: '1218-perp', m: 'geo', t: 'Completamento ortogonale: rileggi «Come si trova una base di W⊥» (Sezione 10), poi rifai G10.7 da capo. Siamo in ℝ⁴: niente prodotto vettoriale, si guardano le equazioni', min: 20, link: 'geometria/sezioni/10-euclidei.html#complemento-calcolo' },
+          { id: '1218-studio1', m: 'an', t: 'Studio di funzione E5.52, facile apposta: f′ per massimi e minimi, f″ per concavità e flessi', min: 20, link: 'analisi/esercizi.html#E5.52' },
+          { id: '1218-studio2', m: 'an', t: 'Studio di funzione E5.31: una fratta con gli asintoti, senza valori assoluti', min: 25, link: 'analisi/esercizi.html#E5.31' }
+        ]
+      },
       '2026-12-21': { tipo: 'lezione', orario: 'lezione al mattino, poi studio', parziale: true,
         compiti: [
+          { id: '1221-studio', m: 'an', t: 'Studio di funzione E5.53, con il valore assoluto: dividi i casi, poi controlla il punto di giunzione', min: 30, link: 'analisi/esercizi.html#E5.53' },
           { id: '1221-file', m: 'inf', t: 'File e riga di comando, il quesito 4 da 12 punti: Parte A e blocchi 1–3 del PDF su carta, poi le correzioni', min: 75, pdf: 'piano/pdf/file-e-riga-di-comando.pdf' },
           { id: '1221-ric', m: 'inf', t: 'Ricorsione sulle liste: rileggi le «parti» del progetto ricorsivo (Lezione 10) e funzioni e procedure sulle liste (Lezione 11), PDF su WeBeep; poi le slide delle esercitazioni «Allocazione della memoria» (variabili automatiche, statiche e dinamiche, spazzatura e riferimenti fluttuanti)', min: 60, extra: true }
         ]

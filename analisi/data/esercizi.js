@@ -1973,6 +1973,33 @@ Però per $x\in(0,\pi)$ si ha $\sin x>0$, quindi $0\le\left|\frac{2x^2\sin(1/x)}
 <strong>Controllo:</strong> per $n=1000$, $a_n\approx-3{,}000$.<br>
 <strong>Morale:</strong> prima di qualunque criterio, controlla che $a_n\to0$.` },
 
+{ id: 'E5.52', sez: 5, tema: 'Studio di funzione', d: 1,
+  t: r`Studiare $f(x)=x^3-3x^2$: dominio, segno, limiti agli estremi, estremi relativi e assoluti, concavità e flessi; tracciarne un grafico qualitativo. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Un compito per ogni derivata: il <strong>segno di $f'$</strong> dice dove $f$ cresce e dove decresce, quindi gli estremi; il <strong>segno di $f''$</strong> dice dov'è convessa e dov'è concava, quindi i flessi.`,
+           r`Scomponi prima di studiare il segno: $f(x)=x^2(x-3)$, $f'(x)=3x(x-2)$.`,
+           r`$f''(x)=6(x-1)$ cambia segno una volta sola.` ],
+  sol: r`<strong>Dominio e segno:</strong> $\R$. $f(x)=x^2(x-3)$, e $x^2\ge0$ non cambia mai segno: $f=0$ in $x=0$ e in $x=3$, $f>0$ per $x>3$, $f\lt0$ per $x\lt3$ con $x\ne0$.<br>
+<strong>Limiti:</strong> $f\to+\infty$ per $x\to+\infty$ e $f\to-\infty$ per $x\to-\infty$. Niente asintoti: $\frac{f(x)}x=x^2-3x\to+\infty$ da tutte e due le parti.<br>
+<strong>Derivata prima, per gli estremi:</strong> $f'(x)=3x^2-6x=3x(x-2)$ si annulla in $0$ e in $2$. $f'>0$ in $(-\infty,0)$, $f'\lt0$ in $(0,2)$, $f'>0$ in $(2,+\infty)$. In $0$ il segno passa da $+$ a $-$: <strong>massimo relativo</strong>, $f(0)=0$. In $2$ passa da $-$ a $+$: <strong>minimo relativo</strong>, $f(2)=8-12=-4$. Non sono assoluti, perché $f$ va a $\pm\infty$.<br>
+<strong>Derivata seconda, per la concavità:</strong> $f''(x)=6x-6=6(x-1)$. $f''\lt0$ per $x\lt1$: $f$ è concava. $f''>0$ per $x>1$: $f$ è convessa. In $x=1$ la concavità cambia: <strong>flesso</strong>, $f(1)=-2$.<br>
+<strong>Controllo:</strong> $f''$ conferma gli estremi: $f'(0)=0$ e $f''(0)=-6\lt0$, massimo; $f'(2)=0$ e $f''(2)=6>0$, minimo. E $f(-1)=-4$, $f(3)=0$ sono coerenti con il segno.<br>
+<strong>Morale:</strong> il segno di $f''$ in un punto serve per gli estremi <strong>solo</strong> se lì $f'=0$. È una scorciatoia: il segno di $f'$ funziona sempre, anche quando $f''$ è lunga da calcolare o quando $f$ in quel punto non è derivabile (E5.53).` },
+
+{ id: 'E5.53', sez: 5, tema: 'Studio di funzione', d: 2,
+  t: r`Studiare $f(x)=|x|\,e^{-x}$: dominio, segno, asintoti, punti di non derivabilità, estremi relativi e assoluti, concavità e flessi; tracciarne un grafico qualitativo. <span class="small muted">(esercizio nostro)</span>`,
+  hints: [ r`Dividi i casi sul segno di quello che sta <strong>dentro</strong> il valore assoluto, qui $x$: $f(x)=xe^{-x}$ per $x\ge0$, $f(x)=-xe^{-x}$ per $x\lt0$.`,
+           r`$f'(x)=(1-x)e^{-x}$ per $x>0$, $f'(x)=(x-1)e^{-x}$ per $x\lt0$. La derivata del secondo pezzo è la prima cambiata di segno.`,
+           r`Nel punto di giunzione $x=0$ calcola il limite del rapporto incrementale da destra e da sinistra, poi guarda come cambia il segno di $f'$ passando da lì.` ],
+  sol: r`<strong>Dominio e segno:</strong> $\R$. $f\ge0$ ovunque e $f=0$ solo in $x=0$. Non è né pari né dispari, per colpa di $e^{-x}$.<br>
+<strong>Limiti e asintoti:</strong> per $x\to+\infty$, $f(x)=\frac x{e^x}\to0$ (gerarchia degli infiniti): $y=0$ è asintoto orizzontale a $+\infty$. Per $x\to-\infty$, $f(x)=-xe^{-x}\to+\infty$ e $\frac{f(x)}x=-e^{-x}\to-\infty$: a $-\infty$ non c'è asintoto obliquo.<br>
+<strong>Derivata prima:</strong> per $x>0$, $f'(x)=(1-x)e^{-x}$, positiva in $(0,1)$ e negativa in $(1,+\infty)$. Per $x\lt0$, $f'(x)=(x-1)e^{-x}\lt0$.<br>
+<strong>In $0$, dove si uniscono i due pezzi:</strong> $f$ è continua, e $\frac{f(x)-f(0)}x=\frac{|x|}xe^{-x}$ tende a $1$ per $x\to0^+$ e a $-1$ per $x\to0^-$: <strong>punto angoloso</strong>.<br>
+<strong>Estremi:</strong> in $0$ il segno di $f'$ passa da $-$ a $+$: minimo, ed è <strong>assoluto</strong> perché $f\ge0=f(0)$. In $1$ passa da $+$ a $-$: <strong>massimo relativo</strong>, $f(1)=\frac1e$. Non è assoluto, perché $f\to+\infty$ per $x\to-\infty$.<br>
+<strong>Derivata seconda:</strong> per $x>0$, $f''(x)=(x-2)e^{-x}$: concava in $(0,2)$, convessa in $(2,+\infty)$. Per $x\lt0$, $f''(x)=(2-x)e^{-x}>0$: convessa. <strong>Flesso</strong> in $x=2$, $f(2)=\frac2{e^2}$.<br>
+<span class="small muted">Anche in $0$ la concavità cambia, da convessa a concava. Con la definizione degli appunti («punto in cui $f$ cambia concavità») sarebbe un flesso anche quello; molti libri però chiedono che ci sia la retta tangente, e in un punto angoloso non c'è. Nel compito scrivi tutte e due le cose: cambia concavità ed è un punto angoloso.</span><br>
+<strong>Controllo:</strong> $f(1)\approx0{,}368$, $f(2)\approx0{,}271$, $f(-1)=e\approx2{,}718$.<br>
+<strong>Morale:</strong> in $0$ c'è il minimo assoluto, ma $f'(0)$ non esiste. Chi cerca gli estremi solo dove $f'=0$ non lo vede, e $f''$ non può aiutare. Con un valore assoluto il punto di giunzione si controlla <strong>sempre</strong>, come in E5.30.` },
+
 { id: 'E6.1', sez: 6, tema: 'Primitive immediate', d: 1,
   t: r`Calcolare $\displaystyle\int\left(3x^2-\frac4x+e^x\right)dx$. <span class="small muted">(esercizio nostro)</span>`,
   hints: [ r`Linearità: integra un pezzo alla volta.`,
