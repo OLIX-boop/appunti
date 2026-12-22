@@ -85,6 +85,219 @@
   const seg = (b) => (b ? "<b>vera</b>" : "<b>falsa</b>");
 
   /* ---------------------------------------------------------
+     Capitolo 6 · Matrici
+     --------------------------------------------------------- */
+
+  /* matrice come tabella; cls(i, j) da' la classe della casella */
+  function matrice(M, cls) {
+    return '<table class="mat"><tr><th></th>' + M[0].map((_, j) => "<th>" + j + "</th>").join("") + "</tr>" +
+      M.map((r, i) => "<tr><th>" + i + "</th>" + r.map((v, j) => '<td class="' + (cls ? cls(i, j) || "" : "") + '">' + esc(v) + "</td>").join("") + "</tr>").join("") + "</table>";
+  }
+  function leggiMatrice(testo, max) {
+    const M = String(testo).split("/").map((r) => interi(r, max, "Ogni riga"));
+    if (M.length > max || !M[0].length || M.some((r) => r.length !== M[0].length)) throw new Error("Righe separate da /, tutte con lo stesso numero di elementi, al massimo " + max + " per lato.");
+    return M;
+  }
+  function quadrata(testo, max) {
+    const M = leggiMatrice(testo, max);
+    if (M.length !== M[0].length) throw new Error("La matrice deve essere quadrata: tante righe quante colonne.");
+    return M;
+  }
+
+  FI.algo("mat-visita", {
+    title: "Sei modi di percorrere una matrice quadrata",
+    lang: "c", vars: ["i", "j"], dati: "Matrice",
+    inputs: [
+      { name: "v", label: "visita", type: "select", options: [["0", "per righe"], ["2", "per colonne"], ["4", "diagonale principale"], ["6", "diagonale secondaria"], ["8", "sopra la diagonale"], ["10", "sotto la diagonale"]] },
+      { name: "n", label: "N", value: 4, min: 2, max: 6 }
+    ],
+    code: [
+      "for (i = 0; i < N; i++)            /* per righe */",
+      "  for (j = 0; j < N; j++) ... m[i][j]",
+      "for (j = 0; j < N; j++)            /* per colonne */",
+      "  for (i = 0; i < N; i++) ... m[i][j]",
+      "for (i = 0; i < N; i++)            /* principale */",
+      "  ... m[i][i]",
+      "for (i = 0; i < N; i++)            /* secondaria */",
+      "  ... m[i][N - 1 - i]",
+      "for (i = 0; i < N; i++)            /* sopra */",
+      "  for (j = i + 1; j < N; j++) ... m[i][j]",
+      "for (i = 0; i < N; i++)            /* sotto */",
+      "  for (j = 0; j < i; j++) ... m[i][j]"
+    ],
+    run(inp, t) {
+      const n = inp.n, v = Number(inp.v);
+      if (!Number.isInteger(n) || n < 2 || n > 6) throw new Error("N deve essere un intero fra 2 e 6.");
+      const M = Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => i * n + j)), gia = {};
+      const tocca = (i, j) => {
+        t.set("i", i); t.set("j", v === 4 || v === 6 ? "-" : j);
+        t.extra({ html: matrice(M, (a, b) => (a === i && b === j ? "on" : gia[a + "," + b] ? "si" : "")) });
+        t.out = [(t.out[0] || "") + M[i][j] + " "];
+        t.step(v + 1, "Casella <code>m[" + i + "][" + j + "]</code>, la numero " + (Object.keys(gia).length + 1) + " della visita.");
+        gia[i + "," + j] = 1;
+      };
+      for (let a = 0; a < n; a++) {
+        if (v === 0) for (let b = 0; b < n; b++) tocca(a, b);
+        if (v === 2) for (let b = 0; b < n; b++) tocca(b, a);
+        if (v === 4) tocca(a, a);
+        if (v === 6) tocca(a, n - 1 - a);
+        if (v === 8) for (let b = a + 1; b < n; b++) tocca(a, b);
+        if (v === 10) for (let b = 0; b < a; b++) tocca(a, b);
+      }
+      t.extra({ html: matrice(M, (a, b) => (gia[a + "," + b] ? "si" : "no")) });
+      t.step(-1, "Visitate " + Object.keys(gia).length + " caselle su " + n * n + ". I valori sono numerati nell'ordine in cui stanno in memoria.");
+    }
+  });
+
+  FI.algo("mat-simmetrica", {
+    title: "Matrice simmetrica: fermarsi al primo no",
+    lang: "c", vars: ["i", "j", "sim"], dati: "Matrice",
+    inputs: [{ name: "m", label: "righe separate da /", type: "text", value: "1 2 3 / 2 5 6 / 3 7 9" }],
+    code: [
+      "sim = 1;",
+      "i = 0;",
+      "while (i < n && sim) {",
+      "  j = i + 1;",
+      "  while (j < n && sim) {",
+      "    if (m[i][j] != m[j][i])",
+      "      sim = 0;",
+      "    j++;",
+      "  }",
+      "  i++;",
+      "}",
+      "return sim;"
+    ],
+    run(inp, t) {
+      const M = quadrata(inp.m, 6), n = M.length; let i, j, sim = 1;
+      const vedi = (a, b) => t.extra({ html: matrice(M, (x, y) => (x === a && y === b ? "on" : x === b && y === a ? "si" : x === y ? "no" : "")) });
+      vedi(); t.set("sim", 1); t.step(0, "Si parte supponendo che sia simmetrica: basta <b>un</b> controesempio per cambiare idea.");
+      i = 0; t.set("i", i); t.step(1);
+      for (;;) {
+        t.step(2, "<code>" + i + " &lt; " + n + " &amp;&amp; " + sim + "</code> è " + seg(i < n && sim) + ".");
+        if (!(i < n && sim)) break;
+        j = i + 1; t.set("j", j); t.step(3, "Si parte da <code>i + 1</code>: sulla diagonale non c'è niente da confrontare, sotto si è già guardato.");
+        while (j < n && sim) {
+          vedi(i, j); const div = M[i][j] !== M[j][i];
+          t.step(5, "<code>m[" + i + "][" + j + "] = " + M[i][j] + "</code> e <code>m[" + j + "][" + i + "] = " + M[j][i] + "</code>: diversi? " + seg(div) + ".");
+          if (div) { sim = 0; t.set("sim", 0); t.step(6, "Trovato il controesempio: i due cicli si fermano da soli, senza <code>break</code>."); }
+          j++; t.set("j", j); t.step(7);
+        }
+        i++; t.set("i", i); vedi(); t.step(9);
+      }
+      t.print("restituisce " + sim); t.step(11);
+    }
+  });
+
+  FI.algo("mat-distanze", {
+    title: "Mappa delle distanze dalla meta",
+    lang: "c", vars: ["D", "cambiato"], dati: "Mappa (X = ostacolo, · = non ancora raggiunta)", senzaUscita: true,
+    inputs: [{ name: "m", label: "righe: . libera, # ostacolo, M meta", type: "text", value: "....# / .##.. / .M#.. / ....." }],
+    code: [
+      "D = 1;",
+      "do {",
+      "  cambiato = 0;",
+      "  for (i = 0; i < R; i++)",
+      "    for (j = 0; j < C; j++)",
+      "      if (m[i][j] == LIBERA && haVicino(m, i, j, D - 1)) {",
+      "        m[i][j] = D;",
+      "        cambiato = 1;",
+      "      }",
+      "  D++;",
+      "} while (cambiato);"
+    ],
+    run(inp, t) {
+      const M = inp.m.split("/").map((r) => r.trim().split(""));
+      if (M.length > 7 || M[0].length > 8 || M.some((r) => r.length !== M[0].length) || M.some((r) => r.some((x) => ".#M".indexOf(x) < 0))) throw new Error("Usa solo . # M, righe separate da / e tutte lunghe uguali (al massimo 7 righe per 8 colonne).");
+      if (M.join("").split("M").length !== 2) throw new Error("Ci vuole esattamente una meta M.");
+      const V = M.map((r) => r.map((x) => (x === "M" ? 0 : x === "#" ? "X" : "·")));
+      let D = 1, ca, nuove = {};
+      const vedi = () => t.extra({ html: matrice(V, (i, j) => (nuove[i + "," + j] ? "on" : V[i][j] === 0 ? "ok" : V[i][j] === "X" ? "no" : V[i][j] === "·" ? "" : "si")) });
+      vedi(); t.set("D", D); t.step(0, "La meta dista 0 da se stessa.");
+      do {
+        ca = 0; nuove = {}; t.set("cambiato", 0); vedi(); t.step(2, "Cerco tutte le caselle a distanza <b>" + D + "</b>.");
+        const tro = [];
+        V.forEach((r, i) => r.forEach((x, j) => { if (x === "·" && [[i - 1, j], [i + 1, j], [i, j - 1], [i, j + 1]].some((p) => V[p[0]] && V[p[0]][p[1]] === D - 1)) tro.push([i, j]); }));
+        tro.forEach((p) => { V[p[0]][p[1]] = D; nuove[p[0] + "," + p[1]] = 1; });
+        if (tro.length) { ca = 1; t.set("cambiato", 1); vedi(); t.step(6, tro.length === 1 ? "Una casella ha un vicino a distanza " + (D - 1) + ": riceve " + D + "." : tro.length + " caselle hanno un vicino a distanza " + (D - 1) + ": ricevono " + D + "."); }
+        else t.step(5, "Nessuna casella nuova.");
+        D++; t.set("D", D); t.step(9);
+      } while (ca);
+      nuove = {}; vedi(); t.step(10, "Una passata senza cambiamenti: finito. Le caselle rimaste · non sono raggiungibili.");
+    }
+  });
+
+  /* ---------------------------------------------------------
+     Capitolo 7 · Liste sequenziali
+     --------------------------------------------------------- */
+
+  const DIM = 8;
+  const caselle = (A) => Array.from({ length: DIM }, (_, i) => (A[i] === undefined ? "*" : A[i]));
+
+  FI.algo("ls-ordinata", {
+    title: "Inserimento in una lista sequenziale ordinata",
+    lang: "c", vars: ["quanti", "i"], dati: "l.dati (* = non significativo)", senzaUscita: true,
+    inputs: [{ name: "l", label: "lista ordinata", type: "text", value: "4 7 9 12 25" }, { name: "x", label: "elemento", value: 8 }],
+    code: [
+      "i = pl->quanti - 1;",
+      "while (i >= 0 && pl->dati[i] > elem) {",
+      "  pl->dati[i + 1] = pl->dati[i];",
+      "  i--;",
+      "}",
+      "pl->dati[i + 1] = elem;",
+      "pl->quanti = pl->quanti + 1;"
+    ],
+    run(inp, t) {
+      const A = interi(inp.l, DIM - 1); let q = A.length, i;
+      for (let k = 1; k < q; k++) if (A[k] < A[k - 1]) throw new Error("La lista di partenza deve essere ordinata.");
+      const vedi = (m) => t.extra({ arr: caselle(A), mid: m, range: [0, q - 1], marks: i >= 0 ? { i: i } : {} });
+      t.set("quanti", q); i = q - 1; t.set("i", i); vedi(); t.step(0, "Si parte dall'<b>ultimo</b> elemento significativo.");
+      for (;;) {
+        const ok = i >= 0 && A[i] > inp.x;
+        vedi(); t.step(1, i < 0 ? "<code>i &gt;= 0</code> è <b>falsa</b>: il nuovo è il più piccolo di tutti, e <code>dati[-1]</code> non viene letto." : "<code>" + A[i] + " &gt; " + inp.x + "</code> è " + seg(ok) + ".");
+        if (!ok) break;
+        A[i + 1] = A[i]; vedi(i + 1); t.step(2, A[i] + " si sposta di un posto verso destra. Partendo da sinistra si sarebbe sovrascritto il vicino.");
+        i--; t.set("i", i); vedi(); t.step(3);
+      }
+      A[i + 1] = inp.x; vedi(i + 1); t.step(5, "Il posto libero è <code>i + 1</code>.");
+      q++; t.set("quanti", q); vedi(i + 1); t.step(6);
+    }
+  });
+
+  FI.algo("ls-elimina", {
+    title: "Eliminazione da una lista sequenziale",
+    lang: "c", vars: ["quanti", "i"], dati: "l.dati (* = non significativo)", senzaUscita: true,
+    inputs: [{ name: "l", label: "lista", type: "text", value: "12 4 25 7 9 14" }, { name: "x", label: "elemento", value: 7 }],
+    code: [
+      "i = 0;",
+      "while (i < pl->quanti && pl->dati[i] != elem)",
+      "  i++;",
+      "if (i < pl->quanti) {",
+      "  pl->quanti = pl->quanti - 1;",
+      "  while (i < pl->quanti) {",
+      "    pl->dati[i] = pl->dati[i + 1];",
+      "    i++;",
+      "  }",
+      "}"
+    ],
+    run(inp, t) {
+      const A = interi(inp.l, DIM); let q = A.length, i = 0;
+      const vedi = (m) => t.extra({ arr: caselle(A), mid: m, range: [0, q - 1], marks: i < DIM ? { i: i } : {} });
+      t.set("quanti", q); t.set("i", 0); vedi(); t.step(0);
+      for (;;) {
+        const ok = i < q && A[i] !== inp.x; vedi(); t.step(1, i >= q ? "<code>i &lt; quanti</code> è <b>falsa</b>: elementi finiti." : "<code>" + A[i] + " != " + inp.x + "</code> è " + seg(ok) + ".");
+        if (!ok) break;
+        i++; t.set("i", i); vedi(); t.step(2);
+      }
+      t.step(3, i < q ? "Trovato in posizione " + i + "." : "Non c'è: la lista resta com'era.");
+      if (i < q) {
+        q--; t.set("quanti", q); vedi(); t.step(4, "Prima si riduce il numero: così nel ciclo <code>i + 1</code> non esce dagli elementi significativi.");
+        while (i < q) { A[i] = A[i + 1]; vedi(i); t.step(6, "«Non spingere ma tirare»: il successivo viene tirato indietro."); i++; t.set("i", i); vedi(); t.step(7); }
+        t.step(5, "<code>" + i + " &lt; " + q + "</code> è <b>falsa</b>. L'ultimo valore c'è ancora due volte, ma la copia in fondo <b>non è più significativa</b>.");
+      }
+    }
+  });
+
+  /* ---------------------------------------------------------
      Capitolo 8 · Sottoprogrammi
      --------------------------------------------------------- */
 

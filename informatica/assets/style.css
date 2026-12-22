@@ -347,7 +347,7 @@ table {
 }
 th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
 th { background: var(--bg-sunken); font-weight: 650; font-size: 0.8rem; letter-spacing: 0.02em; }
-tr:last-child td { border-bottom: none; }
+table:not(.mat) tr:last-child td { border-bottom: none; }
 td code { font-size: 0.85em; }
 .tbl-scroll { overflow-x: auto; }
 
@@ -736,7 +736,7 @@ body { overflow-wrap: break-word; }
 .lv-null { font-family: var(--mono); font-size: 0.78rem; color: var(--blue); margin-top: 4px; }
 
 /* matrici e bit nei simulatori */
-.mat { border-collapse: separate; border-spacing: 3px; width: auto; margin: 0; border: none; background: none; font-family: var(--mono); font-size: 0.82rem; }
+.mat { overflow: visible; border-collapse: separate; border-spacing: 3px; width: auto; margin: 0; border: none; background: none; font-family: var(--mono); font-size: 0.82rem; }
 .mat td, .mat th { border: 1px solid var(--border-strong); border-radius: 4px; padding: 3px 7px; text-align: center; background: var(--bg); min-width: 30px; font-weight: 600; }
 .mat th { border-color: transparent; background: none; color: var(--text-faint); font-size: 0.66rem; font-weight: 400; }
 .mat td.on { background: var(--accent); border-color: var(--accent); color: #fff; }

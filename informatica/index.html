@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fondamenti di Informatica — appunti</title>
 <meta name="description" content="Appunti del corso di Fondamenti di Informatica con simulazioni di algoritmi eseguibili passo passo.">
-<link rel="stylesheet" href="assets/style.css?v=20261222">
+<link rel="stylesheet" href="assets/style.css?v=20261222b">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,6 +27,8 @@
     <a href="#cap3">3. Macchina C</a>
     <a href="#cap4">4. Istruzioni</a>
     <a href="#cap5">5. Array e stringhe</a>
+    <a href="#cap6">6. Matrici e tipi</a>
+    <a href="#cap7">7. Struct</a>
     <a href="#cap8">8. Sottoprogrammi</a>
     <a href="#cap9">9. Ricorsione</a>
     <a href="#cap10">10. Liste</a>
@@ -85,8 +87,37 @@
     <p>Aggregati di dati omogenei, indici, ricerca in array, variabile sentinella, rappresentazione in base, massimi locali, stringhe e terminatore <code>'\0'</code>.</p>
     <div class="tags"><span class="tag">strutture dati</span><span class="tag live">5 simulazioni</span></div>
   </a>
+  <a class="card" href="#cap6">
+    <div class="num">06</div>
+    <h3>Matrici e tipi di dato</h3>
+    <p>Matrici e come si percorrono, tipi definiti dal programmatore con <code>typedef</code> ed <code>enum</code>, schemi per il quesito 3.</p>
+    <div class="tags"><span class="tag">strutture dati</span><span class="tag live">3 simulazioni + 3 esercizi</span></div>
+  </a>
+  <a class="card" href="#cap7">
+    <div class="num">07</div>
+    <h3>Struct e liste sequenziali</h3>
+    <p>Raccogliere dati di tipo diverso, array di struct, la lista sequenziale con il numero di elementi e le sue operazioni.</p>
+    <div class="tags"><span class="tag">strutture dati</span><span class="tag live">2 simulazioni + 3 esercizi</span></div>
+  </a>
   <a class="card" href="#cap8">
     <div class="num">08</div>
+    <h3>Sottoprogrammi</h3>
+    <p>Funzioni e procedure, passaggio per valore e per indirizzo, array, matrici e struct come parametri, pila dei record di attivazione, come si scrive una testata.</p>
+    <div class="tags"><span class="tag">sottoprogrammi</span><span class="tag live">2 simulazioni + 3 esercizi</span></div>
+  </a>
+  <a class="card" href="#cap9">
+    <div class="num">09</div>
+    <h3>Ricorsione</h3>
+    <p>Caso base e passo induttivo, le sei domande del progetto, cifre di un intero, array e stringhe, lavorare prima o dopo la chiamata, costo.</p>
+    <div class="tags"><span class="tag">ricorsione</span><span class="tag live">5 simulazioni + 1 widget + 3 esercizi</span></div>
+  </a>
+  <a class="card" href="#cap10">
+    <div class="num">10</div>
+    <h3>Allocazione dinamica e liste</h3>
+    <p><code>malloc</code> e <code>free</code>, liste dinamiche iterative e ricorsive, funzione o procedura con <code>Lista *pL</code>, inversione, smistamento, errori tipici.</p>
+    <div class="tags"><span class="tag">liste dinamiche</span><span class="tag live">7 simulazioni + 3 esercizi</span></div>
+  </a>
+</div>
     <h3>Sottoprogrammi</h3>
     <p>Funzioni e procedure, passaggio per valore e per indirizzo, array, matrici e struct come parametri, pila dei record di attivazione, come si scrive una testata.</p>
     <div class="tags"><span class="tag">sottoprogrammi</span><span class="tag live">2 simulazioni + 3 esercizi</span></div>
@@ -169,7 +200,7 @@ dal capitolo 3 in poi si passa alla codifica in C.</p>
   <tr><td>Macchina astratta C, dichiarazioni, espressioni, condizioni</td><td>cap. 3</td><td>✅</td></tr>
   <tr><td>Istruzioni, cicli, casting, programmi d'esempio</td><td>cap. 4</td><td>✅</td></tr>
   <tr><td>Array e stringhe</td><td>cap. 5</td><td>✅</td></tr>
-  <tr><td>Matrici, struct e liste sequenziali</td><td>cap. 6 e 7</td><td>⏳ in arrivo</td></tr>
+  <tr><td>Matrici, struct e liste sequenziali</td><td>cap. 6 e 7</td><td>✅</td></tr>
   <tr><td>Sottoprogrammi e passaggio dei parametri</td><td>cap. 8</td><td>✅</td></tr>
   <tr><td>Ricorsione</td><td>cap. 9</td><td>✅</td></tr>
   <tr><td>Allocazione dinamica e liste</td><td>cap. 10</td><td>✅</td></tr>
@@ -2231,6 +2262,781 @@ si scorre all'indietro. Esercizio suggerito a lezione: seguire l'evoluzione dell
 
 <div class="pager">
   <a href="#cap4"><div class="dir">← Indietro</div><div class="ttl">4. Istruzioni e programmi</div></a>
+  <a class="next" href="#cap6"><div class="dir">Avanti →</div><div class="ttl">6. Matrici e tipi di dato</div></a>
+</div>
+</section>
+
+<section class="chapter" id="cap6" data-title="Matrici e tipi di dato" hidden>
+<div class="page-head">
+  <div class="eyebrow">Capitolo 6 · Lezione 05</div>
+  <h1>Matrici e tipi di dato</h1>
+  <p class="lede">Una matrice è un array di array. La sintassi si impara in dieci minuti; quello che conta è saper scegliere
+  <strong>in che ordine</strong> visitarla e <strong>che cosa ricordare</strong> mentre la si visita.</p>
+</div>
+
+<div class="toc"><b>In questa pagina</b></div>
+
+<div class="box exam">
+  <span class="box-t">All'esame</span>
+  <p style="margin-bottom:0">Il quesito 3 vale <strong>7 punti</strong> e chiede spesso un sottoprogramma su una matrice. Qui ci sono i ragionamenti;
+  come si passa una matrice a un sottoprogramma è nel <a href="#c8-matrici">capitolo 8</a>.</p>
+</div>
+
+<h2 id="c6-tipi">Tipi di dato</h2>
+<p>Un tipo stabilisce quali <strong>valori</strong> sono ammessi, quali <strong>operazioni</strong> si possono fare e quanto <strong>spazio</strong>
+occupa la variabile. Due classificazioni che si incrociano:</p>
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Già nel linguaggio</th><th>Definiti dal programmatore</th></tr>
+  <tr><td><strong>Semplici</strong></td><td><code>char</code>, <code>int</code>, <code>float</code>, <code>double</code></td><td>enumerazioni</td></tr>
+  <tr><td><strong>Strutturati</strong></td><td>—</td><td>array, struct (<a href="#cap7">capitolo 7</a>)</td></tr>
+</table></div>
+
+<p><code>typedef</code> dà un nome a un tipo. Si legge come una dichiarazione di variabile in cui, al posto della variabile, c'è il nome del
+tipo nuovo:</p>
+<pre><code class="lang-c">typedef enum {falso, vero} booleano_t;     /* falso vale 0, vero vale 1 */
+typedef float vettore_t[3];                /* vettore_t e' un tipo, non una variabile */
+typedef int matrice_t[4][5];
+
+int main() {
+  booleano_t trovato;
+  vettore_t v = {0.8, 1.0, -2.0};
+  matrice_t m;
+
+  trovato = falso;
+  m[1][3] = 7;
+  printf("%d %.1f %d\n", trovato, v[2], m[1][3]);
+  return 0;
+}</code></pre>
+<p>Le linee guida: nomi di tipo minuscoli che finiscono in <code>_t</code>, e solo per dati <strong>strutturati</strong>, non per ribattezzare
+<code>int</code>.</p>
+
+<h2 id="c6-matrici">Dichiarare, leggere, stampare</h2>
+<pre><code class="lang-c">#define R 2
+#define C 3
+
+int main() {
+  int m[R][C];                     /* R righe, C colonne: indici da 0 a R-1 e da 0 a C-1 */
+  int i, j;
+
+  for (i = 0; i &lt; R; i++)
+    for (j = 0; j &lt; C; j++)
+      scanf("%d", &amp;m[i][j]);
+
+  for (i = 0; i &lt; R; i++) {
+    for (j = 0; j &lt; C; j++)
+      printf("%5d", m[i][j]);
+    printf("\n");                  /* a capo alla fine di ogni riga */
+  }
+  return 0;
+}</code></pre>
+<p>Si può anche inizializzare, riga per riga: <code>int m[2][3] = {{1, 2, 3}, {4, 5, 6}};</code></p>
+
+<div class="box note">
+  <span class="box-t">Come sta in memoria</span>
+  <p style="margin-bottom:0">La memoria è una fila sola: prima tutta la riga 0, poi la riga 1, e così via. Quindi <code>m[i][j]</code> è
+  l'elemento numero <strong><code>i * C + j</code></strong>, dove C è il numero di <strong>colonne</strong>. È il motivo per cui un sottoprogramma
+  deve conoscere le colonne e può ignorare le righe.</p>
+</div>
+
+<h2 id="c6-visite">Percorrere una matrice</h2>
+<div data-algo="mat-visita"></div>
+
+<div class="tbl-scroll"><table>
+  <tr><th>Zona</th><th>Condizione sugli indici</th><th>Ciclo</th></tr>
+  <tr><td>Diagonale principale</td><td><code>i == j</code></td><td><strong>uno solo</strong>: <code>m[i][i]</code></td></tr>
+  <tr><td>Diagonale secondaria</td><td><code>i + j == n - 1</code></td><td>uno solo: <code>m[i][n - 1 - i]</code></td></tr>
+  <tr><td>Sopra la principale</td><td><code>j &gt; i</code></td><td><code>j</code> da <code>i + 1</code> a <code>n - 1</code></td></tr>
+  <tr><td>Sotto la principale</td><td><code>j &lt; i</code></td><td><code>j</code> da 0 a <code>i - 1</code></td></tr>
+  <tr><td>Bordo</td><td><code>i == 0 || i == r-1 || j == 0 || j == c-1</code></td><td>due cicli con la condizione</td></tr>
+  <tr><td>Vicini di <code>(i, j)</code></td><td><code>(i-1,j) (i+1,j) (i,j-1) (i,j+1)</code></td><td>ogni accesso va protetto dal suo controllo</td></tr>
+</table></div>
+<div class="box warn">
+  <span class="box-t">Due cicli per una diagonale</span>
+  <p style="margin-bottom:0">Scorrere tutta la matrice con <code>if (i == j)</code> funziona, ma visita n² caselle per usarne n. All'esame «cicli inutili»
+  è una delle cose che tolgono punti.</p>
+</div>
+
+<h3>I vicini, senza uscire dalla matrice</h3>
+<p>Il controllo sull'indice va <strong>prima</strong> dell'accesso, collegato con <code>&amp;&amp;</code>: se è falso, la seconda parte non viene
+valutata.</p>
+<pre><code class="lang-c">#define C 5
+
+/* restituisce 1 se un vicino di (i, j) vale val */
+int haVicino(int m[][C], int r, int c, int i, int j, int val) {
+  return (i &gt; 0     &amp;&amp; m[i - 1][j] == val) ||
+         (i &lt; r - 1 &amp;&amp; m[i + 1][j] == val) ||
+         (j &gt; 0     &amp;&amp; m[i][j - 1] == val) ||
+         (j &lt; c - 1 &amp;&amp; m[i][j + 1] == val);
+}</code></pre>
+<div class="svista">Nella Lezione 05, p. 82, i controlli sono <code>i&gt;=0 &amp;&amp; M[i-1][j]</code> e <code>i+1&lt;=L</code>: lasciano passare gli indici −1 e L, fuori
+dalla matrice. A p. 83 c'è la versione giusta (<code>i&gt;0</code>, <code>i+1&lt;L</code>).</div>
+
+<h2 id="c6-domande">Tre forme di domanda</h2>
+<div class="tbl-scroll"><table>
+  <tr><th>Il testo dice…</th><th>Schema</th><th>Trappola</th></tr>
+  <tr><td>«per ogni riga, conta / somma…»</td><td>ciclo esterno sulle righe, contatore <strong>azzerato dentro</strong>, uso del contatore alla fine della riga</td><td>azzerare fuori: i conti delle righe si sommano</td></tr>
+  <tr><td>«esiste…», «per tutti…»</td><td><code>while</code> con una variabile sentinella: si smette appena si sa la risposta</td><td>una sentinella che un elemento successivo riporta al valore iniziale</td></tr>
+  <tr><td>«trova la riga / colonna con il massimo…»</td><td>per ogni riga si calcola un valore, poi si confronta col migliore finora</td><td>inizializzare il massimo a 0 quando i valori possono essere negativi</td></tr>
+</table></div>
+
+<pre><code class="lang-c">#define C 4
+
+/* indice della riga con somma massima */
+int rigaMassima(int m[][C], int r, int c) {
+  int i, j, somma, sommaMax, rigaMax;
+
+  rigaMax = 0;
+  for (i = 0; i &lt; r; i++) {
+    somma = 0;                               /* dentro: ogni riga riparte */
+    for (j = 0; j &lt; c; j++)
+      somma = somma + m[i][j];
+    if (i == 0 || somma &gt; sommaMax) {        /* la prima riga vale sempre */
+      sommaMax = somma;
+      rigaMax = i;
+    }
+  }
+  return rigaMax;
+}</code></pre>
+
+<h3>«Per tutti»: la matrice simmetrica</h3>
+<p>La Lezione 05 parte da una versione corretta ma ingenua, che ha tre difetti: confronta ogni coppia due volte, confronta la
+diagonale con se stessa, e continua anche dopo aver trovato una differenza. La versione migliorata:</p>
+<div data-algo="mat-simmetrica"></div>
+
+<h2 id="c6-prodotto">Prodotto di matrici</h2>
+<p>L'elemento <code>(i, j)</code> del prodotto è la <strong>riga i</strong> della prima per la <strong>colonna j</strong> della seconda. Tre indici: due scelgono la
+casella del risultato, il terzo scorre i prodotti da sommare.</p>
+<pre><code class="lang-c">#define T 3
+#define Y 2
+
+/* a e' x per T, b e' T per Y, il risultato p e' x per Y */
+void prodotto(int a[][T], int b[][Y], int p[][Y], int x) {
+  int i, j, k;
+
+  for (i = 0; i &lt; x; i++)
+    for (j = 0; j &lt; Y; j++) {
+      p[i][j] = 0;
+      for (k = 0; k &lt; T; k++)
+        p[i][j] = p[i][j] + a[i][k] * b[k][j];
+    }
+}</code></pre>
+
+<h2 id="c6-sulposto">Modificare la matrice sul posto</h2>
+<p>«Sostituire la matrice con…» senza usarne una seconda. Il pericolo è uno: <strong>leggere un valore già cambiato</strong> quando serviva quello
+originale. Prima del codice, due domande:</p>
+<ol class="passi">
+  <li>Per calcolare la casella <code>(i, j)</code>, da quali caselle dipendo?</li>
+  <li>Quando ci arrivo, voglio che quelle siano <strong>ancora vecchie</strong> o <strong>già nuove</strong>?</li>
+</ol>
+<div class="tbl-scroll"><table>
+  <tr><th>Caso</th><th>Rimedio</th></tr>
+  <tr><td>Servono vecchie, e stanno a destra o sotto</td><td>visita normale: non le ho ancora toccate</td></tr>
+  <tr><td>Servono vecchie, e stanno a sinistra o sopra</td><td>visita <strong>all'indietro</strong>, oppure una variabile che conserva il valore prima di sovrascriverlo</td></tr>
+  <tr><td>Servono già nuove</td><td>visita nell'ordine che le calcola prima: il lavoro fatto si riusa</td></tr>
+  <tr><td>Due caselle si scambiano</td><td>variabile <code>temp</code>, e visita di <strong>metà</strong> delle coppie</td></tr>
+</table></div>
+
+<pre><code class="lang-c">#define N 3
+
+/* traspone una matrice quadrata senza usarne un'altra */
+void trasponi(int m[][N], int n) {
+  int i, j, temp;
+
+  for (i = 0; i &lt; n; i++)
+    for (j = i + 1; j &lt; n; j++) {       /* solo sopra la diagonale */
+      temp = m[i][j];
+      m[i][j] = m[j][i];
+      m[j][i] = temp;
+    }
+}</code></pre>
+<p>Con <code>j</code> che parte da 0 ogni coppia verrebbe scambiata <strong>due volte</strong>, e la matrice tornerebbe com'era.</p>
+
+<h2 id="c6-immagini">Matrici come mappe</h2>
+<p>Gli ultimi esempi della lezione usano la matrice come un piano a quadretti: immagini, regioni, percorsi.</p>
+
+<h3>Area e perimetro</h3>
+<p>Immagine di 0 e 1. L'area è il numero di 1. Il perimetro è il numero di <strong>confini</strong> fra caselle diverse: guardando ogni casella solo con
+quella a sinistra e quella sopra, ogni confine si conta una volta sola.</p>
+<pre><code class="lang-c">#define C 6
+
+/* l'oggetto non tocca il bordo dell'immagine */
+int perimetro(int im[][C], int r, int c) {
+  int i, j, confini;
+
+  confini = 0;
+  for (i = 0; i &lt; r; i++)
+    for (j = 0; j &lt; c; j++) {
+      if (j &gt; 0 &amp;&amp; im[i][j] != im[i][j - 1])
+        confini++;
+      if (i &gt; 0 &amp;&amp; im[i][j] != im[i - 1][j])
+        confini++;
+    }
+  return confini;
+}</code></pre>
+
+<h3>Regione dal suo contorno</h3>
+<p>La matrice contiene 1 sul bordo interno di una regione, −1 su quello esterno, 0 altrove. Va riempita: 1 dentro, 0 fuori. Il problema si
+spezza in <strong>righe indipendenti</strong>: a inizio riga si è fuori; quando si incontra 0, si è dove si era un attimo prima, cioè nello stato della
+casella a sinistra, <strong>già aggiornata</strong>.</p>
+<pre><code class="lang-c">#define C 7
+
+void riempi(int m[][C], int r, int c) {
+  int i, j;
+
+  for (i = 0; i &lt; r; i++) {
+    m[i][0] = 0;                        /* la regione non tocca il bordo */
+    for (j = 1; j &lt; c; j++)
+      if (m[i][j] == -1)
+        m[i][j] = 0;
+      else if (m[i][j] == 0)
+        m[i][j] = m[i][j - 1];          /* 1 resta 1: niente da fare */
+  }
+}</code></pre>
+
+<h3>Mappa delle distanze</h3>
+<p>Quanti passi servono da ogni casella per arrivare alla meta, evitando gli ostacoli? Una casella dista D se ha un vicino che dista D−1 e non è
+già stata raggiunta prima. Si procede a <strong>ondate</strong>, finché una passata non cambia più niente.</p>
+<div data-algo="mat-distanze"></div>
+<p>Trovata la mappa, il percorso più breve è gratis: da ogni casella ci si sposta su un vicino con distanza <strong>minore</strong>.</p>
+
+<h2 id="c6-schema">Lo schema per il quesito 3</h2>
+<ol class="passi">
+  <li>Rifai a mano l'esempio del testo, dicendo ad alta voce <strong>da dove</strong> prendi ogni numero.</li>
+  <li>Decidi la visita: tutta, una zona, una riga per volta?</li>
+  <li>Decidi che cosa ricordare: contatore, massimo, sentinella. Dove si azzera?</li>
+  <li>Se la matrice va modificata, rispondi alle due domande su «vecchie o nuove».</li>
+  <li>Scrivi la testata: matrice con le colonne, dimensioni usate, eventuali risultati per indirizzo.</li>
+  <li>Prova il codice sugli <strong>estremi</strong>: prima e ultima riga, prima e ultima colonna, matrice 1 × 1.</li>
+</ol>
+
+<h2 id="c6-errori">Errori tipici</h2>
+<div class="box warn">
+  <span class="box-t">Controllali prima di consegnare</span>
+  <ul style="margin-bottom:0">
+    <li><code>m[i, j]</code> invece di <code>m[i][j]</code>: compila, ma è un'altra cosa.</li>
+    <li>Righe e colonne scambiate: con una matrice quadrata non te ne accorgi, con una rettangolare esci dalla matrice.</li>
+    <li>Accedere a <code>m[i - 1][j]</code> senza controllare <code>i &gt; 0</code>, o controllarlo <strong>dopo</strong>.</li>
+    <li>Contatore di riga azzerato fuori dal ciclo esterno.</li>
+    <li>Uscire dal ciclo interno con la sentinella e dimenticarla nella condizione di quello <strong>esterno</strong>.</li>
+  </ul>
+</div>
+
+<h2 id="c6-esercizi">Esercizi</h2>
+
+<div class="es">
+  <div class="es-t">1. Righe tutte positive <span class="liv">base</span></div>
+  <p>Sottoprogramma che riceve una matrice di interi con <code>C</code> colonne e restituisce quante righe contengono <strong>solo</strong> valori positivi.</p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#define C 4
+
+int righePositive(int m[][C], int r, int c) {
+  int i, j, quante;
+
+  quante = 0;
+  for (i = 0; i &lt; r; i++) {
+    j = 0;
+    while (j &lt; c &amp;&amp; m[i][j] &gt; 0)
+      j++;
+    if (j == c)                 /* arrivato in fondo: nessuna eccezione */
+      quante++;
+  }
+  return quante;
+}</code></pre>
+  <p style="margin-bottom:0">Il ciclo interno è un <code>while</code>: al primo valore non positivo la riga è decisa.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">2. Specchio orizzontale <span class="liv">tipico</span></div>
+  <p>Modifica la matrice in modo che ogni riga risulti rovesciata: la prima colonna diventa l'ultima e viceversa. Senza matrici né array di
+  supporto.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Con quale colonna si scambia la colonna j? Fino a che valore di j bisogna arrivare?</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#define C 5
+
+void specchia(int m[][C], int r, int c) {
+  int i, j, temp;
+
+  for (i = 0; i &lt; r; i++)
+    for (j = 0; j &lt; c / 2; j++) {
+      temp = m[i][j];
+      m[i][j] = m[i][c - 1 - j];
+      m[i][c - 1 - j] = temp;
+    }
+}</code></pre>
+  <p style="margin-bottom:0">Fino a <code>c / 2</code>: oltre la metà gli scambi si annullerebbero. Con c dispari la colonna centrale resta dov'è.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">3. Punti di sella <span class="liv">impegnativo</span></div>
+  <p>Un elemento è di sella se è <strong>minimo</strong> della sua riga e <strong>massimo</strong> della sua colonna. Scrivi un sottoprogramma che dice se la matrice ne ha
+  almeno uno e, in quel caso, ne comunica la posizione. Assumi valori tutti diversi.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Con valori diversi, in ogni riga c'è <strong>un solo</strong> candidato. Trovato quello, resta da controllare la sua colonna.</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#define C 3
+
+/* restituisce 1 e la posizione in *ri, *co se c'e' un punto di sella */
+int sella(int m[][C], int r, int c, int *ri, int *co) {
+  int i, j, k, jMin, trovato;
+
+  trovato = 0;
+  i = 0;
+  while (i &lt; r &amp;&amp; !trovato) {
+    jMin = 0;
+    for (j = 1; j &lt; c; j++)
+      if (m[i][j] &lt; m[i][jMin])
+        jMin = j;
+    k = 0;
+    while (k &lt; r &amp;&amp; m[k][jMin] &lt;= m[i][jMin])
+      k++;
+    if (k == r) {
+      trovato = 1;
+      *ri = i;
+      *co = jMin;
+    }
+    i++;
+  }
+  return trovato;
+}</code></pre>
+  <p style="margin-bottom:0">Tre risultati: uno col <code>return</code>, due per indirizzo. Il <code>&lt;=</code> serve perché, scorrendo la colonna, si incontra anche l'elemento
+  stesso.</p></details>
+</div>
+
+<div class="quiz">
+  <h3>Verifica rapida</h3>
+
+  <div class="q" data-correct="2">
+    <div class="qt">1. In <code>int m[4][10]</code>, che posto occupa in memoria <code>m[2][3]</code>, contando da 0?</div>
+    <div class="opts">
+      <button class="opt">11</button>
+      <button class="opt">32</button>
+      <button class="opt">23</button>
+    </div>
+    <div class="why">Due righe intere da 10 elementi, più 3: 2 · 10 + 3 = 23.</div>
+  </div>
+
+  <div class="q" data-correct="0">
+    <div class="qt">2. Quali caselle visita <code>for (i = 0; i &lt; n; i++) m[i][n - 1 - i]</code>?</div>
+    <div class="opts">
+      <button class="opt">La diagonale secondaria</button>
+      <button class="opt">L'ultima colonna</button>
+      <button class="opt">La diagonale principale al contrario</button>
+    </div>
+    <div class="why">La somma degli indici è sempre n − 1: da in alto a destra a in basso a sinistra.</div>
+  </div>
+
+  <div class="q" data-correct="1">
+    <div class="qt">3. Ogni elemento va sostituito con la somma fra il suo valore originale e quello originale del vicino di <strong>sinistra</strong>. Come si visita la riga?</div>
+    <div class="opts">
+      <button class="opt">Da sinistra a destra</button>
+      <button class="opt">Da destra a sinistra</button>
+      <button class="opt">È indifferente</button>
+    </div>
+    <div class="why">Da destra, quando arrivi a (i, j) il vicino di sinistra è ancora quello originale. Da sinistra sarebbe già cambiato.</div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="#cap5"><div class="dir">← Indietro</div><div class="ttl">5. Array e stringhe</div></a>
+  <a class="next" href="#cap7"><div class="dir">Avanti →</div><div class="ttl">7. Struct e liste sequenziali</div></a>
+</div>
+</section>
+
+<section class="chapter" id="cap7" data-title="Struct e liste sequenziali" hidden>
+<div class="page-head">
+  <div class="eyebrow">Capitolo 7 · Lezione 06</div>
+  <h1>Struct e liste sequenziali</h1>
+  <p class="lede">Una struct mette insieme dati di tipo diverso che riguardano la stessa cosa. La lista sequenziale è la prima struttura costruita
+  così: un array, più il numero di elementi che contano davvero.</p>
+</div>
+
+<div class="toc"><b>In questa pagina</b></div>
+
+<h2 id="c7-struct">Che cos'è una struct</h2>
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Array</th><th>Struct</th></tr>
+  <tr><td>Elementi</td><td>tutti dello <strong>stesso</strong> tipo</td><td>anche di tipo <strong>diverso</strong>: i <strong>campi</strong></td></tr>
+  <tr><td>Si sceglie con</td><td>un <strong>indice</strong>, che può essere calcolato: <code>v[i + 1]</code></td><td>un <strong>nome</strong>, fisso: <code>p.peso</code></td></tr>
+  <tr><td>Assegnamento intero <code>a = b</code></td><td>vietato</td><td><strong>permesso</strong></td></tr>
+  <tr><td>Confronto intero <code>a == b</code></td><td>non confronta i contenuti</td><td>errore di compilazione</td></tr>
+</table></div>
+
+<pre><code class="lang-c">#define MAXNOME 30
+
+typedef struct {
+  int giorno, mese, anno;
+} data_t;
+
+typedef struct {
+  char nome[MAXNOME + 1];        /* + 1 per il terminatore */
+  data_t nascita;                /* un campo puo' essere a sua volta una struct */
+  float altezza;
+} persona_t;</code></pre>
+
+<p>Il <code>typedef</code> crea il <strong>tipo</strong>; le variabili si dichiarano dopo: <code>persona_t tizio, classe[40];</code>. Si può anche scrivere
+<code>struct { … } a, b;</code> senza dare un nome al tipo, ma poi non lo si può usare come tipo di un parametro.</p>
+
+<h2 id="c7-campi">Usare i campi</h2>
+<p>Con il <strong>punto</strong> si arriva a un campo, che da lì in poi è una variabile normale. Le espressioni si leggono da sinistra a destra.</p>
+<pre><code class="lang-c">int main() {
+  persona_t tizio, caio, classe[40];
+
+  tizio.altezza = 1.75;
+  tizio.nascita.anno = 2006;             /* struct dentro struct */
+  strcpy(tizio.nome, "Tizio");           /* tizio.nome = "Tizio" e' vietato: e' un array */
+
+  caio = tizio;                          /* copia tutto, array compreso */
+  caio.nome[0] = 'C';
+
+  classe[0] = caio;                      /* array di struct */
+  classe[0].nascita.anno++;
+  printf("%s %s %d %d\n", tizio.nome, classe[0].nome, tizio.nascita.anno, classe[0].nascita.anno);
+  return 0;
+}</code></pre>
+
+<div class="box warn">
+  <span class="box-t">Lettura, stampa e confronto: campo per campo</span>
+  <p><code>scanf</code> e <code>printf</code> non conoscono le struct. Si leggono i campi uno alla volta: <code>scanf("%s", tizio.nome);</code> senza
+  <code>&amp;</code>, perché è un array; <code>scanf("%f", &amp;tizio.altezza);</code> con la <code>&amp;</code>.</p>
+  <p style="margin-bottom:0">Anche il confronto si scrive a mano: <code>a.giorno == b.giorno &amp;&amp; a.mese == b.mese &amp;&amp; …</code>. Le stringhe si confrontano con
+  <code>strcmp(a.nome, b.nome) == 0</code>.</p>
+</div>
+
+<h3>Con un puntatore: la freccia</h3>
+<p>Nei sottoprogrammi la struct arriva per indirizzo. <code>p-&gt;campo</code> è l'abbreviazione di <code>(*p).campo</code>.</p>
+<pre><code class="lang-c">/* -1 se a viene prima di b, 0 se sono uguali, 1 se viene dopo */
+int confrontaDate(data_t *a, data_t *b) {
+  int da, db;
+
+  da = a-&gt;anno * 10000 + a-&gt;mese * 100 + a-&gt;giorno;     /* 25/12/2026 -&gt; 20261225 */
+  db = b-&gt;anno * 10000 + b-&gt;mese * 100 + b-&gt;giorno;
+  if (da &lt; db)
+    return -1;
+  if (da &gt; db)
+    return 1;
+  return 0;
+}
+/* chiamata:  confrontaDate(&amp;tizio.nascita, &amp;caio.nascita) */</code></pre>
+
+<h2 id="c7-lista">La lista sequenziale</h2>
+<div class="box def">
+  <span class="box-t">Definizione</span>
+  <p style="margin-bottom:0">Una struct con due campi: un <strong>array</strong> e un <strong>intero</strong>. Gli elementi significativi occupano posizioni consecutive a partire da 0;
+  l'intero dice <strong>quanti</strong> sono. Quello stesso numero è anche la <strong>posizione del primo posto libero</strong>.</p>
+</div>
+
+<pre><code class="lang-c">#define DIM 8
+
+typedef struct {
+  int dati[DIM];
+  int quanti;
+} lista_t;</code></pre>
+<p class="passo">Nella Lezione 06 il tipo si chiama <code>Lista</code> e i campi <code>N</code> e <code>Seq</code>. Qui i nomi seguono le linee guida.</p>
+
+<div class="box idea">
+  <span class="box-t">Perché serve il numero</span>
+  <p style="margin-bottom:0">L'array ha sempre DIM caselle, piene di qualcosa. Senza <code>quanti</code> non si distinguono i dati dai <strong>residui</strong>. Per questo
+  svuotare una lista costa un'istruzione, <code>l.quanti = 0;</code>, e cancellare l'ultimo elemento pure, <code>l.quanti--;</code>.</p>
+</div>
+
+<h2 id="c7-operazioni">Le operazioni</h2>
+<pre><code class="lang-c">/* posizione di elem, -1 se non c'e' */
+int cerca(lista_t *pl, int elem) {
+  int i;
+
+  i = 0;
+  while (i &lt; pl-&gt;quanti &amp;&amp; pl-&gt;dati[i] != elem)
+    i++;
+  if (i &lt; pl-&gt;quanti)
+    return i;
+  return -1;
+}
+
+/* restituisce 1 se c'era posto, 0 altrimenti */
+int inserisciInCoda(lista_t *pl, int elem) {
+  if (pl-&gt;quanti &lt; DIM) {
+    pl-&gt;dati[pl-&gt;quanti] = elem;        /* quanti = primo posto libero */
+    pl-&gt;quanti = pl-&gt;quanti + 1;
+    return 1;
+  }
+  return 0;
+}</code></pre>
+
+<div class="box warn">
+  <span class="box-t">L'ordine delle due condizioni</span>
+  <p style="margin-bottom:0">Prima <code>i &lt; quanti</code>, poi il confronto con l'elemento. Al contrario, a lista finita si leggerebbe una casella che non conta, o fuori
+  dall'array.</p>
+</div>
+
+<h3>Eliminare un elemento</h3>
+<p>Gli elementi significativi devono restare consecutivi: il buco va chiuso tirando indietro tutti i successivi.</p>
+<div data-algo="ls-elimina"></div>
+
+<h3>Inserire in una lista ordinata</h3>
+<p>Bisogna fare posto spostando in avanti gli elementi più grandi. Si parte <strong>dal fondo</strong>: è lì che c'è una casella libera.</p>
+<div data-algo="ls-ordinata"></div>
+
+<div class="tbl-scroll"><table>
+  <tr><th>Operazione</th><th>Verso dello spostamento</th><th>Si comincia da</th></tr>
+  <tr><td>Eliminare</td><td>elementi indietro: <code>dati[i] = dati[i + 1]</code></td><td>il buco, andando avanti</td></tr>
+  <tr><td>Inserire</td><td>elementi avanti: <code>dati[i + 1] = dati[i]</code></td><td>l'ultimo, andando indietro</td></tr>
+</table></div>
+<p>La regola è una: ogni spostamento deve scrivere in una casella <strong>già libera o già copiata</strong>.</p>
+
+<pre><code class="lang-c">/* elimina la prima occorrenza; restituisce 1 se c'era */
+int elimina(lista_t *pl, int elem) {
+  int i;
+
+  i = 0;
+  while (i &lt; pl-&gt;quanti &amp;&amp; pl-&gt;dati[i] != elem)
+    i++;
+  if (i &lt; pl-&gt;quanti) {
+    pl-&gt;quanti = pl-&gt;quanti - 1;
+    while (i &lt; pl-&gt;quanti) {
+      pl-&gt;dati[i] = pl-&gt;dati[i + 1];
+      i++;
+    }
+    return 1;
+  }
+  return 0;
+}
+
+/* la lista e' ordinata e resta ordinata */
+int inserisciOrdinato(lista_t *pl, int elem) {
+  int i;
+
+  if (pl-&gt;quanti &lt; DIM) {
+    i = pl-&gt;quanti - 1;
+    while (i &gt;= 0 &amp;&amp; pl-&gt;dati[i] &gt; elem) {
+      pl-&gt;dati[i + 1] = pl-&gt;dati[i];
+      i--;
+    }
+    pl-&gt;dati[i + 1] = elem;
+    pl-&gt;quanti = pl-&gt;quanti + 1;
+    return 1;
+  }
+  return 0;
+}</code></pre>
+<div class="svista">Nelle pagine 111 e 120 della Lezione 06, nel frammento che elimina un elemento manca la graffa che chiude l'<code>if</code> prima
+dell'<code>else</code>: così com'è non compila.</div>
+
+<h2 id="c7-esempi">Tre esempi della lezione</h2>
+
+<h3>Valore di un polinomio</h3>
+<p>I coefficienti stanno in una lista sequenziale, <strong>dal grado più alto</strong>: 2x³ + 5x + 1 è <code>2 0 5 1</code>. Progetto per differenza: se conosco il
+valore del polinomio fatto dai primi coefficienti e ne arriva un altro, quello che avevo sale di un grado (si moltiplica per x) e il nuovo si
+somma.</p>
+<pre><code class="lang-c">#define DIM 10
+
+typedef struct {
+  float coeff[DIM];
+  int quanti;
+} polinomio_t;
+
+float valore(polinomio_t *pp, float x) {
+  int i;
+  float ris;
+
+  ris = 0;
+  for (i = 0; i &lt; pp-&gt;quanti; i++)
+    ris = ris * x + pp-&gt;coeff[i];
+  return ris;
+}</code></pre>
+<p>Con x = 2: 2 → 4 → 13 → <strong>27</strong>. Controllo: 2·8 + 5·2 + 1 = 27. Nessuna potenza calcolata.</p>
+
+<h3>Codifica run-length</h3>
+<p>Un array di 0 e 1 si riassume con le <strong>lunghezze delle corse</strong> di valori uguali; per convenzione la prima è una corsa di 0, eventualmente lunga 0.
+<code>0 0 0 1 1 0</code> diventa <code>3 2 1</code>; <code>1 1 0</code> diventa <code>0 2 1</code>.</p>
+<pre><code class="lang-c">/* cod puo' contenere fino a n + 1 corse */
+void codificaRle(int bit[], int n, int cod[], int *quante) {
+  int i, val;
+
+  cod[0] = 0;
+  *quante = 1;
+  val = 0;                               /* valore della corsa in corso */
+  for (i = 0; i &lt; n; i++)
+    if (bit[i] == val)
+      cod[*quante - 1] = cod[*quante - 1] + 1;
+    else {
+      cod[*quante] = 1;                  /* comincia una corsa nuova */
+      *quante = *quante + 1;
+      val = 1 - val;
+    }
+}</code></pre>
+<p>La variabile <code>val</code> evita di guardare <code>bit[i - 1]</code>, che per il primo elemento non esiste: è il punto su cui insiste la lezione.</p>
+
+<h3>Crivello di Eratostene</h3>
+<p>Per trovare i primi minori di n si scrivono tutti i numeri e si cancellano i multipli di ognuno. Ci si ferma quando <code>i * i &gt;= n</code>: un multiplo di i
+più piccolo di n ha un altro fattore minore di i, quindi è già stato cancellato.</p>
+<pre><code class="lang-c">#define MAX 1000
+
+/* scrive in primi i numeri primi minori di n (n &lt;= MAX) e ne restituisce il numero */
+int crivello(int n, int primi[]) {
+  int cri[MAX], i, j, quanti;
+
+  for (i = 0; i &lt; n; i++)
+    cri[i] = 1;                          /* 1: non ancora cancellato */
+  i = 2;
+  while (i * i &lt; n) {
+    if (cri[i])
+      for (j = i + i; j &lt; n; j = j + i)
+        cri[j] = 0;
+    i++;
+  }
+  quanti = 0;
+  for (i = 2; i &lt; n; i++)
+    if (cri[i]) {
+      primi[quanti] = i;
+      quanti++;
+    }
+  return quanti;
+}</code></pre>
+
+<h2 id="c7-definire">«Definire i tipi di dato»</h2>
+<p>I temi chiedono spesso di definire i tipi adatti. Il metodo:</p>
+<ol class="passi">
+  <li><strong>Sottolinea i nomi</strong> nel testo: ogni «cosa» con più informazioni è una struct, ogni informazione un campo.</li>
+  <li>Per ogni campo scegli il tipo più semplice che basta. Un codice numerico su cui non si fanno conti può essere una stringa.</li>
+  <li><strong>Quanti ce ne sono?</strong> Numero fisso o con un massimo noto: array o lista sequenziale. Numero sconosciuto: lista dinamica
+  (<a href="#cap10">capitolo 10</a>).</li>
+  <li>Le dimensioni massime diventano <code>#define</code>, le stringhe hanno una casella in più.</li>
+  <li>Scrivi prima i tipi interni, poi quelli che li contengono.</li>
+</ol>
+<details>
+  <summary>Esempio: «una biblioteca ha al massimo 5000 libri; di ognuno interessano titolo, anno e fino a 4 autori»</summary>
+<pre><code class="lang-c">#define MAXLIBRI 5000
+#define MAXAUTORI 4
+#define MAXSTR 80
+
+typedef char stringa_t[MAXSTR + 1];
+
+typedef struct {
+  stringa_t titolo;
+  int anno;
+  stringa_t autori[MAXAUTORI];
+  int numAutori;                  /* «fino a»: serve sapere quanti sono */
+} libro_t;
+
+typedef struct {
+  libro_t libri[MAXLIBRI];
+  int numLibri;
+} biblioteca_t;</code></pre>
+  <p style="margin-bottom:0">Ogni volta che il testo dice «al massimo» o «fino a», accanto all'array ci vuole il contatore.</p>
+</details>
+
+<h2 id="c7-errori">Errori tipici</h2>
+<div class="box warn">
+  <span class="box-t">Controllali prima di consegnare</span>
+  <ul style="margin-bottom:0">
+    <li>Dimenticare il <strong>punto e virgola</strong> dopo la graffa della struct.</li>
+    <li>Scrivere <code>persona_t.nome</code>: il punto si mette dopo una <strong>variabile</strong>, non dopo il tipo.</li>
+    <li><code>p.campo</code> quando p è un puntatore, <code>p-&gt;campo</code> quando non lo è.</li>
+    <li>Scorrere fino a <code>DIM</code> invece che fino a <code>quanti</code>: si elaborano i residui.</li>
+    <li>Aggiornare <code>quanti</code> prima di aver scritto in <code>dati[quanti]</code>: l'elemento finisce un posto troppo avanti.</li>
+    <li>Non controllare che la lista abbia ancora posto prima di inserire.</li>
+  </ul>
+</div>
+
+<h2 id="c7-esercizi">Esercizi</h2>
+
+<div class="es">
+  <div class="es-t">1. Il più giovane <span class="liv">base</span></div>
+  <p>Con i tipi <code>data_t</code> e <code>persona_t</code> di questa pagina, scrivi un sottoprogramma che riceve un array di persone e restituisce la <strong>posizione</strong>
+  della più giovane. Puoi usare <code>confrontaDate</code>.</p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">int piuGiovane(persona_t p[], int n) {
+  int i, pos;
+
+  pos = 0;
+  for (i = 1; i &lt; n; i++)
+    if (confrontaDate(&amp;p[i].nascita, &amp;p[pos].nascita) &gt; 0)
+      pos = i;
+  return pos;
+}</code></pre>
+  <p style="margin-bottom:0">Si ricorda la <strong>posizione</strong> del migliore, non una copia della persona. Più giovane = data di nascita successiva.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">2. Eliminare tutte le occorrenze <span class="liv">tipico</span></div>
+  <p>Elimina da una <code>lista_t</code> tutte le occorrenze di un valore, con <strong>un solo ciclo</strong>.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Due indici sullo stesso array: uno legge tutti gli elementi, l'altro indica dove scrivere il prossimo da tenere.</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">void eliminaTutti(lista_t *pl, int elem) {
+  int leggi, scrivi;
+
+  scrivi = 0;
+  for (leggi = 0; leggi &lt; pl-&gt;quanti; leggi++)
+    if (pl-&gt;dati[leggi] != elem) {
+      pl-&gt;dati[scrivi] = pl-&gt;dati[leggi];
+      scrivi++;
+    }
+  pl-&gt;quanti = scrivi;
+}</code></pre>
+  <p style="margin-bottom:0">Si può scrivere sull'array che si sta leggendo perché <code>scrivi</code> non supera mai <code>leggi</code>.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">3. Fusione di due liste ordinate <span class="liv">tipico</span></div>
+  <p>Date due <code>lista_t</code> ordinate, costruisci in una terza l'unione ordinata, <strong>senza ripetizioni</strong> fra una lista e l'altra. Assumi che ognuna non abbia doppioni e
+  che la terza abbia posto a sufficienza.</p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">void unisci(lista_t *a, lista_t *b, lista_t *ris) {
+  int i, j;
+
+  i = 0;
+  j = 0;
+  ris-&gt;quanti = 0;
+  while (i &lt; a-&gt;quanti || j &lt; b-&gt;quanti) {
+    if (j == b-&gt;quanti || (i &lt; a-&gt;quanti &amp;&amp; a-&gt;dati[i] &lt; b-&gt;dati[j])) {
+      ris-&gt;dati[ris-&gt;quanti] = a-&gt;dati[i];
+      i++;
+    } else {
+      if (i &lt; a-&gt;quanti &amp;&amp; a-&gt;dati[i] == b-&gt;dati[j])
+        i++;                                  /* uguali: si avanza in tutte e due */
+      ris-&gt;dati[ris-&gt;quanti] = b-&gt;dati[j];
+      j++;
+    }
+    ris-&gt;quanti = ris-&gt;quanti + 1;
+  }
+}</code></pre>
+  <p style="margin-bottom:0">Le due liste si passano per indirizzo anche se non cambiano: copiare una struct con dentro un array costa.</p></details>
+</div>
+
+<div class="quiz">
+  <h3>Verifica rapida</h3>
+
+  <div class="q" data-correct="1">
+    <div class="qt">1. <code>persona_t a, b;</code> con dentro <code>char nome[31]</code>. Quale istruzione è lecita?</div>
+    <div class="opts">
+      <button class="opt"><code>a.nome = b.nome;</code></button>
+      <button class="opt"><code>a = b;</code></button>
+      <button class="opt"><code>if (a == b) …</code></button>
+    </div>
+    <div class="why">L'assegnamento fra struct dello stesso tipo copia tutto, array interni compresi. L'array da solo non si assegna e le struct non si confrontano.</div>
+  </div>
+
+  <div class="q" data-correct="0">
+    <div class="qt">2. In una lista sequenziale con <code>quanti = 6</code>, in che posizione si scrive il prossimo elemento in coda?</div>
+    <div class="opts">
+      <button class="opt">6</button>
+      <button class="opt">7</button>
+      <button class="opt">5</button>
+    </div>
+    <div class="why">Gli elementi occupano le posizioni da 0 a 5: la prima libera è proprio <code>quanti</code>.</div>
+  </div>
+
+  <div class="q" data-correct="2">
+    <div class="qt">3. Per inserire in una lista ordinata, perché si spostano gli elementi partendo dall'ultimo?</div>
+    <div class="opts">
+      <button class="opt">Perché così si trova prima la posizione giusta</button>
+      <button class="opt">È una convenzione, l'ordine non conta</button>
+      <button class="opt">Perché partendo dal primo si sovrascriverebbe il successivo prima di averlo copiato</button>
+    </div>
+    <div class="why">L'unica casella libera è in fondo. Partendo da sinistra lo stesso valore verrebbe copiato in tutte le caselle.</div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="#cap6"><div class="dir">← Indietro</div><div class="ttl">6. Matrici e tipi di dato</div></a>
   <a class="next" href="#cap8"><div class="dir">Avanti →</div><div class="ttl">8. Sottoprogrammi</div></a>
 </div>
 </section>
@@ -2639,7 +3445,7 @@ int main() {
 </div>
 
 <div class="pager">
-  <a href="#cap5"><div class="dir">← Indietro</div><div class="ttl">5. Array e stringhe</div></a>
+  <a href="#cap7"><div class="dir">← Indietro</div><div class="ttl">7. Struct e liste sequenziali</div></a>
   <a class="next" href="#cap9"><div class="dir">Avanti →</div><div class="ttl">9. Ricorsione</div></a>
 </div>
 </section>
@@ -3567,7 +4373,7 @@ Nodo *kPrimaDellaFine(Lista L, int k) {
 </main>
 
 <footer>Appunti personali di Fondamenti di Informatica · rielaborati dal materiale del corso.</footer>
-<script src="assets/app.js?v=20261222"></script>
-<script src="assets/capitoli.js?v=20261222"></script>
+<script src="assets/app.js?v=20261222b"></script>
+<script src="assets/capitoli.js?v=20261222b"></script>
 </body>
 </html>
