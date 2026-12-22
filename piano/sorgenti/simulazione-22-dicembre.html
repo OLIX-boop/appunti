@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Simulazione di Geometria · 22 dicembre</title>
+<link rel="stylesheet" href="stile.css">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$']], displayMath: [['$$', '$$']],
+    macros: { R: '\\mathbb{R}', M: '\\mathbb{M}', span: '\\operatorname{span}', im: '\\operatorname{im}', v: '\\mathbf{v}', w: '\\mathbf{w}', a: '\\mathbf{a}', x: '\\mathbf{x}', b: '\\mathbf{b}', zero: '\\mathbf{0}' }
+  },
+  svg: { fontCache: 'none' }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+</head>
+<body>
+
+<h1>Simulazione di Geometria, Parti A e B</h1>
+<p class="sotto">Martedì 22 dicembre · tema del prof. Gumenyuk del 12 febbraio 2026 · 32 punti</p>
+
+<div class="istr"><b>Come si fa.</b> Su carta, telefono lontano, senza appunti e senza calcolatrice. Qui c'è prima <b>tutto il tema</b>, poi tutte le
+soluzioni, come in un esame vero. Consiglio del prof: circa 30 minuti per i quiz e 75 per gli esercizi.</div>
+
+<div class="ferma"><b>Attenzione al tempo.</b> Nel 2026 questo tema durava 2 ore e 15; dal 2026/27 la prova dura <b>1 ora e 45</b>, con gli stessi 32 punti.
+Quando arrivi a 1h45 tira una riga e segna l'ora, poi continua fino a 2h15. Alla fine conti due punteggi: quello alla riga dice
+come vai con il tempo di gennaio, l'altro dice che cosa sai.</div>
+
+<ol class="indice">
+  <li>Parte A, 10 quiz <span class="tempo">10 punti</span></li>
+  <li>Parte B, 3 esercizi <span class="tempo">22 punti</span></li>
+  <li>Soluzioni e griglia dei punti</li>
+</ol>
+
+<!-- ============================ Parte A ============================ -->
+<h2>Parte A <span class="tempo">circa 30 min</span></h2>
+<p class="nota">Una sola risposta giusta per domanda, 1 punto ciascuna.</p>
+
+<div class="quiz"><p class="q"><b>1)</b> Siano $A\in\M_{\R}(3,3)$ e $\b\in\R^3$. Se il sistema $A\x=\zero$ ha infinite soluzioni, allora il sistema $A\x=\b$</p>
+<div class="opz"><div data-l="A">non ammette soluzioni.</div><div data-l="B">ammette infinite soluzioni.</div><div data-l="C">ammette un'unica soluzione.</div><div data-l="D">la risposta dipende da $\b$.</div></div></div>
+
+<div class="quiz"><p class="q"><b>2)</b> Quale dei seguenti sottoinsiemi di $\R^2$ è un sottospazio vettoriale?</p>
+<div class="opz"><div data-l="A">$\{(a,b)\in\R^2:\ ab\ge0\}$</div><div data-l="B">$\{(a,b)\in\R^2:\ a+b=0\}$</div><div data-l="C">$\{(a,b)\in\R^2:\ a+b\ge0\}$</div><div data-l="D">$\{(a,b)\in\R^2:\ a+b^2=0\}$</div></div></div>
+
+<div class="quiz"><p class="q"><b>3)</b> In $\R^4$ si considerino i piani passanti per l'origine
+$$H:=\span\left\{\begin{bmatrix}1\\1\\0\\0\end{bmatrix},\begin{bmatrix}1\\1\\1\\0\end{bmatrix}\right\},\qquad K_r:=\span\left\{\begin{bmatrix}1\\1\\1\\1\end{bmatrix},\begin{bmatrix}r\\1\\0\\1\end{bmatrix}\right\},$$
+dove $r\in\R$ è un parametro. Per quale valore di $r$ si ha $\dim(H\cap K_r)=1$?</p>
+<div class="opz"><div data-l="A">$r=1$</div><div data-l="B">$r\ne0$</div><div data-l="C">$r\ne1$</div><div data-l="D">$r=0$</div></div></div>
+
+<div class="quiz"><p class="q"><b>4)</b> Sia $V$ uno spazio vettoriale con base $\{\v_1,\v_2,\v_3\}$ e $L:V\to V$ un endomorfismo tale che
+$$L(\v_1)=2\v_1+\v_2,\qquad L(\v_2)=\v_2+2\v_3,\qquad L(\v_3)=\v_1+\v_2+\v_3.$$ Quale delle seguenti affermazioni è vera?</p>
+<div class="opz"><div data-l="A">$L$ è suriettiva.</div><div data-l="B">$L$ è iniettiva.</div><div data-l="C">$\ker L=\span\{\v_1+\v_2-2\v_3\}$</div><div data-l="D">$\im L=\span\{\v_1+\v_2+\v_3\}$</div></div></div>
+
+<div class="quiz"><p class="q"><b>5)</b> Quale delle seguenti identità è corretta?</p>
+<div class="opz" style="grid-template-columns:1fr">
+<div data-l="A">$\det(cM)=c\det(M)$ per ogni $c\in\R$, $M\in\M_{\R}(3,3)$</div>
+<div data-l="B">$\det(M_1+M_2)=\det(M_1)+\det(M_2)$ per ogni $M_1,M_2\in\M_{\R}(3,3)$</div>
+<div data-l="C">$\det[\a_1+\a_2\,|\,\a_3\,|\,\a_4]=\det[\a_1\,|\,\a_3\,|\,\a_4]+\det[\a_2\,|\,\a_3\,|\,\a_4]$ per ogni $\a_1,\a_2,\a_3,\a_4\in\R^3$</div>
+<div data-l="D">$\det(2M)=\det(M)^2$ per ogni $M\in\M_{\R}(3,3)$</div></div></div>
+
+<div class="quiz" style="break-before:page; padding-top:8pt"><p class="q"><b>6)</b> Per quali valori del parametro $r\in\R$ la matrice $A:=\begin{bmatrix}2&1\\0&r\end{bmatrix}$ è diagonalizzabile?</p>
+<div class="opz"><div data-l="A">per ogni $r\ne0$</div><div data-l="B">solo per $r=2$</div><div data-l="C">solo per $r=0$</div><div data-l="D">per ogni $r\ne2$</div></div></div>
+
+<div class="quiz"><p class="q"><b>7)</b> Quale delle seguenti identità vale in uno spazio euclideo $V$, per ogni $\v,\w\in V$?</p>
+<div class="opz"><div data-l="A">$\langle\v,\w\rangle=\frac12\big(\|\v+\w\|^2-\|\v\|^2-\|\w\|^2\big)$</div><div data-l="B">$\|\v+\w\|=\|\v\|+\|\w\|$</div><div data-l="C">$\langle\v,\w\rangle=\|\v\|\,\|\w\|$</div><div data-l="D">$\|\v+\w\|^2-\|\v\|^2-\|\w\|^2=0$</div></div></div>
+
+<div class="quiz"><p class="q"><b>8)</b> La conica di equazione $2x^2-3xy-2y^2-5y-3=0$ è</p>
+<div class="opz"><div data-l="A">un'iperbole</div><div data-l="B">un'ellisse</div><div data-l="C">una parabola</div><div data-l="D">l'unione di due rette parallele</div></div></div>
+
+<div class="quiz"><p class="q"><b>9)</b> Date le rette in $\R^3$
+$$\ell_1:\ \begin{bmatrix}4\\3\\2\end{bmatrix}+t\begin{bmatrix}1\\-1\\-2\end{bmatrix},\ t\in\R,\qquad \ell_2:\ \begin{bmatrix}1\\2\\1\end{bmatrix}+t\begin{bmatrix}3\\1\\1\end{bmatrix},\ t\in\R,$$ allora:</p>
+<div class="opz"><div data-l="A">$\ell_1$ e $\ell_2$ sono incidenti ed ortogonali</div><div data-l="B">$\ell_1$ e $\ell_2$ sono incidenti, ma non ortogonali</div><div data-l="C">$\ell_1$ e $\ell_2$ sono parallele</div><div data-l="D">$\ell_1$ e $\ell_2$ sono sghembe</div></div></div>
+
+<div class="quiz"><p class="q"><b>10)</b> Per $p\in\{0,\dots,3\}$ sia $\v_p:=(1,p,p+1)\in\R^3$. La dimensione di $\span\{\v_0,\v_1,\v_2,\v_3\}$ è</p>
+<div class="opz"><div data-l="A">$1$</div><div data-l="B">$3$</div><div data-l="C">$2$</div><div data-l="D">$4$</div></div></div>
+
+<!-- ============================ Parte B ============================ -->
+<h2>Parte B <span class="tempo">circa 75 min</span></h2>
+<p class="nota">Ogni risposta va giustificata. Il tema dice solo «22 punti in tutto»: qui ogni punto (1.i, 1.ii…) ne vale 2, ed è una divisione nostra.</p>
+
+<div class="es">
+<h3>Esercizio 1</h3>
+<p>Si considerino i seguenti sottospazi di $\R^4$:
+$$U:=\span\left\{\begin{bmatrix}1\\0\\0\\-2\end{bmatrix},\begin{bmatrix}0\\1\\1\\0\end{bmatrix},\begin{bmatrix}1\\-1\\0\\0\end{bmatrix}\right\},\qquad W:=\{(x_1,x_2,x_3,x_4)\in\R^4:\ x_1+x_2+x_3+x_4=0\}.$$</p>
+<p class="punto"><b>1.i</b> Scrivere una forma (equazione/i) cartesiana di $U$.</p>
+<p class="punto"><b>1.ii</b> Trovare una forma parametrica (equazioni parametriche) di $U^{\perp}$.</p>
+<p class="punto"><b>1.iii</b> Calcolare una base di $U\cap W$ e una base di $U+W$.</p>
+</div>
+
+<div class="es">
+<h3>Esercizio 2</h3>
+<p>Sia $V:=\M_{\R}(2,2)$ e sia
+$$B:=\left\{B_1:=\begin{bmatrix}1&0\\0&0\end{bmatrix},\ B_2:=\begin{bmatrix}0&1\\0&0\end{bmatrix},\ B_3:=\begin{bmatrix}0&0\\1&0\end{bmatrix},\ B_4:=\begin{bmatrix}0&0\\0&1\end{bmatrix}\right\}$$
+la sua base canonica. Sia $W$ il sottospazio di $V$ definito da $W:=\span\{B_1,B_2,B_3\}$.</p>
+<p class="punto"><b>2.i</b> Verificare che $C:=\{B_1+B_2,\ B_2+B_3,\ B_3-B_2\}$ è una base di $W$.</p>
+<p class="punto"><b>2.ii</b> Verificare che la mappa $L:W\to V$, $L(X):=AX+X^TA$ con $A:=\begin{bmatrix}1&2\\-2&3\end{bmatrix}$, è lineare.</p>
+<p class="punto"><b>2.iii</b> Scrivere la matrice rappresentativa di $L$ rispetto alla base $C$ di $W$ e alla base $B$ di $V$.</p>
+<p class="punto"><b>2.iv</b> Determinare una base dell'immagine di $L$ e la dimensione del nucleo di $L$.</p>
+</div>
+
+<div class="es">
+<h3>Esercizio 3</h3>
+<p>Sia $A\in\M_{\R}(3,3)$ una matrice simmetrica.</p>
+<p class="punto"><b>3.i</b> Verificare che $A^2$ è simmetrica.</p>
+<p class="punto"><b>3.ii</b> Sia $\v$ un autovettore di $A$ associato a un autovalore $\lambda$. Verificare che $\v$ è anche un autovettore di $A^2$; qual è l'autovalore associato?</p>
+<p class="punto"><b>3.iii</b> Detti $\lambda_1,\lambda_2,\lambda_3$ gli autovalori di $A$, determinare gli autovalori di $A^2$.</p>
+<p class="punto"><b>3.iv</b> Supponiamo $\det A\ne0$. Dimostrare che $A^2$ è definita positiva. <span class="nota">Suggerimento del prof: richiama la definizione di
+definita positiva e usa un'identità per le matrici simmetriche vista a lezione.</span></p>
+</div>
+
+<div class="ferma"><b>Prima di consegnare.</b> Hai scritto le 10 risposte dei quiz, anche quelle dubbie? Hai segnato la riga di 1h45?</div>
+
+<div class="spazio" style="height:120mm"><span>fine del tema: da qui in poi ci sono le soluzioni</span></div>
+
+<!-- ============================ Soluzioni A ============================ -->
+<h2 style="break-before:page">Soluzioni della Parte A</h2>
+<div class="sol">
+<table><tr><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td class="c">D</td><td class="c">B</td><td class="c">A</td><td class="c">C</td><td class="c">C</td><td class="c">D</td><td class="c">A</td><td class="c">A</td><td class="c">A</td><td class="c">C</td></tr></table>
+<p><b>1. D.</b> Infinite soluzioni dell'omogeneo vuol dire $r(A)\lt3$: $A\x=\b$ è compatibile solo se $\b\in\operatorname{Col}(A)$, e in quel caso
+le soluzioni sono infinite. Se $\b\notin\operatorname{Col}(A)$ non ce ne sono. B è la trappola: vale solo quando il sistema è compatibile.</p>
+<p><b>2. B.</b> È il nucleo di $[1\ \ 1]$. A: $(1,2)$ e $(-2,-1)$ ci stanno, la somma $(-1,1)$ no. C: contiene $(1,0)$ ma non $-(1,0)$. D: contiene
+$(-1,1)$ ma non $2(-1,1)=(-2,2)$, perché $-2+4\ne0$.</p>
+<p><b>3. A.</b> $H$ e $K_r$ hanno dimensione 2, quindi per Grassmann $\dim(H\cap K_r)=4-\dim(H+K_r)$ e serve $\dim(H+K_r)=3$. I primi tre vettori
+sono indipendenti e generano $\{x_1=x_2\}$: il quarto, $(r,1,0,1)$, ci sta solo se $r=1$. Per $r\ne1$ l'intersezione è $\{\zero\}$.</p>
+<p><b>4. C.</b> $L(\v_1)+L(\v_2)-2L(\v_3)=(2\v_1+\v_2)+(\v_2+2\v_3)-(2\v_1+2\v_2+2\v_3)=\zero$: il nucleo non è nullo, quindi $L$ non è iniettiva e
+nemmeno suriettiva (è un endomorfismo). $L(\v_1)$ e $L(\v_2)$ sono indipendenti: il rango è 2, D è falsa e il nucleo ha dimensione $3-2=1$.</p>
+<p><b>5. C.</b> Il determinante è lineare in <b>una</b> colonna alla volta. In A e D il fattore esce da tutte e tre le colonne:
+$\det(cM)=c^3\det M$, e $\det(2M)=8\det M$. B è falsa già con $M_1=M_2=I$: $8\ne2$.</p>
+<p><b>6. D.</b> Autovalori $2$ e $r$. Se $r\ne2$ sono distinti: diagonalizzabile. Se $r=2$, $m_a(2)=2$ ma $A-2I=\begin{bmatrix}0&1\\0&0\end{bmatrix}$ ha rango 1,
+quindi $m_g(2)=1$: no.</p>
+<p><b>7. A.</b> $\|\v+\w\|^2=\|\v\|^2+2\langle\v,\w\rangle+\|\w\|^2$, e si ricava il prodotto scalare. D vale solo se $\v\perp\w$.</p>
+<p><b>8. A.</b> La parte quadratica ha matrice $\begin{bmatrix}2&-\frac32\\-\frac32&-2\end{bmatrix}$, con determinante $-4-\frac94=-\frac{25}4\lt0$: autovalori di segno opposto,
+quindi iperbole oppure due rette incidenti. La matrice completa $\begin{bmatrix}2&-\frac32&0\\-\frac32&-2&-\frac52\\0&-\frac52&-3\end{bmatrix}$ ha determinante
+$\frac{25}4\ne0$: è un'iperbole. (Fra le risposte le rette incidenti non ci sono, quindi al test basta il primo segno.)</p>
+<p><b>9. A.</b> Direzioni: $1\cdot3+(-1)\cdot1+(-2)\cdot1=0$, ortogonali. Si toccano? Con due parametri <b>diversi</b>, $4+t=1+3s$, $3-t=2+s$, $2-2t=1+s$: le ultime
+due danno $t=0$, $s=1$, e la prima torna ($4=4$). Punto comune $(4,3,2)$.</p>
+<p><b>10. C.</b> $\v_p=(1,0,1)+p\,(0,1,1)$: tutti nello span di $(1,0,1)$ e $(0,1,1)$, che sono indipendenti. La terza coordinata è la somma delle prime due.</p>
+</div>
+
+<!-- ============================ Soluzioni B ============================ -->
+<h2 style="break-before:page">Soluzioni della Parte B</h2>
+<div class="sol">
+<h3>Esercizio 1</h3>
+<p><b>1.i</b> $\x=(x,y,z,w)$ sta in $U$ se e solo se è combinazione dei tre vettori, cioè se nella matrice completa l'ultima colonna non ha pivot. Con
+$R_3\to R_3-R_2$, $R_4\to R_4+2R_1$, $R_4\to R_4-2R_3$:</p>
+$$\left[\begin{array}{ccc|c}1&0&1&x\\0&1&-1&y\\0&1&0&z\\-2&0&0&w\end{array}\right]\longrightarrow\left[\begin{array}{ccc|c}1&0&1&x\\0&1&-1&y\\0&0&1&z-y\\0&0&0&2x+2y-2z+w\end{array}\right]$$
+<p>Tre pivot: i vettori sono indipendenti, $\dim U=3$, e $U:\ 2x+2y-2z+w=0$.</p>
+<p><b>1.ii</b> $\dim U^\perp=4-3=1$. L'equazione di $U$ dice proprio che ogni vettore di $U$ è ortogonale a $(2,2,-2,1)$, il vettore dei coefficienti. Quindi
+$U^\perp:\ (x,y,z,w)=t\,(2,2,-2,1)$, $t\in\R$.</p>
+<div class="trappola"><b>Trappola.</b> Siamo in $\R^4$: niente prodotto vettoriale. Le due strade sono i coefficienti dell'equazione, oppure il sistema
+$\langle\x,\mathbf u_i\rangle=0$ con i tre generatori: $x-2w=0$, $y+z=0$, $x-y=0$, che dà $(2,2,-2,1)$ di nuovo.</div>
+<p><b>1.iii</b> $U\cap W$: si mettono a sistema $2x+2y-2z+w=0$ e $x+y+z+w=0$. La prima meno il doppio della seconda dà $w=-4z$; dalla seconda $x=-y+3z$. Con $y,z$ libere:
+$$U\cap W=\span\{(-1,1,0,0),\ (3,0,1,-4)\}.$$
+$U+W$: per Grassmann $\dim(U+W)=3+3-2=4$, quindi $U+W=\R^4$ e una sua base è quella canonica.</p>
+<p><b>Controllo.</b> $(3,0,1,-4)$: $6+0-2-4=0$ e $3+0+1-4=0$. <span class="nota">Il prof trova $\{(1,-1,0,0),(2,1,1,-4)\}$: è lo stesso piano, perché
+$(2,1,1,-4)=(3,0,1,-4)+(-1,1,0,0)$. Le basi non sono uniche.</span></p>
+</div>
+
+<div class="sol">
+<h3>Esercizio 2</h3>
+<p><b>2.i</b> $\alpha(B_1+B_2)+\beta(B_2+B_3)+\gamma(B_3-B_2)=\alpha B_1+(\alpha+\beta-\gamma)B_2+(\beta+\gamma)B_3=0$ dà $\alpha=0$, $\beta-\gamma=0$, $\beta+\gamma=0$, cioè tutti nulli:
+sono indipendenti. $W$ ha dimensione 3 (è generato da tre elementi di una base), quindi tre vettori indipendenti di $W$ sono una base.</p>
+<p><b>2.ii</b> Per ogni $\lambda,\mu\in\R$ e $X,Y\in W$, siccome $(\lambda X+\mu Y)^T=\lambda X^T+\mu Y^T$:
+$$L(\lambda X+\mu Y)=A(\lambda X+\mu Y)+(\lambda X+\mu Y)^TA=\lambda(AX+X^TA)+\mu(AY+Y^TA)=\lambda L(X)+\mu L(Y).$$</p>
+<p><b>2.iii</b> Si calcola $L$ sui tre elementi di $C$ e si scrivono le coordinate rispetto a $B$ <b>in colonna</b>:</p>
+$$L(B_1+B_2)=\begin{bmatrix}2&3\\-1&0\end{bmatrix},\quad L(B_2+B_3)=\begin{bmatrix}0&4\\4&0\end{bmatrix},\quad L(B_3-B_2)=\begin{bmatrix}0&2\\2&0\end{bmatrix},\qquad M=\begin{bmatrix}2&0&0\\3&4&2\\-1&4&2\\0&0&0\end{bmatrix}.$$
+<p>Quattro righe perché il codominio $V$ ha dimensione 4, tre colonne perché $\dim W=3$.</p>
+<p><b>2.iv</b> La seconda colonna è il doppio della terza, la prima e la terza sono indipendenti: $r(M)=2$. Una base di $\im L$ è
+$\left\{\begin{bmatrix}2&3\\-1&0\end{bmatrix},\begin{bmatrix}0&2\\2&0\end{bmatrix}\right\}$, e $\dim\ker L=\dim W-r=3-2=1$.</p>
+<p><b>Controllo.</b> $(B_2+B_3)-2(B_3-B_2)=\begin{bmatrix}0&3\\-1&0\end{bmatrix}$ genera il nucleo, e infatti $L$ lo manda in $\begin{bmatrix}0&4\\4&0\end{bmatrix}-2\begin{bmatrix}0&2\\2&0\end{bmatrix}=0$.</p>
+<div class="trappola"><b>Trappola.</b> La base dell'immagine è fatta di <b>matrici</b>, non delle colonne di $M$: le colonne sono solo le coordinate. E nel teorema della
+dimensione conta il dominio $W$, che ha dimensione 3, non $V$.</div>
+</div>
+
+<div class="sol">
+<h3>Esercizio 3</h3>
+<p><b>3.i</b> $(A^2)^T=(AA)^T=A^TA^T=AA=A^2$.</p>
+<p><b>3.ii</b> $A^2\v=A(A\v)=A(\lambda\v)=\lambda A\v=\lambda^2\v$, e $\v\ne\zero$: è un autovettore di $A^2$, con autovalore $\lambda^2$.</p>
+<p><b>3.iii</b> $A$ è simmetrica reale, quindi per il teorema spettrale esiste una base di suoi autovettori. Per il punto 3.ii gli stessi vettori sono autovettori di $A^2$, con
+autovalori $\lambda_1^2,\lambda_2^2,\lambda_3^2$: sono una base, quindi non ce ne sono altri.</p>
+<p><b>3.iv</b> Con il suggerimento: siccome $A^T=A$, per ogni $\x$ si ha $\langle A^2\x,\x\rangle=\langle A(A\x),\x\rangle=\langle A\x,A\x\rangle=\|A\x\|^2\ge0$. Se $\det A\ne0$ e
+$\x\ne\zero$, allora $A\x\ne\zero$, quindi $\|A\x\|^2>0$: $A^2$ è definita positiva.</p>
+<p><b>Seconda via</b>, quella della soluzione del prof: $\det A=\lambda_1\lambda_2\lambda_3\ne0$, quindi nessun $\lambda_i$ è nullo e gli autovalori $\lambda_i^2$ di $A^2$ sono tutti positivi.</p>
+</div>
+
+<!-- ============================ Griglia ============================ -->
+<h2>Griglia dei punti</h2>
+<table>
+<tr><th>Parte</th><th>A 1h45</th><th>Alla fine</th><th>Se è andata male, riparti da</th></tr>
+<tr><td>A · quiz</td><td style="white-space:nowrap">___ / 10</td><td style="white-space:nowrap">___ / 10</td><td>1 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/1-sistemi.html">Sezione 1</a>; 2, 4, 10 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/5-lineari.html">Sezione 5</a>;
+3 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/7-grassmann.html#grassmann">Sezione 7</a>; 5 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/8-determinanti.html">Sezione 8</a>;
+6 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/9-diagonalizzazione.html">Sezione 9</a>; 7 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/10-euclidei.html">Sezione 10</a>;
+8 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/12-quadriche.html">Sezione 12</a>; 9 → <a href="https://olix-boop.github.io/appunti/geometria/sezioni/6-posizione.html#rette-spazio">Sezione 6</a></td></tr>
+<tr><td>B1 · sottospazi</td><td style="white-space:nowrap">___ / 6</td><td style="white-space:nowrap">___ / 6</td><td><a href="https://olix-boop.github.io/appunti/geometria/come-si-risolve.html#sottospazi">Come si risolve, «Sottospazi»</a>; per 1.ii
+<a href="https://olix-boop.github.io/appunti/geometria/sezioni/10-euclidei.html#complemento-calcolo">Sezione 10, base di $W^\perp$</a></td></tr>
+<tr><td>B2 · matrice rappresentativa</td><td style="white-space:nowrap">___ / 8</td><td style="white-space:nowrap">___ / 8</td><td><a href="https://olix-boop.github.io/appunti/geometria/come-si-risolve.html#rappresentativa">Come si risolve, «Matrice rappresentativa»</a></td></tr>
+<tr><td>B3 · matrici simmetriche</td><td style="white-space:nowrap">___ / 8</td><td style="white-space:nowrap">___ / 8</td><td><a href="https://olix-boop.github.io/appunti/geometria/come-si-risolve.html#simmetriche">Come si risolve, «Forme quadratiche»</a></td></tr>
+<tr><td><b>Totale</b></td><td style="white-space:nowrap"><b>___ / 32</b></td><td style="white-space:nowrap"><b>___ / 32</b></td><td>il traguardo del piano è 20; con 16 si corregge la Parte C</td></tr>
+</table>
+<div class="ferma"><b>Poi scrivimi in chat i due totali</b> e quali punti hai sbagliato o non sapevi iniziare: con quelli preparo le settimane di gennaio.</div>
+
+</body>
+</html>

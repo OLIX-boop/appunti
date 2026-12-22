@@ -48,9 +48,9 @@
         inf: 'poco: mercoledì 16 le linee guida e la scheda del complemento a due, giovedì 17 il quesito 1 e un sottoprogramma su carta',
         controllo: 'giovedì 17: punti 2.3 e 2.4 del giorno zero, quadriche e forme quadratiche senza schema; la sera mi scrivi com\'è andata' },
       { dal: '2026-12-21', al: '2026-12-23', titolo: 'Settimana 3 · fine del primo giro',
-        geo: 'Sezioni 6 e 7; le 0-4 restano nel ripasso quotidiano',
-        an: 'integrali, dimostrazioni 24–28 man mano che la prof le spiega, uno studio di funzione con il valore assoluto',
-        inf: 'lunedì 21 il PDF di file e riga di comando (il quesito 4, 12 punti), poi il tema del 13/06/2026 intero, su carta e a tempo',
+        geo: 'delle Sezioni 6 e 7 la parte che serve per la simulazione; le 0-4 restano nel ripasso quotidiano',
+        an: 'uno studio di funzione con il valore assoluto, poi integrali (sostituzione, per parti, funzioni razionali) e le dimostrazioni 26 e 27; la 24, la 25, la 28 e gli integrali impropri vanno nei primi giorni di gennaio',
+        inf: 'lunedì 21 il PDF di file e riga di comando (il quesito 4, 12 punti); il tema intero a tempo passa alla settimana di Informatica',
         controllo: 'martedì 22, simulazione di Geometria A/B da 1h45' },
       { dal: '2026-12-24', al: '2027-01-03', titolo: 'Vacanze',
         geo: 'dal 28 al 30 solo i 15 minuti di ripasso, se ti va', an: '—',
@@ -179,8 +179,24 @@
           { id: '1221-ric', m: 'inf', t: 'Ricorsione sulle liste: rileggi le «parti» del progetto ricorsivo (Lezione 10) e funzioni e procedure sulle liste (Lezione 11), PDF su WeBeep; poi le slide delle esercitazioni «Allocazione della memoria» (variabili automatiche, statiche e dinamiche, spazzatura e riferimenti fluttuanti)', min: 60, extra: true }
         ]
       },
-      '2026-12-22': { tipo: 'controllo', titolo: 'Controllo di Natale: simulazione di Geometria A/B da 1h45' },
-      '2026-12-23': { tipo: 'cuscinetto', titolo: 'Ultimo giorno di lezione', orario: 'giorno con lezione' },
+      '2026-12-22': { tipo: 'controllo', titolo: 'Controllo di Natale: simulazione di Geometria', orario: 'circa 5 ore', ripasso: true,
+        compiti: [
+          { id: '1222-g7', m: 'geo', t: 'Prima la teoria che serve per la simulazione. Sezione 7, paragrafi 2, 3 e 5: intersezione, somma, formula di Grassmann', min: 35, link: 'geometria/sezioni/7-grassmann.html#intersezione' },
+          { id: '1222-g6', m: 'geo', t: 'Sezione 6, paragrafi 3 e 7: due rette nello spazio e ortogonalità', min: 20, link: 'geometria/sezioni/6-posizione.html#rette-spazio' },
+          { id: '1222-sim', m: 'geo', t: 'Simulazione A/B sul tema del 12/02/2026: 1h45 a tempo, su carta e senza appunti. Se non hai finito, tira una riga e continua fino a 2h15, il tempo che aveva nel 2026', min: 105, pdf: 'piano/pdf/simulazione-22-dicembre.pdf' },
+          { id: '1222-corr', m: 'geo', t: 'Correggi con le soluzioni in fondo allo stesso PDF e riempi la griglia, con i due totali', min: 40 },
+          { id: '1222-int', m: 'an', t: 'Integrali, Sezione 6 di Analisi: sostituzione e per parti (paragrafi 4 e 5), poi E6.2, E6.3 ed E6.4', min: 50, link: 'analisi/sezioni/6-integrali.html#sostituzione' },
+          { id: '1222-chat', m: 'tutte', t: 'Stasera scrivimi in chat i due totali e che cosa non sapevi iniziare', min: 5 }
+        ]
+      },
+      '2026-12-23': { tipo: 'cuscinetto', titolo: 'Ultimo giorno di lezione: integrali', orario: 'giorno con lezione · circa 2 ore', ripasso: true,
+        nota: 'Oggi il cuscinetto va agli integrali: nel facsimile valgono più di metà dei punti. Se ieri è rimasto indietro qualcosa di Geometria, finisci prima la correzione della simulazione. Da domani pausa.',
+        compiti: [
+          { id: '1223-raz', m: 'an', t: 'Integrali di funzioni razionali (paragrafo 6), poi E6.7 ed E6.8', min: 45, link: 'analisi/sezioni/6-integrali.html#razionali' },
+          { id: '1223-t2627', m: 'an', t: 'Dimostrazioni n° 26 (media integrale) e 27 (teorema fondamentale) a passi coperti: la 27 usa la 26', min: 45, link: 'analisi/teoremi.html#T26' },
+          { id: '1223-def', m: 'an', t: 'Integrali definiti con la sostituzione, cambiando anche gli estremi: E6.13', min: 15, link: 'analisi/esercizi.html#E6.13' }
+        ]
+      },
       '2026-12-24': { tipo: 'pausa', titolo: 'Vigilia di Natale' },
       '2026-12-25': { tipo: 'pausa', titolo: 'Natale' },
       '2026-12-28': { tipo: 'libero', titolo: 'Libero', ripasso: true,
