@@ -47,12 +47,12 @@
         an: 'dimostrazioni 17–23, Taylor con il suo foglio, uno studio di funzione completo, i limiti sbagliati per distrazione',
         inf: 'poco: mercoledì 16 le linee guida e la scheda del complemento a due, giovedì 17 il quesito 1 e un sottoprogramma su carta',
         controllo: 'giovedì 17: punti 2.3 e 2.4 del giorno zero, quadriche e forme quadratiche senza schema; la sera mi scrivi com\'è andata' },
-      { dal: '2026-12-21', al: '2026-12-23', titolo: 'Settimana 3 · fine del primo giro',
+      { dal: '2026-12-21', al: '2026-12-24', titolo: 'Settimana 3 · fine del primo giro',
         geo: 'delle Sezioni 6 e 7 la parte che serve per la simulazione; le 0-4 restano nel ripasso quotidiano',
-        an: 'uno studio di funzione con il valore assoluto, poi integrali (sostituzione, per parti, funzioni razionali) e le dimostrazioni 26 e 27; la 24, la 25, la 28 e gli integrali impropri vanno nei primi giorni di gennaio',
+        an: 'uno studio di funzione con il valore assoluto, poi integrali (sostituzione, per parti, funzioni razionali); le dimostrazioni 24–28 e gli integrali impropri vanno nei primi giorni di gennaio',
         inf: 'lunedì 21 il PDF di file e riga di comando (il quesito 4, 12 punti); il tema intero a tempo passa alla settimana di Informatica',
-        controllo: 'martedì 22, simulazione di Geometria A/B da 1h45' },
-      { dal: '2026-12-24', al: '2027-01-03', titolo: 'Vacanze',
+        controllo: 'giovedì 24 mattina, simulazione di Geometria A/B da 1h45' },
+      { dal: '2026-12-25', al: '2027-01-03', titolo: 'Vacanze',
         geo: 'dal 28 al 30 solo i 15 minuti di ripasso, se ti va', an: '—',
         inf: 'se ti va, solo esercizi: i blocchi 2 e 3 del PDF del complemento a due e 2–3 sessioni da 60 minuti su liste e ricorsione (eserciziario, capitoli 4 e 5); lunedì 28 il PDF su virgola fissa e IEEE 754',
         controllo: '—' },
@@ -179,25 +179,29 @@
           { id: '1221-ric', m: 'inf', t: 'Ricorsione sulle liste: rileggi le «parti» del progetto ricorsivo (Lezione 10) e funzioni e procedure sulle liste (Lezione 11), PDF su WeBeep; poi le slide delle esercitazioni «Allocazione della memoria» (variabili automatiche, statiche e dinamiche, spazzatura e riferimenti fluttuanti)', min: 60, extra: true }
         ]
       },
-      '2026-12-22': { tipo: 'controllo', titolo: 'Controllo di Natale: simulazione di Geometria', orario: 'circa 5 ore', ripasso: true,
+      '2026-12-22': { tipo: 'libero', titolo: 'Giorno leggero: solo ripasso e lettura', orario: 'circa 40 minuti', ripasso: true,
         compiti: [
-          { id: '1222-g7', m: 'geo', t: 'Prima la teoria che serve per la simulazione. Sezione 7, paragrafi 2, 3 e 5: intersezione, somma, formula di Grassmann', min: 35, link: 'geometria/sezioni/7-grassmann.html#intersezione' },
-          { id: '1222-g6', m: 'geo', t: 'Sezione 6, paragrafi 3 e 7: due rette nello spazio e ortogonalità', min: 20, link: 'geometria/sezioni/6-posizione.html#rette-spazio' },
-          { id: '1222-sim', m: 'geo', t: 'Simulazione A/B sul tema del 12/02/2026: 1h45 a tempo, su carta e senza appunti. Se non hai finito, tira una riga e continua fino a 2h15, il tempo che aveva nel 2026', min: 105, pdf: 'piano/pdf/simulazione-22-dicembre.pdf' },
-          { id: '1222-corr', m: 'geo', t: 'Correggi con le soluzioni in fondo allo stesso PDF e riempi la griglia, con i due totali', min: 40 },
-          { id: '1222-int', m: 'an', t: 'Integrali, Sezione 6 di Analisi: sostituzione e per parti (paragrafi 4 e 5), poi E6.2, E6.3 ed E6.4', min: 50, link: 'analisi/sezioni/6-integrali.html#sostituzione' },
-          { id: '1222-chat', m: 'tutte', t: 'Stasera scrivimi in chat i due totali e che cosa non sapevi iniziare', min: 5 }
+          { id: '1222-g7', m: 'geo', t: 'Sezione 7, paragrafi 2, 3 e 5 (intersezione, somma, formula di Grassmann): solo la prima lettura, cioè la frase, lo schema e la domanda. Niente esercizi', min: 25, link: 'geometria/sezioni/7-grassmann.html#intersezione' },
+          { id: '1222-prim', m: 'an', t: 'Rileggi la tabella delle primitive immediate (paragrafo 3), poi E6.1', min: 20, link: 'analisi/sezioni/6-integrali.html#immediati', extra: true }
         ]
       },
       '2026-12-23': { tipo: 'cuscinetto', titolo: 'Ultimo giorno di lezione: integrali', orario: 'giorno con lezione · circa 2 ore', ripasso: true,
-        nota: 'Oggi il cuscinetto va agli integrali: nel facsimile valgono più di metà dei punti. Se ieri è rimasto indietro qualcosa di Geometria, finisci prima la correzione della simulazione. Da domani pausa.',
+        nota: 'Oggi il cuscinetto va agli integrali: sono le tre tecniche che servono nel facsimile del 4 gennaio. Domani mattina la simulazione di Geometria, poi pausa.',
         compiti: [
-          { id: '1223-raz', m: 'an', t: 'Integrali di funzioni razionali (paragrafo 6), poi E6.7 ed E6.8', min: 45, link: 'analisi/sezioni/6-integrali.html#razionali' },
-          { id: '1223-t2627', m: 'an', t: 'Dimostrazioni n° 26 (media integrale) e 27 (teorema fondamentale) a passi coperti: la 27 usa la 26', min: 45, link: 'analisi/teoremi.html#T26' },
-          { id: '1223-def', m: 'an', t: 'Integrali definiti con la sostituzione, cambiando anche gli estremi: E6.13', min: 15, link: 'analisi/esercizi.html#E6.13' }
+          { id: '1222-int', m: 'an', t: 'Integrali per sostituzione e per parti (paragrafi 4 e 5), poi E6.2 ed E6.3', min: 45, link: 'analisi/sezioni/6-integrali.html#sostituzione' },
+          { id: '1223-raz', m: 'an', t: 'Integrali di funzioni razionali (paragrafo 6), poi E6.7', min: 35, link: 'analisi/sezioni/6-integrali.html#razionali' },
+          { id: '1223-def', m: 'an', t: 'Integrali definiti con la sostituzione, cambiando anche gli estremi: E6.13', min: 15, link: 'analisi/esercizi.html#E6.13' },
+          { id: '1223-altri', m: 'an', t: 'Un integrale in più per tecnica: E6.4 (per parti due volte) ed E6.8 (razionale con radice doppia)', min: 25, link: 'analisi/esercizi.html#E6.4', extra: true }
         ]
       },
-      '2026-12-24': { tipo: 'pausa', titolo: 'Vigilia di Natale' },
+      '2026-12-24': { tipo: 'controllo', titolo: 'Simulazione di Geometria, poi pausa', orario: 'solo la mattina · circa 3 ore',
+        compiti: [
+          { id: '1222-g6', m: 'geo', t: 'Per scaldarti, Sezione 6, paragrafi 3 e 7: due rette nello spazio e ortogonalità', min: 20, link: 'geometria/sezioni/6-posizione.html#rette-spazio' },
+          { id: '1222-sim', m: 'geo', t: 'Simulazione A/B sul tema del 12/02/2026: 1h45 a tempo, su carta e senza appunti. Se non hai finito, tira una riga e continua fino a 2h15, il tempo che aveva nel 2026', min: 105, pdf: 'piano/pdf/simulazione-22-dicembre.pdf' },
+          { id: '1222-corr', m: 'geo', t: 'Correggi con le soluzioni in fondo allo stesso PDF e riempi la griglia, con i due totali', min: 40 },
+          { id: '1222-chat', m: 'tutte', t: 'Scrivimi in chat i due totali e che cosa non sapevi iniziare', min: 5 }
+        ]
+      },
       '2026-12-25': { tipo: 'pausa', titolo: 'Natale' },
       '2026-12-28': { tipo: 'libero', titolo: 'Libero', ripasso: true,
         compiti: [
@@ -213,7 +217,11 @@
           { id: '0104-facsimile', m: 'an', t: 'Il facsimile della seconda prova a tempo: 60 minuti su carta, con i due fogli del formulario; poi la correzione a passi coperti e il conto dei punti sulla pagina', min: 90, link: 'analisi/seconda-prova.html' }
         ]
       },
-      '2027-01-05': { tipo: 'pieno' },
+      '2027-01-05': { tipo: 'pieno', parziale: true,
+        compiti: [
+          { id: '1223-t2627', m: 'an', t: 'Dimostrazioni n° 26 (media integrale) e 27 (teorema fondamentale) a passi coperti: la 27 usa la 26', min: 45, link: 'analisi/teoremi.html#T26' }
+        ]
+      },
       '2027-01-06': { tipo: 'cuscinetto', titolo: 'Epifania' },
       '2027-01-07': { tipo: 'pieno', parziale: true,
         compiti: [
@@ -248,7 +256,7 @@
 
     criteri: [
       { m: 'geo', id: 'g1', t: 'Ogni tipo di esercizio d\'esame (sono 8) risolto da solo almeno due volte' },
-      { m: 'geo', id: 'g2', t: 'La simulazione A/B del 22/12 almeno a 20/32' },
+      { m: 'geo', id: 'g2', t: 'La simulazione A/B del 24/12 almeno a 20/32' },
       { m: 'geo', id: 'g3', t: 'Le 20 dimostrazioni di fascia 1 scritte almeno una volta a foglio bianco' },
       { m: 'geo', id: 'g4', t: 'Nessuna scheda di ripasso arretrata' },
       { m: 'an', id: 'a1', t: 'Dimostrazioni 15–23, più quelle spiegate entro il 23, a foglio bianco in 10 minuti l\'una' },
