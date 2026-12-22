@@ -701,3 +701,75 @@ body { overflow-wrap: break-word; }
 .chapter { animation: cap-in .18s ease-out; }
 @keyframes cap-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .chapter { animation: none; } }
+
+/* ===========================================================
+   Simulatori dei capitoli 6-12: pila delle chiamate, liste, matrici
+   =========================================================== */
+.tr-largo { padding: 12px 14px; border-bottom: 1px solid var(--border); overflow-x: auto; }
+.tr-extra { overflow-x: auto; }
+
+/* pila dei record di attivazione: l'ultimo chiamato sta in cima */
+.pila { display: flex; flex-direction: column; gap: 5px; }
+.rda { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); padding: 5px 8px; }
+.rda.corso { border-color: var(--accent); background: var(--accent-soft); }
+.rda .rda-t { font-family: var(--mono); font-size: 0.72rem; font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+.rda .rda-t span { font-weight: 400; color: var(--text-faint); font-family: var(--sans); white-space: nowrap; }
+.rda.corso .rda-t { color: var(--accent); }
+.rda .rda-v { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: var(--mono); font-size: 0.78rem; margin-top: 2px; }
+.rda .rda-v b { font-weight: 700; }
+.pila-base { font-size: 0.68rem; color: var(--text-faint); text-align: center; border-top: 2px solid var(--border-strong); padding-top: 2px; }
+
+/* nodi con le frecce */
+.lv { display: block; }
+.lv text { font-family: var(--mono); font-size: 13px; text-anchor: middle; dominant-baseline: central; fill: var(--text); font-weight: 600; }
+.lv .nodo rect { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1.4; }
+.lv .nodo.nuovo rect { fill: var(--green-soft); stroke: var(--green); }
+.lv .nodo.attivo rect { fill: var(--accent-soft); stroke: var(--accent); }
+.lv .nodo.spazz rect { fill: var(--red-soft); stroke: var(--red); }
+.lv .nodo.libero rect { fill: none; stroke: var(--red); stroke-dasharray: 4 3; }
+.lv .nodo.libero text { fill: var(--red); }
+.lv .nullo { stroke: var(--text-faint); stroke-width: 1.4; }
+.lv .fr { stroke: var(--text-soft); stroke-width: 1.5; fill: none; }
+.lv .fr.pt { stroke: var(--blue); }
+.lv .pn { fill: var(--blue); font-size: 12px; }
+.lv .stato { font-size: 10px; font-weight: 400; fill: var(--red); }
+.lv-null { font-family: var(--mono); font-size: 0.78rem; color: var(--blue); margin-top: 4px; }
+
+/* matrici e bit nei simulatori */
+.mat { border-collapse: separate; border-spacing: 3px; width: auto; margin: 0; border: none; background: none; font-family: var(--mono); font-size: 0.82rem; }
+.mat td, .mat th { border: 1px solid var(--border-strong); border-radius: 4px; padding: 3px 7px; text-align: center; background: var(--bg); min-width: 30px; font-weight: 600; }
+.mat th { border-color: transparent; background: none; color: var(--text-faint); font-size: 0.66rem; font-weight: 400; }
+.mat td.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.mat td.si { background: var(--blue-soft); border-color: var(--blue-border); }
+.mat td.ok { background: var(--green-soft); border-color: var(--green); }
+.mat td.no { opacity: 0.35; }
+.mat td.vuota { border-style: dashed; color: var(--text-faint); font-weight: 400; }
+
+.passo { font-size: 0.86rem; color: var(--text-soft); }
+.svista { font-size: 0.8rem; color: var(--text-faint); }
+.svista code { font-size: 0.95em; }
+ol.passi { padding-left: 22px; }
+ol.passi > li { margin-bottom: 8px; }
+.es { border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-elev); padding: 14px 16px; margin: 16px 0; }
+.es > .es-t { font-weight: 650; margin-bottom: 6px; }
+.es > .es-t .liv { font-weight: 400; font-size: 0.78rem; color: var(--text-faint); margin-left: 6px; }
+.es details { margin: 8px 0 0; }
+.es pre { margin-bottom: 10px; }
+
+/* con dodici capitoli il menu sta su una riga sua, a scorrimento, anche sul computer */
+@media (min-width: 641px) {
+  .topbar .theme-btn { margin-left: auto; }
+  .topbar nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-strong) transparent;
+    padding-bottom: 2px;
+  }
+  .topbar-inner { gap: 4px 10px; padding-bottom: 4px; }
+}
+html { scroll-padding-top: 90px; }
+.tr-field select { width: auto; max-width: 100%; }

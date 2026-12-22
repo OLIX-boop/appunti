@@ -45,7 +45,7 @@
   /* ---------------------------------------------------------
      Colorazione sintattica del C
      --------------------------------------------------------- */
-  const TYPES = ["int", "char", "float", "double", "unsigned", "signed", "const", "void", "long", "short", "struct", "typedef"];
+  const TYPES = ["int", "char", "float", "double", "unsigned", "signed", "const", "void", "long", "short", "struct", "typedef", "enum", "static", "FILE"];
   const KWS = ["return", "if", "else", "while", "do", "for", "switch", "case", "break", "continue", "default", "sizeof"];
   const CRE = new RegExp(
     [
@@ -97,6 +97,16 @@
     return s;
   }
 
+  /* codice C dentro un simulatore: solo parole chiave e commenti,
+     con i colori del riquadro chiaro */
+  function cHi(t) {
+    let s = esc(t);
+    s = s.replace(/\b(return|if|else|while|do|for|void|int|char|float|double|struct|sizeof|NULL)\b/g, '<span class="kw">$1</span>');
+    return s.replace(/(\/\*.*?\*\/)/g, (m) => '<span class="cm">' + m.replace(/<[^>]+>/g, "") + "</span>");
+  }
+
+  FI.esc = esc;
+
   /* ---------------------------------------------------------
      Tracer: motore di esecuzione passo-passo
      --------------------------------------------------------- */
@@ -140,12 +150,13 @@
     host.innerHTML =
       '<div class="tr-head">' + esc(def.title) + "</div>" +
       '<div class="tr-inputs"></div>' +
+      (def.largo ? '<div class="tr-largo tr-extrawrap" hidden><div class="tr-extra"></div></div>' : "") +
       '<div class="tr-body">' +
         '<ol class="tr-code"></ol>' +
         '<div class="tr-side">' +
-          '<div class="tr-extrawrap" hidden><div class="tr-sect-t">Dati</div><div class="tr-extra"></div></div>' +
-          '<div><div class="tr-sect-t">Contenitori (variabili)</div><div class="vars"></div></div>' +
-          '<div><div class="tr-sect-t">Uscita</div><div class="tr-out"></div></div>' +
+          (def.largo ? "" : '<div class="tr-extrawrap" hidden><div class="tr-sect-t">' + esc(def.dati || "Dati") + '</div><div class="tr-extra"></div></div>') +
+          '<div class="tr-varswrap"' + (def.vars && !def.vars.length ? " hidden" : "") + '><div class="tr-sect-t">Contenitori (variabili)</div><div class="vars"></div></div>' +
+          '<div' + (def.senzaUscita ? " hidden" : "") + '><div class="tr-sect-t">Uscita</div><div class="tr-out"></div></div>' +
           '<div class="tr-note"></div>' +
         "</div>" +
       "</div>" +
@@ -179,13 +190,16 @@
       const id = "f" + Math.random().toString(36).slice(2, 8);
       w.innerHTML =
         '<label for="' + id + '">' + esc(f.label || f.name) + "</label>" +
-        '<input id="' + id + '" type="' + (f.type || "number") + '" value="' + esc(f.value) + '"' +
+        (f.type === "select"
+          ? '<select id="' + id + '">' + f.options.map((o) => '<option value="' + esc(o[0]) + '">' + esc(o[1]) + "</option>").join("") + "</select>"
+          : '<input id="' + id + '" type="' + (f.type || "number") + '" value="' + esc(f.value) + '"' +
         (f.type === "text" ? ' class="wide"' : "") +
         (f.min !== undefined ? ' min="' + f.min + '"' : "") +
         (f.max !== undefined ? ' max="' + f.max + '"' : "") +
-        (f.step !== undefined ? ' step="' + f.step + '"' : "") + ">";
+        (f.step !== undefined ? ' step="' + f.step + '"' : "") + ">");
       inputsEl.appendChild(w);
-      fields[f.name] = $("input", w);
+      fields[f.name] = $("input, select", w);
+      if (f.type === "select") fields[f.name].addEventListener("change", () => compute());
     });
     const runBtn = document.createElement("button");
     runBtn.className = "btn";
@@ -196,7 +210,7 @@
     // righe di pseudocodice
     def.code.forEach((ln, i) => {
       const li = document.createElement("li");
-      li.innerHTML = '<span class="ln">' + i + "</span>" + pseudoHi(ln);
+      li.innerHTML = '<span class="ln">' + i + "</span>" + (def.lang === "c" ? cHi(ln) : pseudoHi(ln));
       codeEl.appendChild(li);
     });
     const lis = $$("li", codeEl);
@@ -207,7 +221,7 @@
       const o = {};
       (def.inputs || []).forEach((f) => {
         const raw = fields[f.name].value;
-        o[f.name] = f.type === "text" ? raw : Number(raw);
+        o[f.name] = f.type === "text" || f.type === "select" ? raw : Number(raw);
       });
       return o;
     }
@@ -256,12 +270,9 @@
         .join("");
       outEl.textContent = f.out.join("\n") || " ";
       noteEl.innerHTML = f.note || "";
-      if (f.extra && f.extra.arr) {
+      if (f.extra && (f.extra.arr || f.extra.html)) {
         extraWrap.hidden = false;
-        extraEl.innerHTML = arrView(f.extra);
-      } else if (f.extra && f.extra.html) {
-        extraWrap.hidden = false;
-        extraEl.innerHTML = f.extra.html;
+        extraEl.innerHTML = (f.extra.arr ? arrView(f.extra) : "") + (f.extra.html || "");
       } else {
         extraWrap.hidden = true;
       }
@@ -1092,6 +1103,8 @@
      --------------------------------------------------------- */
   const WIDGETS = { truth: buildTruth, casting: buildCasting, printf: buildPrintf, ascii: buildAscii, cost: buildCost };
 
+  FI.widget = (name, fn) => { WIDGETS[name] = fn; };
+
   function buildWidgets(root) {
     $$("[data-algo]", root).forEach(buildTracer);
     $$("[data-widget]", root).forEach((el) => {
@@ -1126,8 +1139,12 @@
       if (!built[chapter.id]) { built[chapter.id] = 1; buildWidgets(chapter); }
 
       links.forEach((a) => {
-        if (a.getAttribute("href") === "#" + chapter.id) a.setAttribute("aria-current", "page");
-        else a.removeAttribute("aria-current");
+        if (a.getAttribute("href") === "#" + chapter.id) {
+          a.setAttribute("aria-current", "page");
+          // con dodici capitoli, sul telefono la voce corrente può stare fuori dalla barra
+          const nav = a.parentElement;
+          nav.scrollLeft = a.offsetLeft - nav.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+        } else a.removeAttribute("aria-current");
       });
 
       const t = chapter.dataset.title;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fondamenti di Informatica — appunti</title>
 <meta name="description" content="Appunti del corso di Fondamenti di Informatica con simulazioni di algoritmi eseguibili passo passo.">
-<link rel="stylesheet" href="assets/style.css?v=20261012">
+<link rel="stylesheet" href="assets/style.css?v=20261222">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -27,6 +27,9 @@
     <a href="#cap3">3. Macchina C</a>
     <a href="#cap4">4. Istruzioni</a>
     <a href="#cap5">5. Array e stringhe</a>
+    <a href="#cap8">8. Sottoprogrammi</a>
+    <a href="#cap9">9. Ricorsione</a>
+    <a href="#cap10">10. Liste</a>
   </nav>
   <button class="theme-btn" title="Cambia tema">◐</button>
 </div></header>
@@ -35,10 +38,10 @@
 
 <section class="chapter" id="home" data-title="Indice" hidden>
 <div class="page-head">
-  <div class="eyebrow">A.A. 2025/26 · Politecnico di Milano</div>
+  <div class="eyebrow">A.A. 2026/27 · Politecnico di Milano</div>
   <h1>Fondamenti di Informatica</h1>
   <p class="lede">Appunti schematici con esempi eseguibili passo passo. Costruiti sul materiale del corso
-  (introduzione, allegati sugli algoritmi, dichiarazioni/istruzioni/programmi) e pensati per crescere lezione dopo lezione.</p>
+  2026/27 e pensati per crescere lezione dopo lezione.</p>
 </div>
 
 <div class="box idea">
@@ -81,6 +84,24 @@
     <h3>Array e stringhe</h3>
     <p>Aggregati di dati omogenei, indici, ricerca in array, variabile sentinella, rappresentazione in base, massimi locali, stringhe e terminatore <code>'\0'</code>.</p>
     <div class="tags"><span class="tag">strutture dati</span><span class="tag live">5 simulazioni</span></div>
+  </a>
+  <a class="card" href="#cap8">
+    <div class="num">08</div>
+    <h3>Sottoprogrammi</h3>
+    <p>Funzioni e procedure, passaggio per valore e per indirizzo, array, matrici e struct come parametri, pila dei record di attivazione, come si scrive una testata.</p>
+    <div class="tags"><span class="tag">sottoprogrammi</span><span class="tag live">2 simulazioni + 3 esercizi</span></div>
+  </a>
+  <a class="card" href="#cap9">
+    <div class="num">09</div>
+    <h3>Ricorsione</h3>
+    <p>Caso base e passo induttivo, le sei domande del progetto, cifre di un intero, array e stringhe, lavorare prima o dopo la chiamata, costo.</p>
+    <div class="tags"><span class="tag">ricorsione</span><span class="tag live">5 simulazioni + 1 widget + 3 esercizi</span></div>
+  </a>
+  <a class="card" href="#cap10">
+    <div class="num">10</div>
+    <h3>Allocazione dinamica e liste</h3>
+    <p><code>malloc</code> e <code>free</code>, liste dinamiche iterative e ricorsive, funzione o procedura con <code>Lista *pL</code>, inversione, smistamento, errori tipici.</p>
+    <div class="tags"><span class="tag">liste dinamiche</span><span class="tag live">7 simulazioni + 3 esercizi</span></div>
   </a>
 </div>
 
@@ -135,11 +156,11 @@
   <li><strong>Codificare quegli algoritmi</strong> in programmi scritti in C89 → attività di codifica, con un certo grado di creatività.</li>
 </ol>
 <p>Questi appunti tengono separate le due cose: i capitoli 1–2 sono sul ragionamento (pseudocodice e diagrammi di flusso),
-i capitoli 3–5 sulla codifica.</p>
+dal capitolo 3 in poi si passa alla codifica in C.</p>
 
 <h2 id="h-stato">Stato degli appunti</h2>
 
-<p>Coperto finora, dal materiale disponibile al 21 settembre 2026:</p>
+<p>Coperto finora, dal materiale disponibile al 22 dicembre 2026 (ultima lezione pubblicata: la 12):</p>
 <table>
   <tr><th>Argomento</th><th>Dove</th><th>Stato</th></tr>
   <tr><td>Organizzazione del corso, obiettivi, esame</td><td>questa pagina</td><td>✅</td></tr>
@@ -148,10 +169,11 @@ i capitoli 3–5 sulla codifica.</p>
   <tr><td>Macchina astratta C, dichiarazioni, espressioni, condizioni</td><td>cap. 3</td><td>✅</td></tr>
   <tr><td>Istruzioni, cicli, casting, programmi d'esempio</td><td>cap. 4</td><td>✅</td></tr>
   <tr><td>Array e stringhe</td><td>cap. 5</td><td>✅</td></tr>
-  <tr><td>Codifica binaria dell'informazione</td><td>—</td><td>⏳ da fare</td></tr>
-  <tr><td>Sottoprogrammi (funzioni, passaggio parametri)</td><td>—</td><td>⏳ da fare</td></tr>
-  <tr><td>Strutture, file, allocazione dinamica, liste</td><td>—</td><td>⏳ da fare</td></tr>
-  <tr><td>Ricorsione</td><td>—</td><td>⏳ da fare</td></tr>
+  <tr><td>Matrici, struct e liste sequenziali</td><td>cap. 6 e 7</td><td>⏳ in arrivo</td></tr>
+  <tr><td>Sottoprogrammi e passaggio dei parametri</td><td>cap. 8</td><td>✅</td></tr>
+  <tr><td>Ricorsione</td><td>cap. 9</td><td>✅</td></tr>
+  <tr><td>Allocazione dinamica e liste</td><td>cap. 10</td><td>✅</td></tr>
+  <tr><td>Codifica binaria, file e riga di comando</td><td>cap. 11 e 12</td><td>⏳ in arrivo</td></tr>
 </table>
 
 <div class="pager">
@@ -2207,19 +2229,1345 @@ si scorre all'indietro. Esercizio suggerito a lezione: seguire l'evoluzione dell
   </div>
 </div>
 
-<h2 id="c5-prossimi">Prossimi argomenti</h2>
-<p>Dal programma del corso, non ancora coperti da questi appunti: la codifica binaria dell'informazione,
-i sottoprogrammi, la memorizzazione persistente mediante file, l'allocazione dinamica della memoria
-e la ricorsione come tecnica di risoluzione dei problemi. Man mano che le lezioni procedono, si aggiungono qui.</p>
-
 <div class="pager">
   <a href="#cap4"><div class="dir">← Indietro</div><div class="ttl">4. Istruzioni e programmi</div></a>
+  <a class="next" href="#cap8"><div class="dir">Avanti →</div><div class="ttl">8. Sottoprogrammi</div></a>
+</div>
+</section>
+
+<section class="chapter" id="cap8" data-title="Sottoprogrammi" hidden>
+<div class="page-head">
+  <div class="eyebrow">Capitolo 8 · Lezione 08</div>
+  <h1>Sottoprogrammi</h1>
+  <p class="lede">Dare un nome a un pezzo di algoritmo, passargli i dati e farsi restituire il risultato.
+  Tutto il capitolo gira attorno a una frase: <strong>in C i parametri si passano sempre per copia</strong>.</p>
+</div>
+
+<div class="toc"><b>In questa pagina</b></div>
+
+<div class="box exam">
+  <span class="box-t">All'esame</span>
+  <p style="margin-bottom:0">Nei quesiti 2 e 3 si scrive <strong>solo il sottoprogramma</strong>, con i tipi che servono: niente
+  <code>main</code>, niente sottoprogrammi di supporto. La <strong>testata</strong> è quindi la prima cosa che viene
+  letta: parametri giusti, passati nel modo giusto.</p>
+</div>
+
+<h2 id="c8-perche">Perché spezzare un programma</h2>
+<div class="tbl-scroll"><table>
+  <tr><th>Motivo</th><th>Che cosa vuol dire</th></tr>
+  <tr><td><strong>Modularità</strong></td><td>un problema grande diventa tanti problemi piccoli, che si scrivono e si collaudano da soli</td></tr>
+  <tr><td><strong>Riusabilità</strong></td><td>il codice si scrive una volta e si chiama quante volte serve, con dati diversi</td></tr>
+  <tr><td><strong>Astrazione</strong></td><td>chi chiama deve sapere <em>che cosa</em> fa il sottoprogramma, non <em>come</em> lo fa. Usi <code>sqrt</code> così da sempre</td></tr>
+</table></div>
+<p>Le linee guida del corso mettono anche un limite: un sottoprogramma di <strong>una sola istruzione</strong> non
+nasconde nessuna complessità e aggiunge il costo della chiamata. Non si scrive.</p>
+
+<h2 id="c8-anatomia">Definizione, dichiarazione, chiamata</h2>
+<pre><code class="lang-c">/* DEFINIZIONE: testata + corpo */
+int potenza(int base, int esp) {     /* testata: tipo del risultato, nome, parametri FORMALI */
+  int i, ris;                        /* parte dichiarativa: variabili locali */
+
+  ris = 1;                           /* parte esecutiva */
+  for (i = 1; i &lt;= esp; i++)
+    ris = ris * base;
+  return ris;                        /* restituisce il valore e torna al chiamante */
+}</code></pre>
+
+<div class="tbl-scroll"><table>
+  <tr><th>Parola</th><th>Che cos'è</th><th>Esempio</th></tr>
+  <tr><td><strong>Definizione</strong></td><td>testata e corpo: qui c'è l'algoritmo</td><td>il riquadro qui sopra</td></tr>
+  <tr><td><strong>Dichiarazione</strong> (prototipo)</td><td>solo la testata, con il punto e virgola: annuncia al compilatore come si chiama il sottoprogramma e con che tipi</td><td><code>int potenza(int, int);</code></td></tr>
+  <tr><td><strong>Chiamata</strong> (invocazione)</td><td>l'uso, dentro un'espressione o come istruzione</td><td><code>k = potenza(2, n + 1);</code></td></tr>
+</table></div>
+
+<p>I <strong>parametri formali</strong> sono i nomi scritti nella testata; i <strong>parametri attuali</strong> (o argomenti)
+sono le espressioni scritte nella chiamata. Si corrispondono <strong>per posizione</strong>, mai per nome: chiamare
+<code>base</code> anche una variabile del <code>main</code> non crea nessun legame fra le due.</p>
+
+<h2 id="c8-chiamata">Che cosa succede in una chiamata</h2>
+<ol class="passi">
+  <li>si <strong>calcolano</strong> i valori degli argomenti;</li>
+  <li>nasce un ambiente nuovo per il sottoprogramma, con i suoi contenitori: parametri formali e variabili locali;</li>
+  <li>i valori calcolati vengono <strong>copiati</strong> nei parametri formali;</li>
+  <li>il chiamante si <strong>sospende</strong> e si esegue il corpo, fino a un <code>return</code> (o alla graffa finale);</li>
+  <li>il valore restituito prende il posto della chiamata nell'espressione, l'ambiente <strong>sparisce</strong> e il chiamante riprende.</li>
+</ol>
+
+<div data-algo="pila-power"></div>
+
+<h2 id="c8-funzioni">Funzioni e procedure</h2>
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Funzione</th><th>Procedura</th></tr>
+  <tr><td>Scopo</td><td>calcola <strong>un</strong> valore</td><td>fa qualcosa: stampa, modifica variabili del chiamante</td></tr>
+  <tr><td>Tipo</td><td>quello del risultato</td><td><code>void</code></td></tr>
+  <tr><td>Chiamata</td><td>dentro un'espressione: <code>y = f(x);</code></td><td>istruzione a sé: <code>f(x, &amp;y);</code></td></tr>
+  <tr><td>Nome</td><td>dice la proprietà: <code>massimo</code>, <code>ePrimo</code></td><td>è un verbo: <code>stampaCifre</code></td></tr>
+</table></div>
+<p>In C le procedure sono funzioni che non restituiscono niente. Le due forme sono <strong>intercambiabili</strong>:
+da <code>y = f(x);</code> si passa a <code>f(x, &amp;y);</code> aggiungendo un parametro in cui scrivere il risultato. È la
+trasformazione che nel capitolo 10 serve in quasi ogni esercizio sulle liste.</p>
+
+<div class="box note">
+  <span class="box-t">Che cosa può restituire una funzione</span>
+  <p style="margin-bottom:0">Un valore di tipo semplice, una <code>struct</code>, un puntatore. <strong>Mai un array</strong>: per
+  «restituirne» uno, l'array lo crea il chiamante e il sottoprogramma lo riempie.</p>
+</div>
+
+<h2 id="c8-copia">Per valore e per indirizzo</h2>
+<p>Se arriva solo una copia, come fa un sottoprogramma a cambiare una variabile del chiamante? Si copia
+l'<strong>indirizzo</strong> della variabile, e con <code>*</code> si va a scrivere lì.</p>
+
+<pre><code class="lang-c">/* NON FUNZIONA: scambia le copie */
+void scambiaErrata(int p, int q) {
+  int temp;
+
+  temp = p;
+  p = q;
+  q = temp;
+}
+
+/* funziona: riceve gli indirizzi */
+void scambia(int *p, int *q) {
+  int temp;
+
+  temp = *p;       /* *p e' la variabile del chiamante */
+  *p = *q;
+  *q = temp;
+}</code></pre>
+
+<div data-algo="scambia"></div>
+
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Per valore</th><th>Per indirizzo</th></tr>
+  <tr><td>Testata</td><td><code>void f(int n)</code></td><td><code>void f(int *n)</code></td></tr>
+  <tr><td>Chiamata</td><td><code>f(x)</code>, <code>f(x + 1)</code>, <code>f(3)</code></td><td><code>f(&amp;x)</code>: serve una <strong>variabile</strong></td></tr>
+  <tr><td>Nel corpo</td><td><code>n</code></td><td><code>*n</code></td></tr>
+  <tr><td>Il chiamante vede le modifiche?</td><td>no</td><td><strong>sì</strong></td></tr>
+  <tr><td>Quando</td><td>il dato si legge soltanto</td><td>il dato va cambiato, oppure è una <code>struct</code> grande</td></tr>
+</table></div>
+
+<p>Ora si capisce la <code>scanf</code>: <code>scanf("%d", &amp;n)</code> vuole l'indirizzo perché deve scrivere in <code>n</code>;
+<code>scanf("%s", S)</code> non vuole la <code>&amp;</code> perché il nome di un array <strong>è già</strong> un indirizzo.</p>
+
+<div class="box warn">
+  <span class="box-t">Già dentro un sottoprogramma: niente <code>&amp;</code> in più</span>
+  <p style="margin-bottom:0">Se <code>p</code> è un parametro <code>int *p</code> e devi passarlo a <code>scanf</code> o a <code>scambia</code>, scrivi
+  <code>scanf("%d", p)</code>: <code>p</code> è già l'indirizzo giusto. <code>&amp;p</code> sarebbe l'indirizzo della copia locale.</p>
+</div>
+
+<h3>Più di un risultato</h3>
+<p>Con <code>return</code> si restituisce un valore solo. Se i risultati sono due o più, le linee guida sono esplicite: si usano
+<strong>parametri per indirizzo</strong>, non una <code>struct</code> inventata per l'occasione.</p>
+
+<pre><code class="lang-c">void minMax(int v[], int n, int *min, int *max) {
+  int i;
+
+  *min = v[0];
+  *max = v[0];
+  for (i = 1; i &lt; n; i++)
+    if (v[i] &lt; *min)
+      *min = v[i];
+    else if (v[i] &gt; *max)
+      *max = v[i];
+}
+/* chiamata:  minMax(voti, quanti, &amp;minimo, &amp;massimo); */</code></pre>
+
+<h2 id="c8-array">Array come parametri</h2>
+<div class="box def">
+  <span class="box-t">Il fatto da cui segue tutto</span>
+  <p style="margin-bottom:0">Il nome di un array è l'<strong>indirizzo del suo primo elemento</strong>. Passando un array si copia
+  quell'indirizzo, non gli elementi: il sottoprogramma lavora sull'array <strong>del chiamante</strong> e può modificarlo.
+  Per questo <code>int a[]</code> e <code>int *a</code> in una testata sono la stessa cosa.</p>
+</div>
+
+<p>Conseguenza: il sottoprogramma <strong>non sa quanti elementi ci sono</strong>. Il numero di elementi significativi va
+passato a parte. Fanno eccezione le stringhe, che hanno il terminatore.</p>
+
+<pre><code class="lang-c">float somma(float a[], int n) {
+  int i;
+  float ris;
+
+  ris = 0;
+  for (i = 0; i &lt; n; i++)
+    ris = ris + a[i];
+  return ris;
+}
+
+int lunghezza(char s[]) {
+  int i;
+
+  i = 0;
+  while (s[i] != '\0')
+    i++;
+  return i;
+}</code></pre>
+
+<div class="box idea">
+  <span class="box-t">Passare un pezzo di array</span>
+  <p style="margin-bottom:0">Basta cambiare l'indirizzo di partenza: <code>somma(v + 5, 7)</code> calcola
+  <code>v[5] + … + v[11]</code>. Il sottoprogramma non si accorge di niente: dentro, <code>a[0]</code> è <code>v[5]</code>.
+  Nel capitolo 9 è il modo normale di «ridurre» un array.</p>
+</div>
+
+<div class="svista">Nelle slide (p. 62) la versione di <code>sum</code> usa l'accumulatore <code>acc</code> senza azzerarlo prima del
+ciclo: è una svista, il valore iniziale serve sempre.</div>
+
+<h2 id="c8-matrici">Matrici come parametri</h2>
+<p>Una matrice sta in memoria <strong>per righe</strong>, una dopo l'altra. Per trovare <code>m[i][j]</code> in una matrice con
+4 colonne il compilatore calcola uno spostamento di <code>i*4 + j</code> elementi: gli serve il numero di
+<strong>colonne</strong>, non quello delle righe. Da qui la regola: nella testata si può omettere solo la <strong>prima</strong>
+dimensione.</p>
+
+<pre><code class="lang-c">#define NCOL 4
+
+int sommaMatrice(int m[][NCOL], int righe, int colonne) {
+  int i, j, ris;
+
+  ris = 0;
+  for (i = 0; i &lt; righe; i++)
+    for (j = 0; j &lt; colonne; j++)
+      ris = ris + m[i][j];
+  return ris;
+}</code></pre>
+
+<div class="tbl-scroll"><table>
+  <tr><th>Scrittura</th><th>Dove</th><th>Giudizio</th></tr>
+  <tr><td><code>int f(int m[][4])</code>, <code>int f(int m[3][4])</code></td><td>testata</td><td>corrette</td></tr>
+  <tr><td><code>int f(int m[][])</code></td><td>testata</td><td><strong>errata</strong>: mancano le colonne</td></tr>
+  <tr><td><code>int f(int *m)</code>, <code>int f(int **m)</code></td><td>testata</td><td><strong>errate</strong>: con quei tipi <code>m[i][j]</code> non è la matrice</td></tr>
+  <tr><td><code>f(M)</code></td><td>chiamata</td><td>corretta: solo il nome</td></tr>
+  <tr><td><code>f(M[3][4])</code>, <code>f(M[][])</code>, <code>f(&amp;M)</code></td><td>chiamata</td><td><strong>errate</strong></td></tr>
+</table></div>
+
+<div class="svista">A p. 161 della Lezione 08 si legge «occorre specificare tutte le dimensioni meno l'ultima». Le dichiarazioni
+corrette riportate nella stessa pagina, <code>mat[][Y]</code> e <code>cube[][Y][Z]</code>, dicono il contrario: si omette la
+<strong>prima</strong>, come nella pagina precedente.</div>
+
+<h2 id="c8-struct">Struct come parametri</h2>
+<p>Una <code>struct</code> si comporta come una variabile semplice: si copia <strong>tutta</strong>, array interni compresi.
+Funziona, ma è costoso, e le modifiche si perdono. Le linee guida chiedono di passarla per indirizzo.</p>
+
+<pre><code class="lang-c">#define MAX 100
+
+typedef struct {
+  int dati[MAX];
+  int quanti;          /* elementi significativi */
+} lista_t;
+
+/* restituisce 1 se l'inserimento riesce, 0 se la lista e' piena */
+int inserisciInCoda(lista_t *pl, int elem) {
+  if (pl-&gt;quanti &lt; MAX) {
+    pl-&gt;dati[pl-&gt;quanti] = elem;
+    pl-&gt;quanti = pl-&gt;quanti + 1;
+    return 1;
+  }
+  return 0;
+}</code></pre>
+
+<p><code>pl-&gt;quanti</code> è un'abbreviazione di <code>(*pl).quanti</code>: prima si segue il puntatore, poi si prende il campo.
+Con la testata <code>int inserisciInCoda(lista_t l, int elem)</code> lo stesso codice compilerebbe, ma inserirebbe in una copia
+che sparisce al <code>return</code>.</p>
+
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Array</th><th>Struct</th></tr>
+  <tr><td>Assegnamento <code>a = b</code></td><td>vietato</td><td>permesso, copia tutto</td></tr>
+  <tr><td>Passata come parametro</td><td>passa l'indirizzo: è <strong>modificabile</strong></td><td>passa una copia: <strong>non</strong> modificabile</td></tr>
+  <tr><td>Restituita con <code>return</code></td><td>no</td><td>sì</td></tr>
+</table></div>
+
+<h2 id="c8-memoria">Dove vivono le variabili</h2>
+<p>La memoria di un programma in esecuzione è divisa in quattro zone.</p>
+<div class="tbl-scroll"><table>
+  <tr><th>Zona</th><th>Che cosa contiene</th><th>Quando nasce e muore</th></tr>
+  <tr><td><strong>Codice</strong></td><td>le istruzioni</td><td>fissa</td></tr>
+  <tr><td><strong>Dati statici</strong></td><td>variabili globali e variabili <code>static</code></td><td>tutta l'esecuzione</td></tr>
+  <tr><td><strong>Stack</strong> (pila)</td><td>un <strong>record di attivazione</strong> per ogni chiamata in corso</td><td>dalla chiamata al <code>return</code>: variabili <strong>automatiche</strong></td></tr>
+  <tr><td><strong>Heap</strong></td><td>variabili create con <code>malloc</code> (capitolo 10)</td><td>dalla <code>malloc</code> alla <code>free</code></td></tr>
+</table></div>
+
+<p>Il <strong>record di attivazione</strong> contiene parametri, variabili locali, posto per il risultato e indirizzo a cui
+tornare. La pila è <strong>LIFO</strong>: l'ultimo record arrivato è il primo ad andarsene, perché l'ultimo sottoprogramma
+chiamato è il primo a finire. Il registro <strong>PC</strong> tiene l'indirizzo della prossima istruzione, il registro
+<strong>SP</strong> quello della cima della pila.</p>
+
+<h3>Mai restituire l'indirizzo di una variabile locale</h3>
+<pre><code class="lang-c">int *sommaVettori(int a[], int b[], int n) {   /* ERRATA */
+  int V[100];                /* vive nel record di questa chiamata */
+  ...
+  return V;                  /* quando il chiamante lo usa, V non c'e' piu' */
+}</code></pre>
+<p>Il puntatore restituito è un <strong>riferimento fluttuante</strong>: indica memoria che sta per essere riusata.
+La versione giusta riceve l'array del risultato dal chiamante:</p>
+<pre><code class="lang-c">void sommaVettori(int a[], int b[], int n, int ris[]) {
+  int i;
+
+  for (i = 0; i &lt; n; i++)
+    ris[i] = a[i] + b[i];
+}</code></pre>
+
+<h3>Visibilità, globali, static</h3>
+<ul>
+  <li>Una variabile <strong>locale</strong> si vede solo nel suo sottoprogramma. Se ha lo stesso nome di una globale, la <strong>nasconde</strong>.</li>
+  <li>Una variabile <strong>globale</strong> si vede ovunque: chiunque può cambiarla, e leggendo una chiamata non te ne accorgi
+  (<strong>effetto collaterale</strong>). Per questo il corso le vieta, a meno che il testo non le chieda.</li>
+  <li>Una variabile locale <code>static</code> conserva il valore fra una chiamata e l'altra: vive come una globale, si vede come una locale.</li>
+</ul>
+
+<h2 id="c8-testata">Come si scrive una testata d'esame</h2>
+<ol class="passi">
+  <li><strong>Che cosa entra?</strong> Ogni dato che il sottoprogramma non può ricavare da solo è un parametro. Array: anche il
+  numero di elementi. Matrice: le colonne nella testata e le dimensioni usate. Stringa: basta il nome.</li>
+  <li><strong>Che cosa esce?</strong> Un valore: <code>return</code>. Più valori: uno col <code>return</code> e gli altri per indirizzo,
+  oppure tutti per indirizzo.</li>
+  <li><strong>Che cosa cambia nel chiamante?</strong> Tutto ciò che cambia va passato per indirizzo. Array e matrici lo sono già.</li>
+  <li><strong>C'è qualcosa di troppo?</strong> «Tutti e soli i parametri necessari»: una costante definita con <code>#define</code>
+  altrove non si dà per scontata, una lunghezza di stringa non si chiede.</li>
+</ol>
+
+<h2 id="c8-esercizi">Esercizi</h2>
+
+<div class="es">
+  <div class="es-t">1. Contare e dividere <span class="liv">base</span></div>
+  <p>Scrivi un sottoprogramma che riceve un array di interi e restituisce al chiamante <strong>quanti</strong> sono i
+  positivi e la loro <strong>media</strong>. Se non ce ne sono, la media vale 0.</p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">int contaPositivi(int v[], int n, float *media) {
+  int i, quanti, somma;
+
+  quanti = 0;
+  somma = 0;
+  for (i = 0; i &lt; n; i++)
+    if (v[i] &gt; 0) {
+      quanti++;
+      somma = somma + v[i];
+    }
+  if (quanti &gt; 0)
+    *media = (float) somma / quanti;
+  else
+    *media = 0;
+  return quanti;
+}</code></pre>
+  <p style="margin-bottom:0">Due risultati: uno col <code>return</code>, uno per indirizzo. Senza il <code>(float)</code> la divisione sarebbe fra
+  interi: con 3 e 4 darebbe 3 invece di 3.5.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">2. Che cosa stampa? <span class="liv">tipico</span></div>
+<pre><code class="lang-c">void mistero(int a, int *b, int v[]) {
+  a = a + 1;
+  *b = *b + a;
+  v[a] = *b;
+}
+
+int main() {
+  int x, y, w[4] = {0, 0, 0, 0};
+
+  x = 1;
+  y = 10;
+  mistero(x, &amp;y, w);
+  printf("%d %d %d %d\n", x, y, w[1], w[2]);
+  return 0;
+}</code></pre>
+  <details><summary>Soluzione</summary>
+  <p style="margin-bottom:0">Stampa <code>1 12 0 12</code>. <code>a</code> è una copia: diventa 2, ma <code>x</code> resta 1.
+  <code>*b</code> è <code>y</code>: 10 + 2 = 12. <code>v</code> è l'array del main, e si scrive in posizione <code>a</code>, cioè
+  <strong>2</strong>: <code>w[2] = 12</code>, <code>w[1]</code> resta 0.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">3. Rotazione di un array <span class="liv">tipico</span></div>
+  <p>Scrivi un sottoprogramma che sposta di un posto verso destra gli elementi di un array; l'ultimo diventa il primo.
+  Con <code>1 2 3 4</code> si ottiene <code>4 1 2 3</code>. Non usare un secondo array.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Salva l'ultimo elemento prima di sovrascriverlo, poi scorri <strong>da
+  destra verso sinistra</strong>: da sinistra copieresti sempre lo stesso valore.</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">void ruotaDestra(int v[], int n) {
+  int i, ultimo;
+
+  if (n &gt; 1) {
+    ultimo = v[n - 1];
+    for (i = n - 1; i &gt; 0; i--)
+      v[i] = v[i - 1];
+    v[0] = ultimo;
+  }
+}</code></pre>
+  <p style="margin-bottom:0">Non serve restituire niente: l'array del chiamante è già cambiato.</p></details>
+</div>
+
+<div class="quiz">
+  <h3>Verifica rapida</h3>
+
+  <div class="q" data-correct="2">
+    <div class="qt">1. <code>void azzera(int n) { n = 0; }</code> e nel main <code>x = 5; azzera(x);</code>. Quanto vale x?</div>
+    <div class="opts">
+      <button class="opt">0</button>
+      <button class="opt">Dipende dal compilatore</button>
+      <button class="opt">5</button>
+    </div>
+    <div class="why">Si azzera la copia. Per cambiare x servono <code>int *n</code>, <code>*n = 0</code> e <code>azzera(&amp;x)</code>.</div>
+  </div>
+
+  <div class="q" data-correct="0">
+    <div class="qt">2. Quale testata riceve correttamente una matrice dichiarata <code>int M[10][20]</code>?</div>
+    <div class="opts">
+      <button class="opt"><code>void f(int m[][20], int righe)</code></button>
+      <button class="opt"><code>void f(int m[10][], int colonne)</code></button>
+      <button class="opt"><code>void f(int **m, int righe, int colonne)</code></button>
+    </div>
+    <div class="why">Per calcolare <code>i*20 + j</code> il compilatore deve conoscere le colonne. Si può omettere solo la prima dimensione.</div>
+  </div>
+
+  <div class="q" data-correct="1">
+    <div class="qt">3. Perché una funzione non deve restituire un array dichiarato al suo interno?</div>
+    <div class="opts">
+      <button class="opt">Perché gli array sono troppo grandi per il return</button>
+      <button class="opt">Perché il suo record di attivazione sparisce e l'indirizzo restituito non è più valido</button>
+      <button class="opt">Perché gli array si passano solo per valore</button>
+    </div>
+    <div class="why">Si restituirebbe un indirizzo dentro un record già tolto dalla pila: un riferimento fluttuante.</div>
+  </div>
+
+  <div class="q" data-correct="1">
+    <div class="qt">4. Dentro <code>void leggi(int *p)</code>, come si legge un intero da mettere nella variabile del chiamante?</div>
+    <div class="opts">
+      <button class="opt"><code>scanf("%d", &amp;p);</code></button>
+      <button class="opt"><code>scanf("%d", p);</code></button>
+      <button class="opt"><code>scanf("%d", *p);</code></button>
+    </div>
+    <div class="why">scanf vuole un indirizzo, e p lo contiene già.</div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="#cap5"><div class="dir">← Indietro</div><div class="ttl">5. Array e stringhe</div></a>
+  <a class="next" href="#cap9"><div class="dir">Avanti →</div><div class="ttl">9. Ricorsione</div></a>
+</div>
+</section>
+
+<section class="chapter" id="cap9" data-title="Ricorsione" hidden>
+<div class="page-head">
+  <div class="eyebrow">Capitolo 9 · Lezioni 09 e 10</div>
+  <h1>Ricorsione</h1>
+  <p class="lede">Un sottoprogramma che chiama se stesso su dati più piccoli. Non si progetta seguendo tutte le
+  chiamate con il dito: si progetta <strong>fidandosi</strong> della chiamata sul problema ridotto.</p>
+</div>
+
+<div class="toc"><b>In questa pagina</b></div>
+
+<div class="box exam">
+  <span class="box-t">All'esame</span>
+  <p style="margin-bottom:0">Il quesito 2 vale <strong>8 punti</strong> e nei testi recenti chiede un sottoprogramma
+  «preferibilmente ricorsivo e senza cicli», su una lista (capitolo 10) o sulle cifre di un intero (qui).</p>
+</div>
+
+<h2 id="c9-idea">Caso base e passo induttivo</h2>
+<div class="box def">
+  <span class="box-t">Le due parti</span>
+  <p><strong>Caso base</strong>: un problema così piccolo che la risposta si sa subito, senza chiamare nessuno.</p>
+  <p style="margin-bottom:0"><strong>Passo induttivo</strong>: la soluzione del problema scritta usando la soluzione
+  <strong>dello stesso problema su dati più piccoli</strong>, che si suppone già risolto.</p>
+</div>
+
+<p>Il fattoriale: <code>0! = 1</code> è il caso base, <code>n! = n · (n−1)!</code> il passo induttivo.</p>
+<pre><code class="lang-c">int fattRic(int n) {
+  if (n == 0)
+    return 1;
+  return n * fattRic(n - 1);
+}</code></pre>
+
+<div data-algo="fatt-ric"></div>
+
+<div class="box idea">
+  <span class="box-t">Che cosa guardare nella pila</span>
+  <p style="margin-bottom:0">Tutte le chiamate eseguono <strong>lo stesso codice</strong>, ma ognuna ha la <strong>sua</strong> <code>n</code>.
+  Tutte sono sospese tranne l'ultima. Il lavoro si fa in due momenti: all'<strong>andata</strong> si scende verso il caso base,
+  al <strong>ritorno</strong> si completano i conti lasciati a metà.</p>
+</div>
+
+<h3>Quando termina</h3>
+<p>Servono due condizioni: un caso base, e parametri che a ogni chiamata si <strong>avvicinano</strong> al caso base. Un errore classico:</p>
+<pre><code class="lang-c">int lunghezzaRic(char *s) {
+  if (*s == '\0')
+    return 0;
+  return 1 + lunghezzaRic(s + 1);   /* giusto: la stringa si accorcia */
+}
+/* return 1 + lunghezzaRic(s++);    SBAGLIATO: passa sempre la stessa s,
+                                    l'incremento avviene dopo la copia  */</code></pre>
+
+<h2 id="c9-progetto">Come si progetta: sei domande</h2>
+<p>La Lezione 10 scompone il progetto in sei parti. Conviene rispondere per iscritto, in quest'ordine, prima di scrivere codice.</p>
+<div class="tbl-scroll"><table>
+  <tr><th>#</th><th>Domanda</th><th>Esempio: somma delle cifre di n</th></tr>
+  <tr><td>1</td><td>Quali <strong>parametri</strong> riceve la chiamata esterna?</td><td>un intero <code>n ≥ 0</code></td></tr>
+  <tr><td>2</td><td>Che cosa <strong>restituisce</strong>, detto con una frase precisa?</td><td>«la somma delle cifre decimali di n»</td></tr>
+  <tr><td>3</td><td>Quali sono i <strong>casi base</strong>?</td><td><code>n &lt; 10</code>: la somma è n</td></tr>
+  <tr><td>4</td><td>Come si <strong>riducono</strong> i parametri?</td><td><code>n / 10</code>: n senza l'ultima cifra</td></tr>
+  <tr><td>5</td><td><strong>Dove</strong> va la chiamata, prima o dopo il resto del lavoro?</td><td>qui è indifferente</td></tr>
+  <tr><td>6</td><td>Come si <strong>usa</strong> il suo risultato?</td><td>si aggiunge l'ultima cifra, <code>n % 10</code></td></tr>
+</table></div>
+
+<pre><code class="lang-c">int sommaCifre(int n) {
+  if (n &lt; 10)
+    return n;
+  return sommaCifre(n / 10) + n % 10;
+}</code></pre>
+
+<div class="box idea">
+  <span class="box-t">La domanda 2 regge tutto</span>
+  <p style="margin-bottom:0">Se sai dire con una frase che cosa restituisce la funzione, sai anche che cosa torna dalla chiamata ricorsiva:
+  <strong>la stessa frase, sui dati ridotti</strong>. <code>sommaCifre(n / 10)</code> <em>è</em> la somma delle cifre di n senza l'ultima. Non
+  serve chiedersi come ci arriva.</p>
+</div>
+
+<h2 id="c9-numeri">Ricorsione sui numeri</h2>
+
+<h3>Due esempi della Lezione 09</h3>
+<pre><code class="lang-c">/* MCD per sottrazioni; m e n positivi */
+int mcd(int m, int n) {
+  if (m == n)
+    return m;
+  if (m &gt; n)
+    return mcd(m - n, n);
+  return mcd(m, n - m);
+}
+
+int esponenziale(int x, int y) {
+  if (y == 0)
+    return 1;
+  return x * esponenziale(x, y - 1);
+}</code></pre>
+
+<h3>Le cifre di un intero</h3>
+<p>Due operazioni bastano per tutto: <code>n % 10</code> è l'<strong>ultima cifra</strong>, <code>n / 10</code> è il numero
+<strong>senza l'ultima cifra</strong>. In base b si scrive b al posto di 10.</p>
+
+<pre><code class="lang-c">/* coppie di cifre adiacenti uguali, in base b (Lezione 10):
+   coppie(7732201, 10) = 2,  coppie(8883, 10) = 2 */
+int coppie(int n, int b) {
+  int ultima, penultima;
+
+  if (n &lt; b)
+    return 0;
+  ultima = n % b;
+  penultima = (n / b) % b;
+  if (ultima == penultima)
+    return 1 + coppie(n / b, b);
+  return coppie(n / b, b);
+}</code></pre>
+
+<h3>Costruire un numero nuovo, cifra per cifra</h3>
+<p>Qui il risultato non è un conteggio ma un altro intero. Lo schema è sempre lo stesso: la chiamata restituisce il
+numero giusto <strong>per le cifre a sinistra</strong>; per attaccare una cifra a destra si moltiplica per 10 e si somma.</p>
+
+<pre><code class="lang-c">/* toglie gli zeri: 50307 -&gt; 537 */
+int togliZeri(int n) {
+  int ris, cifra;
+
+  if (n == 0)
+    return 0;
+  ris = togliZeri(n / 10);        /* 5030 -&gt; 53 */
+  cifra = n % 10;                 /* 7 */
+  if (cifra != 0)
+    return ris * 10 + cifra;      /* 537 */
+  return ris;
+}</code></pre>
+
+<div class="box warn">
+  <span class="box-t">Se si lavora a coppie di cifre</span>
+  <p style="margin-bottom:0">La riduzione diventa <code>n / 100</code>, si attaccano due cifre con <code>ris * 100 + …</code>, e il caso base
+  deve coprire anche il numero di <strong>una sola cifra</strong> che resta quando le cifre sono dispari. Ogni volta che la riduzione
+  toglie due elementi, i casi base diventano due: zero elementi e uno.</p>
+</div>
+
+<h2 id="c9-array">Ricorsione su array e stringhe</h2>
+<p>Un array non si accorcia davvero: si passa la descrizione di una sua <strong>parte</strong>. La Lezione 10 mostra tre modi.</p>
+<div class="tbl-scroll"><table>
+  <tr><th>Descrizione della parte</th><th>Testata</th><th>Riduzione</th><th>Parte vuota</th></tr>
+  <tr><td>Indirizzo iniziale e numero di elementi</td><td><code>f(int v[], int n)</code></td><td><code>f(v + 1, n - 1)</code> toglie il primo<br><code>f(v, n - 1)</code> toglie l'ultimo</td><td><code>n == 0</code></td></tr>
+  <tr><td>Indirizzi del primo e dell'ultimo</td><td><code>f(int *primo, int *ultimo)</code></td><td><code>f(primo + 1, ultimo)</code></td><td><code>primo &gt; ultimo</code></td></tr>
+  <tr><td>Array intero e due indici</td><td><code>f(int v[], int iniz, int fin)</code></td><td><code>f(v, iniz + 1, fin)</code></td><td><code>iniz &gt; fin</code></td></tr>
+</table></div>
+<p>Per una stringa basta l'indirizzo, <code>f(s + 1)</code>: la fine la segna il terminatore.</p>
+
+<pre><code class="lang-c">int sommaRic(int v[], int n) {
+  if (n == 0)
+    return 0;
+  return v[0] + sommaRic(v + 1, n - 1);
+}</code></pre>
+
+<h3>Palindroma</h3>
+<p>Una parola è palindroma se ha zero o un carattere, oppure se gli estremi sono uguali <strong>e</strong> la parte interna è
+palindroma. Il codice è la definizione ricopiata.</p>
+<div data-algo="palindroma-ric"></div>
+
+<p>La funzione vuole due indirizzi, ma l'utente ha una stringa sola. Si aggiunge un <strong>involucro</strong> che prepara la
+prima chiamata:</p>
+<pre><code class="lang-c">int palindroma(char *pc, char *uc) {
+  if (pc &gt;= uc)
+    return 1;
+  if (*pc != *uc)
+    return 0;
+  return palindroma(pc + 1, uc - 1);
+}
+
+int ePalindroma(char *s) {
+  return palindroma(s, s + strlen(s) - 1);     /* serve string.h */
+}</code></pre>
+
+<h3>Ricerca binaria</h3>
+<p>Qui la riduzione non toglie un elemento ma <strong>metà array</strong>: per 1000 elementi bastano 10 chiamate.</p>
+<pre><code class="lang-c">/* v ordinato; restituisce la posizione di val, -1 se non c'e' */
+int cercaBin(int v[], int val, int iniz, int fin) {
+  int med;
+
+  if (iniz &gt; fin)
+    return -1;
+  med = (iniz + fin) / 2;
+  if (v[med] == val)
+    return med;
+  if (val &lt; v[med])
+    return cercaBin(v, val, iniz, med - 1);
+  return cercaBin(v, val, med + 1, fin);
+}</code></pre>
+<div class="svista">Nella versione a puntatori della Lezione 10 (p. 8) c'è <code>pmed = (piniz + pfin)/2;</code>: in C due puntatori
+<strong>non si sommano</strong> e il compilatore si ferma. Si scrive <code>pmed = piniz + (pfin - piniz)/2;</code> (la differenza fra
+due puntatori è un intero). Nella stessa pagina <code>pniz</code> sta per <code>piniz</code>.</div>
+
+<h2 id="c9-parametro">Portarsi dietro un'informazione</h2>
+<p>A volte per decidere non basta il pezzo di dati che resta: serve sapere <strong>che cosa si è già visto</strong>. L'informazione
+viaggia in un parametro in più. Esempio della Lezione 10: una stringa contiene almeno N lettere minuscole <strong>di
+fila</strong>? Il parametro <code>k</code> dice quante ne sono arrivate subito prima. La chiamata esterna è
+<code>almenoN(s, 0)</code>.</p>
+
+<div data-algo="almeno-n"></div>
+
+<div class="box warn">
+  <span class="box-t">L'ordine dei casi base conta</span>
+  <p style="margin-bottom:0">Prima <code>k &gt;= N</code>, poi la fine della stringa. Al contrario, con le N minuscole proprio in fondo (<code>"abcd"</code>)
+  si troverebbe il terminatore e si risponderebbe 0.</p>
+</div>
+
+<div class="tbl-scroll"><table>
+  <tr><th>L'informazione serve…</th><th>Viaggia…</th><th>Si usa…</th></tr>
+  <tr><td>dagli elementi <strong>precedenti</strong></td><td>in un <strong>parametro</strong>, all'andata</td><td>prima della chiamata</td></tr>
+  <tr><td>dagli elementi <strong>successivi</strong></td><td>nel <strong>valore restituito</strong>, al ritorno</td><td>dopo la chiamata</td></tr>
+</table></div>
+<p>È la tabella da tenere a mente davanti a un testo: «maggiore di tutti i successivi» vuol dire che il confronto si fa
+<strong>dopo</strong> la chiamata, con il valore che ha restituito.</p>
+
+<h2 id="c9-prima-dopo">Lavorare prima o dopo la chiamata</h2>
+<p>Con le stampe si vede bene: la stessa istruzione, spostata di una riga, inverte l'ordine.</p>
+<pre><code class="lang-c">/* cifre dalla piu' significativa: 507 -&gt; 5 0 7 */
+void stampaCifre(int n) {
+  if (n &gt;= 10)
+    stampaCifre(n / 10);       /* prima tutte quelle a sinistra… */
+  printf("%d ", n % 10);       /* …poi l'ultima */
+}</code></pre>
+
+<p>Il caso più bello è leggere una sequenza e stamparla al contrario <strong>senza array</strong>: i valori restano conservati
+nelle tante <code>n</code> dei record sospesi.</p>
+<div data-algo="inverti-seq"></div>
+
+<div class="tbl-scroll"><table>
+  <tr><th>Ordine delle istruzioni</th><th>Effetto</th></tr>
+  <tr><td>leggi, stampa, chiama</td><td>stampa nell'ordine di lettura</td></tr>
+  <tr><td>leggi, <strong>chiama</strong>, stampa</td><td>stampa al contrario</td></tr>
+  <tr><td>chiama, leggi, stampa</td><td>non termina: chiama prima di aver letto il tappo</td></tr>
+</table></div>
+
+<h3>Salvare prima di chiamare</h3>
+<p>Se la chiamata <strong>modifica</strong> i dati, ciò che serve dopo va messo al sicuro prima. Esempio della Lezione 10:
+lasciare in un array di positivi solo i massimi locali, azzerando gli altri. Chi viene dopo deve conoscere il valore
+<strong>originale</strong> del vicino, quindi il confronto si fa prima e l'azzeramento dopo.</p>
+<pre><code class="lang-c">/* prec: valore originale dell'elemento prima di v[0]; 0 se non c'e'
+   chiamata esterna: soloMassimi(v, n, 0) */
+void soloMassimi(int v[], int n, int prec) {
+  int massimo;
+
+  if (n &gt; 0) {
+    massimo = v[0] &gt; prec &amp;&amp; (n == 1 || v[0] &gt; v[1]);
+    soloMassimi(v + 1, n - 1, v[0]);
+    if (!massimo)
+      v[0] = 0;
+  }
+}</code></pre>
+
+<h2 id="c9-matrici">Ricorsione sulle matrici</h2>
+<p>La parte ridotta di una matrice quadrata è quella che si ottiene togliendo <strong>l'ultima riga e l'ultima colonna</strong>:
+stessa matrice, dimensione <code>dim - 1</code>. Esempio: una matrice è simmetrica se l'ultima riga è uguale all'ultima colonna
+e il resto è simmetrico.</p>
+<pre><code class="lang-c">#define NCOL 10
+
+int simmetrica(int m[][NCOL], int dim) {
+  int i;
+
+  if (dim &lt;= 1)
+    return 1;
+  for (i = 0; i &lt; dim - 1; i++)
+    if (m[dim - 1][i] != m[i][dim - 1])
+      return 0;
+  return simmetrica(m, dim - 1);
+}</code></pre>
+
+<h2 id="c9-hanoi">Due chiamate: Hanoi e merge sort</h2>
+<p>Spostare n dischi da un piolo all'altro, uno alla volta, senza mai metterne uno grande sopra uno piccolo. Da soli
+sembra difficile; con la ricorsione sono tre righe: sposta i primi n−1 sul piolo d'appoggio, sposta il più grande, riporta gli
+n−1 sopra.</p>
+<div data-algo="hanoi"></div>
+
+<p>Il <strong>merge sort</strong> usa la stessa idea per ordinare: dividi a metà, ordina le due metà (due chiamate), poi
+<strong>fondi</strong> due sequenze già ordinate, prendendo ogni volta la più piccola delle due teste.</p>
+<pre><code class="lang-c">#define MAX 100
+
+/* fonde v[iniz..med] e v[med+1..fin], gia' ordinate */
+void fondi(int v[], int iniz, int med, int fin) {
+  int temp[MAX], i, j, k;
+
+  i = iniz;
+  j = med + 1;
+  for (k = iniz; k &lt;= fin; k++)
+    if (j &gt; fin || (i &lt;= med &amp;&amp; v[i] &lt;= v[j])) {
+      temp[k] = v[i];
+      i++;
+    } else {
+      temp[k] = v[j];
+      j++;
+    }
+  for (k = iniz; k &lt;= fin; k++)
+    v[k] = temp[k];
+}
+
+void mergeSort(int v[], int iniz, int fin) {
+  int med;
+
+  if (iniz &lt; fin) {
+    med = (iniz + fin) / 2;
+    mergeSort(v, iniz, med);
+    mergeSort(v, med + 1, fin);
+    fondi(v, iniz, med, fin);
+  }
+}</code></pre>
+
+<h2 id="c9-costo">Ricorsione o iterazione?</h2>
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Ricorsione</th><th>Iterazione</th></tr>
+  <tr><td>Codice</td><td>corto, vicino alla definizione</td><td>spesso più lungo, con variabili da aggiornare</td></tr>
+  <tr><td>Memoria</td><td>un record per ogni chiamata in corso</td><td>costante</td></tr>
+  <tr><td>Tempo</td><td>costo di ogni chiamata, e rischio di rifare gli stessi conti</td><td>di solito migliore</td></tr>
+</table></div>
+<p>Il rischio di rifare i conti è concreto. Con la definizione di Fibonacci usata a lezione, <code>f₀ = f₁ = 1</code>:</p>
+<pre><code class="lang-c">/* ricalcola gli stessi valori moltissime volte */
+long fib(int n) {
+  if (n &lt;= 1)
+    return 1;
+  return fib(n - 1) + fib(n - 2);
+}
+
+/* memo[i] vale 0 finche' fib(i) non e' stato calcolato */
+long fibMemo(int n, long memo[]) {
+  if (n &lt;= 1)
+    return 1;
+  if (memo[n] == 0)
+    memo[n] = fibMemo(n - 1, memo) + fibMemo(n - 2, memo);
+  return memo[n];
+}</code></pre>
+<div data-widget="fib"></div>
+
+<h2 id="c9-errori">Errori tipici</h2>
+<div class="box warn">
+  <span class="box-t">Controllali prima di consegnare</span>
+  <ul style="margin-bottom:0">
+    <li><strong>Caso base mancante o irraggiungibile</strong>: riducendo di 2 si salta <code>n == 0</code> quando n è dispari.</li>
+    <li><strong>Risultato buttato via</strong>: <code>somma(v + 1, n - 1);</code> da solo non serve a niente, va usato o restituito.</li>
+    <li><strong><code>return</code> mancante</strong> davanti alla chiamata: la funzione restituisce un valore a caso.</li>
+    <li><strong>Variabile locale come accumulatore</strong>: <code>conta = 0</code> all'inizio riparte da zero in <em>ogni</em> chiamata. Il conto passa
+    dal valore restituito o da un parametro.</li>
+    <li><strong><code>s++</code> o <code>n--</code> nella chiamata</strong>: passa il valore vecchio. Si scrive <code>s + 1</code>, <code>n - 1</code>.</li>
+    <li><strong>Un ciclo che rifà il lavoro della ricorsione</strong>: se la chiamata già tratta il resto, il ciclo non serve.</li>
+  </ul>
+</div>
+
+<h2 id="c9-esercizi">Esercizi</h2>
+
+<div class="es">
+  <div class="es-t">1. Quante volte compare una cifra <span class="liv">base</span></div>
+  <p>Funzione ricorsiva che riceve un intero <code>n ≥ 0</code> e una cifra <code>c</code> e restituisce quante volte c compare in n.
+  Attenzione a <code>n = 0</code>.</p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">int contaCifra(int n, int c) {
+  int trovata;
+
+  trovata = n % 10 == c;             /* 1 se vera, 0 se falsa */
+  if (n &lt; 10)
+    return trovata;
+  return trovata + contaCifra(n / 10, c);
+}</code></pre>
+  <p style="margin-bottom:0">Con il caso base <code>n == 0 → 0</code>, lo zero compare 0 volte nel numero 0: sbagliato. Con <code>n &lt; 10</code> il
+  problema non c'è.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">2. Raddoppiare le cifre pari <span class="liv">tipico</span></div>
+  <p>Funzione ricorsiva <code>int doppiePari(int n)</code> che restituisce il numero ottenuto da n scrivendo <strong>due volte</strong> ogni cifra
+  pari: <code>1243 → 122443</code>. Assumi che il risultato stia in un <code>int</code> e che n sia positivo.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">La chiamata su <code>n / 10</code> ti dà il numero già pronto per le cifre a sinistra. Resta
+  da attaccare una cifra, oppure due uguali.</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">int doppiePari(int n) {
+  int ris, cifra;
+
+  if (n == 0)
+    return 0;
+  ris = doppiePari(n / 10);
+  cifra = n % 10;
+  if (cifra % 2 == 0)
+    ris = ris * 10 + cifra;
+  return ris * 10 + cifra;
+}</code></pre>
+  <p style="margin-bottom:0">Controllo su 1243: la chiamata su 124 dà 12244; 3 è dispari, quindi 122443.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">3. Elementi maggiori di tutti i successivi <span class="liv">tipico</span></div>
+  <p>Funzione ricorsiva che riceve un array di interi <strong>positivi</strong> e stampa, in un ordine qualsiasi, gli elementi maggiori di tutti
+  quelli che li seguono. Senza cicli. Con <code>7 2 9 4 5 1</code> sono 9, 5 e 1.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Serve un'informazione sugli elementi <strong>successivi</strong>: quale? Come può arrivare
+  dalla chiamata ricorsiva?</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">/* restituisce il massimo dell'array, 0 se e' vuoto */
+int stampaMaggiori(int v[], int n) {
+  int maxCoda;
+
+  if (n == 0)
+    return 0;
+  maxCoda = stampaMaggiori(v + 1, n - 1);
+  if (v[0] &gt; maxCoda) {
+    printf("%d ", v[0]);
+    return v[0];
+  }
+  return maxCoda;
+}</code></pre>
+  <p style="margin-bottom:0">Stampa <code>1 5 9</code>, da destra a sinistra, perché si lavora al ritorno. Restituire il massimo non era richiesto, ma è
+  il modo di far arrivare l'informazione.</p></details>
+</div>
+
+<div class="quiz">
+  <h3>Verifica rapida</h3>
+
+  <div class="q" data-correct="1">
+    <div class="qt">1. Durante <code>fattRic(5)</code>, quando si arriva al caso base, quanti record di fattRic ci sono nella pila?</div>
+    <div class="opts">
+      <button class="opt">5</button>
+      <button class="opt">6</button>
+      <button class="opt">1, sempre lo stesso riutilizzato</button>
+    </div>
+    <div class="why">Uno per ogni valore di n da 5 a 0: cinque sospesi e uno in esecuzione.</div>
+  </div>
+
+  <div class="q" data-correct="0">
+    <div class="qt">2. Che cosa stampa <code>f(3)</code> con <code>void f(int n) { if (n &gt; 0) { f(n - 1); printf("%d ", n); } }</code>?</div>
+    <div class="opts">
+      <button class="opt">1 2 3</button>
+      <button class="opt">3 2 1</button>
+      <button class="opt">3 3 3</button>
+    </div>
+    <div class="why">La stampa sta dopo la chiamata: la prima a stampare è l'ultima chiamata, quella con n = 1.</div>
+  </div>
+
+  <div class="q" data-correct="2">
+    <div class="qt">3. Un sottoprogramma riduce con <code>f(n - 2)</code> e ha come unico caso base <code>n == 0</code>. Che cosa succede con n = 5?</div>
+    <div class="opts">
+      <button class="opt">Funziona</button>
+      <button class="opt">Restituisce 0</button>
+      <button class="opt">Passa da 1 a −1 e non si ferma più al caso base</button>
+    </div>
+    <div class="why">5, 3, 1, −1, −3… Serve anche il caso <code>n == 1</code>, oppure <code>n &lt;= 0</code> se ha senso.</div>
+  </div>
+
+  <div class="q" data-correct="1">
+    <div class="qt">4. Per sapere se un elemento è maggiore di tutti i <strong>precedenti</strong>, il massimo parziale conviene passarlo…</div>
+    <div class="opts">
+      <button class="opt">nel valore restituito dalla chiamata</button>
+      <button class="opt">in un parametro in più</button>
+      <button class="opt">in una variabile locale inizializzata a 0</button>
+    </div>
+    <div class="why">Le informazioni su ciò che precede viaggiano all'andata, nei parametri. Quelle su ciò che segue tornano con il return.</div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="#cap8"><div class="dir">← Indietro</div><div class="ttl">8. Sottoprogrammi</div></a>
+  <a class="next" href="#cap10"><div class="dir">Avanti →</div><div class="ttl">10. Allocazione dinamica e liste</div></a>
+</div>
+</section>
+
+<section class="chapter" id="cap10" data-title="Allocazione dinamica e liste" hidden>
+<div class="page-head">
+  <div class="eyebrow">Capitolo 10 · Lezioni 11 e 12</div>
+  <h1>Allocazione dinamica e liste</h1>
+  <p class="lede">Variabili create mentre il programma gira, collegate fra loro da puntatori. Regola di lavoro:
+  <strong>prima il disegno, poi il codice</strong>.</p>
+</div>
+
+<div class="toc"><b>In questa pagina</b></div>
+
+<div class="box exam">
+  <span class="box-t">All'esame</span>
+  <p style="margin-bottom:0">Le liste dinamiche sono il terreno preferito del quesito 2 (<strong>8 punti</strong>) e compaiono anche nel
+  quesito 3. Le istruzioni delle prove lo dicono: «aiutarsi con i disegni negli esercizi su liste dinamiche riduce il numero
+  di errori».</p>
+</div>
+
+<h2 id="c10-heap">malloc e free</h2>
+<p>Un array ha una dimensione decisa quando si scrive il programma. Se il numero di dati si scopre solo durante
+l'esecuzione, si creano variabili <strong>dinamiche</strong>: nascono con <code>malloc</code>, muoiono con <code>free</code>, stanno nello
+<strong>heap</strong> e non hanno un nome. Si raggiungono solo attraverso un puntatore.</p>
+
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;                    /* malloc, free, NULL */
+
+int main() {
+  int *punt;
+
+  punt = malloc(sizeof(int));          /* riserva lo spazio e ne da' l'indirizzo */
+  if (punt != NULL) {                  /* NULL: memoria non disponibile */
+    *punt = 18;
+    printf("%d\n", *punt);
+    free(punt);                        /* restituisce lo spazio */
+    punt = NULL;                       /* punt non deve restare fluttuante */
+  } else
+    printf("Errore di allocazione\n");
+  return 0;
+}</code></pre>
+
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Variabile automatica</th><th>Variabile dinamica</th></tr>
+  <tr><td>Dove</td><td>stack</td><td>heap</td></tr>
+  <tr><td>Nasce</td><td>alla chiamata</td><td>con <code>malloc</code></td></tr>
+  <tr><td>Muore</td><td>al <code>return</code></td><td>con <code>free</code>, anche molto dopo il <code>return</code></td></tr>
+  <tr><td>Si usa con</td><td>il suo nome</td><td>un puntatore</td></tr>
+</table></div>
+
+<p>Le linee guida chiedono di controllare sempre l'esito della <code>malloc</code>; nelle prove d'esame il controllo
+<strong>si può omettere per brevità</strong>, e da qui in poi lo omettiamo.</p>
+
+<h3>Due modi di sbagliare</h3>
+<div data-algo="spazzatura"></div>
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Spazzatura (<em>garbage</em>)</th><th>Riferimento fluttuante (<em>dangling reference</em>)</th></tr>
+  <tr><td>Che cos'è</td><td>memoria occupata che nessuno sa più raggiungere</td><td>puntatore a memoria già liberata</td></tr>
+  <tr><td>Come nasce</td><td>perdo l'ultimo indirizzo senza <code>free</code></td><td>faccio <code>free</code> e continuo a usare un puntatore rimasto lì</td></tr>
+  <tr><td>Gravità</td><td>spreco</td><td><strong>errore</strong>: il valore letto può essere qualunque</td></tr>
+</table></div>
+
+<h2 id="c10-lista">La lista dinamica</h2>
+<p>Ogni elemento è un <strong>nodo</strong>: una <code>struct</code> con l'informazione e l'indirizzo del nodo successivo. L'ultimo
+nodo ha <code>NULL</code>. La lista intera è <strong>un solo puntatore</strong>, quello al primo nodo.</p>
+
+<pre><code class="lang-c">typedef struct EL {
+  int info;
+  struct EL *prox;       /* qui il nome Nodo non esiste ancora: serve struct EL */
+} Nodo;
+
+typedef Nodo *Lista;     /* una lista e' l'indirizzo del suo primo nodo */</code></pre>
+
+<div class="box note">
+  <span class="box-t">Nomi dei tipi</span>
+  <p style="margin-bottom:0">La Lezione 11 usa <code>ElemLista</code> e <code>ListaDiElem</code>, la Lezione 12 e i temi d'esame <code>Nodo</code> e
+  <code>Lista</code>. Qui si usano i secondi. Se il testo d'esame dà le definizioni, si usano <strong>le sue</strong>, nomi dei campi compresi.</p>
+</div>
+
+<div class="box idea">
+  <span class="box-t">Una lista è fatta di liste</span>
+  <p style="margin-bottom:0">O è vuota (<code>NULL</code>), oppure è un nodo seguito da una lista, che comincia in <code>L-&gt;prox</code>. È una definizione
+  ricorsiva: per questo il codice ricorsivo sulle liste è così corto.</p>
+</div>
+
+<h3>Visitare la lista</h3>
+<pre><code class="lang-c">void stampa(Lista L) {
+  while (L != NULL) {
+    printf("%d ", L-&gt;info);
+    L = L-&gt;prox;             /* avanzamento: L e' una copia, il chiamante non perde niente */
+  }
+}
+
+int contaRic(Lista L) {
+  if (L == NULL)
+    return 0;
+  return 1 + contaRic(L-&gt;prox);
+}
+
+/* indirizzo del primo nodo che contiene elem, NULL se non c'e' */
+Nodo *ricercaRic(Lista L, int elem) {
+  if (L == NULL || L-&gt;info == elem)
+    return L;
+  return ricercaRic(L-&gt;prox, elem);
+}</code></pre>
+
+<div class="box warn">
+  <span class="box-t">L'ordine nella condizione</span>
+  <p style="margin-bottom:0"><code>L == NULL || L-&gt;info == elem</code> funziona perché se la prima parte è vera la seconda non viene guardata. Scritta al
+  contrario, con la lista vuota cercherebbe di leggere <code>NULL-&gt;info</code>: il programma si interrompe.</p>
+</div>
+
+<h2 id="c10-inserire">Inserire</h2>
+<p>Un nodo nuovo si aggancia sempre con la stessa sequenza: <strong>crea, riempi, collega in avanti, collega da dietro</strong>.</p>
+
+<pre><code class="lang-c">Lista insInTesta(Lista L, int elem) {
+  Nodo *nuovo;
+
+  nuovo = malloc(sizeof(Nodo));
+  nuovo-&gt;info = elem;
+  nuovo-&gt;prox = L;           /* in avanti: verso la vecchia testa */
+  return nuovo;              /* da dietro: ci pensa il chiamante */
+}
+/* chiamata:  L = insInTesta(L, 7); */
+
+Lista insInFondoRic(Lista L, int elem) {
+  if (L == NULL)
+    return insInTesta(L, elem);
+  L-&gt;prox = insInFondoRic(L-&gt;prox, elem);
+  return L;
+}</code></pre>
+
+<h3>In una lista ordinata</h3>
+<p>Versione iterativa: si cerca il nodo <strong>prima</strong> del punto giusto, perché è la sua freccia che cambia.</p>
+<div data-algo="lista-inserisci"></div>
+
+<p>Versione ricorsiva: il punto giusto è dove la lista che resta è vuota o comincia con un elemento più grande. In quel punto
+l'inserimento è sempre <strong>in testa</strong>.</p>
+<pre><code class="lang-c">Lista insInOrdRic(Lista L, int elem) {
+  if (L == NULL || elem &lt; L-&gt;info)
+    return insInTesta(L, elem);
+  L-&gt;prox = insInOrdRic(L-&gt;prox, elem);
+  return L;
+}</code></pre>
+<div class="svista">In diverse figure della Lezione 11 (p. 170 e altre) si legge <code>malloc(sizeof(TipoElemento))</code>: riserverebbe lo spazio della
+sola informazione, senza il puntatore. Nel codice completo c'è la versione giusta, con la dimensione <strong>del nodo</strong>.</div>
+
+<h2 id="c10-cancellare">Cancellare</h2>
+<p>L'ordine obbligato: <strong>salva</strong> l'indirizzo del nodo, <strong>aggira</strong> il nodo, <strong>libera</strong>. Dopo la <code>free</code> non si può più
+leggere <code>punt-&gt;prox</code>.</p>
+<div data-algo="lista-cancella"></div>
+
+<pre><code class="lang-c">/* cancella la prima occorrenza */
+Lista cancellaRic(Lista L, int elem) {
+  Nodo *punt;
+
+  if (L == NULL)
+    return NULL;
+  if (L-&gt;info == elem) {
+    punt = L-&gt;prox;
+    free(L);
+    return punt;
+  }
+  L-&gt;prox = cancellaRic(L-&gt;prox, elem);
+  return L;
+}
+
+/* cancella tutte le occorrenze */
+Lista cancellaTutteRic(Lista L, int elem) {
+  Nodo *punt;
+
+  if (L == NULL)
+    return NULL;
+  L-&gt;prox = cancellaTutteRic(L-&gt;prox, elem);   /* prima sistemo la coda */
+  if (L-&gt;info == elem) {
+    punt = L-&gt;prox;
+    free(L);
+    return punt;
+  }
+  return L;
+}
+
+void dealloca(Lista L) {
+  if (L != NULL) {
+    dealloca(L-&gt;prox);       /* prima la coda, finche' so dove comincia */
+    free(L);
+  }
+}</code></pre>
+
+<h2 id="c10-procedura">Funzione o procedura: <code>L = f(L)</code> e <code>f(&amp;L)</code></h2>
+<p>Se un sottoprogramma può cambiare il <strong>primo</strong> nodo, la variabile <code>L</code> del chiamante deve cambiare. Due strade:</p>
+<div class="tbl-scroll"><table>
+  <tr><th></th><th>Funzione</th><th>Procedura</th></tr>
+  <tr><td>Testata</td><td><code>Lista f(Lista L, …)</code></td><td><code>void f(Lista *pL, …)</code></td></tr>
+  <tr><td>Chiamata esterna</td><td><code>L = f(L, …);</code></td><td><code>f(&amp;L, …);</code></td></tr>
+  <tr><td>La lista, nel corpo</td><td><code>L</code></td><td><code>*pL</code></td></tr>
+  <tr><td>Consegnare il risultato</td><td><code>return punt;</code></td><td><code>*pL = punt;</code></td></tr>
+  <tr><td>Lavorare sulla coda</td><td><code>L-&gt;prox = f(L-&gt;prox, …);</code></td><td><code>f(&amp;((*pL)-&gt;prox), …);</code></td></tr>
+  <tr><td>In fondo</td><td><code>return L;</code></td><td>niente: <code>*pL = *pL</code> è superfluo</td></tr>
+</table></div>
+
+<div class="box idea">
+  <span class="box-t">Che cos'è <code>pL</code></span>
+  <p style="margin-bottom:0">L'indirizzo di <strong>una freccia</strong>. Alla prima chiamata è la freccia <code>L</code> del main; alle successive è il campo
+  <code>prox</code> di un nodo. <code>*pL = …</code> sposta quella freccia, qualunque sia: per questo la procedura non ha bisogno di trattare
+  a parte il primo nodo.</p>
+</div>
+
+<div data-algo="infondo-ric"></div>
+
+<p>La forma a procedura lascia libero il <code>return</code>. Così si scrivono i sottoprogrammi che <strong>modificano la lista e restituiscono
+anche un valore</strong>, una richiesta frequente nei temi:</p>
+<pre><code class="lang-c">/* cancella i nodi pari e restituisce quanti ne ha cancellati */
+int togliPari(Lista *pL) {
+  Nodo *punt;
+
+  if (*pL == NULL)
+    return 0;
+  if ((*pL)-&gt;info % 2 == 0) {
+    punt = *pL;
+    *pL = punt-&gt;prox;              /* la freccia aggira il nodo */
+    free(punt);
+    return 1 + togliPari(pL);      /* stessa freccia: ora punta a un nodo nuovo */
+  }
+  return togliPari(&amp;((*pL)-&gt;prox));
+}</code></pre>
+
+<div class="box warn">
+  <span class="box-t"><code>pL</code> oppure <code>&amp;((*pL)-&gt;prox)</code>?</span>
+  <p style="margin-bottom:0">Dopo una cancellazione <code>*pL</code> punta <strong>già</strong> al nodo successivo, che non è ancora stato esaminato: si riparte da
+  <code>pL</code>. Avanzando anche in questo caso si salterebbe un elemento: con <code>2 4 5</code> resterebbe il 4.</p>
+</div>
+
+<div class="svista">Lezione 11, p. 355: nella traduzione di <code>InsInOrdRic</code> in procedura la condizione è scritta con <code>&amp;&amp;</code>; serve <code>||</code>, come
+nella versione a funzione accanto. Lezione 12, p. 28: <code>(*pL)-&gt;prox = NULL</code> dentro un <code>if</code> è un assegnamento, che taglierebbe la
+lista; si intende <code>==</code>.</div>
+
+<h2 id="c10-decidere">Decidere prima, agire dopo</h2>
+<p>Quando la chiamata ricorsiva può <strong>cancellare nodi</strong>, ogni confronto che riguarda quei nodi va fatto prima, conservando
+l'esito in una variabile. Esempio della Lezione 12: tenere solo gli elementi maggiori del successivo, nella lista originale.</p>
+<div data-algo="maggiori-succ"></div>
+
+<p>Se invece serve un'informazione <strong>calcolata su tutta la coda originale</strong> (un conteggio, un massimo), la porta indietro il
+valore restituito, come nel capitolo 9: si chiama, si riceve il valore, e solo allora si decide se il nodo resta.</p>
+
+<h2 id="c10-inverti">Invertire una lista</h2>
+<p>Senza creare nodi: si girano le frecce. La versione iterativa tiene separate la parte già invertita (<code>ris</code>) e quella ancora
+da fare (<code>curr</code>).</p>
+<div data-algo="lista-inverti"></div>
+<p>Quella ricorsiva inverte la coda e poi aggancia in fondo il primo nodo. Il passaggio delicato è <code>L-&gt;prox-&gt;prox = L</code>:</p>
+<div data-algo="inverti-ric"></div>
+
+<h2 id="c10-smistare">Smistare i nodi in due liste</h2>
+<p>Nessuna <code>malloc</code>: gli stessi nodi cambiano solo freccia. Nella Lezione 12 <code>L</code> resta con i nodi di posizione dispari e
+<code>L2</code> riceve quelli di posizione pari.</p>
+<pre><code class="lang-c">void sdoppiaLista(Lista L, Lista *pL2) {
+  if (L == NULL || L-&gt;prox == NULL)
+    *pL2 = NULL;
+  else {
+    *pL2 = L-&gt;prox;                               /* il secondo nodo va in L2 */
+    L-&gt;prox = (*pL2)-&gt;prox;                       /* il primo si aggancia al terzo */
+    sdoppiaLista(L-&gt;prox, &amp;((*pL2)-&gt;prox));       /* il resto si sistema da solo */
+  }
+}
+/* chiamata:  sdoppiaLista(L, &amp;L2); */</code></pre>
+<p>Se il criterio dipende dal valore, ogni nodo va appeso alla lista giusta passando avanti <strong>l'indirizzo della freccia da
+riempire</strong>:</p>
+<pre><code class="lang-c">/* sposta i nodi di L in due liste: sotto la soglia e dalla soglia in su */
+void smista(Lista L, int soglia, Lista *pBassi, Lista *pAlti) {
+  if (L == NULL) {
+    *pBassi = NULL;
+    *pAlti = NULL;
+  } else if (L-&gt;info &lt; soglia) {
+    *pBassi = L;
+    smista(L-&gt;prox, soglia, &amp;(L-&gt;prox), pAlti);
+  } else {
+    *pAlti = L;
+    smista(L-&gt;prox, soglia, pBassi, &amp;(L-&gt;prox));
+  }
+}</code></pre>
+<p class="passo">Perché funziona <code>smista(L-&gt;prox, …, &amp;(L-&gt;prox), …)</code>: il primo argomento è una <strong>copia</strong> della freccia, fatta prima che
+venga riscritta.</p>
+
+<h2 id="c10-due">Due puntatori sulla stessa lista</h2>
+<p>Non si può tornare indietro lungo una lista. Il rimedio è far viaggiare <strong>due</strong> puntatori.</p>
+<div class="tbl-scroll"><table>
+  <tr><th>Problema (Lezione 12)</th><th>Idea</th></tr>
+  <tr><td>Il nodo k posizioni prima dell'ultimo</td><td>il secondo puntatore parte dopo k passi del primo: la distanza resta k</td></tr>
+  <tr><td>Il nodo centrale</td><td>uno avanza a ogni giro, l'altro un giro sì e uno no</td></tr>
+</table></div>
+<pre><code class="lang-c">/* nodo k posizioni prima dell'ultimo; NULL se la lista e' troppo corta */
+Nodo *kPrimaDellaFine(Lista L, int k) {
+  Nodo *punt;
+  int i;
+
+  punt = NULL;
+  i = 0;
+  while (L != NULL) {
+    i++;
+    if (i == k + 1)
+      punt = L;
+    L = L-&gt;prox;
+  }
+  return punt;
+}</code></pre>
+<details>
+  <summary>Fermati: questa versione è sbagliata. Dov'è l'errore?</summary>
+  <p>Al passo <code>k + 1</code> assegna a <code>punt</code> il nodo <strong>corrente</strong>, non il primo, e poi non lo fa più avanzare. Il primo nodo
+  va conservato, perché <code>L</code> si sposta. Versione giusta:</p>
+<pre><code class="lang-c">Nodo *kPrimaDellaFine(Lista L, int k) {
+  Nodo *punt, *curr;
+  int i;
+
+  punt = NULL;
+  curr = L;
+  i = 0;
+  while (curr != NULL) {
+    i++;
+    if (i == k + 1)
+      punt = L;                /* parte dalla testa */
+    else if (i &gt; k + 1)
+      punt = punt-&gt;prox;       /* e segue a distanza k */
+    curr = curr-&gt;prox;
+  }
+  return punt;
+}</code></pre>
+</details>
+
+<h2 id="c10-schema">Lo schema per il quesito 2</h2>
+<ol class="passi">
+  <li><strong>Disegna</strong> la lista dell'esempio prima e dopo. Segna le frecce che cambiano.</li>
+  <li><strong>Frase</strong>: che cosa fa e che cosa restituisce il sottoprogramma, sulla lista che riceve.</li>
+  <li><strong>Casi base</strong>: lista vuota; se guardi due nodi per volta, anche lista di un nodo.</li>
+  <li><strong>L'informazione che serve per decidere</strong> viene dal prima (parametro) o dal dopo (valore restituito)? Di conseguenza la
+  chiamata va dopo o prima del lavoro sul nodo.</li>
+  <li><strong>Cancellazione</strong>: salva, aggira, libera. Il valore del nodo che serve ancora va letto prima della <code>free</code>.</li>
+  <li><strong>Prova</strong> il codice con lista vuota, un nodo, il primo nodo da cancellare, due da cancellare di fila.</li>
+</ol>
+
+<h2 id="c10-errori">Errori tipici</h2>
+<div class="box warn">
+  <span class="box-t">Controllali prima di consegnare</span>
+  <ul style="margin-bottom:0">
+    <li><code>free(L); return L-&gt;prox;</code>: legge un nodo già liberato.</li>
+    <li><code>insInTesta(L, 7);</code> senza assegnare: il nodo nuovo va perso, spazzatura.</li>
+    <li><code>f(L-&gt;prox)</code> con una <strong>funzione</strong> che modifica la lista, senza <code>L-&gt;prox = …</code>: la modifica si perde.</li>
+    <li><code>*pL-&gt;info</code>: la freccia ha la precedenza sull'asterisco. Si scrive <code>(*pL)-&gt;info</code>.</li>
+    <li>Creare nodi con <code>malloc</code> quando bastava un puntatore: per scorrere una lista non si alloca niente.</li>
+    <li><code>while (L-&gt;prox != NULL)</code> senza aver controllato che la lista non sia vuota.</li>
+  </ul>
+</div>
+
+<h2 id="c10-esercizi">Esercizi</h2>
+
+<div class="es">
+  <div class="es-t">1. Sommare e contare <span class="liv">base</span></div>
+  <p>Funzione ricorsiva che restituisce la somma degli elementi positivi di una lista di interi.</p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">int sommaPositivi(Lista L) {
+  if (L == NULL)
+    return 0;
+  if (L-&gt;info &gt; 0)
+    return L-&gt;info + sommaPositivi(L-&gt;prox);
+  return sommaPositivi(L-&gt;prox);
+}</code></pre></details>
+</div>
+
+<div class="es">
+  <div class="es-t">2. Eliminare i doppioni vicini <span class="liv">tipico</span></div>
+  <p>Procedura ricorsiva <code>void unici(Lista *pL)</code> che, in una lista ordinata, lascia una sola copia di ogni valore.
+  Con <code>1 1 2 3 3 3</code> resta <code>1 2 3</code>.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Servono due nodi per decidere. Se sono uguali, quale dei due conviene togliere, sapendo che hai in mano
+  la freccia che arriva al primo?</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">void unici(Lista *pL) {
+  Nodo *punt;
+
+  if (*pL != NULL &amp;&amp; (*pL)-&gt;prox != NULL) {
+    if ((*pL)-&gt;info == (*pL)-&gt;prox-&gt;info) {
+      punt = *pL;
+      *pL = punt-&gt;prox;
+      free(punt);
+      unici(pL);                    /* stessa freccia */
+    } else
+      unici(&amp;((*pL)-&gt;prox));
+  }
+}</code></pre>
+  <p style="margin-bottom:0">Si toglie il <strong>primo</strong> dei due uguali: la freccia che gli arriva è <code>*pL</code>, già disponibile.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">3. Via gli ultimi k <span class="liv">impegnativo</span></div>
+  <p>Funzione ricorsiva senza cicli <code>int togliUltimi(Lista *pL, int k)</code> che cancella gli ultimi <code>k</code> nodi della lista (tutti, se
+  sono meno di k) e restituisce quanti nodi aveva la lista originale. Con <code>5 9 1 6 2</code> e <code>k = 2</code> resta <code>5 9 1</code> e il
+  risultato è 5.</p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Un nodo è fra gli ultimi k se dopo di lui ce ne sono meno di k. Chi può dire al nodo quanti ne
+  ha dopo?</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">int togliUltimi(Lista *pL, int k) {
+  Nodo *punt;
+  int dopo;
+
+  if (*pL == NULL)
+    return 0;
+  dopo = togliUltimi(&amp;((*pL)-&gt;prox), k);   /* quanti nodi c'erano dopo questo */
+  if (dopo &lt; k) {
+    punt = *pL;
+    *pL = punt-&gt;prox;
+    free(punt);
+  }
+  return dopo + 1;                         /* conta anche i nodi cancellati */
+}</code></pre>
+  <p style="margin-bottom:0">Controllo, da destra: 2 ha 0 nodi dopo, 6 ne ha 1: via tutti e due. 1 ne ha 2 e resta, come 9 e 5. Il conteggio risale fino
+  a 5.</p></details>
+</div>
+
+<div class="quiz">
+  <h3>Verifica rapida</h3>
+
+  <div class="q" data-correct="1">
+    <div class="qt">1. <code>p = malloc(sizeof(Nodo)); p = L;</code> Che cosa è successo?</div>
+    <div class="opts">
+      <button class="opt">Niente di male: p serviva a scorrere la lista</button>
+      <button class="opt">Il nodo appena creato è diventato spazzatura</button>
+      <button class="opt">p è un riferimento fluttuante</button>
+    </div>
+    <div class="why">Il suo unico indirizzo è stato sovrascritto. Per scorrere bastava <code>p = L;</code>, senza malloc.</div>
+  </div>
+
+  <div class="q" data-correct="2">
+    <div class="qt">2. Perché <code>void insInTesta(Lista L, int elem)</code> non può funzionare?</div>
+    <div class="opts">
+      <button class="opt">Perché una void non può usare malloc</button>
+      <button class="opt">Perché i nodi creati spariscono al return</button>
+      <button class="opt">Perché L è una copia: la L del chiamante continua a puntare alla vecchia testa</button>
+    </div>
+    <div class="why">I nodi nello heap sopravvivono. È il puntatore del chiamante che non cambia: serve restituire la testa o ricevere <code>Lista *pL</code>.</div>
+  </div>
+
+  <div class="q" data-correct="0">
+    <div class="qt">3. Quale sequenza cancella correttamente il nodo dopo <code>prec</code>?</div>
+    <div class="opts">
+      <button class="opt"><code>punt = prec-&gt;prox; prec-&gt;prox = punt-&gt;prox; free(punt);</code></button>
+      <button class="opt"><code>free(prec-&gt;prox); prec-&gt;prox = prec-&gt;prox-&gt;prox;</code></button>
+      <button class="opt"><code>prec-&gt;prox = prec-&gt;prox-&gt;prox;</code></button>
+    </div>
+    <div class="why">La seconda legge un nodo già liberato, la terza lascia spazzatura.</div>
+  </div>
+
+  <div class="q" data-correct="1">
+    <div class="qt">4. In una procedura ricorsiva con <code>Lista *pL</code>, dopo aver cancellato il nodo <code>*pL</code> si prosegue con…</div>
+    <div class="opts">
+      <button class="opt"><code>f(&amp;((*pL)-&gt;prox));</code></button>
+      <button class="opt"><code>f(pL);</code></button>
+      <button class="opt"><code>f(&amp;pL);</code></button>
+    </div>
+    <div class="why">*pL punta già al nodo successivo, ancora da esaminare. Con la prima si salta un nodo, e se la lista è finita si legge NULL-&gt;prox.</div>
+  </div>
+</div>
+
+<div class="pager">
+  <a href="#cap9"><div class="dir">← Indietro</div><div class="ttl">9. Ricorsione</div></a>
   <a class="next" href="#home"><div class="dir">Torna all'→</div><div class="ttl">Indice</div></a>
 </div>
 </section>
+
 </main>
 
 <footer>Appunti personali di Fondamenti di Informatica · rielaborati dal materiale del corso.</footer>
-<script src="assets/app.js?v=20261012"></script>
+<script src="assets/app.js?v=20261222"></script>
+<script src="assets/capitoli.js?v=20261222"></script>
 </body>
 </html>

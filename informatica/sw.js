@@ -3,13 +3,14 @@
    sempre la versione aggiornata (niente contenuti vecchi dopo una modifica),
    quando non c'è si serve l'ultima copia salvata. */
 
-const CACHE = "finfo-v1";
+const CACHE = "finfo-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./assets/style.css",
   "./assets/app.js",
+  "./assets/capitoli.js",
   "./assets/icon-32.png",
   "./assets/icon-180.png",
   "./assets/icon-192.png",
