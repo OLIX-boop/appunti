@@ -285,6 +285,35 @@ coperti** (ogni passo: `.step-cue` = la domanda, `.step-content` = la risposta, 
 - Quando arriva a lezione un tipo «in arrivo» (prodotto scalare, coniche, forme quadratiche), si
   aggiungono la sua scheda, i punti dell'allenatore e la voce in `tipi` di `metodo.js`.
 
+### Informatica (`informatica/`)
+
+- È un'app a pagina singola (`informatica/index.html`), presa da un altro repository e rifatta sul corso
+  2026/27 il 22/12/2026, con una struttura concordata con lo studente: dodici capitoli. Non segue la
+  «Struttura di una pagina di sezione» e non usa KaTeX: è HTML semplice, un
+  `<section class="chapter" id="capN">` per capitolo, id interni `cN-…`, riquadri
+  `box def / idea / warn / note / exam`, esercizi in `div.es`, verifica in `div.quiz`. Le fonti (lezione e
+  pagina) si citano in piccolo con la classe `passo`; con la stessa classe si segnalano i refusi, dopo
+  averli visti sull'originale.
+- Simulazioni e widget si registrano con `FI.algo` e `FI.widget`: quelle vecchie dei capitoli 1–5 sono in
+  `assets/app.js`, quelle nuove in `assets/capitoli.js`. Ogni passo dice **perché**; si provano anche i
+  casi limite (lista vuota, un elemento, valore assente), sia da Node sia nel browser.
+- **Il codice C segue le linee guida del corso** (`LINEE GUIDA PER SCRIVERE CODICE C.pdf` su WeBeep,
+  riassunte nel cap. 4): rientro di 2 spazi, dichiarazioni solo in testa al (sotto)programma, variabili
+  inizializzate subito prima dell'uso, MAIUSCOLO solo per i `#define`, tipi in `_t`, niente `break`,
+  `while(1)`, `a[i++]`. I programmi del prof si riscrivono così, senza cambiare l'algoritmo. Ogni programma
+  si **compila ed esegue** prima di pubblicarlo: `gcc -ansi -pedantic -Wall -Wextra`, zero avvisi (gcc sta
+  in `C:\msys64\ucrt64\bin`, fuori dal PATH di Git Bash).
+- **I temi d'esame non si risolvono e non si imitano da vicino**: servono interi per le simulazioni di
+  gennaio. L'allenatore del quesito 1 (cap. 11) salta i numeri dei temi del 2026.
+- I PDF del corso **non** si caricano nel repository.
+- Limiti dichiarati sul sito: le lezioni scritte non trattano file, riga di comando e complemento a due. Il
+  cap. 11 viene dalle slide delle esercitazioni, il cap. 12 dai laboratori e dai programmi d'esempio: se
+  arriva una lezione su questi argomenti, i due capitoli si allineano. L'ultima lezione integrata è la 12
+  (2 dicembre 2026).
+- Dopo ogni modifica: nuovo `?v=` in `index.html` **e** nuovo nome della cache in `sw.js`. Se si aggiunge un
+  capitolo: voce nella `<nav>`, **una sola** scheda nell'indice (il 22/12 uno script ne aveva lasciate di
+  doppie), tabella di `h-scritto`, testo di `h-stato`, `informatica/README.md`, scheda dell'hub.
+
 ### Piano di studio (`piano.html`)
 
 - Dal 07/12/2026 il piano verso gli esami di gennaio sta in `piano.html` (radice del sito, nella
@@ -344,7 +373,7 @@ Non c'è nessuna automazione: l'aggiornamento si fa in sessione, quando lo stude
 |---|---|---|---|
 | Analisi Matematica 1 | `C:\WeBeep\ANALISI MATEMATICA 1` | `analisi/` | `analisi\materiale` |
 | Geometria e Algebra Lineare | `C:\WeBeep\[2026-27] GEOMETRIA E ALGEBRA LINEARE 082747 (GUMENYUK PAVEL)` | `geometria/` | `geometria\materiale` |
-| Fondamenti di Informatica | `C:\WeBeep\FONDAMENTI DI INFORMATICA` | `informatica/` | — (da decidere) |
+| Fondamenti di Informatica | `C:\WeBeep\FONDAMENTI DI INFORMATICA` | `informatica/` | non si copiano |
 
 Procedura:
 
@@ -361,8 +390,8 @@ Procedura:
 5. **Riepilogo** allo studente: file trovati, cosa è stato integrato e dove, cosa è stato saltato e
    perché.
 
-`informatica/` è un'app a pagina singola presa da un altro repository, con una struttura che i
-«Criteri appunti» non descrivono: va deciso con lo studente come integrarla prima di farlo.
+Per Informatica non c'è una cartella `materiale/` con cui confrontare: è nuovo il materiale arrivato dopo
+l'ultima lezione integrata, e si integra con le regole della sezione «Informatica».
 
 ### Cose da non fare
 
