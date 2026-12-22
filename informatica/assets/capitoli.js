@@ -1166,4 +1166,43 @@
     };
     i.addEventListener("input", calc); calc();
   });
+
+  FI.algo("cerca-parola", {
+    title: "Cercare una parola in un testo",
+    lang: "c", vars: ["i", "cont", "inizio"], dati: "Testo e parola", largo: true,
+    inputs: [{ name: "t", label: "testo", type: "text", value: "ccccpxxxx" }, { name: "p", label: "parola", type: "text", value: "cccp" }],
+    code: [
+      "i = 0; cont = 0; inizio = 0;",
+      "while (testo[i] != '\\0' && parola[cont] != '\\0')",
+      "  if (testo[i] == parola[cont]) {",
+      "    cont++;",
+      "    i++;",
+      "  } else {",
+      "    inizio++;",
+      "    i = inizio;",
+      "    cont = 0;",
+      "  }",
+      "if (parola[cont] == '\\0')   /* trovata in inizio */"
+    ],
+    run(inp, t) {
+      const T = inp.t.trim(), P = inp.p.trim(); let i = 0, cont = 0, inizio = 0;
+      if (!T || !P || /\s/.test(T + P)) throw new Error("Servono un testo e una parola, senza spazi.");
+      if (T.length > 14 || P.length > 8) throw new Error("Al massimo 14 caratteri per il testo e 8 per la parola.");
+      const riga = (nome, s, on, da, a) => '<div class="nastro-t">' + nome + '</div><div class="tbl-scroll"><table class="mat fitta"><tr>' + [...s, "\\0"].map((_, k) => "<th>" + k + "</th>").join("") + "</tr><tr>" +
+        [...s, "\\0"].map((c, k) => '<td class="' + (k === on ? "on" : k >= da && k < a ? "ok" : "") + '">' + esc(c) + "</td>").join("") + "</tr></table></div>";
+      const vedi = () => { t.set("i", i); t.set("cont", cont); t.set("inizio", inizio); t.extra({ html: riga("testo", T, i, inizio, i) + riga("parola", P, cont, 0, cont) }); };
+      vedi(); t.step(0, "Il primo tentativo comincia dalla posizione 0.");
+      while (i < T.length && cont < P.length) {
+        t.step(1, "Né il testo né la parola sono finiti.");
+        const si = T[i] === P[cont];
+        t.step(2, "<code>'" + esc(T[i]) + "' == '" + esc(P[cont]) + "'</code> → <b>" + (si ? "VERA" : "FALSA") + "</b>");
+        if (si) { cont++; i++; vedi(); t.step(4, "Coincidono: avanzo in tutti e due. Finora " + (cont === 1 ? "1 carattere giusto." : cont + " caratteri giusti.")); }
+        else { const era = i; inizio++; i = inizio; cont = 0; vedi(); t.step(8, "Tentativo fallito. Riparto da <b>" + inizio + "</b>" + (era >= inizio + 1 ? ", <b>più indietro</b> di dov'ero (" + era + "): quei caratteri possono servire ancora." : ".")); }
+      }
+      const ok = cont === P.length;
+      t.step(1, ok ? "La <b>parola</b> è finita: tutti i caratteri coincidono." : "Il <b>testo</b> è finito prima della parola.");
+      t.print(ok ? P + " trovata in posizione " + inizio : P + " assente");
+      t.step(10, ok ? "Uscito perché <code>parola[cont]</code> è il terminatore: trovata." : "<code>parola[cont]</code> non è il terminatore: assente.");
+    }
+  });
 })();

@@ -721,8 +721,8 @@
       "potenza = 1;",
       "contatore = 0;",
       "while (contatore < esponente) {",
-      "    potenza = potenza * base;",
-      "    contatore = contatore + 1;",
+      "  potenza = potenza * base;",
+      "  contatore = contatore + 1;",
       "}",
       "printf(\"%d alla %d: %d\", base, esponente, potenza);"
     ],
@@ -754,14 +754,14 @@
     ],
     vars: ["n", "base", "i"],
     code: [
-      "i = MAX - 1;                    /* ultima posizione */",
+      "i = MAX - 1;                    /* qui MAX vale 12 */",
       "while (n > 0 && i >= 0) {",
-      "    SequenzaCifre[i] = n % base;  /* cifra meno significativa */",
-      "    n = n / base;                 /* divisione intera */",
-      "    i = i - 1;                    /* retrocedo */",
+      "  cifre[i] = n % BASE;          /* cifra meno significativa */",
+      "  n = n / BASE;                 /* divisione intera */",
+      "  i = i - 1;                    /* retrocedo */",
       "}",
-      "i = i + 1;",
-      "while (i < MAX) { printf(\"%d\", SequenzaCifre[i]); i = i + 1; }"
+      "i = i + 1;                      /* torno sulla prima cifra */",
+      "/* stampa cifre[i] finché i < MAX */"
     ],
     run(inp, t) {
       const MAX = 12;
@@ -784,13 +784,17 @@
         t.step(4);
         t.step(5);
       }
+      if (t.get("n") > 0) {
+        t.print("valore eccede i limiti");
+        t.step(1, "L'array di " + MAX + " elementi è finito e <code>n</code> vale ancora " + t.get("n") + ": il valore <b>eccede i limiti</b>, non si stampa niente.");
+        return;
+      }
       t.set("i", t.get("i") + 1);
       t.extra({ arr: S, range: [t.get("i"), MAX - 1], marks: { i: t.get("i") } });
       t.step(6, "Torno sulla prima cifra scritta: da qui in poi l'array è pieno.");
-      let s = "";
-      for (let k = t.get("i"); k < MAX; k++) s += S[k];
-      t.print(inp.n + " in base " + inp.b + " = " + (s || "0"));
-      t.step(7, "Stampo <b>dall'inizio alla fine</b>: le cifre escono nell'ordine giusto.");
+      const cifre = S.slice(t.get("i"));
+      t.print(inp.n + " in base " + inp.b + " = " + (cifre.join(inp.b > 10 ? " " : "") || "0"));
+      t.step(7, "Stampo <b>dall'inizio alla fine</b>: le cifre escono nell'ordine giusto." + (inp.b > 10 ? " Le cifre oltre 9 qui restano numeri: 10 è A, 11 è B, fino a 15 che è F." : "") + (cifre.length ? "" : " Con <code>n</code> uguale a 0 il ciclo non gira: lo 0 si stampa a parte."));
     }
   });
 
@@ -800,15 +804,15 @@
     inputs: [{ name: "arr", label: "array", type: "text", value: "10 7 5 5 1 7 7 8 6 9" }],
     vars: ["i", "prec"],
     code: [
-      "prec = A[0];",
-      "if (A[0] <= A[1]) A[0] = 0;              /* primo elemento */",
-      "for (i = 1; i < N-1; i++)                /* elementi interni */",
-      "    if (A[i] <= prec || A[i] <= A[i+1]) {",
-      "        prec = A[i];",
-      "        A[i] = 0;",
-      "    }",
-      "    else prec = A[i];",
-      "if (A[N-1] <= prec) A[N-1] = 0;          /* ultimo elemento */"
+      "prec = dati[0];",
+      "if (dati[0] <= dati[1]) dati[0] = 0;       /* primo elemento */",
+      "for (i = 1; i < N - 1; i++)                /* elementi interni */",
+      "  if (dati[i] <= prec || dati[i] <= dati[i + 1]) {",
+      "    prec = dati[i];",
+      "    dati[i] = 0;",
+      "  } else",
+      "    prec = dati[i];",
+      "if (dati[N - 1] <= prec) dati[N - 1] = 0;  /* ultimo elemento */"
     ],
     run(inp, t) {
       const A = inp.arr.trim().split(/[\s,;]+/).filter(Boolean).map(Number);
@@ -819,12 +823,12 @@
       t.step(0, "<b>prec</b> conserva il valore <b>originario</b> dell'elemento precedente, che potrebbe essere stato azzerato.");
       if (A[0] <= A[1]) A[0] = 0;
       view(0);
-      t.step(1, "Il primo elemento ha un solo vicino: A[1].");
+      t.step(1, "Il primo elemento ha un solo vicino: dati[1].");
       for (let i = 1; i < N - 1; i++) {
         t.set("i", i); view(i);
-        t.step(2, "Esamino A[" + i + "].");
+        t.step(2, "Esamino dati[" + i + "].");
         const cond = A[i] <= t.get("prec") || A[i] <= A[i + 1];
-        t.step(3, "<code>A[" + i + "]=" + A[i] + " ≤ prec=" + t.get("prec") + "</code> oppure <code>≤ A[" + (i + 1) + "]=" + A[i + 1] + "</code> → <b>" + (cond ? "VERA: non è massimo locale" : "FALSA: è massimo locale") + "</b>");
+        t.step(3, "<code>dati[" + i + "]=" + A[i] + " ≤ prec=" + t.get("prec") + "</code> oppure <code>≤ dati[" + (i + 1) + "]=" + A[i + 1] + "</code> → <b>" + (cond ? "VERA: non è massimo locale" : "FALSA: è massimo locale") + "</b>");
         if (cond) {
           t.set("prec", A[i]); t.step(4, "Salvo il valore originario <b>prima</b> di distruggerlo.");
           A[i] = 0; view(i); t.step(5, "Azzero.");
@@ -845,14 +849,14 @@
     vars: ["i", "j"],
     code: [
       "j = 0;",
-      "while (j < 30 && Str[j] != '\\0') j++;   /* cerco il terminatore */",
+      "while (parola[j] != '\\0') j++;           /* cerco il terminatore */",
       "j--;                                     /* ultimo carattere utile */",
       "i = 0;",
-      "while (i < j && Str[i] == Str[j]) {",
-      "    j--;",
-      "    i++;",
+      "while (i < j && parola[i] == parola[j]) {",
+      "  j--;",
+      "  i++;",
       "}",
-      "if (i >= j) printf(\"palindroma\"); else printf(\"non palindroma\");"
+      "if (i >= j)   /* palindroma, altrimenti no */"
     ],
     run(inp, t) {
       const S = inp.s.split("").concat(["\\0"]);
@@ -860,7 +864,7 @@
       t.set("j", 0); view(undefined, 0);
       t.step(0);
       while (S[t.get("j")] !== "\\0") {
-        t.step(1, "Scorro: Str[" + t.get("j") + "] = '" + S[t.get("j")] + "'");
+        t.step(1, "Scorro: parola[" + t.get("j") + "] = '" + S[t.get("j")] + "'");
         t.set("j", t.get("j") + 1); view(undefined, t.get("j"));
       }
       t.step(1, "Trovato il terminatore <code>'\\0'</code> in posizione " + t.get("j") + ".");

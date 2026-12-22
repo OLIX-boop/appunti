@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fondamenti di Informatica — appunti</title>
 <meta name="description" content="Appunti del corso di Fondamenti di Informatica con simulazioni di algoritmi eseguibili passo passo.">
-<link rel="stylesheet" href="assets/style.css?v=20261222d">
+<link rel="stylesheet" href="assets/style.css?v=20261222f">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -74,20 +74,20 @@
   <a class="card" href="#cap3">
     <div class="num">03</div>
     <h3>La macchina astratta C</h3>
-    <p>Unità di controllo, memoria, variabili e identificatori. Perché servono le dichiarazioni di tipo. Espressioni, condizioni, operatori logici, conversioni di tipo.</p>
+    <p>Unità di controllo, memoria, variabili e identificatori. Dal sorgente all'eseguibile. Perché servono le dichiarazioni di tipo. Espressioni, condizioni, conversioni.</p>
     <div class="tags"><span class="tag">linguaggio</span><span class="tag live">3 widget</span></div>
   </a>
   <a class="card" href="#cap4">
     <div class="num">04</div>
     <h3>Istruzioni e programmi in C</h3>
-    <p>Assegnamento, <code>scanf</code>/<code>printf</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>do-while</code>, <code>for</code>. Programmi completi commentati, dall'algoritmo al codice.</p>
-    <div class="tags"><span class="tag">codifica</span><span class="tag live">1 simulazione + 1 widget</span></div>
+    <p>Assegnamento, <code>scanf</code>/<code>printf</code>, <code>if</code>/<code>else</code>, <code>while</code>, <code>do-while</code>, <code>for</code>. Programmi completi e le <strong>linee guida</strong> di stile, che all'esame valgono punti.</p>
+    <div class="tags"><span class="tag">codifica</span><span class="tag live">1 simulazione + 1 widget + 5 esercizi</span></div>
   </a>
   <a class="card" href="#cap5">
     <div class="num">05</div>
     <h3>Array e stringhe</h3>
-    <p>Aggregati di dati omogenei, indici, ricerca in array, variabile sentinella, rappresentazione in base, massimi locali, stringhe e terminatore <code>'\0'</code>.</p>
-    <div class="tags"><span class="tag">strutture dati</span><span class="tag live">5 simulazioni</span></div>
+    <p>Indici, confronto e ricerca, variabile sentinella, rappresentazione in base, massimi locali, stringhe e terminatore <code>'\0'</code>, cercare una parola in un testo.</p>
+    <div class="tags"><span class="tag">strutture dati</span><span class="tag live">6 simulazioni + 2 esercizi</span></div>
   </a>
   <a class="card" href="#cap6">
     <div class="num">06</div>
@@ -158,7 +158,8 @@
     <h3 style="margin-top:0">Materiale</h3>
     <p><b>Libro di testo</b><br>K. N. King, <i>Programmazione in C</i>, Apogeo</p>
     <p><b>Eserciziario</b><br>V. Caglioti, G. Fontana, <i>Costruire un programma: guida al ragionamento algoritmico</i>, McGraw-Hill</p>
-    <p>… ma soprattutto <b>appunti presi a lezione</b>. Non ci sono lucidi ufficiali né registrazioni di quest'anno.</p>
+    <p>… ma soprattutto <b>appunti presi a lezione</b>: il docente non distribuisce lucidi né registrazioni. Su WeBeep ci sono però le note delle lezioni 2026/27, i laboratori,
+    i programmi d'esempio e le linee guida, e questi appunti partono da lì.</p>
   </div>
   <div class="card">
     <h3 style="margin-top:0">Docenti</h3>
@@ -166,6 +167,20 @@
     <p>Esercitatore: ing. G. Fontana · Responsabile di laboratorio: ing. N. Catalano.</p>
   </div>
 </div>
+
+<h2 id="h-scritto">Com'è fatto lo scritto</h2>
+
+<p>I tre appelli del 2026 (13 giugno, 13 luglio, 10 settembre) hanno la stessa struttura, 30 punti in quattro quesiti:</p>
+<div class="tbl-scroll">
+<table>
+  <tr><th>Quesito</th><th>Punti</th><th>Che cosa chiede</th><th>Dove si prepara</th></tr>
+  <tr><td>1</td><td>3</td><td>Complemento a due: numero minimo di bit, somma, differenza, riporto e overflow</td><td><a href="#cap11">cap. 11</a></td></tr>
+  <tr><td>2</td><td>8</td><td>Una funzione, preferibilmente ricorsiva, su una lista dinamica o sulle cifre di un intero</td><td><a href="#cap9">cap. 9</a> e <a href="#cap10">10</a></td></tr>
+  <tr><td>3</td><td>7</td><td>Un sottoprogramma su una matrice o una lista, con i tipi da definire</td><td><a href="#cap6">cap. 6</a>, <a href="#cap7">7</a> e <a href="#cap8">8</a></td></tr>
+  <tr><td>4</td><td>12</td><td>Un programma completo, con argomenti da riga di comando e file</td><td><a href="#cap12">cap. 12</a></td></tr>
+</table>
+</div>
+<p>Nei quesiti 2, 3 e 4 contano anche le <a href="#c4-stile">linee guida di stile</a>. I temi d'esame qui <strong>non sono risolti</strong>: meglio tenerli interi per le simulazioni.</p>
 
 <h2 id="h-avvertenza">L'avvertenza che conta</h2>
 
@@ -184,7 +199,7 @@
   <li><strong>Codificare quegli algoritmi</strong> in programmi scritti in C89 → attività di codifica, con un certo grado di creatività.</li>
 </ol>
 <p>Questi appunti tengono separate le due cose: i capitoli 1–2 sono sul ragionamento (pseudocodice e diagrammi di flusso),
-dal capitolo 3 in poi si passa alla codifica in C.</p>
+dal capitolo 3 in poi si passa alla codifica in C. Il codice segue le linee guida del corso ed è stato compilato in C89.</p>
 
 <h2 id="h-stato">Stato degli appunti</h2>
 
@@ -195,7 +210,7 @@ dal capitolo 3 in poi si passa alla codifica in C.</p>
   <tr><td>Problema, esecutore, algoritmo, strutture di controllo</td><td>cap. 1</td><td>✅</td></tr>
   <tr><td>Algoritmi di riferimento (allegati 1–6)</td><td>cap. 2</td><td>✅</td></tr>
   <tr><td>Macchina astratta C, dichiarazioni, espressioni, condizioni</td><td>cap. 3</td><td>✅</td></tr>
-  <tr><td>Istruzioni, cicli, casting, programmi d'esempio</td><td>cap. 4</td><td>✅</td></tr>
+  <tr><td>Istruzioni, cicli, casting, programmi d'esempio, linee guida di stile</td><td>cap. 4</td><td>✅</td></tr>
   <tr><td>Array e stringhe</td><td>cap. 5</td><td>✅</td></tr>
   <tr><td>Matrici, struct e liste sequenziali</td><td>cap. 6 e 7</td><td>✅</td></tr>
   <tr><td>Sottoprogrammi e passaggio dei parametri</td><td>cap. 8</td><td>✅</td></tr>
@@ -946,6 +961,8 @@ lo stesso algoritmo del §2 di questa pagina, con B = 2.</p>
   deve dichiarare che tipo di informazione contiene.</p>
 </div>
 
+<p class="passo">Fonti: Lezione 04, pp. 1–29 e 38–40; Lezione 03, pp. 1–36 e 111–118.</p>
+
 <div class="toc"><b>In questa pagina</b></div>
 
 <h2 id="c3-componenti">Componenti della macchina C</h2>
@@ -974,6 +991,8 @@ lo stesso algoritmo del §2 di questa pagina, con B = 2.</p>
   <li>i contenitori si raggiungono tramite un <strong>nome</strong>, non tramite un indirizzo numerico;</li>
   <li>un contenitore può occupare <strong>una o più celle</strong>, a seconda del tipo di dato, senza che ce ne occupiamo.</li>
 </ul>
+
+<p class="passo">Le prime due valgono per ragionare. La macchina vera ha un numero finito di bit: che cosa succede quando non bastano è nel <a href="#cap11">capitolo 11</a>, ed è il quesito 1 dell'esame.</p>
 
 <h3>Su che cosa si può operare</h3>
 <ul>
@@ -1032,22 +1051,44 @@ in contenitori.</p>
 <h2 id="c3-struttura">Struttura di un programma C</h2>
 
 <pre><code class="lang-c">direttive per il compilatore        /* es. #include &lt;stdio.h&gt; */
-definizioni di tipo                 /* … vedremo in seguito … */
+definizioni di tipo                 /* capitoli 6 e 7 */
 
-int main()                          /* intestazione del programma principale */
-{
-    dichiarazioni                   /* quali contenitori userò e di che tipo */
-    istruzioni                      /* i passi da eseguire */
-    return(0);                      /* finale convenzionale */
+int main() {                        /* intestazione del programma principale */
+  dichiarazioni                     /* quali contenitori userò e di che tipo */
+
+  istruzioni                        /* i passi da eseguire */
+  return 0;                         /* finale convenzionale */
 }
 
-altri sottoprogrammi                /* … vedremo in seguito … */</code></pre>
+altri sottoprogrammi                /* capitolo 8 */</code></pre>
 
 <div class="box warn">
   <span class="box-t">Ordine obbligatorio in C89</span>
   <p style="margin-bottom:0">In C89 <strong>tutte le dichiarazioni vanno all'inizio del blocco</strong>, prima di
   qualunque istruzione. Dichiarare una variabile in mezzo al codice (come si fa in C99 o in C++) è un errore
-  nel linguaggio veicolare di questo corso.</p>
+  nel linguaggio veicolare di questo corso. Le linee guida sono ancora più strette: solo all'inizio del (sotto)programma, nemmeno dentro un ciclo.</p>
+</div>
+
+<h2 id="c3-catena">Dal sorgente al programma eseguibile</h2>
+
+<p>La macchina reale capisce solo il suo linguaggio macchina. Fra il testo che scrivi e il programma che gira ci sono sei fasi, e <strong>ognuna scopre errori diversi</strong>:</p>
+<div class="tbl-scroll">
+<table>
+  <tr><th>Fase</th><th>Chi la svolge</th><th>Che cosa produce</th><th>Errori che si vedono qui</th></tr>
+  <tr><td>1. Videoscrittura</td><td>editor</td><td>il sorgente, <code>prova.c</code></td><td>—</td></tr>
+  <tr><td>2. Pre-compilazione</td><td>preprocessore</td><td>il sorgente con <code>#include</code> e <code>#define</code> già sostituiti</td><td>nome di un file <code>.h</code> sbagliato</td></tr>
+  <tr><td>3. Traduzione</td><td>compilatore</td><td>il file oggetto, <code>prova.obj</code></td><td>lessicali e sintattici: un <code>;</code> che manca, una variabile non dichiarata</td></tr>
+  <tr><td>4. Collegamento</td><td>linker</td><td>l'eseguibile, <code>prova.exe</code>, con dentro le funzioni di libreria</td><td>nome di una funzione sbagliato: <code>prinft</code></td></tr>
+  <tr><td>5. Caricamento</td><td>loader</td><td>il programma in memoria centrale</td><td>memoria insufficiente</td></tr>
+  <tr><td>6. Esecuzione</td><td>sistema operativo</td><td>i risultati</td><td>divisione per zero, overflow, algoritmo sbagliato</td></tr>
+</table>
+</div>
+<div class="box warn">
+  <span class="box-t">Compilare senza errori non vuol dire essere corretto</span>
+  <p>Il compilatore controlla la <strong>forma</strong>. Gli errori della fase 6, detti <strong>semantici</strong>, li scopri solo provando il programma con dati scelti bene:
+  il caso normale e i casi limite del <a href="#c1-metodo">cap. 1</a>.</p>
+  <p style="margin-bottom:0">Se compili con gcc, chiedigli di essere severo: <code>gcc -ansi -pedantic -Wall prova.c -o prova</code>. Le prime due opzioni impongono il C89,
+  <code>-Wall</code> accende gli avvisi, che spesso indicano un errore vero.</p>
 </div>
 
 <h2 id="c3-contenitori">Contenitori: perché servono le dichiarazioni</h2>
@@ -1098,6 +1139,8 @@ int   n;      /* conterrà valori di tipo int: un intero relativo */
 float x;      /* reale in virgola mobile, singola precisione */
 double y;     /* reale in virgola mobile, doppia precisione */</code></pre>
 
+<p class="passo">Un <code>char</code> contiene un numero: il codice ASCII del carattere. <code>'1'</code> è il carattere, e vale 49; <code>1</code> è il numero (Lezione 03, p. 46).</p>
+
 <h3>Costanti</h3>
 <p>Un contenitore può essere dichiarato <strong>costante</strong>: riceve un valore che il programma non potrà modificare.</p>
 <pre><code class="lang-c">const float Pi = 3.1415;   /* il valore non sarà modificabile dal programma */</code></pre>
@@ -1105,11 +1148,12 @@ double y;     /* reale in virgola mobile, doppia precisione */</code></pre>
 <p>Esiste anche la <strong>direttiva</strong> <code>#define</code>, che non crea un contenitore ma dice al compilatore
 di sostituire testualmente un nome con un testo, <em>prima</em> di compilare:</p>
 <pre><code class="lang-c">#define MAX 100      /* ovunque compaia MAX, il compilatore scrive 100 */
-#define base 2</code></pre>
+#define BASE 2</code></pre>
 <div class="box note">
   <span class="box-t">Quando serve davvero</span>
   <p style="margin-bottom:0">La dimensione di un array <strong>deve</strong> essere una costante nota al compilatore
-  (cap. 5): <code>#define</code> è il modo standard di dargliela. Nota che dopo <code>#define</code> non va il punto e virgola.</p>
+  (cap. 5): <code>#define</code> è il modo standard di dargliela. Dopo <code>#define</code> non va il punto e virgola, e il nome si scrive tutto in
+  <strong>maiuscolo</strong>: è l'unico caso in cui le linee guida lo prevedono.</p>
 </div>
 
 <h2 id="c3-espressioni">Espressioni</h2>
@@ -1177,15 +1221,16 @@ di sostituire testualmente un nome con un testo, <em>prima</em> di compilare:</p
   <ul style="margin-bottom:0">
     <li><code>0</code> è interpretato come <strong>FALSO</strong>;</li>
     <li><code>1</code> è interpretato come <strong>VERO</strong>… ma non solo: <strong>qualunque valore diverso da 0</strong>
-    è vero, anche <code>-2</code>.</li>
+    è vero, anche <code>-2</code>;</li>
+    <li>le parole <code>true</code> e <code>false</code> in C89 non esistono: si usano 1 e 0, oppure un tipo definito da te (<a href="#cap6">cap. 6</a>).</li>
   </ul>
 </div>
 
 <div class="box warn">
   <span class="box-t">L'errore classico: <code>=</code> contro <code>==</code></span>
   <p style="margin-bottom:0"><code>=</code> è l'<b>assegnamento</b>, <code>==</code> è il <b>confronto</b>.
-  <code>if (x = 0)</code> assegna 0 a x e poi valuta la condizione «0», cioè sempre falsa:
-  il compilatore non protesta e il programma sbaglia in silenzio.</p>
+  <code>if (x = 0)</code> assegna 0 a <code>x</code> e poi valuta la condizione «0», cioè <strong>sempre falsa</strong>:
+  per il C è scritto bene, e il programma sbaglia in silenzio. gcc avvisa solo con <code>-Wall</code>.</p>
 </div>
 
 <h3>Operatori logici e tabelle di verità</h3>
@@ -1234,9 +1279,9 @@ di sostituire testualmente un nome con un testo, <em>prima</em> di compilare:</p
   </ul>
 </div>
 <p>Non è una curiosità: è ciò che rende <strong>corretto</strong> (e non solo veloce) uno schema che userai continuamente:</p>
-<pre><code class="lang-c">while (i &lt; MAX &amp;&amp; Sequenza[i] != cercato)
-    i = i + 1;
-/* se i &lt; MAX è falsa, Sequenza[i] NON viene valutato:
+<pre><code class="lang-c">while (i &lt; MAX &amp;&amp; sequenza[i] != cercato)
+  i = i + 1;
+/* se i &lt; MAX è falsa, sequenza[i] NON viene valutato:
    non si accede a un elemento fuori dall'array */</code></pre>
 <p>Invertire le due clausole romperebbe il programma. L'ordine delle clausole, qui, è parte del ragionamento.</p>
 
@@ -1251,7 +1296,7 @@ di sostituire testualmente un nome con un testo, <em>prima</em> di compilare:</p
 
 <h3>Regola 1 — nelle espressioni: vince il tipo più ricco</h3>
 <p>Se in un'espressione compare un'operazione fra dati di tipo diverso, il C usa come operandi valori
-del <strong>tipo più ricco</strong>.</p>
+del <strong>tipo più ricco</strong>. L'ordine crescente è <code>char</code>, <code>int</code>, <code>long int</code>, <code>float</code>, <code>double</code>.</p>
 <pre><code class="lang-c">int   n = 4;
 float x = 2.13;
 int   y;
@@ -1262,6 +1307,9 @@ l'operazione diventa <code>4.0 * 2.13</code> e il risultato è il float <code>8.
   <p style="margin-bottom:0">Questo <strong>non cambia in alcun modo</strong> il valore della variabile <code>n</code>,
   che resta intera e continua a valere 4. La promozione riguarda il <em>valore usato nel calcolo</em>, non il contenitore.</p>
 </div>
+
+<p class="passo">Nella Lezione 04, p. 39, <code>unsigned int</code> è elencato <strong>prima</strong> di <code>int</code>, cioè come più povero. In C è il contrario: se si mescolano, l'<code>int</code> diventa
+<code>unsigned</code>, e con <code>n</code> uguale a −1 e <code>u</code> uguale a 1 la condizione <code>n &lt; u</code> risulta <strong>falsa</strong>. Conviene non mescolarli.</p>
 
 <h3>Regola 2 — nell'assegnamento: vince il tipo del contenitore</h3>
 <p>Se il tipo della variabile e il tipo del risultato dell'espressione sono diversi, il C assegna un valore
@@ -1275,10 +1323,13 @@ l'operazione diventa <code>4.0 * 2.13</code> e il risultato è il float <code>8.
 <h3>Casting esplicito</h3>
 <p>Quando la conversione automatica <em>non</em> scatta ma ci serve, la si chiede esplicitamente con
 <code>(tipo)espressione</code>. Caso tipico: la media di due interi.</p>
-<pre><code class="lang-c">int somma = 7, cont = 2;
+<pre><code class="lang-c">int somma, cont;
 float media;
-media = somma / cont;                     /* 3.0  — divisione INTERA: 7/2 = 3, poi convertito */
-media = (float)somma / (float)cont;       /* 3.5  — divisione reale: CORRETTO */</code></pre>
+
+somma = 7;
+cont = 2;
+media = somma / cont;                 /* 3.0: divisione INTERA, 7/2 = 3 */
+media = (float)somma / (float)cont;   /* 3.5: divisione reale, corretto */</code></pre>
 
 <div class="box warn">
   <span class="box-t">L'errore più frequente del corso</span>
@@ -1287,6 +1338,8 @@ media = (float)somma / (float)cont;       /* 3.5  — divisione reale: CORRETTO 
   divisione intera e butta via la parte frazionaria. Dichiarare <code>media</code> come float non basta:
   bisogna convertire <strong>gli operandi</strong>.</p>
 </div>
+<p>Lo stesso errore si nasconde nelle formule con le frazioni. Per passare da Fahrenheit a Celsius (Lezione 03, p. 79), <code>5 / 9 * (f - 32)</code> vale sempre 0, perché <code>5 / 9</code>
+è una divisione fra interi. Con <code>(5.0 / 9) * (f - 32)</code> un operando è reale e il conto torna: 212 °F danno 100 °C.</p>
 
 <h4>Provalo</h4>
 <div data-widget="casting"></div>
@@ -1361,8 +1414,11 @@ media = (float)somma / (float)cont;       /* 3.5  — divisione reale: CORRETTO 
   <div class="eyebrow">Capitolo 4</div>
   <h1>Istruzioni e programmi in C</h1>
   <p class="lede">Le istruzioni del linguaggio, una per una, e i programmi completi visti a lezione:
-  la codifica degli algoritmi del capitolo 2.</p>
+  la codifica degli algoritmi del capitolo 2. In fondo, le regole di stile che all'esame valgono punti.</p>
 </div>
+
+<p class="passo">Fonti: Lezione 04, pp. 30–45; Lezione 03, pp. 37–110; il file <code>ALGORITMI.txt</code>; «Linee guida per scrivere codice C». I programmi sono quelli
+di lezione, riscritti secondo le linee guida: rientro di due spazi, variabili inizializzate prima dell'uso, costanti con <code>#define</code>.</p>
 
 <div class="toc"><b>In questa pagina</b></div>
 
@@ -1373,7 +1429,7 @@ media = (float)somma / (float)cont;       /* 3.5  — divisione reale: CORRETTO 
 </pre>
 
 <pre><code class="lang-c">n = 18;
-A = (A * 15.3) - B / (f + 32.1);
+area = (area * 15.3) - bordo / (scala + 32.1);
 cont++;            /* equivale a cont = cont + 1; */</code></pre>
 
 <p>È la traduzione in C del passo <code>A ← …</code> del capitolo 1: prima si <strong>valuta</strong> tutta l'espressione
@@ -1400,13 +1456,17 @@ come <code>n + 3</code> o <code>n/2</code>.</p>
 <table>
   <tr><th>Segnaposto</th><th>Tipo</th><th>Note</th></tr>
   <tr><td><code>%d</code></td><td>int</td><td>intero in base 10</td></tr>
+  <tr><td><code>%u</code></td><td>unsigned int</td><td>intero senza segno</td></tr>
   <tr><td><code>%f</code></td><td>float</td><td><code>%.2f</code> = due cifre decimali</td></tr>
-  <tr><td><code>%lf</code></td><td>double</td><td>obbligatorio in <code>scanf</code> per i double</td></tr>
+  <tr><td><code>%lf</code></td><td>double</td><td>obbligatorio in <code>scanf</code>; in <code>printf</code> per un double va bene <code>%f</code></td></tr>
   <tr><td><code>%c</code></td><td>char</td><td>un singolo carattere</td></tr>
   <tr><td><code>%s</code></td><td>stringa</td><td>array di char terminato da <code>'\0'</code> (cap. 5)</td></tr>
   <tr><td><code>\n</code> <code>\t</code></td><td>—</td><td>a capo, tabulazione</td></tr>
 </table>
 </div>
+
+<p class="passo">Refuso nella Lezione 03, p. 74: per leggere <code>double z</code> c'è <code>scanf("%f", &amp;z)</code>. Con <code>%f</code> si scrive un float nello spazio di un double e
+il valore letto è sbagliato: serve <code>%lf</code>.</p>
 
 <h4>Provalo: formati e argomenti</h4>
 <div data-widget="printf"></div>
@@ -1414,66 +1474,107 @@ come <code>n + 3</code> o <code>n/2</code>.</p>
 <div class="box warn">
   <span class="box-t">Corrispondenza posizionale</span>
   <p style="margin-bottom:0">I segnaposto e gli argomenti si accoppiano <strong>in ordine</strong>, e i tipi devono
-  corrispondere. Il compilatore C89 non se ne accorge: se scrivi <code>%d</code> e passi un float, stampi spazzatura.</p>
+  corrispondere: se scrivi <code>%d</code> e passi un float, stampi spazzatura. Il C non lo considera un errore: gcc avvisa solo se
+  compili con <code>-Wall</code> (<a href="#c3-catena">cap. 3</a>).</p>
 </div>
+
+<h3>Leggere due caratteri di fila</h3>
+<p>Dopo ogni dato l'utente preme Invio, e quell'a capo <strong>resta in attesa</strong>. Con <code>%d</code> e <code>%f</code> non dà fastidio, perché saltano gli spazi;
+<code>%c</code> invece prende il primo carattere che trova, cioè proprio l'a capo.</p>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+int main() {
+  char primo, secondo, temp;
+
+  scanf("%c%*c", &amp;primo);         /* %*c legge l'a capo e lo butta */
+  scanf("%c%*c", &amp;secondo);
+  temp = primo;                   /* scambio, come nel cap. 1 */
+  primo = secondo;
+  secondo = temp;
+  printf("%c %c\n", primo, secondo);
+  return 0;
+}</code></pre>
+<p>Funziona anche uno spazio prima di <code>%c</code>: <code>scanf(" %c", &amp;c)</code> salta gli a capo rimasti.</p>
+<p class="passo">Nella Lezione 03, p. 85, si usa <code>fflush(stdin)</code>. Lo standard C definisce <code>fflush</code> solo per i flussi in uscita: su alcuni sistemi non fa niente.
+<code>%*c</code>, che la stessa lezione propone a p. 86, va bene ovunque.</p>
 
 <h2 id="c4-selezione">Istruzione condizionale (selezione)</h2>
 
 <pre class="pseudo">
 if ( &lt;condizione&gt; ) {
-    &lt;istruzioni da eseguire se la condizione è vera&gt;
-}
-else {
-    &lt;istruzioni da eseguire se la condizione è falsa&gt;
+  &lt;istruzioni da eseguire se la condizione è vera&gt;
+} else {
+  &lt;istruzioni da eseguire se la condizione è falsa&gt;
 }
 </pre>
 <p>Il ramo <code>else</code> è facoltativo.</p>
 
 <h3>Esempio: valore assoluto di un numero reale</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    float x;
-    scanf("%f", &amp;x);
-    if (x &lt; 0.0)
-        x = -x;
-    printf("\n valore assoluto: %f", x);
-    return 0;
+
+int main() {
+  float x;
+
+  scanf("%f", &amp;x);
+  if (x &lt; 0.0)
+    x = -x;
+  printf("valore assoluto: %f\n", x);
+  return 0;
 }</code></pre>
 <p>Qui il ramo «altrimenti» è vuoto: se il numero è già positivo non c'è niente da fare.</p>
 
 <h3>Esempio: massimo e minimo di due numeri</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    int m, n;
-    int max, min;
-    scanf("%d", &amp;m);
-    printf("\n");
-    scanf("%d", &amp;n);
-    if (m &gt; n) {
-        max = m;
-        min = n;
-    }
-    else {
-        max = n;
-        min = m;
-    }
-    printf("\n massimo: %d, minimo: %d", max, min);
-    return 0;
+
+int main() {
+  int m, n;
+  int max, min;
+
+  scanf("%d", &amp;m);
+  scanf("%d", &amp;n);
+  if (m &gt; n) {
+    max = m;
+    min = n;
+  } else {
+    max = n;
+    min = m;
+  }
+  printf("massimo: %d, minimo: %d\n", max, min);
+  return 0;
 }</code></pre>
 
 <div class="box note">
   <span class="box-t">Parentesi graffe</span>
   <p style="margin-bottom:0">In <code>if(){}</code>, <code>else{}</code>, <code>while(){}</code>, <code>do{}</code>,
   <code>for(){}</code> si possono <strong>rimuovere le graffe se il blocco contiene una sola istruzione</strong>.
-  Consiglio: mettile comunque. Il giorno che aggiungi la seconda istruzione e dimentichi le graffe,
-  l'errore è invisibile a occhio nudo.</p>
+  Le linee guida lo accettano, purché l'istruzione stia da sola sulla sua riga, rientrata. Il pericolo è aggiungere
+  una seconda istruzione e dimenticare le graffe: il rientro inganna l'occhio, il compilatore no.</p>
 </div>
+
+<h3><code>if</code> annidati: di chi è l'<code>else</code>?</h3>
+<p>Senza graffe, <strong>ogni <code>else</code> appartiene all'<code>if</code> più vicino</strong> che non ne ha già uno. Il rientro non conta.</p>
+<pre><code class="lang-c">if (x % 5 == 0)
+  if (x % 7 == 0)
+    printf("multiplo di 5 e di 7\n");
+else                                    /* sembra del primo if, ma è del secondo */
+  printf("non multiplo di 5\n");</code></pre>
+<p>Con <code>x</code> uguale a 10 stampa «non multiplo di 5»; con <code>x</code> uguale a 11 non stampa niente. Le graffe rimettono l'<code>else</code> al suo posto:</p>
+<pre><code class="lang-c">if (x % 5 == 0) {
+  if (x % 7 == 0)
+    printf("multiplo di 5 e di 7\n");
+} else
+  printf("non multiplo di 5\n");</code></pre>
+<p>Quando i casi sono più di due e si escludono fra loro, si scrive una catena <code>else if</code>: ogni condizione si valuta solo se le precedenti sono false.</p>
+<pre><code class="lang-c">if (val &lt; min)
+  min = val;
+else if (val &gt; max)       /* se val &lt; min, questa sarebbe falsa di sicuro */
+  max = val;</code></pre>
 
 <h2 id="c4-while">Iterazione: while</h2>
 
 <pre class="pseudo">
 while ( &lt;condizione&gt; ) {
-    &lt;istruzioni&gt;
+  &lt;istruzioni&gt;
 }
 </pre>
 <p>La condizione è valutata <strong>prima</strong> di ogni esecuzione del corpo: il corpo può essere eseguito
@@ -1481,21 +1582,21 @@ while ( &lt;condizione&gt; ) {
 
 <h3>Esempio: calcolo di potenze intere</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    int base;
-    int esponente;
-    int potenza;
-    int contatore;
-    scanf("%d", &amp;base);
-    scanf("%d", &amp;esponente);
-    potenza = 1;
-    contatore = 0;
-    while (contatore &lt; esponente) {
-        potenza = potenza * base;
-        contatore = contatore + 1;
-    }
-    printf("\n %d alla %d: %d", base, esponente, potenza);
-    return 0;
+
+int main() {
+  int base, esponente;
+  int potenza, contatore;
+
+  scanf("%d", &amp;base);
+  scanf("%d", &amp;esponente);
+  potenza = 1;
+  contatore = 0;
+  while (contatore &lt; esponente) {
+    potenza = potenza * base;
+    contatore = contatore + 1;
+  }
+  printf("%d alla %d: %d\n", base, esponente, potenza);
+  return 0;
 }</code></pre>
 
 <div data-algo="potenza"></div>
@@ -1507,29 +1608,30 @@ la risposta è 10000.</em></p>
 <div class="box idea">
   <span class="box-t">Il ragionamento: partire da un programma che esiste già</span>
   <p style="margin-bottom:0">Parto dal programma di elevamento a potenza e <strong>cambio solo la condizione di permanenza
-  nel ciclo</strong>: da <code>contatore &lt; esponente</code> a <code>potenza*base &lt;= soglia</code>.
+  nel ciclo</strong>: da <code>contatore &lt; esponente</code> a <code>potenza * base &lt;= soglia</code>.
   Sparisce il contatore, perché non serve più contare: serve solo sapere se posso fare un'altra moltiplicazione.</p>
 </div>
 
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    int base;
-    int soglia;
-    int potenza;
-    scanf("%d", &amp;base);
-    scanf("%d", &amp;soglia);
-    potenza = 1;
-    while (potenza*base &lt;= soglia)
-        potenza = potenza * base;
-    printf("\n massima potenza di %d &lt;= %d: %d", base, soglia, potenza);
-    return 0;
+
+int main() {
+  int base, soglia, potenza;
+
+  scanf("%d", &amp;base);          /* base &gt; 1 */
+  scanf("%d", &amp;soglia);        /* soglia &gt;= 1 */
+  potenza = 1;
+  while (potenza * base &lt;= soglia)
+    potenza = potenza * base;
+  printf("massima potenza di %d &lt;= %d: %d\n", base, soglia, potenza);
+  return 0;
 }</code></pre>
 
 <div class="box note">
   <span class="box-t">Nota sulla condizione</span>
-  <p style="margin-bottom:0">Si verifica <code>potenza*base</code>, cioè il valore <em>che si otterrebbe</em>,
+  <p>Si verifica <code>potenza * base</code>, cioè il valore <em>che si otterrebbe</em>,
   non <code>potenza</code>. È la differenza fra «controllo prima di fare il passo» e «faccio il passo e poi mi pento»:
   la prima è quasi sempre la strada giusta.</p>
+  <p style="margin-bottom:0">Con <code>base</code> uguale a 1 il ciclo non finirebbe mai: «base &gt; 1» è una condizione di validità dei dati.</p>
 </div>
 
 <h3>Esempio: logaritmo intero</h3>
@@ -1537,28 +1639,29 @@ int main(){
 (È l'algoritmo del <a href="#c2-logaritmo">cap. 2 §2</a>.)</p>
 
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    int base;
-    int numero, numcorrente;
-    int logaritmo;
-    printf("\n digita una base intera &gt; 1 \n");
-    scanf("%d", &amp;base);
-    printf("\n digita il numero positivo di cui calcolare il logaritmo \n");
-    scanf("%d", &amp;numero);
-    numcorrente = numero;
-    logaritmo = 0;
-    while (numcorrente &gt;= base) {
-        numcorrente = numcorrente / base;
-        logaritmo = logaritmo + 1;
-    }
-    printf("\n log di %d in base %d: %d", numero, base, logaritmo);
-    return 0;
+
+int main() {
+  int base, numero, numCorrente;
+  int logaritmo;
+
+  printf("digita una base intera &gt; 1\n");
+  scanf("%d", &amp;base);
+  printf("digita il numero positivo di cui calcolare il logaritmo\n");
+  scanf("%d", &amp;numero);
+  numCorrente = numero;
+  logaritmo = 0;
+  while (numCorrente &gt;= base) {
+    numCorrente = numCorrente / base;
+    logaritmo = logaritmo + 1;
+  }
+  printf("log di %d in base %d: %d\n", numero, base, logaritmo);
+  return 0;
 }</code></pre>
 
 <div class="box note">
   <span class="box-t">Due dettagli di stile</span>
   <ul style="margin-bottom:0">
-    <li>Il dato letto viene copiato in <code>numcorrente</code>: così il valore originale resta disponibile
+    <li>Il dato letto viene copiato in <code>numCorrente</code>: così il valore originale resta disponibile
     per la stampa finale. <strong>Non distruggere i dati in ingresso</strong> se ti servono ancora.</li>
     <li>Si può far evolvere il contatore direttamente nella variabile <code>logaritmo</code>, invece di usare
     un <code>contatore</code> e copiarlo alla fine: una variabile in meno, stesso risultato.</li>
@@ -1569,24 +1672,27 @@ int main(){
 
 <pre class="pseudo">
 do {
-    &lt;istruzioni&gt;
-}
-while ( &lt;condizione&gt; );
+  &lt;istruzioni&gt;
+} while ( &lt;condizione&gt; );
 </pre>
 <p>Qui la condizione è valutata <strong>dopo</strong> il corpo: il corpo viene eseguito <strong>almeno una volta</strong>.</p>
 
 <h3>Esempio: lettura di un dato con criterio di validità</h3>
 <p>Continua a chiedere il dato finché la condizione di validità non è soddisfatta.</p>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    int dato;
-    do {
-        printf("\n digita un intero positivo &lt; 10");
-        scanf("%d", &amp;dato);
-    }
-    while (dato &lt; 0 || dato &gt;= 10);
-    /* qui dato è sicuramente valido */
-    return 0;
+#define MIN 0
+#define MAX 9
+
+int main() {
+  int dato;
+
+  do {
+    printf("digita un intero fra %d e %d\n", MIN, MAX);
+    scanf("%d", &amp;dato);
+  } while (dato &lt; MIN || dato &gt; MAX);
+  /* qui dato è sicuramente valido */
+  printf("letto %d\n", dato);
+  return 0;
 }</code></pre>
 
 <div class="box idea">
@@ -1603,7 +1709,7 @@ int main(){
 
 <pre class="pseudo">
 for ( istruzione1 ; condizione ; istruzione2 ) {
-    &lt;istruzioni&gt;
+  &lt;istruzioni&gt;
 }
 </pre>
 <ul>
@@ -1613,36 +1719,38 @@ for ( istruzione1 ; condizione ; istruzione2 ) {
 </ul>
 
 <pre><code class="lang-c">for (cont = 0; cont &lt; esponente; cont++)
-    potenza = potenza * base;</code></pre>
+  potenza = potenza * base;</code></pre>
 <p>equivale esattamente a</p>
 <pre><code class="lang-c">cont = 0;
 while (cont &lt; esponente) {
-    potenza = potenza * base;
-    cont++;
+  potenza = potenza * base;
+  cont++;
 }</code></pre>
 
 <div class="box warn">
   <span class="box-t">Uso appropriato</span>
   <p style="margin-bottom:0">Ogni <code>for</code> ha un <code>while</code> equivalente, ma non ogni <code>while</code>
   merita di diventare un <code>for</code>. Il <code>for</code> va usato <strong>solo in cicli a conteggio con condizioni
-  elementari</strong>: se la condizione è composta o l'avanzamento non è regolare, il <code>while</code> è più chiaro
-  e all'esame vale di più.</p>
+  elementari</strong>, e lì è la scelta giusta: la potenza, per esempio, sa già quanti giri farà. Se invece il ciclo può finire prima, o
+  l'avanzamento non è regolare, si usa <code>while</code>. Nelle tre parti del <code>for</code> va solo ciò che riguarda il conteggio.</p>
 </div>
 
 <h2 id="c4-programmi">Programmi completi</h2>
 
 <h3>Sommatoria di interi letti (termina al primo negativo)</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    int nletto;
-    int somma = 0;                  /* assegnamento in fase di dichiarazione */
-    scanf("%d", &amp;nletto);           /* prima lettura, fuori dal ciclo */
-    while (nletto &gt;= 0) {
-        somma = somma + nletto;     /* accumulatore */
-        scanf("%d", &amp;nletto);       /* lettura in coda al corpo */
-    }
-    printf("Sommatoria = %d", somma);
-    return(0);
+
+int main() {
+  int nLetto, somma;
+
+  somma = 0;
+  scanf("%d", &amp;nLetto);           /* prima lettura, fuori dal ciclo */
+  while (nLetto &gt;= 0) {
+    somma = somma + nLetto;       /* accumulatore */
+    scanf("%d", &amp;nLetto);         /* lettura in coda al corpo */
+  }
+  printf("Sommatoria = %d\n", somma);
+  return 0;
 }</code></pre>
 <p>Stesso schema «leggi–elabora–rileggi» del massimo di una sequenza: cambia solo che cosa si fa con il valore letto.</p>
 
@@ -1655,48 +1763,59 @@ int main(){
   intera. Serve il <strong>casting esplicito</strong>.</p>
 </div>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    float media;
-    int nletto;
-    int somma, cont;
-    somma = 0;
-    cont = 0;
-    scanf("%d", &amp;nletto);
-    while (nletto &gt;= 0) {
-        somma = somma + nletto;
-        cont++;                      /* equivale a cont = cont + 1; */
-        scanf("%d", &amp;nletto);
-    }
+
+int main() {
+  int nLetto, somma, cont;
+  float media;
+
+  somma = 0;
+  cont = 0;
+  scanf("%d", &amp;nLetto);
+  while (nLetto &gt;= 0) {
+    somma = somma + nLetto;
+    cont++;                       /* equivale a cont = cont + 1; */
+    scanf("%d", &amp;nLetto);
+  }
+  if (cont &gt; 0) {
     media = (float)somma / (float)cont;
-    printf("\n Media = %f", media);
-    return(0);
+    printf("Media = %f\n", media);
+  } else
+    printf("nessun dato valido\n");
+  return 0;
 }</code></pre>
 <div class="box warn">
   <span class="box-t">Caso limite</span>
-  <p style="margin-bottom:0">Se il primo valore letto è negativo, <code>cont</code> vale 0 e la divisione è per zero.
-  Un programma completo deve trattare a parte il caso «nessun dato»: è esattamente il tipo di controllo che all'esame
-  distingue un programma ragionato da uno scritto a memoria.</p>
+  <p style="margin-bottom:0">Se il primo valore letto è negativo, <code>cont</code> vale 0 e la divisione sarebbe per zero.
+  Il controllo non c'è nel programma di lezione: è aggiunto qui, con l'algoritmo nel ramo <code>if</code> e l'anomalia nel ramo <code>else</code>,
+  come chiedono le linee guida.</p>
 </div>
+<details>
+  <summary>E senza casting esplicito?</summary>
+  <p style="margin-bottom:0">La Lezione 04 (p. 43) mostra l'alternativa: dichiarare <code>float cont</code>, così la divisione diventa reale da sola.
+  Le linee guida però la sconsigliano: una variabile che contiene solo valori interi va dichiarata <code>int</code>, anche se poi serve per calcolare altro.
+  All'esame conviene il casting.</p>
+</details>
 
 <h3>MCD, algoritmo di Euclide</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    int m, n;
-    int resto;
-    int temp;
-    scanf("%d%d", &amp;m, &amp;n);
-    if (n &gt; m) {              /* scambio: metto il maggiore in m */
-        temp = m;
-        m = n;
-        n = temp;
-    }
-    while (m % n != 0) {
-        resto = m % n;
-        m = n;
-        n = resto;
-    }
-    printf("Massimo comune divisore = %d", n);
-    return(0);
+
+int main() {
+  int m, n;
+  int resto, temp;
+
+  scanf("%d%d", &amp;m, &amp;n);          /* entrambi maggiori di 0 */
+  if (n &gt; m) {                    /* scambio: metto il maggiore in m */
+    temp = m;
+    m = n;
+    n = temp;
+  }
+  while (m % n != 0) {
+    resto = m % n;
+    m = n;
+    n = resto;
+  }
+  printf("Massimo comune divisore = %d\n", n);
+  return 0;
 }</code></pre>
 <p>Lo scambio iniziale è, riga per riga, l'algoritmo del <a href="#c1-memorizzazione">cap. 1</a>.
 La simulazione passo passo è nel <a href="#c2-euclide">cap. 2 §4</a>.</p>
@@ -1704,50 +1823,55 @@ La simulazione passo passo è nel <a href="#c2-euclide">cap. 2 §4</a>.</p>
 <h3>Cifre binarie di un numero frazionario — casting automatico</h3>
 <p><em>Stampare le prime 8 cifre in base 2 di un numero frazionario x, con 0 &lt; x &lt; 1.</em></p>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-#define base 2
-#define Max 8
-int main(){
-    float x;
-    int cifra;
-    int cont;
-    printf("\n digita un valore reale tra 0 e 1 \n");   /* segnala all'utente l'attesa */
-    scanf("%f", &amp;x);
-    cont = 0;
-    while (x &gt; 0 &amp;&amp; cont &lt; Max) {
-        cifra = x * base;      /* l'espressione vale x*2.0: il valore viene
-                                  troncato all'intero e assegnato a cifra */
-        printf("%d", cifra);
-        x = x * base - cifra;  /* qui il risultato resta float: nessun troncamento */
-        cont++;
-    }
-    return(0);
+#define BASE 2
+#define MAX_CIFRE 8
+
+int main() {
+  float x;
+  int cifra, cont;
+
+  printf("digita un valore reale tra 0 e 1\n");
+  scanf("%f", &amp;x);
+  cont = 0;
+  while (x &gt; 0 &amp;&amp; cont &lt; MAX_CIFRE) {
+    cifra = x * BASE;             /* x * 2 è un float: assegnato a un int
+                                     viene troncato */
+    printf("%d", cifra);
+    x = x * BASE - cifra;         /* qui il risultato resta float:
+                                     nessun troncamento */
+    cont++;
+  }
+  printf("\n");
+  return 0;
 }</code></pre>
 <div class="box note">
   <span class="box-t">Due assegnamenti, due comportamenti diversi</span>
-  <p style="margin-bottom:0">La <strong>stessa</strong> espressione <code>x * base</code> viene troncata quando finisce
+  <p style="margin-bottom:0">La <strong>stessa</strong> espressione <code>x * BASE</code> viene troncata quando finisce
   in un <code>int</code> e conservata intatta quando finisce in un <code>float</code>. Non è il calcolo a cambiare:
-  è il <strong>contenitore di destinazione</strong> a decidere. E la doppia condizione <code>x &gt; 0 &amp;&amp; cont &lt; Max</code>
-  copre entrambi i motivi per fermarsi: cifre esaurite oppure limite raggiunto.</p>
+  è il <strong>contenitore di destinazione</strong> a decidere. E la doppia condizione <code>x &gt; 0 &amp;&amp; cont &lt; MAX_CIFRE</code>
+  copre entrambi i motivi per fermarsi: cifre esaurite oppure limite raggiunto. A mano è il metodo del <a href="#c11-fissa">cap. 11</a>.</p>
 </div>
 
 <h3>Conversione in maiuscolo — codici ASCII</h3>
 <p><em>Leggi caratteri alfabetici fino a un terminatore (un carattere non alfabetico) e converti ciascun carattere
 minuscolo in maiuscolo, lasciando inalterati i maiuscoli.</em></p>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-int main(){
-    char cletto;
-    char convertito;
-    scanf("%c%*c", &amp;cletto);
-    while ((cletto &gt;= 'a' &amp;&amp; cletto &lt;= 'z') ||
-           (cletto &gt;= 'A' &amp;&amp; cletto &lt;= 'Z')) {
-        if (cletto &gt;= 'a' &amp;&amp; cletto &lt;= 'z')
-            convertito = cletto + 'A' - 'a';
-        else
-            convertito = cletto;
-        printf("%c", convertito);
-        scanf("%c%*c", &amp;cletto);
-    }
-    return(0);
+
+int main() {
+  char cLetto, convertito;
+
+  scanf("%c%*c", &amp;cLetto);
+  while ((cLetto &gt;= 'a' &amp;&amp; cLetto &lt;= 'z') ||
+         (cLetto &gt;= 'A' &amp;&amp; cLetto &lt;= 'Z')) {
+    if (cLetto &gt;= 'a' &amp;&amp; cLetto &lt;= 'z')
+      convertito = cLetto + 'A' - 'a';
+    else
+      convertito = cLetto;
+    printf("%c", convertito);
+    scanf("%c%*c", &amp;cLetto);
+  }
+  printf("\n");
+  return 0;
 }</code></pre>
 <div class="box note">
   <p style="margin-bottom:0">La differenza <code>'A' - 'a'</code> è una costante uguale per tutte le lettere:
@@ -1758,18 +1882,194 @@ int main(){
 
 <h2 id="c4-stile">Linee guida di stile</h2>
 
-<div class="box idea">
-  <span class="box-t">Quello che viene valutato, oltre al «funziona»</span>
-  <ul style="margin-bottom:0">
-    <li><strong>Niente cicli non necessari.</strong> Se un'informazione si può calcolare durante un ciclo che stai
-    già facendo, non farne un secondo.</li>
-    <li><strong>Usa la struttura dati indicata</strong> dal testo, anche se ne conosci una migliore.</li>
-    <li><strong>Indentazione coerente</strong>: un livello per ogni struttura annidata.</li>
-    <li><strong>Commenti che spiegano il perché</strong>, non il cosa. <code>i++; /* incrementa i */</code> è rumore;
-    <code>/* invariante: MAX contiene il massimo dei valori letti finora */</code> è oro.</li>
-    <li><strong>Inizializza sempre</strong> prima di usare: una variabile non inizializzata contiene spazzatura.</li>
-    <li><strong>Un contenitore, un ruolo.</strong> Non riciclare la stessa variabile per due scopi diversi.</li>
+<p>Su WeBeep c'è il documento «Linee guida per scrivere codice C». Vale per tutto il corso e le istruzioni delle prove scritte ne riprendono i divieti:
+un programma che funziona ma le ignora perde punti.</p>
+
+<h3>Come si scrive</h3>
+<ul>
+  <li><strong>Rientro di due spazi</strong> a ogni graffa aperta, <strong>un'istruzione per riga</strong>, spazi attorno agli operatori: <code>r = (-b + d) / (2 * a);</code>.</li>
+  <li><strong>Nomi che dicono che cosa contengono</strong>: <code>prezzo</code>, <code>oraApertura</code>. Una lettera sola va bene per gli indici <code>i</code> e <code>j</code>;
+  mai <code>l</code>, che si confonde con 1.</li>
+  <li><strong>MAIUSCOLO solo per i <code>#define</code></strong>, minuscolo e notazione a cammello per il resto (<code>valMax</code>). Tipi minuscoli che finiscono in <code>_t</code>.</li>
+  <li><strong>Niente numeri magici</strong>: la dimensione di un array o il valore che ferma la lettura diventano un <code>#define</code>.</li>
+  <li><strong>Dichiarazioni solo all'inizio</strong> del (sotto)programma, nemmeno dentro un altro blocco. Mai <code>for (int i = 0; …)</code>. Nessuna variabile globale.</li>
+</ul>
+
+<h3>Come si costruisce</h3>
+<div class="tbl-scroll">
+<table>
+  <tr><th>Regola</th><th>Da evitare</th><th>Da scrivere</th></tr>
+  <tr><td>Inizializzare subito prima dell'uso</td><td><code>int somma = 0;</code></td><td><code>int somma;</code> … <code>somma = 0;</code></td></tr>
+  <tr><td><code>for</code> solo per i cicli a conteggio</td><td><code>for (i = 0; i &lt; n &amp;&amp; !trovato; i++)</code></td><td><code>while (i &lt; n &amp;&amp; !trovato)</code></td></tr>
+  <tr><td>Uscire da un ciclo con una <strong>sentinella</strong></td><td><code>if (cond) break;</code></td><td><code>if (cond) stop = 1;</code> e <code>!stop</code> nella condizione</td></tr>
+  <tr><td>Mai cicli finti</td><td><code>while (1)</code>, <code>if (1)</code>, <code>continue</code></td><td>la condizione vera nel <code>while</code></td></tr>
+  <tr><td>Una cosa per volta</td><td><code>a[i++] = b[j++];</code> <code>if ((n = f()) &gt; 0)</code></td><td>l'assegnamento prima, l'incremento dopo, ognuno sulla sua riga</td></tr>
+  <tr><td>Non valutare ciò che è già falso</td><td><code>if (v &lt; min)</code> … <code>if (v &gt; max)</code></td><td><code>if (v &lt; min)</code> … <code>else if (v &gt; max)</code></td></tr>
+  <tr><td>Le anomalie nell'<code>else</code></td><td><code>if (errore)</code> … <code>else</code> algoritmo</td><td><code>if (!errore)</code> algoritmo <code>else</code> messaggio</td></tr>
+  <tr><td>Niente codice ripetuto</td><td>la stessa istruzione in fondo a <code>if</code> e a <code>else</code></td><td>una volta sola, dopo l'<code>if</code></td></tr>
+</table>
+</div>
+
+<h3>Che cosa si guarda, oltre al «funziona»</h3>
+<ul>
+  <li><strong>Niente cicli non necessari</strong> (Lezione 01, p. 17): se un'informazione si può calcolare in un ciclo che stai già facendo, non farne un secondo.</li>
+  <li><strong>La struttura dati indicata</strong> dal testo, anche se ne conosci una migliore.</li>
+  <li><strong>Commenti che spiegano il perché</strong>: <code>/* max contiene il massimo dei valori letti finora */</code> serve, <code>i++; /* incrementa i */</code> no.</li>
+</ul>
+<p>Le regole che riguardano argomenti successivi stanno nel loro capitolo: stringhe con <code>L + 1</code> caselle (<a href="#cap5">cap. 5</a>), tipi (<a href="#cap6">6</a> e
+<a href="#cap7">7</a>), parametri e <code>return</code> (<a href="#cap8">8</a>), <code>malloc</code> (<a href="#cap10">10</a>), <code>fopen</code> (<a href="#cap12">12</a>).</p>
+
+<h2 id="c4-esercizi">Esercizi</h2>
+
+<div class="es">
+  <div class="es-t">1. Anno bisestile <span class="liv">base</span></div>
+  <p>Leggi un anno e stabilisci se è bisestile: lo è se è multiplo di 4 ma non di 100, oppure se è multiplo di 400. <span class="passo">(Lezione 03, p. 110)</span></p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+int main() {
+  int anno;
+
+  scanf("%d", &amp;anno);
+  if ((anno % 4 == 0 &amp;&amp; anno % 100 != 0) || anno % 400 == 0)
+    printf("%d bisestile\n", anno);
+  else
+    printf("%d non bisestile\n", anno);
+  return 0;
+}</code></pre>
+  <p style="margin-bottom:0">Si provano quattro anni, uno per caso: 2024 (sì), 1900 (no), 2000 (sì), 2026 (no). La frase del testo si traduce parola per parola: «ma non» è <code>&amp;&amp;</code> con <code>!=</code>.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">2. Le banconote <span class="liv">base</span></div>
+  <p>Leggi un prezzo intero in euro e stampa il numero minimo di banconote da 50, 20 e 5 usando prima i tagli maggiori, e quanto resta in monete. <span class="passo">(Lezione 03, p. 80)</span></p>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+int main() {
+  int prezzo, resto;
+  int n50, n20, n5;
+
+  scanf("%d", &amp;prezzo);
+  n50 = prezzo / 50;
+  resto = prezzo % 50;
+  n20 = resto / 20;
+  resto = resto % 20;
+  n5 = resto / 5;
+  resto = resto % 5;
+  printf("50: %d, 20: %d, 5: %d, monete: %d\n", n50, n20, n5, resto);
+  return 0;
+}</code></pre>
+  <p style="margin-bottom:0">Il quoziente dice <strong>quante</strong>, il resto dice <strong>quanto manca ancora</strong>. Controllo con 98: 50 + 2·20 + 1·5 + 3 = 98.
+  È lo stesso schema con cui si estraggono le cifre di un numero.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">3. Primo e secondo <span class="liv">tipico</span></div>
+  <p>Leggi una sequenza di interi positivi che termina con un valore non positivo. Stampa il più grande e il secondo in ordine di grandezza (se il massimo compare due volte, sono uguali).
+  La sequenza contiene almeno due dati validi. <span class="passo">(<code>ALGORITMI.txt</code>)</span></p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Quando arriva un nuovo primo, che fine fa il vecchio?</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+int main() {
+  int primo, secondo, n;
+
+  scanf("%d", &amp;primo);
+  scanf("%d", &amp;n);
+  if (n &gt; primo) {
+    secondo = primo;
+    primo = n;
+  } else
+    secondo = n;
+  scanf("%d", &amp;n);
+  while (n &gt; 0) {
+    if (n &gt; primo) {
+      secondo = primo;      /* il vecchio primo scala: prima si salva… */
+      primo = n;            /* …poi si sovrascrive */
+    } else if (n &gt; secondo)
+      secondo = n;
+    scanf("%d", &amp;n);
+  }
+  printf("primo %d, secondo %d\n", primo, secondo);
+  return 0;
+}</code></pre>
+  <p style="margin-bottom:0">Invertendo i due assegnamenti si perde il vecchio primo e i due valori diventano uguali: è di nuovo il problema dello scambio del cap. 1.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">4. Massimi locali senza array <span class="liv">impegnativo</span></div>
+  <p>Leggi interi positivi fino a un terminatore non positivo. Per ogni numero, nell'ordine, stampa il suo valore se è maggiore dei suoi vicini immediati, altrimenti 0. Il primo e l'ultimo
+  hanno un solo vicino. Puoi usare solo <strong>un numero fisso di variabili</strong>: niente array. <span class="passo">(Esercizio 01 della Lezione 02)</span></p>
+  <details><summary>Suggerimento 1</summary><p style="margin-bottom:0">Per giudicare un numero serve il successivo: quando leggi un dato, quello da giudicare è il <strong>precedente</strong>. Bastano tre variabili che scorrono.</p></details>
+  <details><summary>Suggerimento 2</summary><p style="margin-bottom:0">I dati sono positivi. Che valore puoi dare al vicino che manca, perché il confronto riesca da solo?</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+
+int main() {
+  int prec, cand, succ;           /* cand è il numero da giudicare */
+
+  prec = 0;                       /* il primo non ha un precedente: 0 è
+                                     più piccolo di ogni dato valido */
+  scanf("%d", &amp;cand);
+  while (cand &gt; 0) {
+    scanf("%d", &amp;succ);
+    if (cand &gt; prec &amp;&amp; cand &gt; succ)
+      printf("%d ", cand);
+    else
+      printf("0 ");
+    prec = cand;                  /* le tre variabili scorrono di un posto */
+    cand = succ;
+  }
+  printf("\n");
+  return 0;
+}</code></pre>
+  <p style="margin-bottom:0">L'ultimo numero si confronta con il <strong>terminatore</strong>, che non è positivo e quindi è più piccolo: nessun caso a parte. Funziona con zero, uno, due o più dati.
+  La versione di <code>ALGORITMI.txt</code> conta i dati letti e tratta a parte il primo, il secondo e l'ultimo: è più lunga, ma va bene anche se i dati possono essere negativi e la fine
+  si riconosce in un altro modo. Nel cap. 5 lo stesso problema è <a href="#c5-massimi">con l'array</a>.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">5. Che cosa toglie punti? <span class="liv">tipico</span></div>
+  <p>Questo programma funziona: legge interi fino a 99 e stampa il minimo. Trova tutto quello che le linee guida vietano e riscrivilo.</p>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+int a, M = 1000000;
+int main(){
+    while(1){
+        scanf("%d",&amp;a);
+        if(a==99) break;
+        if(a&lt;M) M=a; }
+    printf("%d\n",M);
+    return 0;
+}</code></pre>
+  <details><summary>Soluzione</summary>
+  <ul>
+    <li>variabili <strong>globali</strong>, e inizializzate nella dichiarazione;</li>
+    <li><code>while (1)</code> con <code>break</code>: la condizione vera è nascosta;</li>
+    <li>numeri magici: <code>99</code> e soprattutto <code>1000000</code>, che è anche un <strong>errore</strong>, perché con dati tutti più grandi la risposta è sbagliata;</li>
+    <li>nomi: <code>a</code> non dice niente, <code>M</code> è maiuscola ma non è un <code>#define</code>;</li>
+    <li>rientro di 4, niente spazi attorno agli operatori, istruzione e graffa sulla stessa riga.</li>
   </ul>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define STOP 99
+
+int main() {
+  int val, min;
+
+  scanf("%d", &amp;val);
+  if (val != STOP) {
+    min = val;                    /* il primo dato è il minimo finora */
+    while (val != STOP) {
+      if (val &lt; min)
+        min = val;
+      scanf("%d", &amp;val);
+    }
+    printf("%d\n", min);
+  } else
+    printf("nessun dato\n");
+  return 0;
+}</code></pre>
+  <p style="margin-bottom:0">Il minimo parte dal <strong>primo dato</strong>, non da un numero «abbastanza grande».</p></details>
 </div>
 
 <div class="quiz">
@@ -1804,7 +2104,7 @@ int main(){
       <button class="opt">Il formato dovrebbe essere <code>%f</code></button>
       <button class="opt">Manca la <code>&amp;</code>: <code>scanf</code> deve ricevere l'indirizzo del contenitore in cui scrivere</button>
     </div>
-    <div class="why">Il programma compila comunque: l'errore si manifesta a tempo di esecuzione, in modo imprevedibile.</div>
+    <div class="why">Il programma compila comunque (con <code>-Wall</code> gcc avvisa): l'errore si manifesta a tempo di esecuzione, in modo imprevedibile.</div>
   </div>
 
   <div class="q" data-correct="1">
@@ -1816,6 +2116,16 @@ int main(){
     </div>
     <div class="why">Con condizioni composte o avanzamenti irregolari il <code>while</code> rende il ragionamento più
     leggibile — ed è il ragionamento a essere valutato.</div>
+  </div>
+
+  <div class="q" data-correct="2">
+    <div class="qt">5. In <code>if (a) if (b) x = 1; else x = 2;</code> quando si esegue <code>x = 2</code>?</div>
+    <div class="opts">
+      <button class="opt">Quando <code>a</code> è falsa</button>
+      <button class="opt">Quando <code>a</code> è falsa oppure <code>b</code> è falsa</button>
+      <button class="opt">Quando <code>a</code> è vera e <code>b</code> è falsa</button>
+    </div>
+    <div class="why">L'<code>else</code> appartiene all'<code>if</code> più vicino, cioè <code>if (b)</code>, e a quello si arriva solo se <code>a</code> è vera. Se <code>a</code> è falsa non si esegue niente.</div>
   </div>
 </div>
 
@@ -1833,6 +2143,9 @@ int main(){
   e un indice per scegliere quale.</p>
 </div>
 
+<p class="passo">Fonti: Lezione 04, pp. 46–66; il file <code>ALGORITMI.txt</code>. A lezione gli array si chiamano <code>A</code>, <code>Sequenza</code>, <code>Parola</code>: qui i nomi sono
+minuscoli, come chiedono le linee guida.</p>
+
 <div class="toc"><b>In questa pagina</b></div>
 
 <h2 id="c5-array">Che cos'è un array</h2>
@@ -1844,14 +2157,14 @@ int main(){
   <strong>indice intero</strong> che varia da contenitore a contenitore.</p>
 </div>
 
-<pre><code class="lang-c">float SequenzaFloat[11];   /* ha undici (11) elementi */
-char  parola[30];          /* ha trenta (30) elementi */
-int   elenco[100];         /* ha cento (100) elementi */</code></pre>
+<pre><code class="lang-c">float misure[11];     /* ha undici (11) elementi */
+char  parola[30];     /* ha trenta (30) elementi */
+int   elenco[100];    /* ha cento (100) elementi */</code></pre>
 
 <p>I singoli elementi sono contenitori a tutti gli effetti:</p>
-<pre><code class="lang-c">parola[0]            /* il PRIMO carattere nell'array parola */
-SequenzaFloat[6]     /* il SETTIMO float nell'array SequenzaFloat */
-elenco[99]           /* l'ULTIMO intero in elenco */</code></pre>
+<pre><code class="lang-c">parola[0]      /* il PRIMO carattere nell'array parola */
+misure[6]      /* il SETTIMO float nell'array misure */
+elenco[99]     /* l'ULTIMO intero in elenco */</code></pre>
 
 <div class="box warn">
   <span class="box-t">Gli indici partono da 0</span>
@@ -1867,77 +2180,123 @@ elenco[99]           /* l'ULTIMO intero in elenco */</code></pre>
 &lt;indicazione di contenitore&gt; = &lt;espressione&gt;;
 </pre>
 <pre><code class="lang-c">parola[0] = 'd';
-SequenzaFloat[6] = 3.14 * 2.0;
-SequenzaFloat[8] = SequenzaFloat[6] * 4.0;</code></pre>
+misure[6] = 3.14 * 2.0;
+misure[8] = misure[6] * 4.0;</code></pre>
 
-<h3>Inizializzazione contestuale alla dichiarazione</h3>
-<pre><code class="lang-c">int A[10] = {10, 7, 5, 5, 1, 7, 7, 8, 6, 9};
-int trovato = 0;</code></pre>
+<h3>Inizializzare nella dichiarazione</h3>
+<p>I valori fra graffe si possono dare <strong>solo nella dichiarazione</strong>, non in un'istruzione successiva:</p>
+<pre><code class="lang-c">int a[5] = {1, 2, 3, 4, 5};      /* tutti i valori */
+int b[5] = {13};                 /* il primo vale 13, gli altri quattro 0 */
+int c[5] = {0};                  /* tutti a zero */
+int d[] = {5, 47, -2, 0, 24};    /* la dimensione si ricava: 5 elementi */</code></pre>
+
+<p>Se i valori sono meno degli elementi, i restanti valgono 0; se sono di più, è un errore di sintassi. Senza nessuna inizializzazione, invece, un array locale contiene valori qualsiasi.</p>
 
 <div class="box warn">
   <span class="box-t">Due divieti da ricordare</span>
   <p><strong>1 · Non si copia un array con l'assegnamento.</strong></p>
-  <pre style="margin:6px 0"><code class="lang-c">int A[10];
-int B[10];
-A = B;      /* NON SI PUO' FARE !!! */
+  <pre style="margin:6px 0"><code class="lang-c">int originale[10], copia[10];
 
-for (i = 0; i &lt; 10; i++)   /* occorre copiare elemento per elemento */
-    A[i] = B[i];</code></pre>
+copia = originale;               /* NON SI PUO' FARE !!! */
+
+for (i = 0; i &lt; 10; i++)         /* si copia elemento per elemento */
+  copia[i] = originale[i];</code></pre>
   <p style="margin-bottom:0"><strong>2 · La dimensione di un array non può essere una variabile.</strong>
   Deve essere un valore intero costante, o un parametro definito con <code>#define</code>:</p>
   <pre style="margin:6px 0 0"><code class="lang-c">#define MAX 100
-int main(){
-    int A[50];
-    int B[MAX/2 + 1];    /* ok: il compilatore sa calcolarlo */
-    /* int C[n];            NO: n è una variabile */
+
+int main() {
+  int primi[50];
+  int secondi[MAX / 2 + 1];      /* ok: il compilatore sa calcolarlo */
+  /* int terzi[n];                  NO: n è una variabile */
 }</code></pre>
 </div>
-<p>Per dimensioni davvero variabili servono altre strutture (liste dinamiche, array dinamici): le vedremo più avanti nel corso.</p>
+<p>Per dimensioni davvero variabili servono le liste dinamiche: sono nel <a href="#cap10">capitolo 10</a>. La tabella a due indici, la matrice, è nel <a href="#cap6">capitolo 6</a>.</p>
 
 <h2 id="c5-scorrere">Scorrere un array</h2>
 
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
 #define MAX 10                    /* direttiva: sostituisce MAX con 10 */
-int main(){
-    int Sequenza[MAX];
-    int i;
-    for (i = 0; i &lt; MAX; i++)          /* lettura: dall'inizio alla fine */
-        scanf("%d", &amp;Sequenza[i]);
-    for (i = MAX-1; i &gt;= 0; i--)       /* stampa: dalla fine all'inizio */
-        printf(" %d ", Sequenza[i]);
-    return 0;
+
+int main() {
+  int sequenza[MAX];
+  int i;
+
+  for (i = 0; i &lt; MAX; i++)       /* lettura: dall'inizio alla fine */
+    scanf("%d", &amp;sequenza[i]);
+  for (i = MAX - 1; i &gt;= 0; i--)  /* stampa: dalla fine all'inizio */
+    printf("%d ", sequenza[i]);
+  printf("\n");
+  return 0;
 }</code></pre>
 
 <p>La stampa in ordine inverso si può ottenere anche scorrendo in avanti e «riflettendo» l'indice:</p>
 <pre><code class="lang-c">for (i = 0; i &lt; MAX; i++)
-    printf(" %d ", Sequenza[MAX-1-i]);</code></pre>
+  printf("%d ", sequenza[MAX - 1 - i]);</code></pre>
 <p>Quando <code>i</code> vale 0 si legge l'ultimo elemento, quando vale MAX−1 si legge il primo: stesso risultato,
 schema di conteggio diverso. Verifica sempre i due <strong>estremi</strong> quando scrivi un'espressione di indice.</p>
+
+<h2 id="c5-confronto">Confrontare due array</h2>
+
+<p>Come non si copia con <code>=</code>, un array <strong>non si confronta con <code>==</code></strong>: <code>a == b</code> confronta due posizioni in memoria, non i contenuti, ed è sempre falso.
+Si confronta elemento per elemento, fermandosi alla prima differenza:</p>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define DIM 5
+
+int main() {
+  int a[DIM] = {3, 1, 4, 1, 5};
+  int b[DIM] = {3, 1, 4, 2, 5};
+  int i, uguali;
+
+  i = 0;
+  uguali = 1;                       /* finora nessuna differenza */
+  while (i &lt; DIM &amp;&amp; uguali == 1) {
+    if (a[i] != b[i])
+      uguali = 0;
+    i++;
+  }
+  if (uguali == 1)
+    printf("uguali\n");
+  else
+    printf("diversi\n");
+  return 0;
+}</code></pre>
+<p>La Lezione 04 (pp. 52–53) mostra anche quattro versioni con il corpo vuoto, cioè con un <code>;</code> subito dopo la parentesi: tre sono sbagliate, una è giusta ma «brutta».</p>
+<div class="tbl-scroll">
+<table>
+  <tr><th>Ciclo</th><th>Che cosa succede</th></tr>
+  <tr><td><code>for (i = 0; i &lt; 10 &amp;&amp; uguali; i++);</code></td><td><code>uguali</code> non cambia mai: il ciclo non confronta niente</td></tr>
+  <tr><td><code>for (i = 0; a[i] == b[i] &amp;&amp; i &lt; 10; i++);</code></td><td>guarda <code>a[i]</code> <strong>prima</strong> di sapere se <code>i</code> è valido: legge <code>a[10]</code></td></tr>
+  <tr><td><code>for (i = 0; i &lt; 10 &amp;&amp; a[i] == b[i]; i++);</code><br><code>if (a[i] != b[i]) uguali = 0;</code></td><td>il ciclo è giusto, ma se gli array sono uguali finisce con <code>i</code> uguale a 10 e l'<code>if</code> legge fuori</td></tr>
+  <tr><td>lo stesso ciclo, poi <code>if (i &lt; 10) uguali = 0;</code></td><td>corretta: se <code>i</code> è arrivato a 10 non ci sono differenze. Resta un <code>for</code> che non è un conteggio</td></tr>
+</table>
+</div>
 
 <h2 id="c5-ricerca">Ricerca in un array</h2>
 
 <h3>Elenco non ordinato — con variabile sentinella</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-#define MAX 100
-int main(){
-    int i;
-    int trovato = 0;          /* sentinella: "l'ho già trovato?" */
-    float Sequenza[MAX];
-    float cercato;
-    /* … qui il popolamento dell'array … */
-    scanf("%f", &amp;cercato);
-    i = 0;
-    while (i &lt; MAX &amp;&amp; trovato == 0) {
-        if (Sequenza[i] == cercato)
-            trovato = 1;
-        else
-            i = i + 1;        /* avanzo solo se NON ho trovato */
-    }
-    if (trovato == 1)
-        printf("numero %f trovato in posizione %d", cercato, i);
+#define MAX 10
+
+int main() {
+  float sequenza[MAX] = {12.0, 5.5, 6.01, 1.15, 7.0, 9.9, 3.7, 11.0, 14.0, 8.0};
+  float cercato;
+  int i, trovato;                 /* trovato è la sentinella */
+
+  scanf("%f", &amp;cercato);
+  i = 0;
+  trovato = 0;
+  while (i &lt; MAX &amp;&amp; trovato == 0) {
+    if (sequenza[i] == cercato)
+      trovato = 1;
     else
-        printf("numero %f non presente", cercato);
-    return 0;
+      i = i + 1;                  /* avanzo solo se NON ho trovato */
+  }
+  if (trovato == 1)
+    printf("numero %.2f trovato in posizione %d\n", cercato, i);
+  else
+    printf("numero %.2f non presente\n", cercato);
+  return 0;
 }</code></pre>
 <div class="box note">
   <span class="box-t">Perché l'incremento sta nel ramo <code>else</code></span>
@@ -1945,23 +2304,27 @@ int main(){
   la posizione <em>successiva</em> a quella dell'elemento trovato, e la stampa sarebbe sbagliata.
   La variabile che contiene il risultato deve <strong>restare ferma</strong> nel momento in cui il risultato è stato trovato.</p>
 </div>
+<p class="passo">Confrontare due reali con <code>==</code> qui funziona perché i valori sono scritti, non calcolati. Dopo un calcolo l'arrotondamento può farli differire: si controlla allora che la differenza
+sia piccola.</p>
 
 <h3>Versione alternativa — senza sentinella</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
 #define MAX 10
-int main(){
-    int i;
-    float Sequenza[MAX] = {12, 5, 6, 1, 7, 9, 3, 11, 14, 8};
-    float cercato;
-    scanf("%f", &amp;cercato);
-    i = 0;
-    while (i &lt; MAX &amp;&amp; Sequenza[i] != cercato)
-        i = i + 1;
-    if (i &lt; MAX)
-        printf("numero %f trovato in posizione %d", cercato, i);
-    else
-        printf("numero %f non presente", cercato);
-    return 0;
+
+int main() {
+  float sequenza[MAX] = {12, 5, 6, 1, 7, 9, 3, 11, 14, 8};
+  float cercato;
+  int i;
+
+  scanf("%f", &amp;cercato);
+  i = 0;
+  while (i &lt; MAX &amp;&amp; sequenza[i] != cercato)
+    i = i + 1;
+  if (i &lt; MAX)
+    printf("numero %.2f trovato in posizione %d\n", cercato, i);
+  else
+    printf("numero %.2f non presente\n", cercato);
+  return 0;
 }</code></pre>
 
 <div data-algo="ricerca-lineare"></div>
@@ -1970,41 +2333,46 @@ int main(){
   <span class="box-t">I due ragionamenti da tenere</span>
   <ul style="margin-bottom:0">
     <li><strong>Sulla condizione</strong>: la regola del risparmio evita di accedere a elementi <strong>fuori</strong>
-    dall'array — se <code>i &lt; MAX</code> è falsa, <code>Sequenza[i]</code> non viene nemmeno guardato.</li>
+    dall'array — se <code>i &lt; MAX</code> è falsa, <code>sequenza[i]</code> non viene nemmeno guardato.</li>
     <li><strong>Sull'uscita dal ciclo</strong>: si esce per due motivi diversi, e bisogna capire quale.
     Se all'uscita vale ancora <code>i &lt; MAX</code>, allora sono uscito perché è diventata falsa
-    <code>Sequenza[i] != cercato</code>, cioè perché <code>Sequenza[i] == cercato</code>: ho trovato l'elemento
+    <code>sequenza[i] != cercato</code>, cioè perché <code>sequenza[i] == cercato</code>: ho trovato l'elemento
     in posizione <code>i</code>.</li>
   </ul>
 </div>
 
 <h3>Elenco ordinato — ricerca dicotomica</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-#define MAX 100
-int main(){
-    int min, max, med;
-    int trovato = 0;
-    float Sequenza[MAX];
-    float cercato;
-    /* … qui il popolamento dell'array … */
-    min = 0;
-    max = MAX - 1;
-    scanf("%f", &amp;cercato);
-    while (min &lt;= max &amp;&amp; trovato == 0) {
-        med = (min + max)/2;
-        if (Sequenza[med] == cercato)      trovato = 1;
-        else if (cercato &lt; Sequenza[med])  max = med - 1;
-             else                          min = med + 1;
-    }
-    if (trovato == 1)
-        printf("numero %f trovato in posizione %d", cercato, med);
+#define MAX 10
+
+int main() {
+  float sequenza[MAX] = {1, 3, 5, 6, 7, 8, 9, 11, 12, 14};   /* ordinata! */
+  float cercato;
+  int min, max, med, trovato;
+
+  scanf("%f", &amp;cercato);
+  min = 0;
+  max = MAX - 1;
+  trovato = 0;
+  while (min &lt;= max &amp;&amp; trovato == 0) {
+    med = (min + max) / 2;
+    if (sequenza[med] == cercato)
+      trovato = 1;
+    else if (cercato &lt; sequenza[med])
+      max = med - 1;
     else
-        printf("numero %f non presente", cercato);
-    return(0);
+      min = med + 1;
+  }
+  if (trovato == 1)
+    printf("numero %.2f trovato in posizione %d\n", cercato, med);
+  else
+    printf("numero %.2f non presente\n", cercato);
+  return 0;
 }</code></pre>
 <p>È la codifica dell'algoritmo del <a href="#c2-dicotomica">cap. 2 §6</a>; qui l'uscita
 dal ciclo è resa esplicita dalla <strong>variabile sentinella</strong> <code>trovato</code>, invece che da uno STOP
-in mezzo al ciclo. Ripasso interattivo:</p>
+in mezzo al ciclo. La Lezione 04 (p. 58) fa a meno della sentinella con <code>while (min &lt;= max &amp;&amp; sequenza[med] != cercato)</code>, ricalcolando <code>med</code> in fondo al ciclo.
+Ripasso interattivo:</p>
 
 <div data-algo="ricerca-binaria"></div>
 
@@ -2020,30 +2388,31 @@ in mezzo al ciclo. Ripasso interattivo:</p>
 </div>
 
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-#define base 2
+#define BASE 2
 #define MAX 32
-int main(){
-    int n, i;
-    int SequenzaCifre[MAX];          /* array di MAX cifre */
-    scanf("%d", &amp;n);
-    if (n == 0) printf("%d", 0);
-    else {
-        i = MAX - 1;                 /* ultima posizione */
-        while (n &gt; 0 &amp;&amp; i &gt;= 0) {
-            SequenzaCifre[i] = n % base;
-            n = n / base;
-            i = i - 1;               /* retrocedo di una posizione */
-        }
-        if (n &gt; 0) printf("valore eccede i limiti");
-        else {
-            i = i + 1;
-            while (i &lt; MAX) {
-                printf("%d", SequenzaCifre[i]);
-                i = i + 1;           /* avanzo di una posizione */
-            }
-        }
+
+int main() {
+  int cifre[MAX];                   /* una cifra per elemento */
+  int n, i;
+
+  scanf("%d", &amp;n);
+  if (n == 0)
+    printf("0\n");
+  else {
+    i = MAX - 1;                    /* ultima posizione */
+    while (n &gt; 0 &amp;&amp; i &gt;= 0) {
+      cifre[i] = n % BASE;
+      n = n / BASE;
+      i = i - 1;                    /* retrocedo di una posizione */
     }
-    return(0);
+    if (n == 0) {
+      for (i = i + 1; i &lt; MAX; i++) /* dalla prima cifra scritta in poi */
+        printf("%d", cifre[i]);
+      printf("\n");
+    } else
+      printf("valore eccede i limiti\n");
+  }
+  return 0;
 }</code></pre>
 
 <div data-algo="cifre-base"></div>
@@ -2053,7 +2422,7 @@ int main(){
   <ul style="margin-bottom:0">
     <li><code>n == 0</code>: il ciclo girerebbe zero volte e non stamperebbe nulla → si stampa «0» esplicitamente;</li>
     <li><code>n &gt; 0</code> all'uscita: l'array è finito prima delle cifre → il valore eccede i limiti;</li>
-    <li><code>i = i + 1</code> dopo il ciclo: <code>i</code> era già retrocesso di una posizione di troppo,
+    <li><code>i = i + 1</code> all'inizio della stampa: <code>i</code> era già retrocesso di una posizione di troppo,
     bisogna tornare sulla prima cifra scritta.</li>
   </ul>
 </div>
@@ -2065,8 +2434,8 @@ strettamente maggiore dei suoi vicini immediati).</p>
 
 <div class="box warn">
   <span class="box-t">Il problema nascosto</span>
-  <p style="margin-bottom:0">Esaminando gli elementi da sinistra a destra, quando arrivo ad <code>A[i+1]</code>
-  devo confrontarlo con <code>A[i]</code>… ma <code>A[i]</code> potrebbe essere <strong>già stato azzerato</strong>.
+  <p style="margin-bottom:0">Esaminando gli elementi da sinistra a destra, quando arrivo a <code>dati[i+1]</code>
+  devo confrontarlo con <code>dati[i]</code>… ma <code>dati[i]</code> potrebbe essere <strong>già stato azzerato</strong>.
   Il confronto userebbe un valore falso. È lo stesso problema dello scambio del cap. 1:
   <strong>prima di distruggere un valore che serve ancora, va salvato</strong>.</p>
 </div>
@@ -2078,25 +2447,31 @@ strettamente maggiore dei suoi vicini immediati).</p>
   azzerato, sia che resti invariato). Il primo e l'ultimo elemento hanno un solo vicino e vanno trattati a parte.</p>
 </div>
 
-<pre><code class="lang-c">#define N 10
-int main(){
-    int A[N] = {10,7,5,5,1,7,7,8,6,9};
-    int prec, i;
-    /* primo elemento: unico vicino è A[1] */
-    prec = A[0];
-    if (A[0] &lt;= A[1]) A[0] = 0;
-    /* elementi intermedi */
-    for (i = 1; i &lt; N-1; i++)
-        if (A[i] &lt;= prec || A[i] &lt;= A[i+1]) {
-            prec = A[i];       /* salvo PRIMA di azzerare */
-            A[i] = 0;
-        }
-        else prec = A[i];
-    /* ultimo elemento: unico vicino è prec */
-    if (A[N-1] &lt;= prec) A[N-1] = 0;
-    for (i = 0; i &lt; N; i++)
-        printf("\n A[%d] = %d", i, A[i]);
-    return 0;
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define N 10
+
+int main() {
+  int dati[N] = {10, 7, 5, 5, 1, 7, 7, 8, 6, 9};
+  int prec, i;
+
+  /* primo elemento: unico vicino è dati[1] */
+  prec = dati[0];
+  if (dati[0] &lt;= dati[1])
+    dati[0] = 0;
+  /* elementi intermedi */
+  for (i = 1; i &lt; N - 1; i++)
+    if (dati[i] &lt;= prec || dati[i] &lt;= dati[i + 1]) {
+      prec = dati[i];               /* salvo PRIMA di azzerare */
+      dati[i] = 0;
+    } else
+      prec = dati[i];
+  /* ultimo elemento: unico vicino è prec */
+  if (dati[N - 1] &lt;= prec)
+    dati[N - 1] = 0;
+  for (i = 0; i &lt; N; i++)
+    printf("%d ", dati[i]);
+  printf("\n");
+  return 0;
 }</code></pre>
 
 <div data-algo="massimi-locali"></div>
@@ -2104,8 +2479,8 @@ int main(){
 <details>
   <summary>L'alternativa</summary>
   <p style="margin-bottom:0">Invece di salvare il valore precedente si può salvare direttamente
-  <strong>il risultato del confronto</strong> fra <code>A[i]</code> e <code>A[i+1]</code>, per riutilizzarlo
-  durante l'esame di <code>A[i+1]</code>. È una variabile in meno da aggiornare, ma richiede di ragionare
+  <strong>il risultato del confronto</strong> fra <code>dati[i]</code> e <code>dati[i+1]</code>, per riutilizzarlo
+  durante l'esame di <code>dati[i+1]</code>. È una variabile in meno da aggiornare, ma richiede di ragionare
   su un booleano invece che su un valore: scegli quella che <em>tu</em> riesci a giustificare.</p>
 </details>
 
@@ -2118,62 +2493,119 @@ int main(){
   (il suo codice ASCII è 0).</p>
 </div>
 
-<p>Spesso ci sono elementi dell'array <strong>non utilizzati</strong>. Per un cognome di 7 caratteri, «Zanardi»,
-in un array <code>Arr</code> di 20 elementi:</p>
+<p>Spesso ci sono elementi dell'array <strong>non utilizzati</strong>. Per un cognome di 6 caratteri, «Sinner»,
+in un array <code>nome</code> di 20 elementi:</p>
 
 <figure>
-<svg class="flow" viewBox="0 0 680 90" role="img" aria-label="Array di 20 caratteri con la stringa Zanardi e il terminatore">
+<svg class="flow" viewBox="0 0 680 90" role="img" aria-label="Array di 20 caratteri con la stringa Sinner e il terminatore">
   <g>
-    <rect class="fio" x="10" y="26" width="32" height="32" rx="3"/><text x="26" y="42">Z</text><text class="lbl" x="26" y="70">0</text>
-    <rect class="fio" x="44" y="26" width="32" height="32" rx="3"/><text x="60" y="42">a</text><text class="lbl" x="60" y="70">1</text>
+    <rect class="fio" x="10" y="26" width="32" height="32" rx="3"/><text x="26" y="42">S</text><text class="lbl" x="26" y="70">0</text>
+    <rect class="fio" x="44" y="26" width="32" height="32" rx="3"/><text x="60" y="42">i</text><text class="lbl" x="60" y="70">1</text>
     <rect class="fio" x="78" y="26" width="32" height="32" rx="3"/><text x="94" y="42">n</text><text class="lbl" x="94" y="70">2</text>
-    <rect class="fio" x="112" y="26" width="32" height="32" rx="3"/><text x="128" y="42">a</text><text class="lbl" x="128" y="70">3</text>
-    <rect class="fio" x="146" y="26" width="32" height="32" rx="3"/><text x="162" y="42">r</text><text class="lbl" x="162" y="70">4</text>
-    <rect class="fio" x="180" y="26" width="32" height="32" rx="3"/><text x="196" y="42">d</text><text class="lbl" x="196" y="70">5</text>
-    <rect class="fio" x="214" y="26" width="32" height="32" rx="3"/><text x="230" y="42">i</text><text class="lbl" x="230" y="70">6</text>
-    <rect class="fcond" x="248" y="26" width="32" height="32" rx="3"/><text x="264" y="42">\0</text><text class="lbl" x="264" y="70">7</text>
+    <rect class="fio" x="112" y="26" width="32" height="32" rx="3"/><text x="128" y="42">n</text><text class="lbl" x="128" y="70">3</text>
+    <rect class="fio" x="146" y="26" width="32" height="32" rx="3"/><text x="162" y="42">e</text><text class="lbl" x="162" y="70">4</text>
+    <rect class="fio" x="180" y="26" width="32" height="32" rx="3"/><text x="196" y="42">r</text><text class="lbl" x="196" y="70">5</text>
+    <rect class="fcond" x="214" y="26" width="32" height="32" rx="3"/><text x="230" y="42">\0</text><text class="lbl" x="230" y="70">6</text>
+    <rect class="fbox" x="248" y="26" width="32" height="32" rx="3"/><text class="lbl" x="264" y="42">?</text><text class="lbl" x="264" y="70">7</text>
     <rect class="fbox" x="282" y="26" width="32" height="32" rx="3"/><text class="lbl" x="298" y="42">?</text><text class="lbl" x="298" y="70">8</text>
     <rect class="fbox" x="316" y="26" width="32" height="32" rx="3"/><text class="lbl" x="332" y="42">?</text><text class="lbl" x="332" y="70">9</text>
     <rect class="fbox" x="350" y="26" width="32" height="32" rx="3"/><text class="lbl" x="366" y="42">?</text><text class="lbl" x="366" y="70">10</text>
-    <text class="lbl" x="460" y="42">… fino a Arr[19]: elementi non assegnati</text>
+    <text class="lbl" x="500" y="42">… fino a nome[19]: non assegnati</text>
   </g>
-  <text class="lbl" x="130" y="16">caratteri utili</text>
-  <text class="lbl" x="272" y="16">terminatore</text>
+  <text class="lbl" x="110" y="16">caratteri utili</text>
+  <text class="lbl" x="230" y="16">terminatore</text>
 </svg>
-<figcaption>Solo i primi 7 elementi contengono il cognome; l'ottavo contiene <code>'\0'</code>; i restanti non vengono assegnati e contengono spazzatura.</figcaption>
+<figcaption>I primi 6 elementi contengono il cognome; il settimo, <code>nome[6]</code>, contiene <code>'\0'</code>; i restanti non vengono assegnati e contengono spazzatura.</figcaption>
 </figure>
+
+<p>Una stringa è un array, quindi si può dare un valore con <code>=</code> <strong>solo nella dichiarazione</strong>. Dopo, si legge o si copia:</p>
+<pre><code class="lang-c">char nome[20] = "Sinner";        /* il terminatore lo aggiunge il C */
+char altro[20];
+
+altro = "Alcaraz";               /* NON SI PUO' FARE */
+scanf("%19s", altro);            /* lettura: senza &amp; */
+strcpy(altro, nome);             /* copia: serve string.h */</code></pre>
 
 <div class="box warn">
   <span class="box-t">Conseguenze pratiche</span>
   <ul style="margin-bottom:0">
     <li>La <strong>lunghezza</strong> di una stringa non è la dimensione dell'array: va <strong>cercata</strong>,
     scorrendo fino al terminatore.</li>
-    <li>L'array deve avere almeno <strong>un elemento in più</strong> del numero di caratteri utili, per il <code>'\0'</code>.</li>
-    <li>Con <code>scanf("%s", Parola)</code> <strong>non</strong> si mette la <code>&amp;</code>: il nome dell'array
+    <li>L'array deve avere almeno <strong>un elemento in più</strong> del numero di caratteri utili, per il <code>'\0'</code>.
+    Le linee guida lo rendono visibile: <code>#define L 30</code> per i caratteri utili, e <code>char parola[L + 1];</code>.</li>
+    <li>Con <code>scanf("%s", parola)</code> <strong>non</strong> si mette la <code>&amp;</code>: il nome dell'array
     è già l'indicazione della zona di memoria.</li>
+    <li><code>%s</code> si ferma al <strong>primo spazio</strong>. Per una riga intera serve <code>fgets</code> (<a href="#cap12">cap. 12</a>).</li>
+    <li><code>%s</code> non sa quanto è grande l'array: una parola troppo lunga scrive fuori. <code>%30s</code> legge al massimo 30 caratteri; a lezione si scrive semplicemente <code>%s</code>.</li>
   </ul>
 </div>
 
-<h3>Inversione di una stringa</h3>
+<h3>Lunghezza di una stringa</h3>
 <pre><code class="lang-c">#include &lt;stdio.h&gt;
-#define MAX 30
-int main(){
-    int i;
-    char Parola[MAX];
-    scanf("%s", Parola);
-    i = 0;
-    while (i &lt; MAX-1 &amp;&amp; Parola[i] != '\0')   /* cerco il terminatore */
-        i = i + 1;
-    if (Parola[i] == '\0')
-        i = i - 1;                            /* ultimo carattere utile */
-    while (i &gt;= 0) {
-        printf("%c", Parola[i]);
-        i = i - 1;
-    }
-    return(0);
+#define L 30
+
+int main() {
+  char parola[L + 1];
+  int lung;
+
+  scanf("%30s", parola);
+  lung = 0;
+  while (parola[lung] != '\0')
+    lung++;
+  printf("%s ha %d caratteri\n", parola, lung);
+  return 0;
+}</code></pre>
+<p>L'indice del terminatore <strong>è</strong> la lunghezza, perché si conta da 0. A lezione la condizione è <code>i &lt; DIM-1 &amp;&amp; parola[i] != '\0'</code>: la prima parte protegge se il terminatore manca.
+<code>string.h</code> offre <code>strlen</code>, che fa lo stesso lavoro: se poi devi comunque scorrere la stringa, cercare direttamente <code>'\0'</code> evita un giro in più.</p>
+
+<h3>Stampare una stringa al contrario</h3>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define L 30
+
+int main() {
+  char parola[L + 1];
+  int i;
+
+  scanf("%30s", parola);
+  i = 0;
+  while (parola[i] != '\0')         /* cerco il terminatore */
+    i++;
+  i--;                              /* ultimo carattere utile */
+  while (i &gt;= 0) {
+    printf("%c", parola[i]);
+    i--;
+  }
+  printf("\n");
+  return 0;
 }</code></pre>
 <p>Le due fasi sono nettamente distinte: <strong>prima</strong> si trova dove finisce la stringa, <strong>poi</strong>
 si scorre all'indietro. Esercizio suggerito a lezione: seguire l'evoluzione della memoria durante l'esecuzione.</p>
+
+<h3>Invertirla davvero, sul posto</h3>
+<p>Qui la stringa cambia in memoria: si scambiano gli estremi e ci si avvicina al centro. Lo scambio è quello del cap. 1, con il contenitore di appoggio.</p>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define L 30
+
+int main() {
+  char parola[L + 1], temp;
+  int i, j;
+
+  scanf("%30s", parola);
+  j = 0;
+  while (parola[j] != '\0')
+    j++;
+  j--;                              /* il terminatore resta dov'è */
+  i = 0;
+  while (i &lt; j) {
+    temp = parola[i];
+    parola[i] = parola[j];
+    parola[j] = temp;
+    i++;
+    j--;
+  }
+  printf("%s\n", parola);
+  return 0;
+}</code></pre>
 
 <h3>Stringhe palindrome</h3>
 <div class="box idea">
@@ -2183,21 +2615,28 @@ si scorre all'indietro. Esercizio suggerito a lezione: seguire l'evoluzione dell
   <strong>si incontrano</strong> (palindroma). Di nuovo: bisogna saper distinguere <em>perché</em> si è usciti dal ciclo.</p>
 </div>
 
-<pre><code class="lang-c">int main(){
-    char Str[30];
-    int i, j;
-    scanf("%s", Str);
-    j = 0;
-    while (j &lt; 30 &amp;&amp; Str[j] != '\0') j++;   /* cerco il terminatore */
-    j--;                                     /* ultimo carattere utile */
-    i = 0;
-    while (i &lt; j &amp;&amp; Str[i] == Str[j]) {
-        j--;
-        i++;
-    }
-    if (i &gt;= j) printf("palindroma");
-    else        printf("non palindroma");
-    return 0;
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define L 30
+
+int main() {
+  char parola[L + 1];
+  int i, j;
+
+  scanf("%30s", parola);
+  j = 0;
+  while (parola[j] != '\0')         /* cerco il terminatore */
+    j++;
+  j--;                              /* ultimo carattere utile */
+  i = 0;
+  while (i &lt; j &amp;&amp; parola[i] == parola[j]) {
+    j--;
+    i++;
+  }
+  if (i &gt;= j)
+    printf("palindroma\n");
+  else
+    printf("non palindroma\n");
+  return 0;
 }</code></pre>
 
 <div data-algo="palindroma"></div>
@@ -2209,6 +2648,119 @@ si scorre all'indietro. Esercizio suggerito a lezione: seguire l'evoluzione dell
   Coprire entrambi i casi con <code>&gt;=</code> evita di trattarli separatamente. Provalo nel simulatore con
   <code>anna</code> (pari) e <code>onorono</code> (dispari).</p>
 </details>
+<p class="passo">In <code>ALGORITMI.txt</code> la condizione finale è <code>if (i &gt; j)</code>: con le parole di lunghezza dispari, come il suo esempio «ingegni», risponderebbe «non palindroma». Nella Lezione 04, p. 66,
+è <code>i &gt;= j</code>, che è giusta.</p>
+
+<h2 id="c5-testo">Cercare una parola in un testo</h2>
+
+<p><em>Trovare la posizione in cui una parola compare dentro un testo.</em> <span class="passo">(<code>ALGORITMI.txt</code>)</span></p>
+
+<div class="box idea">
+  <span class="box-t">Idea</span>
+  <p>Si procede per <strong>tentativi</strong>. <code>inizio</code> è la posizione del testo in cui è cominciato il tentativo corrente, <code>cont</code> quanti caratteri coincidono finora.
+  Se il carattere successivo coincide si va avanti; se no il tentativo è fallito e se ne comincia un altro.</p>
+  <p style="margin-bottom:0"><strong>Da dove riparte il nuovo tentativo?</strong> Da <code>inizio + 1</code>, non dal punto in cui si era arrivati: i caratteri già letti possono far parte dell'occorrenza giusta.</p>
+</div>
+
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define L_TESTO 100
+#define L_PAROLA 20
+
+int main() {
+  char testo[L_TESTO + 1], parola[L_PAROLA + 1];
+  int i, cont, inizio;
+
+  scanf("%100s", testo);
+  scanf("%20s", parola);
+  i = 0;
+  cont = 0;
+  inizio = 0;
+  while (testo[i] != '\0' &amp;&amp; parola[cont] != '\0')
+    if (testo[i] == parola[cont]) {
+      cont++;
+      i++;
+    } else {
+      inizio++;                     /* il tentativo riparte un posto più avanti */
+      i = inizio;
+      cont = 0;
+    }
+  if (parola[cont] == '\0')
+    printf("%s trovata in posizione %d\n", parola, inizio);
+  else
+    printf("%s assente\n", parola);
+  return 0;
+}</code></pre>
+
+<div data-algo="cerca-parola"></div>
+
+<div class="box warn">
+  <span class="box-t">L'errore tipico: ripartire da <code>i + 1</code></span>
+  <p style="margin-bottom:0">Cerca <code>cccp</code> in <code>ccccpxxxx</code>. Il primo tentativo fallisce sul quarto carattere: aspettava <code>p</code> e trova <code>c</code>. Andando avanti da lì la parola non si trova più,
+  eppure comincia in posizione 1. All'uscita, come sempre, bisogna chiedersi <em>perché</em> si è usciti: la parola è finita (trovata) o è finito il testo (assente)?</p>
+</div>
+
+<h2 id="c5-esercizi">Esercizi</h2>
+
+<div class="es">
+  <div class="es-t">1. Copia selettiva <span class="liv">base</span></div>
+  <p>Copia in un secondo array solo gli elementi <strong>dispari</strong> del primo, uno accanto all'altro, e stampa quanti sono. <span class="passo">(Lezione 04, p. 61)</span></p>
+  <details><summary>Suggerimento</summary><p style="margin-bottom:0">Servono due indici: uno scorre l'originale, l'altro avanza solo quando si copia.</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define DIM 10
+
+int main() {
+  int origine[DIM] = {2, 5, 1, 4, 6, 7, -3, 8, 10, 9};
+  int dispari[DIM];
+  int i, quanti;
+
+  quanti = 0;
+  for (i = 0; i &lt; DIM; i++)
+    if (origine[i] % 2 != 0) {
+      dispari[quanti] = origine[i];
+      quanti++;
+    }
+  printf("%d elementi:", quanti);
+  for (i = 0; i &lt; quanti; i++)      /* fino a quanti, non fino a DIM */
+    printf(" %d", dispari[i]);
+  printf("\n");
+  return 0;
+}</code></pre>
+  <p><code>quanti</code> fa due mestieri che coincidono sempre: è il numero di elementi copiati ed è la prima posizione libera. È l'idea della lista sequenziale del <a href="#cap7">cap. 7</a>.</p>
+  <p style="margin-bottom:0">Si scrive <code>% 2 != 0</code> e non <code>% 2 == 1</code>: per un dispari negativo il resto di solito vale −1. In <code>ALGORITMI.txt</code> c'è <code>== 1</code>, che va bene solo con i positivi, e il commento parla di elementi
+  «pari» mentre il programma copia i dispari.</p></details>
+</div>
+
+<div class="es">
+  <div class="es-t">2. Grattacieli all'alba <span class="liv">tipico</span></div>
+  <p>Un array contiene le altezze di una fila di grattacieli. All'alba il sole sorge davanti al primo. Costruisci un secondo array in cui chi è almeno in parte illuminato conserva la sua altezza e gli altri valgono 0.
+  <span class="passo">(Lezione 04, p. 62)</span></p>
+  <details><summary>Suggerimento 1</summary><p style="margin-bottom:0">Un grattacielo è illuminato se è più alto di <strong>tutti</strong> quelli prima. Serve davvero riguardarli tutti ogni volta?</p></details>
+  <details><summary>Suggerimento 2</summary><p style="margin-bottom:0">Basta ricordare il più alto visto finora: è l'<strong>ottimo corrente</strong> del cap. 2.</p></details>
+  <details><summary>Soluzione</summary>
+<pre><code class="lang-c">#include &lt;stdio.h&gt;
+#define DIM 10
+
+int main() {
+  int altezze[DIM] = {2, 5, 1, 4, 6, 7, 3, 8, 10, 9};
+  int illuminati[DIM];
+  int i, ombra;                     /* ombra: il più alto visto finora */
+
+  ombra = 0;
+  for (i = 0; i &lt; DIM; i++)
+    if (altezze[i] &gt; ombra) {
+      illuminati[i] = altezze[i];
+      ombra = altezze[i];
+    } else
+      illuminati[i] = 0;
+  for (i = 0; i &lt; DIM; i++)
+    printf("%d ", illuminati[i]);
+  printf("\n");
+  return 0;
+}</code></pre>
+  <p style="margin-bottom:0">Due cicli annidati darebbero lo stesso risultato, ma sono «cicli non necessari»: all'esame costano punti. <strong>Al tramonto</strong> il sole è dalla parte opposta, e cambia solo il verso:
+  <code>for (i = DIM - 1; i &gt;= 0; i--)</code>.</p></details>
+</div>
 
 <div class="quiz">
   <h3>Verifica rapida</h3>
@@ -5217,7 +5769,7 @@ int contaSopra(char nomeFile[], int soglia, int *quanti) {
 </main>
 
 <footer>Appunti personali di Fondamenti di Informatica · rielaborati dal materiale del corso.</footer>
-<script src="assets/app.js?v=20261222d"></script>
-<script src="assets/capitoli.js?v=20261222d"></script>
+<script src="assets/app.js?v=20261222f"></script>
+<script src="assets/capitoli.js?v=20261222f"></script>
 </body>
 </html>
