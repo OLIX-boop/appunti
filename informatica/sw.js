@@ -3,7 +3,7 @@
    sempre la versione aggiornata (niente contenuti vecchi dopo una modifica),
    quando non c'è si serve l'ultima copia salvata. */
 
-const CACHE = "finfo-v3";
+const CACHE = "finfo-v4";
 const ASSETS = [
   "./",
   "./index.html",

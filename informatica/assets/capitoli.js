@@ -870,4 +870,300 @@
       fr.push({ fn: "main", v: {} }); vedi(); t.step(-1, "Rimangono solo gli elementi maggiori del successivo, più l'ultimo.");
     }
   });
+
+  /* ---------------------------------------------------------
+     Capitolo 11 · Rappresentazione dell'informazione
+     --------------------------------------------------------- */
+
+  /* tabella generica: righe di celle [testo, classe], prima cella = intestazione */
+  function tabella(testa, righe, cls) {
+    return '<div class="tbl-scroll"><table class="mat ' + (cls || "") + '">' + (testa ? "<tr>" + testa.map((h) => "<th>" + esc(h) + "</th>").join("") + "</tr>" : "") +
+      righe.map((r) => "<tr><th>" + esc(r[0]) + "</th>" + r.slice(1).map((c) => (Array.isArray(c) ? '<td class="' + c[1] + '">' + esc(c[0]) + "</td>" : "<td>" + esc(c) + "</td>")).join("") + "</tr>").join("") + "</table></div>";
+  }
+  /* complemento a due su n bit, come stringa */
+  const c2 = (v, n) => { let u = v < 0 ? v + 2 ** n : v, s = ""; for (let i = 0; i < n; i++) { s = (u % 2) + s; u = Math.floor(u / 2); } return s; };
+  const valC2 = (s) => parseInt(s, 2) - (s[0] === "1" ? 2 ** s.length : 0);
+  const minBit = (a, b) => { let k = 2; while ([a, b].some((v) => v < -(2 ** (k - 1)) || v > 2 ** (k - 1) - 1)) k++; return k; };
+  /* somma su n bit: { s, c (riporto), o (overflow) } */
+  function sommaC2(a, b) {
+    const n = a.length, t = parseInt(a, 2) + parseInt(b, 2), s = (t % 2 ** n).toString(2).padStart(n, "0");
+    return { s, c: t >= 2 ** n, o: a[0] === b[0] && s[0] !== a[0] };
+  }
+  const meno = (v) => String(v).replace("-", "−");
+
+  FI.algo("bin-divisioni", {
+    title: "Da base 10 a base 2: divisioni successive",
+    lang: "c", vars: ["n", "k"], dati: "Divisioni per 2",
+    inputs: [{ name: "n", label: "n", value: 26, min: 0, max: 4095 }],
+    code: [
+      "k = 0;",
+      "do {",
+      "  cifre[k] = n % 2;",
+      "  n = n / 2;",
+      "  k++;",
+      "} while (n > 0);",
+      "for (i = k - 1; i >= 0; i--)",
+      "  printf(\"%d\", cifre[i]);"
+    ],
+    run(inp, t) {
+      let n = inp.n, k = 0; const R = [];
+      if (!Number.isInteger(n) || n < 0 || n > 4095) throw new Error("n deve essere un intero fra 0 e 4095.");
+      const vedi = (cls) => t.extra({ html: tabella(["numero", "quoziente", "resto"], R.map((r, i) => [r[0], r[1] === null ? "?" : r[1], [r[2], cls || (i === R.length - 1 ? "on" : "si")]])) });
+      t.set("n", n); t.set("k", 0); t.step(0);
+      do {
+        R.push([n, null, n % 2]); vedi();
+        t.step(2, n + (n % 2 ? " è dispari: resto <b>1</b>." : " è pari: resto <b>0</b>.") + " È la cifra di posizione " + k + ", che pesa 2<sup>" + k + "</sup>.");
+        R[R.length - 1][1] = Math.floor(n / 2); n = Math.floor(n / 2); t.set("n", n); vedi(); t.step(3);
+        k++; t.set("k", k); t.step(5, n > 0 ? "Il quoziente non è zero: si continua." : "Quoziente zero: finito.");
+      } while (n > 0);
+      vedi("ok"); t.out = [R.map((r) => r[2]).reverse().join("")];
+      t.step(7, "I resti si leggono <b>dall'ultimo al primo</b>, cioè dal basso verso l'alto.");
+    }
+  });
+
+  FI.algo("c2-somma", {
+    title: "Somma e differenza in complemento a due",
+    lang: "c", vars: ["i", "riporto"], dati: "In colonna", senzaUscita: true, largo: true,
+    inputs: [
+      { name: "a", label: "A", value: -106, min: -512, max: 511 },
+      { name: "op", label: "operazione", type: "select", options: [["+", "A + B"], ["-", "A − B"]] },
+      { name: "b", label: "B", value: 57, min: -512, max: 511 },
+      { name: "n", label: "bit", value: 8, min: 3, max: 10 }
+    ],
+    code: [
+      "/* a, b, s: array di n bit; in posizione 0 c'e' il meno significativo */",
+      "riporto = 0;",
+      "for (i = 0; i < n; i++) {",
+      "  s[i] = (a[i] + b[i] + riporto) % 2;",
+      "  riporto = (a[i] + b[i] + riporto) / 2;",
+      "}",
+      "overflow = a[n-1] == b[n-1] && s[n-1] != a[n-1];"
+    ],
+    run(inp, t) {
+      const n = inp.n, A = inp.a, B = inp.op === "-" ? -inp.b : inp.b, min = -(2 ** (n - 1)), max = 2 ** (n - 1) - 1;
+      if (![n, inp.a, inp.b].every(Number.isInteger) || n < 3 || n > 10) throw new Error("Servono numeri interi, e da 3 a 10 bit.");
+      [["A", A], [inp.op === "-" ? "−B" : "B", B]].forEach((p) => { if (p[1] < min || p[1] > max) throw new Error(p[0] + " = " + p[1] + " non sta su " + n + " bit, che vanno da " + min + " a " + max + "."); });
+      const a = c2(A, n), b = c2(B, n), s = Array(n).fill(""), c = Array(n + 1).fill("");
+      const nb = inp.op === "-" ? "−B" : "B";
+      const vedi = (q, fine) => t.extra({ html: tabella(null, [
+        ["rip."].concat(c.map((v, j) => [v, v === "" ? "vuota no" : j === 0 ? (fine ? "ok" : "") : j - 1 === q ? "si" : "no"])),
+        ["A", ["", "no"]].concat([...a].map((v, j) => [v, j === q ? "si" : fine && j === 0 ? "ok" : ""])),
+        [nb, ["", "no"]].concat([...b].map((v, j) => [v, j === q ? "si" : fine && j === 0 ? "ok" : ""])),
+        ["somma", ["", "no"]].concat(s.map((v, j) => [v, j === q ? "on" : fine && j === 0 ? "ok" : v === "" ? "vuota" : ""]))
+      ], "fitta") });
+      vedi(-1); t.set("riporto", 0);
+      t.step(1, inp.op === "-" ? "A − B si calcola come <b>A + (−B)</b>: A = " + meno(A) + ", −B = " + meno(B) + "." : "A = " + meno(A) + ", B = " + meno(B) + ". Si somma come con i numeri naturali, dalla colonna di destra.");
+      let r = 0;
+      for (let i = 0; i < n; i++) {
+        const j = n - 1 - i, tot = Number(a[j]) + Number(b[j]) + r;
+        t.set("i", i); s[j] = tot % 2; vedi(j);
+        t.step(3, a[j] + " + " + b[j] + " + riporto " + r + " = " + tot + ", in binario " + tot.toString(2).padStart(2, "0") + ": si scrive " + (tot % 2) + ".");
+        r = tot >> 1; c[j] = r; t.set("riporto", r); vedi(j);
+        t.step(4, r ? "Riporto 1 alla colonna a sinistra." : "Nessun riporto.");
+      }
+      const ris = valC2(s.join("")), vero = A + B, o = a[0] === b[0] && String(s[0]) !== a[0];
+      vedi(-1, true);
+      t.step(6, "Riporto dalla colonna più significativa: <b>" + (r ? "sì" : "no") + "</b>. Overflow: <b>" + (o ? "sì" : "no") + "</b>, perché " +
+        (a[0] !== b[0] ? "gli addendi hanno segno diverso." : o ? "due addendi con lo stesso segno danno un risultato di segno opposto." : "il risultato ha lo stesso segno dei due addendi."));
+      t.step(-1, "Risultato su " + n + " bit: " + s.join("") + " = " + meno(ris) + ". Valore vero: " + meno(vero) + (o ? ". Differiscono di 2<sup>" + n + "</sup> = " + 2 ** n + "." : ": coincidono."));
+    }
+  });
+
+  FI.algo("fraz-molt", {
+    title: "Parte frazionaria: moltiplicazioni successive",
+    lang: "c", vars: ["i"], dati: "Moltiplicazioni per 2",
+    inputs: [{ name: "x", label: "parte frazionaria", type: "text", value: "0.7" }, { name: "k", label: "bit", value: 10, min: 1, max: 14 }],
+    code: [
+      "i = 0;",
+      "while (x != 0 && i < k) {",
+      "  x = x * 2;",
+      "  if (x >= 1) {",
+      "    cifre[i] = 1;",
+      "    x = x - 1;",
+      "  } else",
+      "    cifre[i] = 0;",
+      "  i++;",
+      "}"
+    ],
+    run(inp, t) {
+      const m = String(inp.x).trim().replace(",", ".").match(/^0?\.(\d{1,6})$/), k = inp.k;
+      if (!m) throw new Error("Scrivi un numero fra 0 e 1, con al massimo 6 cifre: per esempio 0.7");
+      if (!Number.isInteger(k) || k < 1 || k > 14) throw new Error("Da 1 a 14 bit.");
+      const D = 10 ** m[1].length, R = [], visti = {}; let x = Number(m[1]), i = 0, per = null;
+      const f = (v) => String(Number((v / D).toFixed(6)));
+      const vedi = () => t.extra({ html: tabella(["x", "x · 2", "cifra", "resta"], R.map((r, j) => [r[0], r[1], [r[2], j === R.length - 1 ? "on" : per && j >= per[0] && j < per[1] ? "ok" : "si"], r[3]])) });
+      visti[x] = 0; t.set("i", 0); t.step(0);
+      while (x !== 0 && i < k) {
+        const p = x * 2, c = p >= D ? 1 : 0, y = p - c * D;
+        R.push([f(x), f(p), c, f(y)]); t.out = ["0." + R.map((r) => r[2]).join("")];
+        x = y; i++; t.set("i", i);
+        let nota = c ? "Il prodotto arriva a 1: cifra <b>1</b>, e l'1 si toglie." : "Il prodotto è minore di 1: cifra <b>0</b>.";
+        if (x === 0) nota += " Resta 0: la conversione finisce, ed è <b>esatta</b>.";
+        else if (!per && visti[x] !== undefined) { per = [visti[x], i]; nota += " Resta " + f(x) + ", <b>già visto</b>: da qui le cifre si ripetono."; }
+        else if (visti[x] === undefined) visti[x] = i;
+        vedi(); t.step(c ? 4 : 7, nota);
+      }
+      const cif = R.map((r) => r[2]).join("");
+      t.step(-1, per ? "Il periodo è <b>" + cif.slice(per[0], per[1]) + "</b>, a partire dalla cifra " + (per[0] + 1) + ". Fermarsi a " + k + " bit vuol dire troncare." :
+        x === 0 ? "Le cifre si leggono dalla <b>prima all'ultima</b>. Il numero è una somma finita di 1/2, 1/4, 1/8…" : "Finiti i bit: il numero è troncato. Con più bit si vedrebbe se c'è un periodo.");
+    }
+  });
+
+  /* allenatore del quesito 1: numeri a caso, controllo campo per campo */
+  FI.widget("quesito1", function (host) {
+    host.classList.add("playground");
+    const campi = [["k", "k (bit)"], ["N", "N su k bit"], ["M", "M su k bit"], ["S", "N + M"], ["Sc", "riporto?"], ["So", "overflow?"], ["D", "N − M"], ["Dc", "riporto?"], ["Do", "overflow?"]];
+    const siNo = { Sc: 1, So: 1, Dc: 1, Do: 1 };
+    host.innerHTML = '<p class="q1-testo"></p><div class="q1-campi">' + campi.map((c) => '<div class="tr-field"><label>' + c[1] + "</label>" +
+      (siNo[c[0]] ? '<select data-c="' + c[0] + '"><option value="">…</option><option value="1">sì</option><option value="0">no</option></select>'
+        : '<input data-c="' + c[0] + '" type="text" inputmode="numeric" autocomplete="off">') + "</div>").join("") +
+      '</div><div class="pg-row" style="margin-top:12px"><button class="btn primary" data-b="v">Controlla</button><button class="btn" data-b="s">Mostra la soluzione</button><button class="btn" data-b="n">Altri numeri</button></div><div class="q1-esito" aria-live="polite"></div>';
+    const q = (s) => host.querySelector(s), esito = q(".q1-esito"); let G;
+    const caso = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    function nuovo() {
+      const temi = ["-186/114", "-172/121", "-167/120"]; let n, m;
+      do { n = -caso(0x21, 0xf5); m = caso(33, 250); } while (temi.includes(n + "/" + m));
+      const k = minBit(n, m), N = c2(n, k), M = c2(m, k), O = c2(-m, k), S = sommaC2(N, M), D = sommaC2(N, O);
+      G = { n, m, O, r: { k: String(k), N, M, S: S.s, Sc: S.c ? "1" : "0", So: S.o ? "1" : "0", D: D.s, Dc: D.c ? "1" : "0", Do: D.o ? "1" : "0" } };
+      q(".q1-testo").innerHTML = "<strong>N = −" + (-n).toString(16).toUpperCase() + "<sub>16</sub></strong> e <strong>M = " + m + "<sub>10</sub></strong>. Trova il minimo numero k di bit che basta a rappresentarli entrambi in complemento a due, convertili, calcola N + M e N − M.";
+      host.querySelectorAll("[data-c]").forEach((e) => { e.value = ""; e.className = ""; }); esito.innerHTML = "";
+    }
+    function perche(c, v) {
+      const r = G.r, k = Number(r.k);
+      if (c === "k") return Number(v) < k ? "con " + v + " bit si va da " + meno(-(2 ** (v - 1))) + " a " + (2 ** (v - 1) - 1) + ": uno dei due resta fuori" : "bastano meno bit";
+      if (siNo[c]) return c[1] === "c" ? "guarda se esce un 1 a sinistra della prima colonna" : "confronta i segni dei due addendi con quello del risultato";
+      if (!/^[01]+$/.test(v)) return "servono solo 0 e 1";
+      if (v.length !== k) return "deve avere " + k + " cifre, ne ha " + v.length + (v.length === k + 1 ? ": il riporto non fa parte del risultato" : "");
+      if (c === "N" && v === c2(-G.n, k)) return "questo è +" + -G.n + ": manca il complemento";
+      if (c === "N" && v === c2(G.n - 1, k)) return "hai invertito i bit senza aggiungere 1";
+      if (c === "D" && v === r.S) return "questa è N + M";
+      return "il valore scritto è " + meno(valC2(v)) + (c === "N" ? ", serve " + meno(G.n) : c === "M" ? ", serve " + G.m : "");
+    }
+    q('[data-b="v"]').addEventListener("click", () => {
+      let ok = 0; const err = [];
+      campi.forEach((p) => {
+        const e = q('[data-c="' + p[0] + '"]'), v = e.value.replace(/\s/g, ""); e.className = "";
+        if (v === "") return;
+        if (v === G.r[p[0]]) { ok++; e.className = "giusto"; } else { e.className = "sbagliato"; err.push("<li><strong>" + (p[0][1] ? (p[0][0] === "S" ? "N + M, " : "N − M, ") : "") + p[1] + "</strong> " + esc(perche(p[0], v)) + ".</li>"); }
+      });
+      esito.innerHTML = "<p>" + ok + " su " + campi.length + (ok === campi.length ? ": tutto giusto." : " giusti.") + "</p>" + (err.length ? "<ul>" + err.join("") + "</ul>" : "");
+    });
+    q('[data-b="s"]').addEventListener("click", () => {
+      const r = G.r, k = Number(r.k), w = k + 9, riga = (a, b) => a.padEnd(6) + b.padStart(w - 6) + "\n";
+      const col = (n2, b, s, c) => riga("  N", r.N) + riga("+ " + n2, b) + "      " + "-".repeat(w - 6) + "\n" + riga("", (c === "1" ? "(1)" : "") + s);
+      const dice = (v, vero, c, o) => " = " + meno(valC2(v)) + "   riporto " + (c === "1" ? "sì" : "no") + ", overflow " + (o === "1" ? "sì (il valore vero è " + meno(vero) + ")" : "no");
+      esito.innerHTML = '<div class="pg-out">' + esc("N = " + meno(G.n) + ", M = " + G.m + "\nsu " + (k - 1) + " bit: da " + meno(-(2 ** (k - 2))) + " a " + (2 ** (k - 2) - 1) + ", non basta\nsu " + k + " bit: da " + meno(-(2 ** (k - 1))) + " a " + (2 ** (k - 1) - 1) + "  ->  k = " + k +
+        "\n\n|N| = " + c2(-G.n, k) + "  ->  N  = " + r.N + "\n M  = " + r.M + "  ->  −M = " + G.O + "\n\n" + col("M", r.M, r.S, r.Sc) + dice(r.S, G.n + G.m, r.Sc, r.So) + "\n\n" + col("−M", G.O, r.D, r.Dc) + dice(r.D, G.n - G.m, r.Dc, r.Do)) + "</div>";
+    });
+    q('[data-b="n"]').addEventListener("click", nuovo); nuovo();
+  });
+
+  /* dal decimale alla parola IEEE 754 a 32 bit, per controllare un conto fatto a mano */
+  FI.widget("ieee", function (host) {
+    host.classList.add("playground");
+    host.innerHTML = '<div class="pg-row"><div class="tr-field"><label>numero decimale</label><input type="text" value="-13.6" autocomplete="off"></div></div><div class="ieee-parola"></div><div class="pg-out"></div>';
+    const i = host.querySelector("input"), p = host.querySelector(".ieee-parola"), o = host.querySelector(".pg-out");
+    const calc = () => {
+      const x = Number(i.value.trim().replace(",", "."));
+      if (i.value.trim() === "" || !Number.isFinite(x)) { p.innerHTML = ""; o.textContent = "Scrivi un numero, per esempio -13.6"; return; }
+      const dv = new DataView(new ArrayBuffer(4)); dv.setFloat32(0, x);
+      const b = dv.getUint32(0).toString(2).padStart(32, "0"), s = b[0], E = b.slice(1, 9), M = b.slice(9), e = parseInt(E, 2), v = dv.getFloat32(0);
+      p.innerHTML = [["s", s], ["E", E], ["M", M]].map((c) => '<div class="ieee-c ieee-' + c[0] + '"><span>' + c[0] + "</span><code>" + c[1] + "</code></div>").join("");
+      const righe = ["s = " + s + (s === "1" ? "  negativo" : "  positivo")];
+      if (e === 0) righe.push("E = 0, riservato: " + (/1/.test(M) ? "mantissa denormalizzata" : "è lo zero"));
+      else if (e === 255) righe.push("E = 255, riservato: " + (v > 0 ? "+" : "−") + "infinito, il numero è troppo grande");
+      else righe.push("E = " + e + "  quindi  e = " + e + " − 127 = " + meno(e - 127), "m = 1." + (M.replace(/0+$/, "") || "0"));
+      righe.push("valore memorizzato = " + meno(v) + (v === x ? "  (esatto)" : "  (arrotondato)"));
+      o.textContent = righe.join("\n");
+    };
+    i.addEventListener("input", calc); calc();
+  });
+
+  /* ---------------------------------------------------------
+     Capitolo 12 · File e riga di comando
+     --------------------------------------------------------- */
+
+  /* il contenuto di un file, carattere per carattere; pos: prossimo da leggere */
+  function nastro(s, pos, da) {
+    const c = [...s].map((x, i) => '<span class="' + (i === pos ? "qui" : i >= da && i < pos ? "ora" : i < pos ? "letto" : "") + '">' + (x === "\n" ? "\\n" : x === " " ? "&nbsp;" : esc(x)) + "</span>").join("");
+    return '<div class="nastro">' + c + '<span class="fine' + (pos >= s.length ? " qui" : "") + '">fine</span></div>';
+  }
+  const daCampo = (v) => { const s = String(v).replace(/\s*\/\s*/g, "\n"); if (s.length > 60) throw new Error("Al massimo 60 caratteri."); return s; };
+
+  FI.algo("file-fscanf", {
+    title: "Leggere tutti gli interi di un file",
+    lang: "c", vars: ["x", "somma"], dati: "Contenuto del file", largo: true, senzaUscita: true,
+    inputs: [{ name: "f", label: "file ( / = a capo )", type: "text", value: "12 5 / -3 / 40 /" }],
+    code: [
+      "fp = fopen(\"dati.txt\", \"r\");",
+      "somma = 0;",
+      "while (fscanf(fp, \"%d\", &x) == 1)",
+      "  somma = somma + x;",
+      "fclose(fp);"
+    ],
+    run(inp, t) {
+      const s = daCampo(inp.f); let p = 0, somma = 0, da = 0;
+      const vedi = () => t.extra({ html: nastro(s, p, da) });
+      vedi(); t.step(0, "Il file è una fila di caratteri. <code>fp</code> ricorda il <b>punto a cui si è arrivati</b>: per ora l'inizio.");
+      t.set("somma", 0); t.step(1);
+      for (;;) {
+        da = p; while (p < s.length && /\s/.test(s[p])) p++;
+        const m = s.slice(p).match(/^[+-]?\d+/);
+        if (!m) {
+          vedi();
+          t.step(2, p >= s.length ? "Non c'è più niente da leggere: <code>fscanf</code> restituisce <b>EOF</b>, che non è 1. Il ciclo finisce." :
+            "<code>" + esc(s[p]) + "</code> non può far parte di un intero: <code>fscanf</code> restituisce <b>0</b> e il ciclo finisce. Il resto del file non viene letto.");
+          break;
+        }
+        p += m[0].length; t.set("x", Number(m[0])); vedi();
+        t.step(2, "Salta gli spazi e gli a capo, legge <b>" + m[0] + "</b> e restituisce <b>1</b>: un valore letto.");
+        somma += Number(m[0]); t.set("somma", somma); da = p; vedi(); t.step(3);
+      }
+      t.step(4, "La somma è " + somma + ".");
+    }
+  });
+
+  FI.algo("file-fgets", {
+    title: "Leggere un file riga per riga",
+    lang: "c", vars: [], dati: "File e array riga", largo: true,
+    inputs: [{ name: "f", label: "file ( / = a capo )", type: "text", value: "due parole/ciao/fine" }, { name: "d", label: "DIM", value: 12, min: 3, max: 16 }],
+    code: [
+      "char riga[DIM];",
+      "while (fgets(riga, DIM, fp) != NULL) {",
+      "  riga[strcspn(riga, \"\\n\")] = '\\0';",
+      "  printf(\"[%s]\\n\", riga);",
+      "}"
+    ],
+    run(inp, t) {
+      const s = daCampo(inp.f), D = inp.d; let p = 0;
+      if (!Number.isInteger(D) || D < 3 || D > 16) throw new Error("DIM deve stare fra 3 e 16.");
+      let riga = Array(D).fill("?"), da = 0;
+      const nome = (c) => (c === "\n" ? "\\n" : c === "\0" ? "\\0" : c === " " ? "␣" : c);
+      const vedi = (n, on) => t.extra({ html: nastro(s, p, da) + '<div class="nastro-t">riga</div><div class="tbl-scroll"><table class="mat"><tr>' + riga.map((_, i) => "<th>" + i + "</th>").join("") + "</tr><tr>" +
+        riga.map((c, i) => '<td class="' + (i === on ? "on" : i < n ? (c === "\n" || c === "\0" ? "ok" : "si") : "no") + '">' + esc(nome(c)) + "</td>").join("") + "</tr></table></div>" });
+      vedi(0); t.step(0, "L'array ha " + D + " caselle, non inizializzate.");
+      for (;;) {
+        da = p; if (p >= s.length) { vedi(0); t.step(1, "Il file è finito: <code>fgets</code> restituisce <b>NULL</b>."); break; }
+        const letti = []; while (p < s.length && letti.length < D - 1) { letti.push(s[p]); p++; if (letti[letti.length - 1] === "\n") break; }
+        letti.forEach((c, i) => { riga[i] = c; }); riga[letti.length] = "\0"; vedi(letti.length + 1);
+        const nl = letti[letti.length - 1] === "\n";
+        t.step(1, nl ? "Letta una riga, <b>a capo compreso</b>; in fondo il terminatore." : p >= s.length ? "Ultima riga, senza a capo: ci si ferma alla fine del file." :
+          "Lo spazio finisce prima della riga: letti solo " + (D - 1) + " caratteri. Il resto arriverà al <b>prossimo giro</b>, come se fosse un'altra riga.");
+        const k = nl ? letti.length - 1 : letti.length; riga = riga.slice(); riga[k] = "\0"; vedi(k + 1, k);
+        t.step(2, nl ? "L'a capo diventa terminatore." : "Nessun a capo: si riscrive il terminatore dov'era già.");
+        t.print("[" + letti.slice(0, k).join("") + "]"); vedi(k + 1); t.step(3);
+      }
+    }
+  });
+
+  FI.widget("argv", function (host) {
+    host.classList.add("playground");
+    host.innerHTML = '<div class="pg-row"><div class="tr-field" style="flex:1;min-width:220px"><label>riga di comando</label><input type="text" style="width:100%" autocomplete="off" spellcheck="false"></div></div><div class="argv-t"></div>';
+    const i = host.querySelector("input"), o = host.querySelector(".argv-t"); i.value = 'media voti.txt 18 "due parole"';
+    const calc = () => {
+      const A = (i.value.match(/(?:[^\s"]|"[^"]*"?)+/g) || []).map((a) => a.replace(/"/g, ""));
+      o.innerHTML = "<p><code>argc</code> vale <strong>" + A.length + "</strong></p>" + tabella(["", "stringa", "caratteri, con il terminatore"], A.map((a, k) => ["argv[" + k + "]", ['"' + a + '"', k ? "si" : ""], a.length + " + 1"]));
+    };
+    i.addEventListener("input", calc); calc();
+  });
 })();

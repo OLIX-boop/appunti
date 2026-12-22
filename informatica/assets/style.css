@@ -773,3 +773,22 @@ ol.passi > li { margin-bottom: 8px; }
 }
 html { scroll-padding-top: 90px; }
 .tr-field select { width: auto; max-width: 100%; }
+
+/* ---------- Capitoli 11 e 12: allenatore, IEEE 754, file ---------- */
+.q1-campi { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 560px; }
+.q1-campi .tr-field input, .q1-campi .tr-field select { width: 100%; min-width: 0; max-width: none; }
+.q1-campi .giusto { border-color: var(--green); background: var(--green-soft); }
+.q1-campi .sbagliato { border-color: var(--accent); border-style: dashed; }
+.q1-esito { font-size: 0.9rem; }
+.q1-esito .pg-out { white-space: pre; overflow-x: auto; }
+.ieee-parola { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.ieee-c span { display: block; font-size: 0.7rem; font-weight: 600; color: var(--text-faint); }
+.ieee-c code { font-size: 0.84rem; }
+.mat.fitta td { min-width: 25px; padding: 3px 4px; }
+.nastro { display: flex; flex-wrap: wrap; gap: 2px; font-family: var(--mono); font-size: 0.82rem; }
+.nastro span { min-width: 20px; padding: 3px 4px; text-align: center; border: 1px solid var(--border-strong); border-radius: 4px; background: var(--bg); }
+.nastro .letto { opacity: 0.35; }
+.nastro .ora { background: var(--blue-soft); border-color: var(--blue-border); }
+.nastro .qui { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.nastro .fine { border-style: dashed; color: var(--text-faint); font-size: 0.72rem; }
+.nastro-t { font-size: 0.72rem; color: var(--text-faint); font-family: var(--mono); margin-top: 10px; }
