@@ -8,7 +8,7 @@ Appunti interattivi del primo anno, raccolti in un unico sito.
 |---|---|---|
 | [Analisi Matematica 1](https://olix-boop.github.io/appunti/analisi/seconda.html) | Numeri reali e complessi · successioni e limiti · serie numeriche · limiti di funzioni e continuità · calcolo differenziale | prima parte completa; seconda parte fino alla Lezione 18 |
 | [Geometria e Algebra Lineare](https://olix-boop.github.io/appunti/geometria/) | Preliminari · sistemi lineari e MEG · matrici e invertibilità · spazi vettoriali · numeri complessi · applicazioni lineari e rango · posizione reciproca, ortogonalità, fasci · somma di sottospazi e Grassmann · determinanti · diagonalizzazione · spazi euclidei · forme quadratiche · coniche e quadriche | programma fino alla Lezione 15 |
-| [Fondamenti di Informatica](https://olix-boop.github.io/appunti/informatica/) | Algoritmi · macchina astratta C · istruzioni · array e stringhe | 5 capitoli |
+| [Fondamenti di Informatica](https://olix-boop.github.io/appunti/informatica/) | Algoritmi · macchina astratta C · istruzioni e linee guida · array, matrici e struct · sottoprogrammi · ricorsione · liste dinamiche · numeri in binario · file e riga di comando | 12 capitoli, fino alla Lezione 12 |
 
 ## Cosa c'è dentro
 
